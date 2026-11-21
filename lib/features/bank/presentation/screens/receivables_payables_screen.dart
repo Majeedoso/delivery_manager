@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
@@ -217,7 +218,7 @@ class _ReceivablesPayablesScreenState extends State<ReceivablesPayablesScreen>
         ),
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
-        labelColor: const Color(0xFFFF8A32),
+        labelColor: ThemeColors.brandOrangeOnLight,
         unselectedLabelColor: Colors.blueGrey.shade400,
         labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp),
         unselectedLabelStyle: TextStyle(
@@ -563,7 +564,7 @@ class _ReceivablesPayablesScreenState extends State<ReceivablesPayablesScreen>
                     Icon(
                       Icons.check_circle_outline,
                       size: 50.sp,
-                      color: Colors.green.withValues(alpha: 0.7),
+                      color: ThemeColors.success(context),
                     ),
                     SizedBox(height: 2.h),
                     Text(

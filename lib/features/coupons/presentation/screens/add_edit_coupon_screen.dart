@@ -1,5 +1,6 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
@@ -143,7 +144,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
             child: Text(localizations.discard),
           ),
         ],
@@ -352,7 +353,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                             style: TextStyle(
                               color: isDark
                                   ? Colors.white
-                                  : const Color(0xFFFF781F),
+                                  : Theme.of(context).colorScheme.primary,
                               fontSize: 15.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -528,7 +529,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                           children: [
                             Icon(
                               Icons.edit_note,
-                              color: Colors.orange,
+                              color: Theme.of(context).colorScheme.primary,
                               size: 18.sp,
                             ),
                             SizedBox(width: 2.w),
@@ -542,7 +543,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                           children: [
                             Icon(
                               Icons.check_circle,
-                              color: Colors.green,
+                              color: ThemeColors.success(context),
                               size: 18.sp,
                             ),
                             SizedBox(width: 2.w),
@@ -557,7 +558,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                             children: [
                               Icon(
                                 Icons.pause_circle,
-                                color: Colors.grey,
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
                                 size: 18.sp,
                               ),
                               SizedBox(width: 2.w),
@@ -609,9 +610,9 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                   _buildSectionTitle(
                     localizations.couponZonesOptional,
                     action: IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.add_circle,
-                        color: Color(0xFFFF781F),
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                       onPressed: _manageZones,
                       tooltip: localizations.manageZones,
@@ -800,13 +801,13 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.info_outline, color: Colors.grey.shade500),
+                    Icon(Icons.info_outline, color: Colors.grey.shade700),
                     SizedBox(width: 2.w),
                     Expanded(
                       child: Text(
                         localizations.noCouponZonesAvailable,
                         style: TextStyle(
-                          color: Colors.grey.shade600,
+                          color: Colors.grey.shade700,
                           fontSize: 13.sp,
                         ),
                       ),
@@ -816,10 +817,10 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                 SizedBox(height: 2.h),
                 TextButton.icon(
                   onPressed: _manageZones,
-                  icon: const Icon(Icons.add_location_alt),
+                  icon: Icon(Icons.add_location_alt),
                   label: Text(localizations.manageZones),
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFFFF781F),
+                    foregroundColor: ThemeColors.brandOrangeOnLight,
                   ),
                 ),
               ],
@@ -940,13 +941,13 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
             ),
             child: Row(
               children: [
-                Icon(Icons.info_outline, color: Colors.grey.shade500),
+                Icon(Icons.info_outline, color: Colors.grey.shade700),
                 SizedBox(width: 2.w),
                 Expanded(
                   child: Text(
                     localizations.noRestaurantsAvailable,
                     style: TextStyle(
-                      color: Colors.grey.shade600,
+                      color: Colors.grey.shade700,
                       fontSize: 13.sp,
                     ),
                   ),
@@ -1058,7 +1059,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                       zone.description!,
                       style: TextStyle(
                         fontSize: 12.sp,
-                        color: Colors.grey.shade600,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   if (zone.radiusKm != null)
@@ -1068,7 +1069,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                         '${zone.radiusKm!.toStringAsFixed(1)} ${localizations.kmRadius}',
                         style: TextStyle(
                           fontSize: 11.sp,
-                          color: const Color(0xFFFF781F),
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
                     ),
@@ -1092,7 +1093,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           if (action != null) action,

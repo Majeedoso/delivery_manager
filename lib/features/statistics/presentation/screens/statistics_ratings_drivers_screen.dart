@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:sizer/sizer.dart';
 import 'package:dio/dio.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
@@ -442,7 +443,7 @@ class _StatsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = _starColor(avgRating);
+    final color = ThemeColors.readable(context, _starColor(avgRating));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -482,9 +483,7 @@ class _StatsHeader extends StatelessWidget {
                           l.outOf5,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurface.withValues(alpha: 0.6),
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                         ),
                       ],
@@ -492,9 +491,7 @@ class _StatsHeader extends StatelessWidget {
                     Text(
                       '$totalRatings ${l.totalRatings}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.6),
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -520,7 +517,7 @@ class _StatsHeader extends StatelessWidget {
                   padding: EdgeInsets.only(bottom: 0.8.h),
                   child: Row(
                     children: [
-                      Icon(Icons.star_rounded, size: 4.w, color: Colors.amber),
+                      Icon(Icons.star_rounded, size: 4.w, color: Colors.orange.shade900),
                       SizedBox(width: 1.w),
                       Text(
                         '$star',
@@ -577,7 +574,7 @@ class _DriverCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final color = _starColor(driver.avgRating);
+    final color = ThemeColors.readable(context, _starColor(driver.avgRating));
     return Card(
       elevation: 0.5,
       margin: EdgeInsets.only(bottom: 1.6.h),
@@ -625,9 +622,7 @@ class _DriverCard extends StatelessWidget {
                     Text(
                       l.ratingsCount(driver.totalRatings),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.6),
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -650,9 +645,7 @@ class _DriverCard extends StatelessWidget {
               SizedBox(width: 1.w),
               Icon(
                 Icons.chevron_right,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.35),
+                color: Theme.of(context).colorScheme.onSurface,
                 size: 5.w,
               ),
             ],
@@ -747,7 +740,7 @@ class _DriverReviewCard extends StatelessWidget {
                         i < review.driverRating!
                             ? Icons.star_rounded
                             : Icons.star_outline_rounded,
-                        color: Colors.amber,
+                        color: Colors.orange.shade900,
                         size: 4.w,
                       );
                     }),

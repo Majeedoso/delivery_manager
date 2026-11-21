@@ -280,7 +280,7 @@ class _VerifyEmailChangeOtpScreenState extends State<VerifyEmailChangeOtpScreen>
                         Icon(
                           Icons.email,
                           size: 20.w,
-                          color: Theme.of(context).colorScheme.inversePrimary,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                         SizedBox(height: 3.h),
                         Text(

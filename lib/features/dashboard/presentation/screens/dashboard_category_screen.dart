@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
@@ -242,7 +243,7 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
                     vertical: 0.4.h,
                   ),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer,
+                    color: ThemeColors.brandOrange,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(

@@ -282,9 +282,7 @@ class _RestaurantOrderCard extends StatelessWidget {
               SizedBox(width: 2.w),
               Icon(
                 Icons.chevron_right,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.35),
+                color: Theme.of(context).colorScheme.onSurface,
                 size: 5.w,
               ),
             ],

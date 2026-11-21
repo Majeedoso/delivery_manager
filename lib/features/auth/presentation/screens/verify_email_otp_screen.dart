@@ -223,7 +223,7 @@ class _VerifyEmailOtpScreenState extends State<VerifyEmailOtpScreen> {
                       Icon(
                         Icons.email,
                         size: 20.w,
-                        color: Theme.of(context).colorScheme.inversePrimary,
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                       SizedBox(height: 3.h),
                       Text(

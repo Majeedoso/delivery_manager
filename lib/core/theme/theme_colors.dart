@@ -5,6 +5,35 @@ import 'package:flutter/material.dart';
 /// This file contains the ColorScheme definitions used throughout the app.
 /// Separated from theme.dart for better organization and maintainability.
 class ThemeColors {
+  /// The LihLih orange used on filled actions in both themes: the logo's
+  /// #E5641A, deepened. White on it, and it on cream, read at 4.5:1 and more.
+  static const Color brandOrange = Color(0xFFB8470F);
+
+  /// Small orange text, or white text on orange, on a light chip.
+  static const Color brandOrangeOnLight = Color(0xFFA33E0C);
+
+  /// Green for good news on the page: Material's green reads at 2.8:1 on cream.
+  static Color success(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+      ? const Color(0xFF81C784)
+      : const Color(0xFF1B5E20);
+
+  /// Blue for information on the page: Material's blue reads at 3:1 on cream.
+  static Color info(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+      ? const Color(0xFF90CAF9)
+      : const Color(0xFF1565C0);
+
+  /// A status color (Colors.green, Colors.red...) readable as text or icon on
+  /// the page or on its own faint tint: its 900 shade in light mode (the
+  /// deeper brand orange for the oranges), its 200 shade in dark mode.
+  static Color readable(BuildContext context, Color color) {
+    if (color is! MaterialColor) return color;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    if (dark) return color.shade200;
+    const oranges = [Colors.orange, Colors.amber, Colors.deepOrange, Colors.yellow];
+    return oranges.contains(color) ? brandOrangeOnLight : color.shade900;
+  }
   // Light mode fill color for text fields and cards
   static Color getLightFillColor() => const Color(0xFFFEF6E6);
 
@@ -13,12 +42,13 @@ class ThemeColors {
     return const ColorScheme(
       brightness: Brightness.light,
 
-      // Primary (requested)
-      primary: Color(0xFFFFB870), // warm light orange (seed)
-      surfaceTint: Color(0xFFFFB870),
+      // Primary: the deepened brand orange, readable as text on cream and
+      // under white text (the old #FFB870 read at 1.6:1 as text)
+      primary: brandOrange,
+      surfaceTint: brandOrange,
 
-      // Text/icon on primary should be dark for contrast (light primary)
-      onPrimary: Color(0xFF2C1600),
+      // White on the brand orange
+      onPrimary: Color(0xFFFFFFFF),
 
       // Container that complements primary (darker orange for solid controls)
       primaryContainer: Color(0xFFFF8A33),

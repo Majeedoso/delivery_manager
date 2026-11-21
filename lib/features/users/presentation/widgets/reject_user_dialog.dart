@@ -109,7 +109,7 @@ class _RejectUserDialogState extends State<RejectUserDialog> {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
+                      backgroundColor: Colors.red.shade700,
                       foregroundColor: Colors.white,
                     ),
                     child: Text(localizations.rejectUser),

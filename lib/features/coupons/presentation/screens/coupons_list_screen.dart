@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
@@ -186,7 +187,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 48,
-                    color: Colors.red.shade300,
+                    color: Theme.of(context).colorScheme.error,
                   ),
                   SizedBox(height: 2.h),
                   Text(
@@ -221,7 +222,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                   Icon(
                     Icons.local_offer_outlined,
                     size: 64,
-                    color: Colors.grey.shade400,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                   SizedBox(height: 2.h),
                   Text(
@@ -231,7 +232,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
-                      color: Colors.grey.shade600,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   SizedBox(height: 1.h),
@@ -241,7 +242,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                         : localizations.createFirstCoupon,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: Colors.grey.shade500,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -303,7 +304,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
     final dateFormat = DateFormat.yMMMd(
       Localizations.localeOf(context).toString(),
     );
-    final statusColor = _getStatusColor(coupon.status);
+    final statusColor = ThemeColors.readable(context, _getStatusColor(coupon.status));
 
     return Card(
       margin: EdgeInsets.only(bottom: 2.h),
@@ -355,7 +356,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                       children: [
                         Icon(
                           Icons.local_offer,
-                          color: const Color(0xFFFF781F),
+                          color: Theme.of(context).colorScheme.primary,
                           size: 16.sp,
                         ),
                         SizedBox(width: 1.w),
@@ -364,7 +365,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFFFF781F),
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                         ),
                       ],
@@ -410,7 +411,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
               // Targeting info
               Row(
                 children: [
-                  Icon(Icons.store, size: 14.sp, color: Colors.grey.shade500),
+                  Icon(Icons.store, size: 14.sp, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   SizedBox(width: 1.w),
                   Expanded(
                     child: Text(
@@ -419,7 +420,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                           : localizations.globalAllRestaurants,
                       style: TextStyle(
                         fontSize: 12.sp,
-                        color: Colors.grey.shade600,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -433,7 +434,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                     Icon(
                       Icons.verified_user,
                       size: 14.sp,
-                      color: Colors.grey.shade500,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                     SizedBox(width: 1.w),
                     Expanded(
@@ -441,7 +442,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                         '${localizations.issuer} ${_issuerLabel(localizations, coupon.issuerType!)}',
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: Colors.grey.shade600,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -475,7 +476,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                         : localizations.discount,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: Colors.grey.shade600,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -488,7 +489,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                   coupon.description!,
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: Colors.grey.shade600,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -550,7 +551,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                       Text(
                         localizations.expired,
                         style: TextStyle(
-                          color: Colors.red,
+                          color: Colors.red.shade800,
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w500,
                         ),
@@ -574,12 +575,12 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
     return Expanded(
       child: Row(
         children: [
-          Icon(icon, size: 14.sp, color: Colors.grey.shade500),
+          Icon(icon, size: 14.sp, color: Theme.of(context).colorScheme.onSurfaceVariant),
           SizedBox(width: 1.w),
           Expanded(
             child: Text(
               value,
-              style: TextStyle(fontSize: 12.sp, color: Colors.grey.shade600),
+              style: TextStyle(fontSize: 12.sp, color: Theme.of(context).colorScheme.onSurfaceVariant),
               overflow: TextOverflow.ellipsis,
             ),
           ),

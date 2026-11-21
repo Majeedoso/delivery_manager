@@ -266,7 +266,7 @@ class _DriverCard extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.star_rounded,
-                          color: Colors.amber,
+                          color: Colors.orange.shade900,
                           size: 3.5.w,
                         ),
                         SizedBox(width: 0.5.w),
@@ -286,9 +286,7 @@ class _DriverCard extends StatelessWidget {
               ),
               Icon(
                 Icons.chevron_right,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.35),
+                color: Theme.of(context).colorScheme.onSurface,
                 size: 5.w,
               ),
             ],

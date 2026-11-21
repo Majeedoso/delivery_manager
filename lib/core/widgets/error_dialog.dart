@@ -133,7 +133,7 @@ class ErrorDialog {
       title: localizations!.wrongApp,
       message: message,
       icon: Icons.app_blocking,
-      iconColor: Colors.orange,
+      iconColor: Theme.of(context).colorScheme.primary,
       buttonText: localizations.understood,
     );
   }
@@ -154,7 +154,7 @@ class ErrorDialog {
           message ??
           localizations.accountNotFoundMessage,
       icon: Icons.person_off,
-      iconColor: Colors.orange,
+      iconColor: Theme.of(context).colorScheme.primary,
       buttonText: localizations.ok,
     );
   }

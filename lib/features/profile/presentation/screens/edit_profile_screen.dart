@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
@@ -215,12 +216,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 child: ElevatedButton(
                                   onPressed: isLoading ? null : _updateProfile,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFFFF8A32),
+                                    backgroundColor: ThemeColors.brandOrange,
                                     foregroundColor:
-                                        Theme.of(context).brightness ==
-                                            Brightness.dark
-                                        ? Colors.white
-                                        : Colors.black,
+                                        Colors.white,
                                     minimumSize: Size(
                                       double.infinity,
                                       MaterialTheme.getSpacing(
@@ -247,12 +245,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                               .titleMedium
                                               ?.copyWith(
                                                 color:
-                                                    Theme.of(
-                                                          context,
-                                                        ).brightness ==
-                                                        Brightness.dark
-                                                    ? Colors.white
-                                                    : Colors.black,
+                                                    Colors.white,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                         ),

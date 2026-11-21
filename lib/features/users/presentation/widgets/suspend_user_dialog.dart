@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class SuspendUserDialog extends StatefulWidget {
@@ -47,7 +48,7 @@ class _SuspendUserDialogState extends State<SuspendUserDialog> {
           children: [
             Row(
               children: [
-                const Icon(Icons.block, color: Colors.orange),
+                Icon(Icons.block, color: Theme.of(context).colorScheme.primary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -109,7 +110,7 @@ class _SuspendUserDialogState extends State<SuspendUserDialog> {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.orange,
+                      backgroundColor: ThemeColors.brandOrange,
                       foregroundColor: Colors.white,
                     ),
                     child: Text(localizations.suspendUser),

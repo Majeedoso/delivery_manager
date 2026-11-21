@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/utils/password_rules.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
@@ -208,8 +209,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                               child: ElevatedButton(
                                 onPressed: isLoading ? null : _changePassword,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFFFF8A32),
-                                  foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
+                                  backgroundColor: ThemeColors.brandOrange,
+                                  foregroundColor: Colors.white,
                                   minimumSize: Size(double.infinity, buttonHeight),
                                   padding: EdgeInsets.zero,
                                   elevation: 4.0,

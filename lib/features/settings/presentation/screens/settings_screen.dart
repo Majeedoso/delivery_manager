@@ -221,7 +221,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       localizations.copyright('${clock.now().year}'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: isDark ? Colors.white : Colors.grey[500],
+                        color: isDark ? Colors.white : Theme.of(context).colorScheme.onSurfaceVariant,
                         fontSize: 16.sp,
                       ),
                     ),
@@ -266,7 +266,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       style: TextStyle(
                         color: Theme.of(context).brightness == Brightness.dark
                             ? Colors.white
-                            : Colors.grey,
+                            : Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -334,7 +334,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (state.appVersion == null || state.userCurrentVersion == null) {
       return Text(
         localizations.unableToCheckForUpdates,
-        style: const TextStyle(color: Colors.red),
+        style: TextStyle(color: Theme.of(context).colorScheme.error),
       );
     }
 
@@ -432,7 +432,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     fontSize: 14.sp,
                     color: isDark
                         ? Colors.white.withOpacity(0.7)
-                        : Colors.grey[600],
+                        : Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -551,7 +551,7 @@ class _SettingsTile extends StatelessWidget {
               color: const Color(0xFFFF892D).withOpacity(0.12),
               borderRadius: BorderRadius.circular(3.w),
             ),
-            child: Icon(icon, color: const Color(0xFFFF892D), size: 20.sp),
+            child: Icon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
           ),
           title: Text(
             title,
@@ -575,7 +575,7 @@ class _SettingsTile extends StatelessWidget {
           trailing: Icon(
             Icons.arrow_forward_ios,
             size: 14.sp,
-            color: isDark ? Colors.white.withOpacity(0.4) : Colors.grey[400],
+            color: isDark ? Colors.white.withOpacity(0.4) : Theme.of(context).colorScheme.onSurfaceVariant,
           ),
           onTap: onTap,
         ),
@@ -678,7 +678,7 @@ class _LanguageCard extends StatelessWidget {
               ),
               child: Icon(
                 Icons.language_outlined,
-                color: const Color(0xFFFF892D),
+                color: Theme.of(context).colorScheme.primary,
                 size: 20.sp,
               ),
             ),
@@ -700,7 +700,7 @@ class _LanguageCard extends StatelessWidget {
             trailing: Icon(
               Icons.keyboard_arrow_down,
               size: 22.sp,
-              color: isDark ? Colors.white.withOpacity(0.4) : Colors.grey[400],
+              color: isDark ? Colors.white.withOpacity(0.4) : Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           dropdownStyleData: DropdownStyleData(
@@ -736,7 +736,7 @@ class _LanguageCard extends StatelessWidget {
                     ),
                   ),
                   if (language.code == currentLanguage.code)
-                    const Icon(Icons.check, color: Color(0xFFFF892D), size: 18),
+                    Icon(Icons.check, color: Theme.of(context).colorScheme.primary, size: 18),
                 ],
               ),
             );
@@ -835,7 +835,7 @@ class _ThemeCard extends StatelessWidget {
               ),
               child: Icon(
                 themeIcon(currentTheme),
-                color: const Color(0xFFFF892D),
+                color: Theme.of(context).colorScheme.primary,
                 size: 20.sp,
               ),
             ),
@@ -857,7 +857,7 @@ class _ThemeCard extends StatelessWidget {
             trailing: Icon(
               Icons.keyboard_arrow_down,
               size: 22.sp,
-              color: isDark ? Colors.white.withOpacity(0.4) : Colors.grey[400],
+              color: isDark ? Colors.white.withOpacity(0.4) : Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           dropdownStyleData: DropdownStyleData(
@@ -879,7 +879,7 @@ class _ThemeCard extends StatelessWidget {
                 children: [
                   Icon(
                     option['icon'] as IconData,
-                    color: const Color(0xFFFF892D),
+                    color: Theme.of(context).colorScheme.primary,
                     size: 18.sp,
                   ),
                   SizedBox(width: 3.w),
@@ -898,7 +898,7 @@ class _ThemeCard extends StatelessWidget {
                     ),
                   ),
                   if ((option['value'] as String) == currentTheme.name)
-                    const Icon(Icons.check, color: Color(0xFFFF892D), size: 18),
+                    Icon(Icons.check, color: Theme.of(context).colorScheme.primary, size: 18),
                 ],
               ),
             );

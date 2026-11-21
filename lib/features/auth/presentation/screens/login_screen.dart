@@ -367,7 +367,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       textAlign: TextAlign.end,
                                       style: TextStyle(
                                         fontSize: 18.sp,
-                                        color: const Color(0xFFFF5C00),
+                                        color: Theme.of(context).colorScheme.primary,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),

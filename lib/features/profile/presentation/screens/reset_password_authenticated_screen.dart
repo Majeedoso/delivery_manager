@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/utils/password_rules.dart';
 import 'package:flutter/services.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
@@ -282,7 +283,7 @@ class _ResetPasswordAuthenticatedScreenState extends State<ResetPasswordAuthenti
                           Icon(
                             Icons.lock_reset,
                             size: 20.w,
-                            color: Theme.of(context).colorScheme.inversePrimary,
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                           SizedBox(height: 3.h),
                           Text(
@@ -336,8 +337,8 @@ class _ResetPasswordAuthenticatedScreenState extends State<ResetPasswordAuthenti
                                 child: ElevatedButton(
                                   onPressed: (isLoading || _isProcessing) ? null : _verifyOtp,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFFFF8A32),
-                                    foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
+                                    backgroundColor: ThemeColors.brandOrange,
+                                    foregroundColor: Colors.white,
                                     minimumSize: Size(double.infinity, MaterialTheme.getSpacing('buttonHeight').h),
                                     padding: EdgeInsets.zero,
                                     elevation: 4.0,

@@ -114,8 +114,8 @@ class ThemeDataBuilder {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: colorScheme.primaryContainer,
-          foregroundColor: colorScheme.onPrimaryContainer,
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
           textStyle: TextStyle(
             fontSize: ThemeConstants.defaultSizes['elevatedButton']!.sp,
             fontWeight: FontWeight.w600,
@@ -174,7 +174,7 @@ class ThemeDataBuilder {
           fontSize: ThemeConstants.defaultSizes['inputLabel']!.sp,
         ),
         hintStyle: TextStyle(
-          color: colorScheme.onSurfaceVariant.withOpacity(0.6),
+          color: colorScheme.onSurfaceVariant.withOpacity(0.8),
           fontSize: ThemeConstants.defaultSizes['inputText']!.sp,
         ),
       ),

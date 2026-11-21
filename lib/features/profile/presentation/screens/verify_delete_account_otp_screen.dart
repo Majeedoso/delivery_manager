@@ -285,7 +285,7 @@ class _VerifyDeleteAccountOtpScreenState extends State<VerifyDeleteAccountOtpScr
                           Text(
                             l10n.confirmAccountDeletionCodeMessage,
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.red.shade700,
+                              color: Theme.of(context).colorScheme.error,
                               fontWeight: FontWeight.w500,
                             ),
                             textAlign: TextAlign.center,

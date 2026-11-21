@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
@@ -64,22 +65,22 @@ class _UsersScreenState extends State<UsersScreen> {
       case UsersAction.approved:
         message = localizations.userApprovedSuccessfully;
         icon = Icons.check_circle;
-        color = Colors.green;
+        color = Colors.green.shade800;
         break;
       case UsersAction.rejected:
         message = localizations.userRejectedSuccessfully;
         icon = Icons.cancel;
-        color = Colors.red;
+        color = Colors.red.shade700;
         break;
       case UsersAction.suspended:
         message = localizations.userSuspendedSuccessfully;
         icon = Icons.block;
-        color = Colors.orange;
+        color = ThemeColors.brandOrange;
         break;
       case UsersAction.activated:
         message = localizations.userActivatedSuccessfully;
         icon = Icons.check_circle;
-        color = Colors.green;
+        color = Colors.green.shade800;
         break;
     }
 
@@ -220,7 +221,7 @@ class _UsersScreenState extends State<UsersScreen> {
               Icon(
                 Icons.error_outline,
                 size: 64,
-                color: Colors.red[300],
+                color: Theme.of(context).colorScheme.error,
               ),
               const SizedBox(height: 16),
               Text(
@@ -239,7 +240,7 @@ class _UsersScreenState extends State<UsersScreen> {
                 ),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey[600],
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
               ),
               const SizedBox(height: 24),
@@ -267,7 +268,7 @@ class _UsersScreenState extends State<UsersScreen> {
               Icon(
                 Icons.people_outline,
                 size: 64,
-                color: Colors.grey[300],
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
               const SizedBox(height: 16),
               Text(
@@ -283,7 +284,7 @@ class _UsersScreenState extends State<UsersScreen> {
                     : localizations.noUsersInSystem,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey[600],
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
               ),
               if (state.selectedRole != null || state.selectedStatus != null) ...[

@@ -7,6 +7,7 @@ import 'package:delivery_manager/core/widgets/period_date_selector.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:sizer/sizer.dart';
 
 class StatisticsPerformanceOverviewScreen extends StatefulWidget {
@@ -312,7 +313,7 @@ class _StatisticsPerformanceOverviewScreenState
                                 label: l.pending.toUpperCase(),
                                 value: stats.pending.toString(),
                                 icon: Icons.hourglass_empty_outlined,
-                                iconColor: Colors.orange.shade700,
+                                iconColor: ThemeColors.brandOrange,
                                 circleColor: const Color(0xFFFFF3E0),
                               ),
                               _MetricCard(
@@ -492,7 +493,7 @@ class _StatisticsPerformanceOverviewScreenState
                                 value:
                                     '${stats.slowestDelivery.toStringAsFixed(0)} ${l.minutesAbbr}',
                                 icon: Icons.hourglass_empty_outlined,
-                                iconColor: Colors.orange.shade700,
+                                iconColor: ThemeColors.brandOrange,
                                 circleColor: const Color(0xFFFFF3E0),
                               ),
                               _MetricCard(
@@ -596,7 +597,7 @@ class _SectionHeader extends StatelessWidget {
         Text(
           title,
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-            color: const Color(0xFFE64A19),
+            color: Theme.of(context).colorScheme.primary,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.2,
           ),
@@ -605,9 +606,7 @@ class _SectionHeader extends StatelessWidget {
           Icon(
             icon,
             size: 18,
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.2),
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
       ],
     );
@@ -681,7 +680,7 @@ class _MetricCard extends StatelessWidget {
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 // The card is white in both modes: the theme's text
                 // colour, white in dark mode, could not be read on it
-                color: Colors.black.withValues(alpha: 0.5),
+                color: Colors.black87,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
                 fontSize: 16.sp,

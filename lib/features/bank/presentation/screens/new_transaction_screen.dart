@@ -393,7 +393,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                           AppLocalizations.of(context)!.noDebts,
                           style: Theme.of(
                             context,
-                          ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
+                          ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                         )
                       else
                         Builder(
@@ -415,9 +415,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                                 AppLocalizations.of(context)!.selectRestaurant,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onSurface.withOpacity(0.6),
+                                      color: Theme.of(context).colorScheme.onSurface,
                                     ),
                               ),
                               isExpanded: true,
@@ -580,7 +578,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                           AppLocalizations.of(context)!.noDebts,
                           style: Theme.of(
                             context,
-                          ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
+                          ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                         )
                       else
                         Builder(
@@ -602,9 +600,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                                 AppLocalizations.of(context)!.selectDriver,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onSurface.withOpacity(0.6),
+                                      color: Theme.of(context).colorScheme.onSurface,
                                     ),
                               ),
                               isExpanded: true,
@@ -760,7 +756,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.hourglass_top, color: Colors.orange),
+                          Icon(Icons.hourglass_top, color: Theme.of(context).colorScheme.primary),
                           SizedBox(width: 2.w),
                           Expanded(
                             child: Text(
@@ -768,7 +764,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                                 context,
                               )!.paymentWaitingForAnswer,
                               style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(color: Colors.orange.shade800),
+                                  ?.copyWith(color: Theme.of(context).colorScheme.primary),
                             ),
                           ),
                         ],

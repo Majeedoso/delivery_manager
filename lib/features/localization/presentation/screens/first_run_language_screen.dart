@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
@@ -164,9 +165,7 @@ class FirstRunLanguageScreen extends StatelessWidget {
                           Navigator.of(context).pushReplacementNamed('/splash');
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: isDark
-                              ? Colors.orange[700]
-                              : Colors.orange,
+                          backgroundColor: ThemeColors.brandOrange,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4.w),

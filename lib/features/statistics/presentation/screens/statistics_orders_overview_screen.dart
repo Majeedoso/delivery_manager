@@ -1,5 +1,6 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:sizer/sizer.dart';
 import 'package:dio/dio.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
@@ -353,7 +354,7 @@ class _OrderStatCard extends StatelessWidget {
               child: Text(
                 item.count.toString(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: (Theme.of(context).brightness == Brightness.dark ? Theme.of(context).colorScheme.primary : ThemeColors.brandOrangeOnLight),
                   fontWeight: FontWeight.w600,
                 ),
               ),

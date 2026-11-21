@@ -1,5 +1,6 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:intl/intl.dart';
@@ -262,7 +263,7 @@ class _DriverDebtDetailsScreenState extends State<DriverDebtDetailsScreen> {
                                 'No data available for this date range',
                             style: TextStyle(
                               fontSize: 16.sp,
-                              color: Colors.grey,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -409,7 +410,7 @@ class _DriverDebtDetailsScreenState extends State<DriverDebtDetailsScreen> {
                 padding: EdgeInsets.only(top: 5.h),
                 child: Text(
                   AppLocalizations.of(context)!.noTransactionsInPeriod,
-                  style: TextStyle(fontSize: 16.sp, color: Colors.grey),
+                  style: TextStyle(fontSize: 16.sp, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
             ),
@@ -484,12 +485,12 @@ class _DriverDebtDetailsScreenState extends State<DriverDebtDetailsScreen> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 17.sp,
-                        color: Colors.blue,
+                        color: ThemeColors.info(context),
                       ),
                     ),
                     Text(
                       _formatDate(item.date),
-                      style: TextStyle(fontSize: 16.sp, color: Colors.grey),
+                      style: TextStyle(fontSize: 16.sp, color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                   ],
                 ),
@@ -502,7 +503,7 @@ class _DriverDebtDetailsScreenState extends State<DriverDebtDetailsScreen> {
                   ),
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: Colors.blueGrey,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -581,7 +582,7 @@ class _DriverDebtDetailsScreenState extends State<DriverDebtDetailsScreen> {
                       ),
                       Text(
                         _formatDate(item.date),
-                        style: TextStyle(fontSize: 16.sp, color: Colors.grey),
+                        style: TextStyle(fontSize: 16.sp, color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -606,7 +607,7 @@ class _DriverDebtDetailsScreenState extends State<DriverDebtDetailsScreen> {
                         ),
                         style: TextStyle(
                           fontSize: 16.sp,
-                          color: Colors.blueGrey,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontWeight: FontWeight.w500,
                         ),
                       ),

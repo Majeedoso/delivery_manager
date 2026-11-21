@@ -133,10 +133,9 @@ class MaterialTheme {
   /// Uses Color(0xFFFF8A32) (the orange used in icons and AppBar)
   /// Text color is white in dark mode and black in light mode
   static ButtonStyle getPrimaryButtonStyle(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return ElevatedButton.styleFrom(
-      backgroundColor: const Color(0xFFFF8A32),
-      foregroundColor: isDark ? Colors.white : Colors.black,
+      backgroundColor: ThemeColors.brandOrange,
+      foregroundColor: Colors.white,
     );
   }
 }

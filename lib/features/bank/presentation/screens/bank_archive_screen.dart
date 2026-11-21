@@ -525,7 +525,7 @@ class _RefusePaymentDialogState extends State<_RefusePaymentDialog> {
               ? null
               : () => Navigator.of(context).pop(reason),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.red,
+            backgroundColor: Colors.red.shade700,
             foregroundColor: Colors.white,
           ),
           child: Text(l10n.reject),

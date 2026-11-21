@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
@@ -76,7 +77,7 @@ class ProfileScreen extends StatelessWidget {
           context: context,
           title: AppLocalizations.of(context)!.editProfile,
           icon: Icons.edit,
-          iconColor: Colors.deepPurple,
+          iconColor: ThemeColors.readable(context, Colors.deepPurple),
           onTap: () {
             Navigator.of(context).pushNamed(EditProfileScreen.route);
           },
@@ -100,7 +101,7 @@ class ProfileScreen extends StatelessWidget {
           context: context,
           title: AppLocalizations.of(context)!.changePassword,
           icon: Icons.lock,
-          iconColor: Colors.orange,
+          iconColor: Theme.of(context).colorScheme.primary,
           onTap: () {
             Navigator.of(context).pushNamed(ChangePasswordScreen.route);
           },
@@ -289,7 +290,7 @@ class ProfileScreen extends StatelessWidget {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
+                backgroundColor: Colors.red.shade700,
                 foregroundColor: Colors.white,
               ),
               child: Text(AppLocalizations.of(context)!.logout),

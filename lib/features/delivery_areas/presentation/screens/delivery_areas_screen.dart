@@ -122,7 +122,7 @@ class DeliveryAreasScreen extends StatelessWidget {
                 Navigator.of(dialogContext).pop();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
+                backgroundColor: Colors.red.shade700,
                 foregroundColor: Colors.white,
               ),
               child: Text(l10n.delete),
@@ -203,7 +203,7 @@ class _AreaCard extends StatelessWidget {
                         value: 'delete',
                         child: Text(
                           l10n.delete,
-                          style: const TextStyle(color: Colors.red),
+                          style: TextStyle(color: Theme.of(context).colorScheme.error),
                         ),
                       ),
                     ],

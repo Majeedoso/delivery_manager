@@ -176,9 +176,7 @@ class _SplashScreenState extends State<SplashScreen> {
               bloc.add(const RetryInitializationEvent());
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.green[700]
-                  : Colors.green,
+              backgroundColor: Colors.green.shade800,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(3.w),

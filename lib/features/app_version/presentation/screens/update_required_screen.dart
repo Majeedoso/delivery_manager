@@ -68,7 +68,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                   child: Icon(
                     Icons.system_update,
                     size: 60.sp,
-                    color: Colors.black,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 2.h),
@@ -78,7 +78,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                   localizations.updateRequired,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                   textAlign: TextAlign.center,
                 ),
@@ -88,7 +88,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                 Text(
                   localizations.updateRequiredDescription,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                   textAlign: TextAlign.center,
                 ),
@@ -110,7 +110,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                       Text(
                         localizations.yourCurrentVersion,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.black.withOpacity(0.8),
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontWeight: FontWeight.w500,
                             ),
                       ),
@@ -119,7 +119,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                         userCurrentVersion,
                         style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                               fontWeight: FontWeight.bold,
-                              color: Colors.black,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                       ),
                       SizedBox(height: 1.5.h),
@@ -131,7 +131,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                       Text(
                         localizations.minimumRequiredVersion,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.black.withOpacity(0.8),
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontWeight: FontWeight.w500,
                             ),
                       ),
@@ -140,7 +140,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                         appVersion.minimumVersion,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: Colors.black,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                       ),
                       SizedBox(height: 1.5.h),
@@ -152,7 +152,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                       Text(
                         localizations.latestAvailableVersion,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.black.withOpacity(0.8),
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontWeight: FontWeight.w500,
                             ),
                       ),
@@ -161,7 +161,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                         appVersion.currentVersion,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: Colors.black,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                       ),
                     ],
@@ -192,7 +192,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                 Text(
                   localizations.updateIsRequired,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                   textAlign: TextAlign.center,
                 ),

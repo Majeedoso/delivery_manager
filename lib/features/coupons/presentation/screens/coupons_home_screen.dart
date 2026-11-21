@@ -47,7 +47,7 @@ class CouponsHomeScreen extends StatelessWidget {
                   overrideIcon: Icon(
                     Icons.stars_rounded,
                     size: MaterialTheme.getSpacing('containerWidthMedium').w * 1.05,
-                    color: Colors.amber[700],
+                    color: Colors.orange.shade900,
                   ),
                   onTap: () => Navigator.of(context).pushNamed(
                     AppRoutes.globalCoupons,

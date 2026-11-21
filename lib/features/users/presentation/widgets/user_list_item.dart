@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
@@ -123,20 +124,20 @@ class UserListItem extends StatelessWidget {
       hint: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.settings, size: 16, color: Colors.grey[700]),
+          Icon(Icons.settings, size: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Text(
             localizations.changeStatus,
             style: TextStyle(
               fontSize: 14,
-              color: Colors.grey[700],
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.w500,
             ),
           ),
         ],
       ),
       items: UserStatus.values.map((status) {
-        final color = _getStatusColor(status);
+        final color = ThemeColors.readable(context, _getStatusColor(status));
         return DropdownMenuItem<UserStatus>(
           value: status,
           child: Row(
@@ -169,7 +170,7 @@ class UserListItem extends StatelessWidget {
         ),
       ),
       iconStyleData: IconStyleData(
-        icon: Icon(Icons.arrow_drop_down, color: Colors.grey[700]),
+        icon: Icon(Icons.arrow_drop_down, color: Theme.of(context).colorScheme.onSurfaceVariant),
         iconSize: 24,
       ),
       dropdownStyleData: DropdownStyleData(
@@ -199,7 +200,7 @@ class UserListItem extends StatelessWidget {
                     backgroundColor: _getRoleColor().withOpacity(0.1),
                     child: Icon(
                       _getRoleIcon(),
-                      color: _getRoleColor(),
+                      color: ThemeColors.readable(context, _getRoleColor()),
                       size: 24,
                     ),
                   ),
@@ -263,12 +264,12 @@ class UserListItem extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.email, size: 14, color: Colors.amber[700]),
+                      Icon(Icons.email, size: 14, color: Theme.of(context).colorScheme.primary),
                       const SizedBox(width: 4),
                       Text(
                         AppLocalizations.of(context)!.emailNotVerified,
                         style: TextStyle(
-                          color: Colors.amber[700],
+                          color: Theme.of(context).colorScheme.primary,
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                         ),
@@ -293,14 +294,14 @@ class UserListItem extends StatelessWidget {
                       Icon(
                         Icons.info_outline,
                         size: 16,
-                        color: Colors.red[700],
+                        color: Theme.of(context).colorScheme.error,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           user.rejectionReason!,
                           style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: Colors.red[700]),
+                              ?.copyWith(color: Theme.of(context).colorScheme.error),
                         ),
                       ),
                     ],

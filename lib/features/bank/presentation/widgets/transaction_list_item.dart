@@ -80,7 +80,7 @@ class TransactionListItem extends StatelessWidget {
     final answer = transaction.responseNotes?.trim() ?? '';
     final answeredBy = transaction.confirmedByName?.trim() ?? '';
     final faded = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+      color: Theme.of(context).colorScheme.onSurface,
     );
 
     return Card(
@@ -206,7 +206,7 @@ class TransactionListItem extends StatelessWidget {
                       icon: const Icon(Icons.check),
                       label: Text(l10n.confirm),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green,
+                        backgroundColor: Colors.green.shade800,
                         foregroundColor: Colors.white,
                       ),
                     ),
@@ -218,7 +218,7 @@ class TransactionListItem extends StatelessWidget {
                       icon: const Icon(Icons.close),
                       label: Text(l10n.reject),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
+                        backgroundColor: Colors.red.shade700,
                         foregroundColor: Colors.white,
                       ),
                     ),

@@ -359,7 +359,7 @@ class _OverallRatingCard extends StatelessWidget {
                 } else {
                   icon = Icons.star_outline_rounded;
                 }
-                return Icon(icon, color: Colors.amber, size: 9.w);
+                return Icon(icon, color: Colors.orange.shade900, size: 9.w);
               }),
             ),
             SizedBox(height: 1.h),
@@ -374,9 +374,7 @@ class _OverallRatingCard extends StatelessWidget {
             Text(
               '${stats.totalRatings} ${l.totalRatings}',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.6),
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ],
@@ -413,7 +411,7 @@ class _RatingDistributionCard extends StatelessWidget {
               padding: EdgeInsets.only(bottom: 0.8.h),
               child: Row(
                 children: [
-                  Icon(Icons.star_rounded, size: 4.w, color: Colors.amber),
+                  Icon(Icons.star_rounded, size: 4.w, color: Colors.orange.shade900),
                   SizedBox(width: 1.w),
                   Text('$star', style: Theme.of(context).textTheme.bodySmall),
                   SizedBox(width: 2.w),

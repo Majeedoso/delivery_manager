@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
@@ -33,7 +34,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(localizations.couponZones),
-        backgroundColor: isDark ? Colors.black : const Color(0xFFFF781F),
+        backgroundColor: isDark ? Colors.black : ThemeColors.brandOrange,
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
@@ -86,7 +87,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                       localizations,
                     ),
                     style: TextStyle(
-                      color: Colors.red.shade600,
+                      color: Theme.of(context).colorScheme.error,
                       fontSize: 14.sp,
                     ),
                     textAlign: TextAlign.center,
@@ -115,7 +116,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                 children: [
                   Icon(
                     Icons.location_off,
-                    color: Colors.grey.shade400,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     size: 64,
                   ),
                   SizedBox(height: 2.h),
@@ -124,7 +125,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
-                      color: Colors.grey.shade600,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   SizedBox(height: 1.h),
@@ -132,7 +133,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                     localizations.createZonesToRestrict,
                     style: TextStyle(
                       fontSize: 13.sp,
-                      color: Colors.grey.shade500,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -142,7 +143,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                     icon: const Icon(Icons.add),
                     label: Text(localizations.createZone),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF781F),
+                      backgroundColor: ThemeColors.brandOrange,
                       foregroundColor: Colors.white,
                       padding: EdgeInsets.symmetric(
                         horizontal: 6.w,
@@ -177,7 +178,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
         container: true,
         child: FloatingActionButton(
           onPressed: () => _showZoneDialog(),
-          backgroundColor: const Color(0xFFFF781F),
+          backgroundColor: ThemeColors.brandOrange,
           child: const Icon(Icons.add, color: Colors.white),
         ),
       ),
@@ -210,7 +211,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                     ),
                     child: Icon(
                       Icons.location_on,
-                      color: const Color(0xFFFF781F),
+                      color: Theme.of(context).colorScheme.primary,
                       size: 20.sp,
                     ),
                   ),
@@ -224,7 +225,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                           style: TextStyle(
                             fontSize: 15.sp,
                             fontWeight: FontWeight.w600,
-                            color: Colors.grey.shade800,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -263,7 +264,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                               const SizedBox(width: 8),
                               Text(
                                 localizations.delete,
-                                style: const TextStyle(color: Colors.red),
+                                style: TextStyle(color: Theme.of(context).colorScheme.error),
                               ),
                             ],
                           ),
@@ -279,7 +280,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                   zone.description!,
                   style: TextStyle(
                     fontSize: 13.sp,
-                    color: Colors.grey.shade600,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -304,7 +305,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                         '${zone.latitude!.toStringAsFixed(4)}, ${zone.longitude!.toStringAsFixed(4)}',
                         style: TextStyle(
                           fontSize: 11.sp,
-                          color: Colors.grey.shade600,
+                          color: Colors.grey.shade700,
                           fontFamily: 'monospace',
                         ),
                       ),
@@ -323,7 +324,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                             '${zone.radiusKm!.toStringAsFixed(1)} ${localizations.km}',
                             style: TextStyle(
                               fontSize: 11.sp,
-                              color: const Color(0xFFFF781F),
+                              color: ThemeColors.brandOrangeOnLight,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

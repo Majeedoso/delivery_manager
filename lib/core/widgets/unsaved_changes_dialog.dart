@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
@@ -36,7 +37,7 @@ class UnsavedChangesDialog {
                 child: ElevatedButton(
                   onPressed: () => Navigator.of(context).pop(true), // Discard
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.amber,
+                    backgroundColor: ThemeColors.brandOrange,
                     foregroundColor: Colors.white,
                     minimumSize: const Size(0, 40),
                     shape: RoundedRectangleBorder(
@@ -54,7 +55,7 @@ class UnsavedChangesDialog {
                     onSave();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
+                    backgroundColor: Colors.green.shade800,
                     foregroundColor: Colors.white,
                     minimumSize: const Size(0, 40),
                     shape: RoundedRectangleBorder(

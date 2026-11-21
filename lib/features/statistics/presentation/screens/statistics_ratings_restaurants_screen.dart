@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:sizer/sizer.dart';
 import 'package:dio/dio.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
@@ -450,7 +451,7 @@ class _StatsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = _starColor(avgRating);
+    final color = ThemeColors.readable(context, _starColor(avgRating));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -490,9 +491,7 @@ class _StatsHeader extends StatelessWidget {
                           l.outOf5,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurface.withValues(alpha: 0.6),
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                         ),
                       ],
@@ -500,9 +499,7 @@ class _StatsHeader extends StatelessWidget {
                     Text(
                       '$totalRatings ${l.totalRatings}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.6),
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -528,7 +525,7 @@ class _StatsHeader extends StatelessWidget {
                   padding: EdgeInsets.only(bottom: 0.8.h),
                   child: Row(
                     children: [
-                      Icon(Icons.star_rounded, size: 4.w, color: Colors.amber),
+                      Icon(Icons.star_rounded, size: 4.w, color: Colors.orange.shade900),
                       SizedBox(width: 1.w),
                       Text(
                         '$star',
@@ -585,7 +582,7 @@ class _RestaurantCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final color = _starColor(restaurant.rating);
+    final color = ThemeColors.readable(context, _starColor(restaurant.rating));
     return Card(
       elevation: 0.5,
       margin: EdgeInsets.only(bottom: 1.6.h),
@@ -633,9 +630,7 @@ class _RestaurantCard extends StatelessWidget {
                     Text(
                       l.ratingsCount(restaurant.totalReviews),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.6),
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -658,9 +653,7 @@ class _RestaurantCard extends StatelessWidget {
               SizedBox(width: 1.w),
               Icon(
                 Icons.chevron_right,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.35),
+                color: Theme.of(context).colorScheme.onSurface,
                 size: 5.w,
               ),
             ],
@@ -707,9 +700,7 @@ class _ReviewCard extends StatelessWidget {
                       Text(
                         _formatDate(review.ratedAt),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurface.withValues(alpha: 0.5),
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ],
@@ -722,7 +713,7 @@ class _ReviewCard extends StatelessWidget {
                       i < review.overallRating
                           ? Icons.star_rounded
                           : Icons.star_outline_rounded,
-                      color: Colors.amber,
+                      color: Colors.orange.shade900,
                       size: 4.w,
                     );
                   }),
@@ -747,7 +738,7 @@ class _ReviewCard extends StatelessWidget {
                   _Badge(
                     icon: Icons.restaurant,
                     label: '${review.foodQualityRating}★',
-                    color: Colors.orange,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 if (review.restaurantServiceRating != null)
                   _Badge(
@@ -759,7 +750,7 @@ class _ReviewCard extends StatelessWidget {
                   _Badge(
                     icon: Icons.delivery_dining,
                     label: '${review.driverRating}★',
-                    color: Colors.blue,
+                    color: ThemeColors.info(context),
                   ),
                 if (review.deliverySpeedRating != null)
                   _Badge(
@@ -771,13 +762,13 @@ class _ReviewCard extends StatelessWidget {
                   _Badge(
                     icon: Icons.repeat,
                     label: l.reorderRate.split(' ').first,
-                    color: Colors.green,
+                    color: ThemeColors.success(context),
                   ),
                 if (review.wouldRecommend == true)
                   _Badge(
                     icon: Icons.thumb_up,
                     label: l.recommendRate.split(' ').first,
-                    color: Colors.indigo,
+                    color: ThemeColors.info(context),
                   ),
               ],
             ),

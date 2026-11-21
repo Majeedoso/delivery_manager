@@ -115,7 +115,7 @@ class _AboutScreenState extends State<AboutScreen> {
                         snapshot.hasData ? 'v${snapshot.data!.version}' : '',
                         style: TextStyle(
                           fontSize: 17.sp,
-                          color: isDark ? Colors.white54 : Colors.grey[500],
+                          color: isDark ? Colors.white54 : Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       );
                     },
@@ -217,7 +217,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 l10n.copyright('${clock.now().year}'),
                 style: TextStyle(
                   fontSize: 13.sp,
-                  color: isDark ? Colors.white38 : Colors.grey[400],
+                  color: isDark ? Colors.white70 : Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -357,7 +357,7 @@ class _FeatureTile extends StatelessWidget {
               color: const Color(0xFFFF892D).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(3.w),
             ),
-            child: Icon(icon, color: const Color(0xFFFF892D), size: 20.sp),
+            child: Icon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
           ),
           SizedBox(width: 4.w),
           Expanded(
@@ -441,13 +441,13 @@ class _ContactTile extends StatelessWidget {
               color: const Color(0xFFFF892D).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(3.w),
             ),
-            child: Icon(icon, color: const Color(0xFFFF892D), size: 20.sp),
+            child: Icon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
           ),
           title: Text(
             label,
             style: TextStyle(
               fontSize: 14.sp,
-              color: isDark ? Colors.white54 : Colors.grey[500],
+              color: isDark ? Colors.white54 : Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           subtitle: Text(

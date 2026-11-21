@@ -170,7 +170,7 @@ class AuthOrDivider extends StatelessWidget {
           child: Text(
             AppLocalizations.of(context)!.or.toUpperCase(),
             style: TextStyle(
-              color: Colors.grey[400],
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 18.sp,
               fontWeight: FontWeight.bold,
             ),
@@ -196,7 +196,7 @@ class AuthCopyright extends StatelessWidget {
             .copyright('${clock.now().year}')
             .replaceFirst('. ', '.\n'),
         textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.grey[500], fontSize: 16.sp),
+        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 16.sp),
       ),
     );
   }

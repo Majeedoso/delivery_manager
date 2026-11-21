@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
@@ -283,7 +284,7 @@ class _ResetPasswordUnauthenticatedScreenState extends State<ResetPasswordUnauth
                     ? AppLocalizations.of(context)!.enterNewPasswordDescription
                     : AppLocalizations.of(context)!.enterOtpDescription,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey[600],
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -358,8 +359,8 @@ class _ResetPasswordUnauthenticatedScreenState extends State<ResetPasswordUnauth
                       child: ElevatedButton(
                         onPressed: (isLoading || _otpController.text.length != 6) ? null : _verifyOtp,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFF8A32),
-                          foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
+                          backgroundColor: ThemeColors.brandOrange,
+                          foregroundColor: Colors.white,
                           minimumSize: Size(double.infinity, MaterialTheme.getSpacing('buttonHeight').h),
                           padding: EdgeInsets.zero,
                           elevation: 4.0,
@@ -440,8 +441,8 @@ class _ResetPasswordUnauthenticatedScreenState extends State<ResetPasswordUnauth
                       child: ElevatedButton(
                         onPressed: isLoading ? null : _resetPassword,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFF8A32),
-                          foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
+                          backgroundColor: ThemeColors.brandOrange,
+                          foregroundColor: Colors.white,
                           minimumSize: Size(double.infinity, buttonHeight),
                           padding: EdgeInsets.zero,
                           elevation: 4.0,
