@@ -1808,6 +1808,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingNoDriverAlertMinutesHelp => 'Quand chaque livreur a le plus de commandes permis, une commande prête peut attendre sans personne pour la prendre. Après ce délai, les opérateurs reçoivent une alerte urgente et la trouvent parmi leurs commandes problématiques, avec les numéros du client et du restaurant, pour la proposer de nouveau ou l\'annuler. Tant qu\'elle attend, ils reçoivent un rappel chaque fois que ce délai passe, jusqu\'à ce qu\'un livreur la prenne. Le serveur vérifie toutes les 5 minutes : une alerte peut arriver jusqu\'à 5 minutes plus tard. La proposer de nouveau fait repartir les minutes de ce moment.';
 
   @override
+  String get settingMaxArrivalNoticesName => 'Avis d\'arrivée par commande';
+
+  @override
+  String get settingMaxArrivalNoticesRole => 'Combien de fois un livreur à la porte peut prévenir le client';
+
+  @override
+  String get settingMaxArrivalNoticesHelp => 'Sur une commande en route, le bouton « Je suis arrivé » du livreur compte ses avis : 0/3, puis 1/3, et ainsi de suite. Chaque appui envoie une notification au client ; le premier marque aussi la commande comme arrivée. Une fois ce nombre atteint, le bouton est désactivé et le livreur peut toujours appeler le client. Augmentez-le si les clients manquent souvent les premiers avis ; baissez-le pour leur épargner des alertes répétées.';
+
+  @override
   String get settingMapDefaultLatitudeName => 'Centre de la carte : latitude';
 
   @override

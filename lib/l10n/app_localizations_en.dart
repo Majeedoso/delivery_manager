@@ -1808,6 +1808,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingNoDriverAlertMinutesHelp => 'When every driver holds the most orders allowed, a ready order can wait with nobody to take it. Once it has waited this long, the operators get an urgent alert and find it among their problem orders, with the customer\'s and the restaurant\'s numbers, to offer it again or cancel it. While it still waits, they are reminded each time this many minutes pass, until a driver takes it. The server checks every 5 minutes, so an alert can come up to 5 minutes later. Offering it again counts the minutes from then.';
 
   @override
+  String get settingMaxArrivalNoticesName => 'Arrival notices per order';
+
+  @override
+  String get settingMaxArrivalNoticesRole => 'How many times a driver at the door can notify the customer';
+
+  @override
+  String get settingMaxArrivalNoticesHelp => 'On an order on its way, the driver\'s \"I\'ve Arrived\" button counts its notices: 0/3, then 1/3, and so on. Each tap sends the customer a notification; the first one also marks the order arrived. Once this many are sent, the button is disabled and the driver can still call the customer. Raise it if customers often miss the first notices; lower it to spare them repeated alerts.';
+
+  @override
   String get settingMapDefaultLatitudeName => 'Map centre: latitude';
 
   @override

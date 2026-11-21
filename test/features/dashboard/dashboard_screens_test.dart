@@ -452,7 +452,7 @@ void main() {
     }
   });
 
-  // Every setting the server has today (47) has its texts in the three
+  // Every setting the server has today (51) has its texts in the three
   // languages; one added since shows its key
   test('every setting of the server has its name, its line and its help', () {
     const serverSettings = [
@@ -484,6 +484,7 @@ void main() {
       'loyalty_tiers',
       'map_default_latitude',
       'map_default_longitude',
+      'max_arrival_notices',
       'max_coupon_categories',
       'max_coupons_per_category',
       'max_delivery_distance_km',

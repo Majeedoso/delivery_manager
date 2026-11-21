@@ -3643,6 +3643,24 @@ abstract class AppLocalizations {
   /// **'When every driver holds the most orders allowed, a ready order can wait with nobody to take it. Once it has waited this long, the operators get an urgent alert and find it among their problem orders, with the customer\'s and the restaurant\'s numbers, to offer it again or cancel it. While it still waits, they are reminded each time this many minutes pass, until a driver takes it. The server checks every 5 minutes, so an alert can come up to 5 minutes later. Offering it again counts the minutes from then.'**
   String get settingNoDriverAlertMinutesHelp;
 
+  /// The platform setting max_arrival_notices: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival notices per order'**
+  String get settingMaxArrivalNoticesName;
+
+  /// The platform setting max_arrival_notices: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How many times a driver at the door can notify the customer'**
+  String get settingMaxArrivalNoticesRole;
+
+  /// The platform setting max_arrival_notices: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'On an order on its way, the driver\'s \"I\'ve Arrived\" button counts its notices: 0/3, then 1/3, and so on. Each tap sends the customer a notification; the first one also marks the order arrived. Once this many are sent, the button is disabled and the driver can still call the customer. Raise it if customers often miss the first notices; lower it to spare them repeated alerts.'**
+  String get settingMaxArrivalNoticesHelp;
+
   /// The platform setting map_default_latitude: its name
   ///
   /// In en, this message translates to:

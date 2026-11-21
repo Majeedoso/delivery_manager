@@ -198,6 +198,11 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingNoDriverAlertMinutesRole,
     help: l10n.settingNoDriverAlertMinutesHelp,
   ),
+  'max_arrival_notices' => SettingTexts(
+    name: l10n.settingMaxArrivalNoticesName,
+    role: l10n.settingMaxArrivalNoticesRole,
+    help: l10n.settingMaxArrivalNoticesHelp,
+  ),
   'map_default_latitude' => SettingTexts(
     name: l10n.settingMapDefaultLatitudeName,
     role: l10n.settingMapDefaultLatitudeRole,

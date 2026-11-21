@@ -2092,6 +2092,18 @@
   "@settingNoDriverAlertMinutesHelp": {
     "description": "The platform setting no_driver_alert_minutes: its how it works"
   },
+  "settingMaxArrivalNoticesName": "Arrival notices per order",
+  "@settingMaxArrivalNoticesName": {
+    "description": "The platform setting max_arrival_notices: its name"
+  },
+  "settingMaxArrivalNoticesRole": "How many times a driver at the door can notify the customer",
+  "@settingMaxArrivalNoticesRole": {
+    "description": "The platform setting max_arrival_notices: its what it is for, in a line"
+  },
+  "settingMaxArrivalNoticesHelp": "On an order on its way, the driver's \"I've Arrived\" button counts its notices: 0/3, then 1/3, and so on. Each tap sends the customer a notification; the first one also marks the order arrived. Once this many are sent, the button is disabled and the driver can still call the customer. Raise it if customers often miss the first notices; lower it to spare them repeated alerts.",
+  "@settingMaxArrivalNoticesHelp": {
+    "description": "The platform setting max_arrival_notices: its how it works"
+  },
   "settingMapDefaultLatitudeName": "Map centre: latitude",
   "@settingMapDefaultLatitudeName": {
     "description": "The platform setting map_default_latitude: its name"
