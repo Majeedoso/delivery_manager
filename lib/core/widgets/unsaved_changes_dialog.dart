@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
@@ -30,8 +31,7 @@ class UnsavedChangesDialog {
         title: Text(AppLocalizations.of(context)!.unsavedChanges),
         content: Text(AppLocalizations.of(context)!.unsavedChangesMessage),
         actions: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          EqualButtonRow(
             children: [
               Expanded(
                 child: ElevatedButton(

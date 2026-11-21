@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
@@ -93,7 +94,7 @@ class _SuspendUserDialogState extends State<SuspendUserDialog> {
               },
             ),
             const SizedBox(height: 16),
-            Row(
+            EqualButtonRow(
               children: [
                 Expanded(
                   child: OutlinedButton(

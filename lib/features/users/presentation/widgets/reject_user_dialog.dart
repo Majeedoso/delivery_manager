@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class RejectUserDialog extends StatefulWidget {
@@ -92,7 +93,7 @@ class _RejectUserDialogState extends State<RejectUserDialog> {
               },
             ),
             const SizedBox(height: 16),
-            Row(
+            EqualButtonRow(
               children: [
                 Expanded(
                   child: OutlinedButton(

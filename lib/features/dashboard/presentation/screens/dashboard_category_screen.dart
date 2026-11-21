@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
@@ -455,19 +456,23 @@ class _SettingEditDialogState extends State<_SettingEditDialog> {
         ],
       ),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(AppLocalizations.of(context)!.cancel),
-        ),
-        ElevatedButton(
-          onPressed: () {
-            final newValue = _controller.text.trim();
-            // A text may be emptied (the address, to hide it); a number may not
-            if (newValue.isEmpty && widget.setting.type != 'string') return;
-            Navigator.of(context).pop();
-            widget.onConfirm(newValue);
-          },
-          child: Text(AppLocalizations.of(context)!.confirm),
+        EqualButtonRow(
+          children: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(AppLocalizations.of(context)!.cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final newValue = _controller.text.trim();
+                // A text may be emptied (the address, to hide it); a number may not
+                if (newValue.isEmpty && widget.setting.type != 'string') return;
+                Navigator.of(context).pop();
+                widget.onConfirm(newValue);
+              },
+              child: Text(AppLocalizations.of(context)!.confirm),
+            ),
+          ],
         ),
       ],
     );

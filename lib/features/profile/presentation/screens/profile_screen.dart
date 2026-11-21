@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
@@ -224,7 +225,7 @@ class ProfileScreen extends StatelessWidget {
           title: Text(localizations.deleteAccount),
           content: Text(localizations.deleteAccountConfirmation),
           actions: [
-            Row(
+            EqualButtonRow(
               children: [
                 Expanded(
                   child: ElevatedButton(
@@ -271,29 +272,33 @@ class ProfileScreen extends StatelessWidget {
           title: Text(AppLocalizations.of(context)!.logout),
           content: Text(AppLocalizations.of(context)!.areYouSureLogout),
           actions: [
-            ElevatedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.yellow.shade700,
-                foregroundColor: Colors.black,
-              ),
-              child: Text(AppLocalizations.of(context)!.cancel),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                authBloc.add(LogoutEvent());
-                // Navigate to login and clear navigation stack
-                Navigator.of(context).pushNamedAndRemoveUntil(
-                  '/login',
-                  (route) => false,
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red.shade700,
-                foregroundColor: Colors.white,
-              ),
-              child: Text(AppLocalizations.of(context)!.logout),
+            EqualButtonRow(
+              children: [
+                ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.yellow.shade700,
+                    foregroundColor: Colors.black,
+                  ),
+                  child: Text(AppLocalizations.of(context)!.cancel),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    authBloc.add(LogoutEvent());
+                    // Navigate to login and clear navigation stack
+                    Navigator.of(context).pushNamedAndRemoveUntil(
+                      '/login',
+                      (route) => false,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red.shade700,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: Text(AppLocalizations.of(context)!.logout),
+                ),
+              ],
             ),
           ],
         );

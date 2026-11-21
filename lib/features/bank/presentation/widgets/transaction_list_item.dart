@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:sizer/sizer.dart';
 import 'package:intl/intl.dart';
 import 'package:delivery_manager/features/bank/domain/entities/transaction.dart';
@@ -198,7 +199,7 @@ class TransactionListItem extends StatelessWidget {
                 onConfirm != null &&
                 onReject != null) ...[
               SizedBox(height: 1.5.h),
-              Row(
+              EqualButtonRow(
                 children: [
                   Expanded(
                     child: ElevatedButton.icon(

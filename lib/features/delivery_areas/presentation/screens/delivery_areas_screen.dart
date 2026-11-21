@@ -7,6 +7,7 @@ import 'package:delivery_manager/features/delivery_areas/presentation/controller
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_state.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The delivery zones: a customer can order only at a door inside a zone that
@@ -112,20 +113,24 @@ class DeliveryAreasScreen extends StatelessWidget {
           title: Text(l10n.deleteDeliveryArea),
           content: Text(l10n.deleteDeliveryAreaConfirmation(area.name)),
           actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(l10n.cancel),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                bloc.add(DeleteDeliveryAreaEvent(area.id));
-                Navigator.of(dialogContext).pop();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red.shade700,
-                foregroundColor: Colors.white,
-              ),
-              child: Text(l10n.delete),
+            EqualButtonRow(
+              children: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(l10n.cancel),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    bloc.add(DeleteDeliveryAreaEvent(area.id));
+                    Navigator.of(dialogContext).pop();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red.shade700,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: Text(l10n.delete),
+                ),
+              ],
             ),
           ],
         );
@@ -403,17 +408,21 @@ class _AreaFormState extends State<_AreaForm> {
         ],
       ),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
-        ),
-        ElevatedButton(
-          onPressed: () => _save(l10n),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: DeliveryAreasScreen._orange,
-            foregroundColor: Colors.white,
-          ),
-          child: Text(widget.area == null ? l10n.create : l10n.update),
+        EqualButtonRow(
+          children: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.cancel),
+            ),
+            ElevatedButton(
+              onPressed: () => _save(l10n),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: DeliveryAreasScreen._orange,
+                foregroundColor: Colors.white,
+              ),
+              child: Text(widget.area == null ? l10n.create : l10n.update),
+            ),
+          ],
         ),
       ],
     );

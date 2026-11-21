@@ -1,5 +1,6 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
@@ -878,11 +879,15 @@ class _PlatformPaymentDialogState extends State<_PlatformPaymentDialog> {
         ],
       ),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
+        EqualButtonRow(
+          children: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.cancel),
+            ),
+            ElevatedButton(onPressed: () => _send(l10n), child: Text(l10n.confirm)),
+          ],
         ),
-        ElevatedButton(onPressed: () => _send(l10n), child: Text(l10n.confirm)),
       ],
     );
   }

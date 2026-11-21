@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -449,62 +450,66 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
             ),
           ),
           actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(localizations.cancel),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                final name = nameController.text.trim();
-                if (name.isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(localizations.zoneNameIsRequired),
-                      backgroundColor: Colors.red,
-                    ),
-                  );
-                  return;
-                }
+            EqualButtonRow(
+              children: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(localizations.cancel),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    final name = nameController.text.trim();
+                    if (name.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(localizations.zoneNameIsRequired),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                      return;
+                    }
 
-                final lat = double.tryParse(latController.text.trim());
-                final lng = double.tryParse(lngController.text.trim());
-                final radius = double.tryParse(radiusController.text.trim());
+                    final lat = double.tryParse(latController.text.trim());
+                    final lng = double.tryParse(lngController.text.trim());
+                    final radius = double.tryParse(radiusController.text.trim());
 
-                if (isEditing) {
-                  this.context.read<CouponsBloc>().add(
-                    UpdateDeliveryZoneEvent(
-                      id: zone.id,
-                      name: name,
-                      description: descController.text.trim().isEmpty
-                          ? null
-                          : descController.text.trim(),
-                      latitude: lat,
-                      longitude: lng,
-                      radiusKm: radius,
-                    ),
-                  );
-                } else {
-                  this.context.read<CouponsBloc>().add(
-                    CreateDeliveryZoneEvent(
-                      name: name,
-                      description: descController.text.trim().isEmpty
-                          ? null
-                          : descController.text.trim(),
-                      latitude: lat,
-                      longitude: lng,
-                      radiusKm: radius,
-                    ),
-                  );
-                }
+                    if (isEditing) {
+                      this.context.read<CouponsBloc>().add(
+                        UpdateDeliveryZoneEvent(
+                          id: zone.id,
+                          name: name,
+                          description: descController.text.trim().isEmpty
+                              ? null
+                              : descController.text.trim(),
+                          latitude: lat,
+                          longitude: lng,
+                          radiusKm: radius,
+                        ),
+                      );
+                    } else {
+                      this.context.read<CouponsBloc>().add(
+                        CreateDeliveryZoneEvent(
+                          name: name,
+                          description: descController.text.trim().isEmpty
+                              ? null
+                              : descController.text.trim(),
+                          latitude: lat,
+                          longitude: lng,
+                          radiusKm: radius,
+                        ),
+                      );
+                    }
 
-                Navigator.of(context).pop();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF781F),
-              ),
-              child: Text(
-                isEditing ? localizations.update : localizations.create,
-              ),
+                    Navigator.of(context).pop();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF781F),
+                  ),
+                  child: Text(
+                    isEditing ? localizations.update : localizations.create,
+                  ),
+                ),
+              ],
             ),
           ],
         );
@@ -521,19 +526,23 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
           title: Text(localizations.deleteZone),
           content: Text(localizations.deleteZoneConfirmation(zone.name)),
           actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(localizations.cancel),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                context.read<CouponsBloc>().add(
-                  DeleteDeliveryZoneEvent(id: zone.id),
-                );
-                Navigator.of(dialogContext).pop();
-              },
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-              child: Text(localizations.delete),
+            EqualButtonRow(
+              children: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(localizations.cancel),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    context.read<CouponsBloc>().add(
+                      DeleteDeliveryZoneEvent(id: zone.id),
+                    );
+                    Navigator.of(dialogContext).pop();
+                  },
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                  child: Text(localizations.delete),
+                ),
+              ],
             ),
           ],
         );
