@@ -2138,4 +2138,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get afterSetOff => 'After set-off';
+
+  @override
+  String get drawZonesOnMap => 'Draw on the map';
+
+  @override
+  String get newCircle => 'New circle';
+
+  @override
+  String get circleLarger => 'Larger circle';
+
+  @override
+  String get circleSmaller => 'Smaller circle';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get showAllZones => 'Show all zones';
+
+  @override
+  String get mapHintPick => 'Tap a zone\'s name to change it, or draw a new circle.';
+
+  @override
+  String get mapHintMove => 'Drag the circle to move it, or the dot on its edge to change its radius.';
 }

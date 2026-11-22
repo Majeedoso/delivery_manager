@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/routes/route_generator.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
+import 'package:delivery_manager/core/widgets/zones_map.dart';
 import 'package:delivery_manager/features/coupons/data/models/delivery_zone_model.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_event.dart';
@@ -12,7 +13,9 @@ import 'package:delivery_manager/features/coupons/presentation/screens/delivery_
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/api_json.dart';
@@ -287,6 +290,135 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Bab Ezzouar'), findsOneWidget);
     verify(() => bloc.add(const LoadDeliveryZonesEvent())).called(1);
+  });
+
+  // The owner's ask, 2026-11-21: the zones drawn on a map (ZonesMap's own
+  // test covers the drawing; here, what the page sends)
+  group('the map', () {
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    Future<void> openMap(WidgetTester tester) async {
+      await pump(tester);
+      added();
+      await tester.tap(find.byTooltip(en.drawZonesOnMap));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> press(WidgetTester tester, String tooltip) async {
+      await tester.tap(find.byTooltip(tooltip));
+      await tester.pumpAndSettle();
+    }
+
+    /// Every circle drawn (the chosen one is on a layer of its own).
+    Iterable<CircleMarker> circles(WidgetTester tester) => tester
+        .widgetList<CircleLayer>(find.byType(CircleLayer))
+        .expand((layer) => layer.circles);
+
+    /// Where the circle being drawn is (the thickest border).
+    LatLng drawn(WidgetTester tester) => circles(
+      tester,
+    ).singleWhere((circle) => circle.borderStrokeWidth == 6).point;
+
+    testWidgets('a zone with no centre is not drawn', (tester) async {
+      await openMap(tester);
+
+      expect(find.byType(ZonesMap), findsOneWidget);
+      expect(circles(tester), hasLength(1));
+      expect(find.text('Bab Ezzouar'), findsOneWidget);
+      expect(find.text('Hydra'), findsNothing);
+    });
+
+    testWidgets('a zone moved there is sent at once, the rest of it kept', (
+      tester,
+    ) async {
+      await openMap(tester);
+
+      await tester.tap(find.text('Bab Ezzouar'));
+      await tester.pumpAndSettle();
+      // A tap on an empty corner of the map, counted once the double-tap
+      // window has passed
+      await tester.tapAt(
+        tester.getBottomLeft(find.byType(FlutterMap)) + const Offset(40, -60),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      final moved = drawn(tester);
+      await press(tester, en.save);
+
+      expect(added(), [
+        UpdateDeliveryZoneEvent(
+          id: 3,
+          name: 'Bab Ezzouar',
+          description: 'Around the university',
+          latitude: moved.latitude,
+          longitude: moved.longitude,
+          radiusKm: 2.5,
+        ),
+      ]);
+      expect(moved, isNot(const LatLng(36.7167, 3.1833)));
+    });
+
+    testWidgets('a circle drawn there is named in the form, its centre and '
+        'radius filled in', (tester) async {
+      await openMap(tester);
+
+      await press(tester, en.newCircle);
+      final at = drawn(tester);
+      await press(tester, en.save);
+
+      expect(find.text('Create Zone'), findsOneWidget);
+      expect(
+        [
+          tester.widget<TextField>(field('Latitude')).controller!.text,
+          tester.widget<TextField>(field('Longitude')).controller!.text,
+          tester.widget<TextField>(field('Radius (km)')).controller!.text,
+        ],
+        ['${at.latitude}', '${at.longitude}', '1.0'],
+      );
+      await tester.enterText(field('Zone Name *'), 'Kouba');
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Create'));
+      await tester.pumpAndSettle();
+
+      expect(added(), [
+        CreateDeliveryZoneEvent(
+          name: 'Kouba',
+          latitude: at.latitude,
+          longitude: at.longitude,
+          radiusKm: 1,
+        ),
+      ]);
+    });
+
+    testWidgets('a zone deleted there is asked about first', (tester) async {
+      await openMap(tester);
+
+      await tester.tap(find.text('Bab Ezzouar'));
+      await tester.pumpAndSettle();
+      await press(tester, en.delete);
+      expect(
+        find.text('Are you sure you want to delete "Bab Ezzouar"?'),
+        findsOneWidget,
+      );
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Delete'));
+      await tester.pumpAndSettle();
+
+      expect(added(), [const DeleteDeliveryZoneEvent(id: 3)]);
+    });
+
+    testWidgets('a failed save is said on the map', (tester) async {
+      await openMap(tester);
+
+      states.add(
+        both.copyWith(
+          zoneOperationStatus: ZoneOperationStatus.failure,
+          zoneOperationMessage: 'Network connection error',
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(en.errorConnectionError), findsOneWidget);
+      expect(find.byType(ZonesMap), findsOneWidget);
+    });
   });
 
   group('can be read', () {

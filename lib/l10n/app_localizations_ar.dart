@@ -2151,4 +2151,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get afterSetOff => 'بعد المقاصّة';
+
+  @override
+  String get drawZonesOnMap => 'الرسم على الخريطة';
+
+  @override
+  String get newCircle => 'دائرة جديدة';
+
+  @override
+  String get circleLarger => 'توسيع الدائرة';
+
+  @override
+  String get circleSmaller => 'تضييق الدائرة';
+
+  @override
+  String get zoomIn => 'تكبير الخريطة';
+
+  @override
+  String get zoomOut => 'تصغير الخريطة';
+
+  @override
+  String get showAllZones => 'عرض كل المناطق';
+
+  @override
+  String get mapHintPick => 'المس اسم منطقة لتعديلها، أو ارسم دائرة جديدة.';
+
+  @override
+  String get mapHintMove => 'اسحب الدائرة لتنقلها، أو النقطة التي على حافتها لتغيّر نصف قطرها.';
 }

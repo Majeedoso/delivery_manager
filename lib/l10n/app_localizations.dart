@@ -4266,6 +4266,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'After set-off'**
   String get afterSetOff;
+
+  /// The delivery zones and coupon zones pages: the button that opens the zones on a map, where they are drawn
+  ///
+  /// In en, this message translates to:
+  /// **'Draw on the map'**
+  String get drawZonesOnMap;
+
+  /// The zones map: the bar's button that draws a new zone, and the name on that circle until it is saved
+  ///
+  /// In en, this message translates to:
+  /// **'New circle'**
+  String get newCircle;
+
+  /// The zones map: the bar's + button, a larger radius for the chosen circle
+  ///
+  /// In en, this message translates to:
+  /// **'Larger circle'**
+  String get circleLarger;
+
+  /// The zones map: the bar's - button, a smaller radius for the chosen circle
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller circle'**
+  String get circleSmaller;
+
+  /// The zones map: the button beside the map that shows it closer
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get zoomIn;
+
+  /// The zones map: the button beside the map that shows more of it
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get zoomOut;
+
+  /// The zones map: the button beside the map that fits every zone on the screen
+  ///
+  /// In en, this message translates to:
+  /// **'Show all zones'**
+  String get showAllZones;
+
+  /// The zones map, above it while no circle is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a zone\'s name to change it, or draw a new circle.'**
+  String get mapHintPick;
+
+  /// The zones map, above it while a circle is chosen: a finger on it drags it, on the white dot at its edge resizes it
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the circle to move it, or the dot on its edge to change its radius.'**
+  String get mapHintMove;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -719,7 +719,16 @@
   "historyReceived": "المستلَم",
   "setOffExplanation": "ما كانت المنصة مدينة له به خُصم مما كان مدينًا به لها، دون تسليم أي نقد.",
   "paymentForDays": "عن الفترة من {from} إلى {to}",
-  "afterSetOff": "بعد المقاصّة"
+  "afterSetOff": "بعد المقاصّة",
+  "drawZonesOnMap": "الرسم على الخريطة",
+  "newCircle": "دائرة جديدة",
+  "circleLarger": "توسيع الدائرة",
+  "circleSmaller": "تضييق الدائرة",
+  "zoomIn": "تكبير الخريطة",
+  "zoomOut": "تصغير الخريطة",
+  "showAllZones": "عرض كل المناطق",
+  "mapHintPick": "المس اسم منطقة لتعديلها، أو ارسم دائرة جديدة.",
+  "mapHintMove": "اسحب الدائرة لتنقلها، أو النقطة التي على حافتها لتغيّر نصف قطرها."
 }
 
 

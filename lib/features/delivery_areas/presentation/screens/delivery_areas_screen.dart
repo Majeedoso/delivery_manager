@@ -1,6 +1,7 @@
 import 'package:delivery_manager/core/utils/amounts.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
+import 'package:delivery_manager/core/widgets/zones_map.dart';
 import 'package:delivery_manager/features/delivery_areas/domain/entities/delivery_area.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_event.dart';
@@ -9,6 +10,7 @@ import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:latlong2/latlong.dart';
 
 /// The delivery zones: a customer can order only at a door inside a zone that
 /// is on. The app had no page for them (decision 4 of manager_suite_report.md);
@@ -29,6 +31,13 @@ class DeliveryAreasScreen extends StatelessWidget {
         backgroundColor: isDark ? Colors.black : _orange,
         foregroundColor: Colors.white,
         elevation: 0,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.map_outlined),
+            tooltip: l10n.drawZonesOnMap,
+            onPressed: () => _openMap(context),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showForm(context),
@@ -91,14 +100,32 @@ class DeliveryAreasScreen extends StatelessWidget {
     );
   }
 
-  /// The form for a new zone, or for [area].
-  static void _showForm(BuildContext context, {DeliveryArea? area}) {
+  /// The form for a new zone, or for [area]; a circle drawn on the map brings
+  /// its [centre] and [radiusKm].
+  static void _showForm(
+    BuildContext context, {
+    DeliveryArea? area,
+    LatLng? centre,
+    double? radiusKm,
+  }) {
     final bloc = context.read<DeliveryAreasBloc>();
     showDialog<void>(
       context: context,
       builder: (dialogContext) => _AreaForm(
         area: area,
+        centre: centre,
+        radiusKm: radiusKm,
         onSave: (draft) => bloc.add(SaveDeliveryAreaEvent(draft)),
+      ),
+    );
+  }
+
+  /// The zones on a map, where they are drawn (the owner's ask, 2026-11-21).
+  static void _openMap(BuildContext context) {
+    final bloc = context.read<DeliveryAreasBloc>();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BlocProvider.value(value: bloc, child: const _AreasMap()),
       ),
     );
   }
@@ -135,6 +162,73 @@ class DeliveryAreasScreen extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// The zones drawn on a map: a zone moved or resized there is sent as it is,
+/// a new circle is named in the form, its centre and radius filled in.
+class _AreasMap extends StatelessWidget {
+  const _AreasMap();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.deliveryAreas),
+        backgroundColor: isDark ? Colors.black : DeliveryAreasScreen._orange,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
+      body: BlocBuilder<DeliveryAreasBloc, DeliveryAreasState>(
+        builder: (context, state) {
+          DeliveryArea areaOf(ZoneCircle zone) =>
+              state.areas.firstWhere((area) => area.id == zone.id);
+          return ZonesMap(
+            zones: [
+              for (final area in state.areas)
+                ZoneCircle(
+                  id: area.id,
+                  name: area.name,
+                  centre: LatLng(area.latitude, area.longitude),
+                  radiusKm: area.radiusKm,
+                  isActive: area.isActive,
+                ),
+            ],
+            // The customer app's colour for the delivery zones
+            color: Colors.green.shade800,
+            onSave: (zone, centre, radiusKm) {
+              if (zone == null) {
+                DeliveryAreasScreen._showForm(
+                  context,
+                  centre: centre,
+                  radiusKm: radiusKm,
+                );
+                return;
+              }
+              final area = areaOf(zone);
+              context.read<DeliveryAreasBloc>().add(
+                SaveDeliveryAreaEvent(
+                  DeliveryAreaDraft(
+                    id: area.id,
+                    name: area.name,
+                    description: area.description,
+                    latitude: centre.latitude,
+                    longitude: centre.longitude,
+                    radiusKm: radiusKm,
+                    isActive: area.isActive,
+                  ),
+                ),
+              );
+            },
+            onDelete: (zone) =>
+                DeliveryAreasScreen._confirmDelete(context, areaOf(zone)),
+          );
+        },
+      ),
     );
   }
 }
@@ -263,9 +357,18 @@ class _AreaCard extends StatelessWidget {
 /// km, as the server takes it).
 class _AreaForm extends StatefulWidget {
   final DeliveryArea? area;
+
+  /// A circle drawn on the map, to be named: where it is and how wide.
+  final LatLng? centre;
+  final double? radiusKm;
   final ValueChanged<DeliveryAreaDraft> onSave;
 
-  const _AreaForm({this.area, required this.onSave});
+  const _AreaForm({
+    this.area,
+    this.centre,
+    this.radiusKm,
+    required this.onSave,
+  });
 
   @override
   State<_AreaForm> createState() => _AreaFormState();
@@ -277,13 +380,13 @@ class _AreaFormState extends State<_AreaForm> {
     text: widget.area?.description,
   );
   late final _latitude = TextEditingController(
-    text: widget.area?.latitude.toString(),
+    text: (widget.centre?.latitude ?? widget.area?.latitude)?.toString(),
   );
   late final _longitude = TextEditingController(
-    text: widget.area?.longitude.toString(),
+    text: (widget.centre?.longitude ?? widget.area?.longitude)?.toString(),
   );
   late final _radius = TextEditingController(
-    text: widget.area?.radiusKm.toString(),
+    text: (widget.radiusKm ?? widget.area?.radiusKm)?.toString(),
   );
   String? _problem;
 

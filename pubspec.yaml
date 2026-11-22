@@ -44,6 +44,10 @@ dependencies:
   pinput: ^5.0.2
   url_launcher: ^6.2.2
 
+  # The zones drawn on a map (the customer and restaurant apps' versions)
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+
   # Package info for app version
   package_info_plus: ^9.0.0
 

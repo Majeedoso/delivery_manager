@@ -2138,4 +2138,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get afterSetOff => 'Après compensation';
+
+  @override
+  String get drawZonesOnMap => 'Dessiner sur la carte';
+
+  @override
+  String get newCircle => 'Nouveau cercle';
+
+  @override
+  String get circleLarger => 'Agrandir le cercle';
+
+  @override
+  String get circleSmaller => 'Réduire le cercle';
+
+  @override
+  String get zoomIn => 'Zoom avant';
+
+  @override
+  String get zoomOut => 'Zoom arrière';
+
+  @override
+  String get showAllZones => 'Voir toutes les zones';
+
+  @override
+  String get mapHintPick => 'Touchez le nom d\'une zone pour la modifier, ou dessinez un nouveau cercle.';
+
+  @override
+  String get mapHintMove => 'Faites glisser le cercle pour le déplacer, ou le point sur son bord pour changer son rayon.';
 }

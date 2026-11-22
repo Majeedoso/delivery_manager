@@ -2536,5 +2536,41 @@
   "afterSetOff": "After set-off",
   "@afterSetOff": {
     "description": "The bank, an amount's details: what is left once what each side owes the other is set off, the amount a payment asks"
+  },
+  "drawZonesOnMap": "Draw on the map",
+  "@drawZonesOnMap": {
+    "description": "The delivery zones and coupon zones pages: the button that opens the zones on a map, where they are drawn"
+  },
+  "newCircle": "New circle",
+  "@newCircle": {
+    "description": "The zones map: the bar's button that draws a new zone, and the name on that circle until it is saved"
+  },
+  "circleLarger": "Larger circle",
+  "@circleLarger": {
+    "description": "The zones map: the bar's + button, a larger radius for the chosen circle"
+  },
+  "circleSmaller": "Smaller circle",
+  "@circleSmaller": {
+    "description": "The zones map: the bar's - button, a smaller radius for the chosen circle"
+  },
+  "zoomIn": "Zoom in",
+  "@zoomIn": {
+    "description": "The zones map: the button beside the map that shows it closer"
+  },
+  "zoomOut": "Zoom out",
+  "@zoomOut": {
+    "description": "The zones map: the button beside the map that shows more of it"
+  },
+  "showAllZones": "Show all zones",
+  "@showAllZones": {
+    "description": "The zones map: the button beside the map that fits every zone on the screen"
+  },
+  "mapHintPick": "Tap a zone's name to change it, or draw a new circle.",
+  "@mapHintPick": {
+    "description": "The zones map, above it while no circle is chosen"
+  },
+  "mapHintMove": "Drag the circle to move it, or the dot on its edge to change its radius.",
+  "@mapHintMove": {
+    "description": "The zones map, above it while a circle is chosen: a finger on it drags it, on the white dot at its edge resizes it"
   }
 }

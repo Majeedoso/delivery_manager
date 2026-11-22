@@ -6,11 +6,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
+import 'package:delivery_manager/core/widgets/zones_map.dart';
 import 'package:delivery_manager/features/coupons/domain/entities/delivery_zone.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_event.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_state.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
+import 'package:latlong2/latlong.dart';
 
 /// Screen for managing coupon zones.
 class DeliveryZonesScreen extends StatefulWidget {
@@ -39,6 +41,11 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.map_outlined),
+            onPressed: _openMap,
+            tooltip: localizations.drawZonesOnMap,
+          ),
           IconButton(
             icon: const Icon(Icons.add),
             onPressed: () => _showZoneDialog(),
@@ -342,18 +349,88 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
     );
   }
 
-  void _showZoneDialog({DeliveryZone? zone}) {
+  /// The zones on a map, where they are drawn (the owner's ask, 2026-11-21):
+  /// a zone moved or resized there is sent as it is, a new circle is named in
+  /// the form, its centre and radius filled in.
+  void _openMap() {
+    final bloc = context.read<CouponsBloc>();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) {
+          final localizations = AppLocalizations.of(context)!;
+          final isDark = Theme.of(context).brightness == Brightness.dark;
+          return Scaffold(
+            appBar: AppBar(
+              title: Text(localizations.couponZones),
+              backgroundColor: isDark ? Colors.black : ThemeColors.brandOrange,
+              foregroundColor: Colors.white,
+              elevation: 0,
+            ),
+            body: BlocBuilder<CouponsBloc, CouponsState>(
+              bloc: bloc,
+              builder: (context, state) {
+                DeliveryZone zoneOf(ZoneCircle circle) => state.deliveryZones
+                    .firstWhere((zone) => zone.id == circle.id);
+                return ZonesMap(
+                  zones: [
+                    // A zone with no centre can't be drawn: the list shows it
+                    for (final zone in state.deliveryZones)
+                      if (zone.hasLocation && zone.radiusKm != null)
+                        ZoneCircle(
+                          id: zone.id,
+                          name: zone.name,
+                          centre: LatLng(zone.latitude!, zone.longitude!),
+                          radiusKm: zone.radiusKm!,
+                          isActive: zone.isActive,
+                        ),
+                  ],
+                  color: ThemeColors.brandOrange,
+                  onSave: (circle, centre, radiusKm) {
+                    if (circle == null) {
+                      _showZoneDialog(centre: centre, radiusKm: radiusKm);
+                      return;
+                    }
+                    final zone = zoneOf(circle);
+                    bloc.add(
+                      UpdateDeliveryZoneEvent(
+                        id: zone.id,
+                        name: zone.name,
+                        description: zone.description,
+                        latitude: centre.latitude,
+                        longitude: centre.longitude,
+                        radiusKm: radiusKm,
+                      ),
+                    );
+                  },
+                  onDelete: (circle) =>
+                      _showDeleteConfirmation(zoneOf(circle)),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  /// The form for a new zone, or for [zone]; a circle drawn on the map brings
+  /// its [centre] and [radiusKm].
+  void _showZoneDialog({
+    DeliveryZone? zone,
+    LatLng? centre,
+    double? radiusKm,
+  }) {
     final isEditing = zone != null;
     final nameController = TextEditingController(text: zone?.name ?? '');
     final descController = TextEditingController(text: zone?.description ?? '');
     final latController = TextEditingController(
-      text: zone?.latitude?.toString() ?? '',
+      text: (centre?.latitude ?? zone?.latitude)?.toString() ?? '',
     );
     final lngController = TextEditingController(
-      text: zone?.longitude?.toString() ?? '',
+      text: (centre?.longitude ?? zone?.longitude)?.toString() ?? '',
     );
     final radiusController = TextEditingController(
-      text: zone?.radiusKm?.toString() ?? '',
+      text: (radiusKm ?? zone?.radiusKm)?.toString() ?? '',
     );
 
     showDialog(

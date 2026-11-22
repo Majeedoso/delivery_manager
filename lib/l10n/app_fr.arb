@@ -719,7 +719,16 @@
   "historyReceived": "Reçu",
   "setOffExplanation": "Ce que la plateforme lui devait, déduit de ce qu'il devait à la plateforme. Aucun argent n'a été remis.",
   "paymentForDays": "Du {from} au {to}",
-  "afterSetOff": "Après compensation"
+  "afterSetOff": "Après compensation",
+  "drawZonesOnMap": "Dessiner sur la carte",
+  "newCircle": "Nouveau cercle",
+  "circleLarger": "Agrandir le cercle",
+  "circleSmaller": "Réduire le cercle",
+  "zoomIn": "Zoom avant",
+  "zoomOut": "Zoom arrière",
+  "showAllZones": "Voir toutes les zones",
+  "mapHintPick": "Touchez le nom d'une zone pour la modifier, ou dessinez un nouveau cercle.",
+  "mapHintMove": "Faites glisser le cercle pour le déplacer, ou le point sur son bord pour changer son rayon."
 }
 
 

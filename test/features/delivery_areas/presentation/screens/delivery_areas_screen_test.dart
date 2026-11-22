@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:delivery_manager/core/widgets/zones_map.dart';
 import 'package:delivery_manager/features/delivery_areas/data/models/delivery_area_model.dart';
 import 'package:delivery_manager/features/delivery_areas/domain/entities/delivery_area.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
@@ -10,7 +11,9 @@ import 'package:delivery_manager/features/delivery_areas/presentation/screens/de
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/api_json.dart';
@@ -264,6 +267,156 @@ void main() {
     await tester.pump();
 
     expect(added(), [const LoadDeliveryAreasEvent()]);
+  });
+
+  // The owner's ask, 2026-11-21: the zones drawn on a map (ZonesMap's own
+  // test covers the drawing; here, what the page sends)
+  group('the map', () {
+    // Apart, so their name tags don't overlap (a tap on a covered one fails)
+    final hydraApart = DeliveryAreaModel.fromJson(
+      deliveryAreaJson(
+        id: 2,
+        name: 'Hydra',
+        description: null,
+        latitude: '36.73000000',
+        longitude: '3.01000000',
+        isActive: false,
+      ),
+    );
+    final apart = DeliveryAreasState(
+      status: DeliveryAreasStatus.loaded,
+      areas: [centre, hydraApart],
+    );
+
+    Future<void> openMap(WidgetTester tester) async {
+      await pump(tester, state: apart);
+      await tester.tap(find.byTooltip(en.drawZonesOnMap));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> press(WidgetTester tester, String tooltip) async {
+      await tester.tap(find.byTooltip(tooltip));
+      await tester.pumpAndSettle();
+    }
+
+    /// Every circle drawn (the chosen one is on a layer of its own).
+    Iterable<CircleMarker> circles(WidgetTester tester) => tester
+        .widgetList<CircleLayer>(find.byType(CircleLayer))
+        .expand((layer) => layer.circles);
+
+    /// Where the circle being drawn is (the thickest border).
+    LatLng drawn(WidgetTester tester) => circles(
+      tester,
+    ).singleWhere((circle) => circle.borderStrokeWidth == 6).point;
+
+    testWidgets('opens on every zone', (tester) async {
+      await openMap(tester);
+
+      expect(find.byType(ZonesMap), findsOneWidget);
+      expect(circles(tester), hasLength(2));
+      expect(find.text('Alger Centre'), findsOneWidget);
+      expect(find.text('Hydra'), findsOneWidget);
+    });
+
+    testWidgets('a zone moved there is sent at once, the rest of it kept', (
+      tester,
+    ) async {
+      await openMap(tester);
+
+      await tester.tap(find.text('Hydra'));
+      await tester.pumpAndSettle();
+      // A tap on an empty corner of the map, counted once the double-tap
+      // window has passed
+      await tester.tapAt(
+        tester.getBottomLeft(find.byType(FlutterMap)) + const Offset(40, -60),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      final moved = drawn(tester);
+      await press(tester, en.save);
+
+      expect(added(), [
+        SaveDeliveryAreaEvent(
+          DeliveryAreaDraft(
+            id: 2,
+            name: 'Hydra',
+            latitude: moved.latitude,
+            longitude: moved.longitude,
+            radiusKm: 5,
+            isActive: false,
+          ),
+        ),
+      ]);
+      expect(moved, isNot(const LatLng(36.73, 3.01)));
+    });
+
+    testWidgets('a circle drawn there is named in the form, its centre and '
+        'radius filled in', (tester) async {
+      await openMap(tester);
+
+      await press(tester, en.newCircle);
+      await press(tester, en.circleLarger);
+      final at = drawn(tester);
+      await press(tester, en.save);
+
+      expect(find.text(en.addDeliveryArea), findsOneWidget);
+      final fields = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextField),
+      );
+      String filled(int index) =>
+          tester.widget<TextField>(fields.at(index)).controller!.text;
+      expect(
+        [filled(2), filled(3), filled(4)],
+        ['${at.latitude}', '${at.longitude}', '1.5'],
+      );
+      await tester.enterText(fields.first, 'Kouba');
+      await tester.tap(find.text(en.create));
+      await tester.pumpAndSettle();
+
+      expect(added(), [
+        SaveDeliveryAreaEvent(
+          DeliveryAreaDraft(
+            name: 'Kouba',
+            latitude: at.latitude,
+            longitude: at.longitude,
+            radiusKm: 1.5,
+          ),
+        ),
+      ]);
+    });
+
+    testWidgets('a zone deleted there is asked about first', (tester) async {
+      await openMap(tester);
+
+      await tester.tap(find.text('Hydra'));
+      await tester.pumpAndSettle();
+      await press(tester, en.delete);
+      expect(
+        find.text(en.deleteDeliveryAreaConfirmation('Hydra')),
+        findsOneWidget,
+      );
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text(en.delete),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(added(), [const DeleteDeliveryAreaEvent(2)]);
+    });
+
+    testWidgets('a failed save is said on the map', (tester) async {
+      await openMap(tester);
+
+      states.add(apart.copyWith(actionFailure: 'Network connection error'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text(en.errorConnectionError), findsOneWidget);
+      expect(find.byType(ZonesMap), findsOneWidget);
+    });
   });
 
   group('can be read', () {
