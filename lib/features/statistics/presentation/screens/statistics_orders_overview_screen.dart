@@ -281,7 +281,7 @@ class _StatisticsOrdersOverviewScreenState
                       count: data['cancelled'] ?? 0,
                     ),
                     _OrderStatItem(
-                      label: l.delivered,
+                      label: l.ordersCompleted,
                       count: data['delivered'] ?? 0,
                     ),
                   ];

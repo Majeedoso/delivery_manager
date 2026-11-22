@@ -87,7 +87,7 @@ void main() {
         (en.ordersAcceptedByRestaurant, '2'),
         (en.ordersRejectedByOperator, '1'),
         (en.ordersAcceptedByDriver, '2'),
-        (en.delivered, '3'),
+        (en.ordersCompleted, '3'),
       ]) {
         await tester.scrollUntilVisible(
           find.text(label),

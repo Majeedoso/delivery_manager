@@ -1634,7 +1634,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingBirthdayGiftEnabledRole => 'Activé ou non';
 
   @override
-  String get settingBirthdayGiftEnabledHelp => 'Si vrai (ou 1), un client qui commande le jour de son anniversaire voit cette commande offerte, jusqu\'au plafond du cadeau, une fois par an. Si faux (ou 0), il n\'y a pas de cadeau d\'anniversaire. Cela active ou désactive la promotion sans toucher au code.';
+  String get settingBirthdayGiftEnabledHelp => 'Quand il est activé, un client qui commande le jour de son anniversaire voit cette commande offerte, jusqu\'au plafond du cadeau, une fois par an. Quand il est désactivé, il n\'y a pas de cadeau d\'anniversaire. Cela active ou désactive la promotion sans toucher au code.';
 
   @override
   String get settingBirthdayGiftCapName => 'Plafond du cadeau d\'anniversaire (DZD)';
@@ -1886,7 +1886,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingLoyaltyEnabledRole => 'Activés ou non';
 
   @override
-  String get settingLoyaltyEnabledHelp => 'Si vrai, les clients gagnent des points à chaque commande livrée et peuvent les échanger contre des coupons de réduction. Si faux, aucun point n\'est gagné ni échangé ; les soldes déjà acquis sont gardés. Cela suspend le programme de fidélité sans rien perdre.';
+  String get settingLoyaltyEnabledHelp => 'Quand ils sont activés, les clients gagnent des points à chaque commande livrée et peuvent les échanger contre des coupons de réduction. Quand ils sont désactivés, aucun point n\'est gagné ni échangé ; les soldes déjà acquis sont gardés. Cela suspend le programme de fidélité sans rien perdre.';
 
   @override
   String get settingLoyaltyEarnRateName => 'Points gagnés par DZD';
@@ -2165,4 +2165,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mapHintMove => 'Faites glisser le cercle pour le déplacer, ou le point sur son bord pour changer son rayon.';
+
+  @override
+  String get settingOn => 'Activé';
+
+  @override
+  String get settingOff => 'Désactivé';
+
+  @override
+  String get ordersCompleted => 'Terminées';
 }

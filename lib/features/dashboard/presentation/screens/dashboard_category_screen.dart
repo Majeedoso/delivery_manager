@@ -12,6 +12,26 @@ import 'package:delivery_manager/features/dashboard/presentation/controller/dash
 import 'package:delivery_manager/features/dashboard/presentation/controller/dashboard_state.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
+/// A yes-or-no setting is switched on or off, never typed; null for any
+/// other kind.
+bool? _switchedOn(AppDashboard setting) => switch (setting.type) {
+  'boolean' || 'bool' => const [
+    '1',
+    'true',
+    'yes',
+    'on',
+  ].contains(setting.value.trim().toLowerCase()),
+  _ => null,
+};
+
+/// The value as the manager reads it: On or Off for a yes-or-no setting.
+String _shownValue(AppLocalizations l10n, AppDashboard setting) =>
+    switch (_switchedOn(setting)) {
+      true => l10n.settingOn,
+      false => l10n.settingOff,
+      null => setting.value.isEmpty ? l10n.emptyInParentheses : setting.value,
+    };
+
 class DashboardCategoryScreen extends StatefulWidget {
   final String category;
 
@@ -131,13 +151,15 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
     final isUpdatingThis =
         state.updatingSettingId == setting.id &&
         state.updateStatus == DashboardUpdateStatus.loading;
+    final switchedOn = _switchedOn(setting);
 
     return Card(
       margin: EdgeInsets.symmetric(vertical: 0.4.h, horizontal: 1.w),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: isUpdatingThis ? null : () => _showInfoDialog(context, setting),
-        onLongPress: isUpdatingThis
+        // A yes-or-no setting has its switch instead
+        onLongPress: isUpdatingThis || switchedOn != null
             ? null
             : () => _showEditBottomSheet(context, setting),
         child: Padding(
@@ -162,9 +184,7 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
                       children: [
                         _buildChip(
                           context,
-                          setting.value.isEmpty
-                              ? l10n.emptyInParentheses
-                              : setting.value,
+                          _shownValue(l10n, setting),
                           Theme.of(context).colorScheme.primaryContainer,
                           Theme.of(context).colorScheme.onPrimaryContainer,
                         ),
@@ -192,7 +212,17 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
                         : const Color(0xFFFF8A32),
                   ),
                 ),
-              ],
+              ] else if (switchedOn != null)
+                Semantics(
+                  identifier: 'setting.switch.${setting.key}',
+                  container: true,
+                  child: Switch(
+                    value: switchedOn,
+                    onChanged: (on) => context.read<DashboardBloc>().add(
+                      UpdateSettingEvent(id: setting.id, value: on ? '1' : '0'),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -268,7 +298,7 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
               _buildInfoRow(
                 context,
                 l10n.currentValue,
-                setting.value.isEmpty ? l10n.emptyInParentheses : setting.value,
+                _shownValue(l10n, setting),
               ),
               SizedBox(height: 0.8.h),
               _buildInfoRow(

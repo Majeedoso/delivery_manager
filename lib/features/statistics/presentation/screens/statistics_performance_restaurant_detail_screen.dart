@@ -284,7 +284,7 @@ class _StatisticsPerformanceRestaurantDetailScreenState
                                 circleColor: const Color(0xFFFFEBEE),
                               ),
                               _MetricCard(
-                                label: l.delivered.toUpperCase(),
+                                label: l.ordersCompleted.toUpperCase(),
                                 value: stats.delivered.toString(),
                                 icon: Icons.delivery_dining_outlined,
                                 iconColor: Colors.blue.shade700,

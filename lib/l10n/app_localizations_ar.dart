@@ -1644,7 +1644,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingBirthdayGiftEnabledRole => 'مفعّلة أو معطّلة';
 
   @override
-  String get settingBirthdayGiftEnabledHelp => 'إذا كانت القيمة true (أو 1)، فإن العميل الذي يطلب يوم عيد ميلاده يحصل على طلبه مدفوعًا في حدود سقف الهدية، مرة واحدة في السنة. وإذا كانت false (أو 0)، فلا هدية. يشغّل ذلك العرض أو يوقفه من دون المساس بالشيفرة.';
+  String get settingBirthdayGiftEnabledHelp => 'عند تفعيلها، يحصل العميل الذي يطلب يوم عيد ميلاده على طلبه مدفوعًا في حدود سقف الهدية، مرة واحدة في السنة. وعند تعطيلها لا تُمنح أي هدية. يشغّل ذلك العرض أو يوقفه من دون المساس بالشيفرة.';
 
   @override
   String get settingBirthdayGiftCapName => 'سقف هدية عيد الميلاد (دج)';
@@ -1896,7 +1896,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingLoyaltyEnabledRole => 'مفعّلة أو معطّلة';
 
   @override
-  String get settingLoyaltyEnabledHelp => 'إذا كانت القيمة true، يكسب العملاء نقاطًا على كل طلب مُسلَّم ويمكنهم استبدالها بقسائم خصم. وإذا كانت false، فلا تُكسب نقاط ولا تُستبدل، وتبقى الأرصدة المكتسبة محفوظة. وبذلك يتوقف برنامج الولاء مؤقتًا من دون فقدان شيء.';
+  String get settingLoyaltyEnabledHelp => 'عند تفعيلها، يكسب العملاء نقاطًا على كل طلب مُسلَّم ويمكنهم استبدالها بقسائم خصم. وعند تعطيلها لا تُكسب نقاط ولا تُستبدل، وتبقى الأرصدة المكتسبة محفوظة. وبذلك يتوقف برنامج الولاء مؤقتًا من دون فقدان شيء.';
 
   @override
   String get settingLoyaltyEarnRateName => 'النقاط المكتسبة لكل دينار';
@@ -2178,4 +2178,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapHintMove => 'اسحب الدائرة لتنقلها، أو النقطة التي على حافتها لتغيّر نصف قطرها.';
+
+  @override
+  String get settingOn => 'مفعّل';
+
+  @override
+  String get settingOff => 'معطّل';
+
+  @override
+  String get ordersCompleted => 'مكتملة';
 }

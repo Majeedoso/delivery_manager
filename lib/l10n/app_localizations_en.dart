@@ -1634,7 +1634,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingBirthdayGiftEnabledRole => 'On or off';
 
   @override
-  String get settingBirthdayGiftEnabledHelp => 'When true (or 1), a customer who orders on their birthday gets that order paid for, up to the birthday gift cap, once a year. When false (or 0), there is no birthday gift. It turns the promotion on or off without touching the code.';
+  String get settingBirthdayGiftEnabledHelp => 'When it is switched on, a customer who orders on their birthday gets that order paid for, up to the birthday gift cap, once a year. When it is switched off, there is no birthday gift. It turns the promotion on or off without touching the code.';
 
   @override
   String get settingBirthdayGiftCapName => 'Birthday gift cap (DZD)';
@@ -1886,7 +1886,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingLoyaltyEnabledRole => 'On or off';
 
   @override
-  String get settingLoyaltyEnabledHelp => 'When true, customers earn points on every delivered order and can spend them on discount coupons. When false, no point is earned and none can be spent; the balances already earned are kept. It pauses the loyalty programme without losing anything.';
+  String get settingLoyaltyEnabledHelp => 'When it is switched on, customers earn points on every delivered order and can spend them on discount coupons. When it is switched off, no point is earned and none can be spent; the balances already earned are kept. It pauses the loyalty programme without losing anything.';
 
   @override
   String get settingLoyaltyEarnRateName => 'Points earned per DZD';
@@ -2165,4 +2165,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapHintMove => 'Drag the circle to move it, or the dot on its edge to change its radius.';
+
+  @override
+  String get settingOn => 'On';
+
+  @override
+  String get settingOff => 'Off';
+
+  @override
+  String get ordersCompleted => 'Completed';
 }

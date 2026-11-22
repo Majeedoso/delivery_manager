@@ -558,7 +558,7 @@
   "settingCurrencyHelp": "Le code ISO 4217 de la devise de tous les montants de la plateforme : totaux des commandes, frais de livraison, gains, notifications. Par exemple, « DZD » pour le dinar algérien. Le serveur l'écrit après les montants et l'envoie à toutes les applications.",
   "settingBirthdayGiftEnabledName": "Cadeau d'anniversaire",
   "settingBirthdayGiftEnabledRole": "Activé ou non",
-  "settingBirthdayGiftEnabledHelp": "Si vrai (ou 1), un client qui commande le jour de son anniversaire voit cette commande offerte, jusqu'au plafond du cadeau, une fois par an. Si faux (ou 0), il n'y a pas de cadeau d'anniversaire. Cela active ou désactive la promotion sans toucher au code.",
+  "settingBirthdayGiftEnabledHelp": "Quand il est activé, un client qui commande le jour de son anniversaire voit cette commande offerte, jusqu'au plafond du cadeau, une fois par an. Quand il est désactivé, il n'y a pas de cadeau d'anniversaire. Cela active ou désactive la promotion sans toucher au code.",
   "settingBirthdayGiftCapName": "Plafond du cadeau d'anniversaire (DZD)",
   "settingBirthdayGiftCapRole": "Le plus qu'un cadeau d'anniversaire couvre",
   "settingBirthdayGiftCapHelp": "Le plus qu'un cadeau d'anniversaire couvre, dans la devise de la plateforme. Par exemple, avec un plafond de 500, une commande d'anniversaire de 700 DZD est réduite de 500 DZD. Cela garde le cadeau raisonnable sur les grosses commandes.",
@@ -642,7 +642,7 @@
   "settingBestSellerMinOrdersHelp": "Un plat n'obtient le badge que s'il figure dans au moins ce nombre de commandes livrées pendant cette période. Un nouveau restaurant avec peu de commandes n'affiche aucun badge tant que ses plats n'atteignent pas ce nombre.",
   "settingLoyaltyEnabledName": "Points de fidélité",
   "settingLoyaltyEnabledRole": "Activés ou non",
-  "settingLoyaltyEnabledHelp": "Si vrai, les clients gagnent des points à chaque commande livrée et peuvent les échanger contre des coupons de réduction. Si faux, aucun point n'est gagné ni échangé ; les soldes déjà acquis sont gardés. Cela suspend le programme de fidélité sans rien perdre.",
+  "settingLoyaltyEnabledHelp": "Quand ils sont activés, les clients gagnent des points à chaque commande livrée et peuvent les échanger contre des coupons de réduction. Quand ils sont désactivés, aucun point n'est gagné ni échangé ; les soldes déjà acquis sont gardés. Cela suspend le programme de fidélité sans rien perdre.",
   "settingLoyaltyEarnRateName": "Points gagnés par DZD",
   "settingLoyaltyEarnRateRole": "Ce qu'une commande rapporte",
   "settingLoyaltyEarnRateHelp": "Les points de fidélité qu'un client reçoit pour chaque dinar payé pour une commande livrée (son total, livraison comprise, après remises). Par exemple, 0,1 signifie qu'une commande de 1000 DZD rapporte 100 points. Un taux plus élevé rend le programme plus généreux ; un taux plus bas coûte moins à la plateforme.",
@@ -728,7 +728,10 @@
   "zoomOut": "Zoom arrière",
   "showAllZones": "Voir toutes les zones",
   "mapHintPick": "Touchez le nom d'une zone pour la modifier, ou dessinez un nouveau cercle.",
-  "mapHintMove": "Faites glisser le cercle pour le déplacer, ou le point sur son bord pour changer son rayon."
+  "mapHintMove": "Faites glisser le cercle pour le déplacer, ou le point sur son bord pour changer son rayon.",
+  "settingOn": "Activé",
+  "settingOff": "Désactivé",
+  "ordersCompleted": "Terminées"
 }
 
 

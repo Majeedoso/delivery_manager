@@ -3298,7 +3298,7 @@ abstract class AppLocalizations {
   /// The platform setting birthday_gift_enabled: its how it works
   ///
   /// In en, this message translates to:
-  /// **'When true (or 1), a customer who orders on their birthday gets that order paid for, up to the birthday gift cap, once a year. When false (or 0), there is no birthday gift. It turns the promotion on or off without touching the code.'**
+  /// **'When it is switched on, a customer who orders on their birthday gets that order paid for, up to the birthday gift cap, once a year. When it is switched off, there is no birthday gift. It turns the promotion on or off without touching the code.'**
   String get settingBirthdayGiftEnabledHelp;
 
   /// The platform setting birthday_gift_cap: its name
@@ -3802,7 +3802,7 @@ abstract class AppLocalizations {
   /// The platform setting loyalty_enabled: its how it works
   ///
   /// In en, this message translates to:
-  /// **'When true, customers earn points on every delivered order and can spend them on discount coupons. When false, no point is earned and none can be spent; the balances already earned are kept. It pauses the loyalty programme without losing anything.'**
+  /// **'When it is switched on, customers earn points on every delivered order and can spend them on discount coupons. When it is switched off, no point is earned and none can be spent; the balances already earned are kept. It pauses the loyalty programme without losing anything.'**
   String get settingLoyaltyEnabledHelp;
 
   /// The platform setting loyalty_earn_rate: its name
@@ -4320,6 +4320,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag the circle to move it, or the dot on its edge to change its radius.'**
   String get mapHintMove;
+
+  /// A yes-or-no setting switched on (the manager's settings)
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get settingOn;
+
+  /// A yes-or-no setting switched off (the manager's settings)
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settingOff;
+
+  /// Statistics: orders finished, delivered by a driver or handed over by the restaurant (takeout, dine-in)
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get ordersCompleted;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

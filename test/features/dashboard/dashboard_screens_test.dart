@@ -296,6 +296,100 @@ void main() {
       expect(find.text('night_surcharge_percent'), findsOneWidget);
     });
 
+    // The owner's ask (2026-11-22): the promotions were switched by typing
+    // "1" or "0"
+    group('a yes-or-no setting', () {
+      const promotions = DashboardCategoryScreen(
+        category: 'loyalty_promotions',
+      );
+      AppDashboard loyalty(String value) => setting(
+        settingJson(
+          id: 7,
+          key: 'loyalty_enabled',
+          value: value,
+          typedValue: value == '1',
+          type: 'boolean',
+          category: 'loyalty_promotions',
+          description: 'Enable or disable the loyalty points system',
+        ),
+      );
+
+      testWidgets('says On and is switched off at once', (tester) async {
+        await pump(tester, promotions, state: loaded([loyalty('1')]));
+        added();
+
+        expect(find.text('On'), findsOneWidget);
+        expect(find.text('1'), findsNothing);
+        expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+        await tester.tap(find.byType(Switch));
+        await tester.pump();
+
+        expect(added(), [const UpdateSettingEvent(id: 7, value: '0')]);
+      });
+
+      testWidgets('says Off, written in any way, and is switched on', (
+        tester,
+      ) async {
+        await pump(tester, promotions, state: loaded([loyalty('false')]));
+        added();
+
+        expect(find.text('Off'), findsOneWidget);
+        await tester.tap(find.byType(Switch));
+        await tester.pump();
+
+        expect(added(), [const UpdateSettingEvent(id: 7, value: '1')]);
+      });
+
+      testWidgets('is not typed: a long tap offers no edit', (tester) async {
+        await pump(tester, promotions, state: loaded([loyalty('1')]));
+
+        await tester.longPress(find.text(en.settingLoyaltyEnabledName));
+        await tester.pumpAndSettle();
+
+        expect(find.text(en.editValue), findsNothing);
+      });
+
+      testWidgets('while it is sent, it waits instead of its switch', (
+        tester,
+      ) async {
+        await pump(
+          tester,
+          promotions,
+          settle: false,
+          state: DashboardState(
+            settings: [loyalty('1')],
+            settingsStatus: DashboardSettingsStatus.loaded,
+            updatingSettingId: 7,
+            updateStatus: DashboardUpdateStatus.loading,
+          ),
+        );
+
+        expect(find.byType(Switch), findsNothing);
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      });
+
+      for (final locale in const [Locale('fr'), Locale('ar')]) {
+        testWidgets('fits a phone in ${locale.languageCode}, its help too', (
+          tester,
+        ) async {
+          final l10n = lookupAppLocalizations(locale);
+          await pump(
+            tester,
+            promotions,
+            state: loaded([loyalty('1')]),
+            locale: locale,
+          );
+          expect(tester.takeException(), isNull);
+          expect(find.text(l10n.settingOn), findsOneWidget);
+
+          await tester.tap(find.text(l10n.settingLoyaltyEnabledName));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(find.text(l10n.settingLoyaltyEnabledHelp), findsOneWidget);
+        });
+      }
+    });
+
     group('a change', () {
       Future<void> edit(WidgetTester tester, String name) async {
         await tester.longPress(find.text(name));
