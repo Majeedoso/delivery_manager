@@ -108,7 +108,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF781F),
+                      backgroundColor: ThemeColors.brandOrange,
                     ),
                     child: Text(localizations.retry),
                   ),
@@ -580,7 +580,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                     Navigator.of(context).pop();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF781F),
+                    backgroundColor: ThemeColors.brandOrange,
                   ),
                   child: Text(
                     isEditing ? localizations.update : localizations.create,

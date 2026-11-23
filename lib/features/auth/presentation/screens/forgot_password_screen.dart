@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_bloc.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_event.dart';
@@ -182,8 +183,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               }
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: isCountdownActive ? Colors.grey : const Color(0xFFFF8A32),
-                              foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
+                              backgroundColor: isCountdownActive ? Colors.grey : ThemeColors.brandOrange,
+                              foregroundColor: Colors.white,
                               minimumSize: Size(double.infinity, buttonHeight),
                               padding: EdgeInsets.zero,
                               elevation: 4.0,

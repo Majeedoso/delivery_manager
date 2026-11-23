@@ -155,7 +155,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                 );
               }
             },
-            backgroundColor: const Color(0xFFFF781F),
+            backgroundColor: ThemeColors.brandOrange,
             icon: const Icon(Icons.add),
             label: Text(
               widget.discountTarget == 'delivery_fee'

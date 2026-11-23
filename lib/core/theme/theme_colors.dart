@@ -5,9 +5,10 @@ import 'package:flutter/material.dart';
 /// This file contains the ColorScheme definitions used throughout the app.
 /// Separated from theme.dart for better organization and maintainability.
 class ThemeColors {
-  /// The LihLih orange used on filled actions in both themes: the logo's
-  /// #E5641A, deepened. White on it, and it on cream, read at 4.5:1 and more.
-  static const Color brandOrange = Color(0xFFB8470F);
+  /// The LihLih orange of every filled button, switch and floating button
+  /// (the owner's pick, 2026-11-23: #B8470F read as maroon, the logo's
+  /// #FF8A33 too light).
+  static const Color brandOrange = Color(0xFFE5641A);
 
   /// Small orange text, or white text on orange, on a light chip.
   static const Color brandOrangeOnLight = Color(0xFFA33E0C);
@@ -120,11 +121,11 @@ class ThemeColors {
     return const ColorScheme(
       brightness: Brightness.dark,
 
-      // Primary (warm, slightly lighter accent for dark surfaces)
-      primary: Color(0xFFFFCFA3),
+      // The same button orange as in light mode, white on it (the owner's
+      // ask, 2026-11-23: the pale peach is gone); on black it reads at 6:1
+      primary: brandOrange,
       surfaceTint: Color(0xFFFFB870),
-      // Text/icon color that appears on primary (dark brown for contrast)
-      onPrimary: Color(0xFF3A1F00),
+      onPrimary: Color(0xFFFFFFFF),
       // Container used for stronger primary surfaces (darker warm brown)
       primaryContainer: Color(0xFF7A3F00),
       onPrimaryContainer: Color(0xFFFFFFFF),

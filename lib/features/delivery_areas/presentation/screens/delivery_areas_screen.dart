@@ -8,6 +8,7 @@ import 'package:delivery_manager/features/delivery_areas/presentation/controller
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_state.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:latlong2/latlong.dart';
@@ -18,7 +19,7 @@ import 'package:latlong2/latlong.dart';
 class DeliveryAreasScreen extends StatelessWidget {
   const DeliveryAreasScreen({super.key});
 
-  static const _orange = Color(0xFFFF781F);
+  static const _orange = ThemeColors.brandOrange;
 
   @override
   Widget build(BuildContext context) {

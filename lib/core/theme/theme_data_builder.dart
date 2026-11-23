@@ -268,8 +268,8 @@ class ThemeDataBuilder {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: colorScheme.inversePrimary,
-          foregroundColor: Colors.black,
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
           textStyle: TextStyle(
             fontSize: ThemeConstants.defaultSizes['elevatedButton']!.sp,
             fontWeight: FontWeight.w900,
