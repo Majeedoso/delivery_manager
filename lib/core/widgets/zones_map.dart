@@ -391,7 +391,7 @@ class _ZonesMapState extends State<ZonesMap> {
                         TileLayer(
                           urlTemplate:
                               'https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/{z}/{x}/{y}?access_token=$_token',
-                          userAgentPackageName: 'app.lihlih_manager',
+                          userAgentPackageName: 'com.jabaxi.manager',
                         ),
                       CircleLayer(
                         circles: [

@@ -100,7 +100,7 @@ abstract class AppLocalizations {
   /// The name of the application
   ///
   /// In en, this message translates to:
-  /// **'LihLih Manager'**
+  /// **'Jabaxi Manager'**
   String get appName;
 
   /// Login button text
@@ -316,7 +316,7 @@ abstract class AppLocalizations {
   /// The copyright line, with the current year
   ///
   /// In en, this message translates to:
-  /// **'© {year} LihLih Manager. All rights reserved.'**
+  /// **'© {year} Jabaxi Manager. All rights reserved.'**
   String copyright(String year);
 
   /// Website label

@@ -45,19 +45,19 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyBOn_ua5cy_3KeGID6gcKNpy0Iv67EsRh0',
-    appId: '1:279573864228:web:5183eb29eeb7569e369db1',
+    appId: '1:279573864228:web:ca624a0662451022369db1',
     messagingSenderId: '279573864228',
     projectId: 'delivery-cfbae',
     authDomain: 'delivery-cfbae.firebaseapp.com',
     storageBucket: 'delivery-cfbae.firebasestorage.app',
-    measurementId: 'G-X7DYG936GT',
+    measurementId: 'G-RV9415MB3M',
   );
 
   // TODO: Replace these with manager app Firebase configuration
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBwsMXNSjfqMsLvodPty06NGp6Ynj9AVIU',
-    appId: '1:279573864228:android:ef1f67506aa186d7369db1',
+    appId: '1:279573864228:android:ca148f2c7627d1ad369db1',
     messagingSenderId: '279573864228',
     projectId: 'delivery-cfbae',
     storageBucket: 'delivery-cfbae.firebasestorage.app',
@@ -76,12 +76,12 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyBOn_ua5cy_3KeGID6gcKNpy0Iv67EsRh0',
-    appId: '1:279573864228:web:d7a07264bb200837369db1',
+    appId: '1:279573864228:web:ca624a0662451022369db1',
     messagingSenderId: '279573864228',
     projectId: 'delivery-cfbae',
     authDomain: 'delivery-cfbae.firebaseapp.com',
     storageBucket: 'delivery-cfbae.firebasestorage.app',
-    measurementId: 'G-D2VXXRVM17',
+    measurementId: 'G-RV9415MB3M',
   );
 
 }

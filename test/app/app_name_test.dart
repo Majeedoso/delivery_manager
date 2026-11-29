@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// launcher cuts it, and whole in the app
 /// (decision 20 of the restaurant report: the phone showed "delivery_manager").
 void main() {
-  const names = {'en': 'LihLih Manager', 'fr': 'LihLih Manager', 'ar': 'LihLih Manager'};
+  const names = {'en': 'Jabaxi Manager', 'fr': 'Jabaxi Manager', 'ar': 'Jabaxi Manager'};
 
   String installedName(String folder) {
     final xml = File(
@@ -44,8 +44,8 @@ void main() {
     String line(String language) =>
         lookupAppLocalizations(Locale(language)).copyright('2027');
 
-    expect(line('en'), '© 2027 LihLih Manager. All rights reserved.');
-    expect(line('fr'), '© 2027 LihLih Manager. Tous droits réservés.');
-    expect(line('ar'), '© 2027 LihLih Manager. جميع الحقوق محفوظة.');
+    expect(line('en'), '© 2027 Jabaxi Manager. All rights reserved.');
+    expect(line('fr'), '© 2027 Jabaxi Manager. Tous droits réservés.');
+    expect(line('ar'), '© 2027 Jabaxi Manager. جميع الحقوق محفوظة.');
   });
 }

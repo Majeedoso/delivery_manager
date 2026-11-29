@@ -1,7 +1,7 @@
 # delivery_manager tests
 
-The same house style as `delivery_customer/test`, `delivery_driver/test`,
-`delivery_restaurant/test` and `delivery_operator/test` (themselves after
+The same house style as `jabaxi_customer/test`, `jabaxi_driver/test`,
+`jabaxi_restaurant/test` and `jabaxi_operator/test` (themselves after
 `siba7a/swimboss_standalone`): every layer is tested, including repository
 implementations, use cases, startup and dependency injection, and code that
 depends on time.

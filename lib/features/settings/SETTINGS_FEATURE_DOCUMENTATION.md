@@ -358,7 +358,7 @@ StreamBuilder<ThemeMode>(
 ### File Organization
 
 ```
-delivery_operator/lib/features/settings/
+jabaxi_operator/lib/features/settings/
 └── presentation/
     └── screens/
         ├── settings_screen.dart    # Main settings screen

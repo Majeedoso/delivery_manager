@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "appName": "LihLih Manager",
+  "appName": "Jabaxi Manager",
   "login": "تسجيل الدخول",
   "email": "البريد الإلكتروني",
   "password": "كلمة المرور",
@@ -36,7 +36,7 @@
   "googleSignIn": "القسائم",
   "googleSignInDescription": "أنشئ القسائم وحدّد شروطها والمناطق التي تسري فيها",
   "contactUs": "اتصل بنا",
-  "copyright": "© {year} LihLih Manager. جميع الحقوق محفوظة.",
+  "copyright": "© {year} Jabaxi Manager. جميع الحقوق محفوظة.",
   "website": "الموقع الإلكتروني",
   "editProfile": "تعديل الملف الشخصي",
   "changePassword": "تغيير كلمة المرور",

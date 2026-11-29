@@ -1,4 +1,4 @@
-package app.lihlih_manager
+package com.jabaxi.manager
 
 import android.os.Build
 import android.os.Bundle

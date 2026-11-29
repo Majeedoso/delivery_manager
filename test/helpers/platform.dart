@@ -46,7 +46,7 @@ Future<void> installPlatformFakes() async {
   FlutterSecureStorage.setMockInitialValues({});
   PackageInfo.setMockInitialValues(
     appName: 'Delivery',
-    packageName: 'app.lihlih_manager',
+    packageName: 'com.jabaxi.manager',
     version: '1.0.0',
     buildNumber: '1',
     buildSignature: '',

@@ -7,25 +7,49 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:279573864228:android:5d42d1aae1f40e92369db1",
+        "mobilesdk_app_id": "1:279573864228:android:eba9ab69b9cddad6369db1",
         "android_client_info": {
-          "package_name": "app.lihlih_customer"
+          "package_name": "com.jabaxi"
         }
       },
       "oauth_client": [
         {
-          "client_id": "279573864228-6pqm4851r6t4u11bimr2ok8cqjau4nmb.apps.googleusercontent.com",
+          "client_id": "279573864228-0fclkaqf1hnsr2d8pk3te11rqm1r9fev.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "app.lihlih_customer",
+            "package_name": "com.jabaxi",
             "certificate_hash": "169ea2e1ac39bddb9522d4dc78b2fd22e11a06a5"
           }
         },
         {
-          "client_id": "279573864228-hepd0mb5n3rqjqdniv1fd2f1lusqssor.apps.googleusercontent.com",
+          "client_id": "279573864228-dsje4n53ntt571kmpdki8uv12i3bptnl.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "app.lihlih_customer",
+            "package_name": "com.jabaxi",
+            "certificate_hash": "dbd284b8202368b1742576e29c0b959aa7e80c05"
+          }
+        },
+        {
+          "client_id": "279573864228-mbj49kgt0st26q501lmdokhtsucnq8ep.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jabaxi",
+            "certificate_hash": "c1f9658e0608dcafdd73deb7d44198ef54913565"
+          }
+        },
+        {
+          "client_id": "279573864228-qk12kt22fdmqfd0aa0ab75s2lhjbq51b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jabaxi",
+            "certificate_hash": "df9e4da6ddab591c06cc069e1f3ec817760b653d"
+          }
+        },
+        {
+          "client_id": "279573864228-u9hhajk6eqpel2uhrc22q7s5t6oqlbjm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jabaxi",
             "certificate_hash": "15dc687415157dfa786bf918690075903279307e"
           }
         },
@@ -45,13 +69,6 @@
             {
               "client_id": "279573864228-pvl0gv2r5tk1fog89psavatikttsi62q.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "279573864228-6e10b56irmtov3hldcgkpcojlca7633s.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.deliveryRestaurant"
-              }
             }
           ]
         }
@@ -59,25 +76,25 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:279573864228:android:328783bce68dadc4369db1",
+        "mobilesdk_app_id": "1:279573864228:android:8253aa0ad8462bdc369db1",
         "android_client_info": {
-          "package_name": "app.lihlih_driver"
+          "package_name": "com.jabaxi.driver"
         }
       },
       "oauth_client": [
         {
-          "client_id": "279573864228-9ia6skl6iodktbj6rqs3ildda1a22r9f.apps.googleusercontent.com",
+          "client_id": "279573864228-461qou9det4a32eo63pthba7lq5mgr4q.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "app.lihlih_driver",
+            "package_name": "com.jabaxi.driver",
             "certificate_hash": "169ea2e1ac39bddb9522d4dc78b2fd22e11a06a5"
           }
         },
         {
-          "client_id": "279573864228-d48f2tf1ubm0ucj03mq103agmjmdjrrv.apps.googleusercontent.com",
+          "client_id": "279573864228-hp7uv7iafu3gba432bajk8khk6ud9a8s.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "app.lihlih_driver",
+            "package_name": "com.jabaxi.driver",
             "certificate_hash": "7fd95f811a7c8f65d77b32cde35f1cbcb9e62917"
           }
         },
@@ -97,13 +114,6 @@
             {
               "client_id": "279573864228-pvl0gv2r5tk1fog89psavatikttsi62q.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "279573864228-6e10b56irmtov3hldcgkpcojlca7633s.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.deliveryRestaurant"
-              }
             }
           ]
         }
@@ -111,29 +121,29 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:279573864228:android:ef1f67506aa186d7369db1",
+        "mobilesdk_app_id": "1:279573864228:android:ca148f2c7627d1ad369db1",
         "android_client_info": {
-          "package_name": "app.lihlih_manager"
+          "package_name": "com.jabaxi.manager"
         }
       },
       "oauth_client": [
         {
-          "client_id": "279573864228-57fuuj7kruu0kfbsidl7r2aavk70tgae.apps.googleusercontent.com",
+          "client_id": "279573864228-lkhgt8d4hi7tm0juvdu9rmidmp3lak9g.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "app.lihlih_manager",
+            "package_name": "com.jabaxi.manager",
+            "certificate_hash": "169ea2e1ac39bddb9522d4dc78b2fd22e11a06a5"
+          }
+        },
+        {
+          "client_id": "279573864228-lkim2f5qurvtksga99k00bn93eotbom7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jabaxi.manager",
             "certificate_hash": "e1490bb3bd4ccdb2e1bcbc48a494e4385cb28568"
           }
         },
         {
-          "client_id": "279573864228-ke6fms1ms0ffgvjh4bgd6rdrrciamrcj.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "app.lihlih_manager",
-            "certificate_hash": "169ea2e1ac39bddb9522d4dc78b2fd22e11a06a5"
-          }
-        },
-        {
           "client_id": "279573864228-pvl0gv2r5tk1fog89psavatikttsi62q.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -149,13 +159,6 @@
             {
               "client_id": "279573864228-pvl0gv2r5tk1fog89psavatikttsi62q.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "279573864228-6e10b56irmtov3hldcgkpcojlca7633s.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.deliveryRestaurant"
-              }
             }
           ]
         }
@@ -163,29 +166,29 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:279573864228:android:a424872c3365af7b369db1",
+        "mobilesdk_app_id": "1:279573864228:android:62ee10f2ebb3d3d4369db1",
         "android_client_info": {
-          "package_name": "app.lihlih_operator"
+          "package_name": "com.jabaxi.operator"
         }
       },
       "oauth_client": [
         {
-          "client_id": "279573864228-05h0th2k9jh6r9niu5psj157ep6r22kc.apps.googleusercontent.com",
+          "client_id": "279573864228-0v07olaargosbs365u23mm514fq760kq.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "app.lihlih_operator",
+            "package_name": "com.jabaxi.operator",
+            "certificate_hash": "169ea2e1ac39bddb9522d4dc78b2fd22e11a06a5"
+          }
+        },
+        {
+          "client_id": "279573864228-m7mafcftdo3v1j4uhb3ciiqka9c39hua.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jabaxi.operator",
             "certificate_hash": "f5ce5b81f06480390e05399a55b6899c75b04983"
           }
         },
         {
-          "client_id": "279573864228-5fnqg2i0mfean6j8jogh4b527uke7mrq.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "app.lihlih_operator",
-            "certificate_hash": "169ea2e1ac39bddb9522d4dc78b2fd22e11a06a5"
-          }
-        },
-        {
           "client_id": "279573864228-pvl0gv2r5tk1fog89psavatikttsi62q.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -201,13 +204,6 @@
             {
               "client_id": "279573864228-pvl0gv2r5tk1fog89psavatikttsi62q.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "279573864228-6e10b56irmtov3hldcgkpcojlca7633s.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.deliveryRestaurant"
-              }
             }
           ]
         }
@@ -215,26 +211,26 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:279573864228:android:b766b82e22f784fb369db1",
+        "mobilesdk_app_id": "1:279573864228:android:44fe4c9e429983a4369db1",
         "android_client_info": {
-          "package_name": "app.lihlih_restaurant"
+          "package_name": "com.jabaxi.restaurant"
         }
       },
       "oauth_client": [
         {
-          "client_id": "279573864228-e4gfuvd7vhdpsgmvkvaj9a2pcsqoodp5.apps.googleusercontent.com",
+          "client_id": "279573864228-b8njprdjoa85pvf3jlo102kpcj9focm9.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "app.lihlih_restaurant",
-            "certificate_hash": "169ea2e1ac39bddb9522d4dc78b2fd22e11a06a5"
+            "package_name": "com.jabaxi.restaurant",
+            "certificate_hash": "7468ce908d58a2fc9f02040fd8f2b62efd7d143c"
           }
         },
         {
-          "client_id": "279573864228-ve48hcchbs4rue7p0lse1fgvummllpnj.apps.googleusercontent.com",
+          "client_id": "279573864228-kndpvn3f26qrut93b4980ebfdojaa7co.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "app.lihlih_restaurant",
-            "certificate_hash": "7468ce908d58a2fc9f02040fd8f2b62efd7d143c"
+            "package_name": "com.jabaxi.restaurant",
+            "certificate_hash": "169ea2e1ac39bddb9522d4dc78b2fd22e11a06a5"
           }
         },
         {
@@ -253,13 +249,6 @@
             {
               "client_id": "279573864228-pvl0gv2r5tk1fog89psavatikttsi62q.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "279573864228-6e10b56irmtov3hldcgkpcojlca7633s.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.deliveryRestaurant"
-              }
             }
           ]
         }

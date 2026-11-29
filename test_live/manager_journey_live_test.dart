@@ -64,7 +64,7 @@ const liveLanguage = String.fromEnvironment(
 /// sends no mail).
 const liveBackend = String.fromEnvironment(
   'LIVE_BACKEND',
-  defaultValue: '../delivery_backend',
+  defaultValue: '../jabaxi_backend',
 );
 
 /// What the seeded database answers as the contact website: the proof that

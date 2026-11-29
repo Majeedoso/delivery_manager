@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 /// This file contains the ColorScheme definitions used throughout the app.
 /// Separated from theme.dart for better organization and maintainability.
 class ThemeColors {
-  /// The LihLih orange of every filled button, switch and floating button
+  /// The Jabaxi orange of every filled button, switch and floating button
   /// (the owner's pick, 2026-11-23: #B8470F read as maroon, the logo's
   /// #FF8A33 too light).
   static const Color brandOrange = Color(0xFFE5641A);

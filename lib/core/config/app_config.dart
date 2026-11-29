@@ -4,7 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 class AppConfig {
   /// The server of a build made for the end-to-end tests on the emulators
   /// (`--dart-define=E2E_API=http://10.0.2.2:8011/api`, see
-  /// delivery_backend/tests/E2E/README.md). Empty in every other build, where
+  /// jabaxi_backend/tests/E2E/README.md). Empty in every other build, where
   /// the env file decides (see [load]).
   static String e2eApi = const String.fromEnvironment('E2E_API');
 

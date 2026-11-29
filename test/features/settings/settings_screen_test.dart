@@ -79,7 +79,7 @@ void main() {
     );
     PackageInfo.setMockInitialValues(
       appName: 'Delivery',
-      packageName: 'app.lihlih_manager',
+      packageName: 'com.jabaxi.manager',
       version: '1.2.0',
       buildNumber: '7',
       buildSignature: '',

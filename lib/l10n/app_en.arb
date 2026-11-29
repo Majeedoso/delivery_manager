@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "LihLih Manager",
+  "appName": "Jabaxi Manager",
   "@appName": {
     "description": "The name of the application"
   },
@@ -144,7 +144,7 @@
   "@contactUs": {
     "description": "Contact us section title"
   },
-  "copyright": "© {year} LihLih Manager. All rights reserved.",
+  "copyright": "© {year} Jabaxi Manager. All rights reserved.",
   "@copyright": {
     "description": "The copyright line, with the current year",
     "placeholders": {
