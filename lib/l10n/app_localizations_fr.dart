@@ -1700,6 +1700,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingNumberOfOrdersToBeTrustedHelp => 'Les commandes d\'un nouveau client sont vérifiées par un opérateur avant d\'arriver au restaurant. Dès qu\'un client compte ce nombre de commandes livrées, il devient « de confiance » et ses commandes suivantes vont directement au restaurant. Baissez-le pour faire confiance plus tôt ; augmentez-le pour vérifier davantage.';
 
   @override
+  String get settingOperatorSeesCustomerNamesName => 'Les opérateurs voient le nom des clients';
+
+  @override
+  String get settingOperatorSeesCustomerNamesRole => 'Si les opérateurs lisent le nom du client sur les commandes et les alertes';
+
+  @override
+  String get settingOperatorSeesCustomerNamesHelp => 'Les livreurs et les restaurants ne voient jamais le nom du client : seulement son numéro, l\'adresse et la commande. Les opérateurs le voient tant que ce réglage est activé, sur les commandes à vérifier, les commandes problématiques et leurs alertes. Désactivé, les opérateurs voient le numéro sans le nom.';
+
+  @override
   String get settingOtpValidityMinutesName => 'Validité des codes (minutes)';
 
   @override

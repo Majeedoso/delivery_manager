@@ -1948,6 +1948,18 @@
   "@settingNumberOfOrdersToBeTrustedHelp": {
     "description": "The platform setting number_of_orders_to_be_trusted: its how it works"
   },
+  "settingOperatorSeesCustomerNamesName": "Operators see customers' names",
+  "@settingOperatorSeesCustomerNamesName": {
+    "description": "The platform setting operator_sees_customer_names: its name"
+  },
+  "settingOperatorSeesCustomerNamesRole": "Whether operators read the customer's name on orders and alerts",
+  "@settingOperatorSeesCustomerNamesRole": {
+    "description": "The platform setting operator_sees_customer_names: its what it is for, in a line"
+  },
+  "settingOperatorSeesCustomerNamesHelp": "Drivers and restaurants never see the customer's name: only the phone number, the address and the order. Operators see it while this is switched on, on the orders to check, the problem orders and their alerts. Switched off, operators see the phone number without a name.",
+  "@settingOperatorSeesCustomerNamesHelp": {
+    "description": "The platform setting operator_sees_customer_names: its how it works"
+  },
   "settingOtpValidityMinutesName": "Code validity (minutes)",
   "@settingOtpValidityMinutesName": {
     "description": "The platform setting otp_validity_minutes: its name"

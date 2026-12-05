@@ -1710,6 +1710,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingNumberOfOrdersToBeTrustedHelp => 'يراجع موظف التحقق طلبات العميل الجديد قبل أن تصل إلى المطعم. وحين يبلغ العميل هذا العدد من الطلبات المُسلَّمة يصبح «موثوقًا»، وتذهب طلباته التالية مباشرة إلى المطعم. اخفضه لتمنح الثقة أسرع، وارفعه لمزيد من التحقق.';
 
   @override
+  String get settingOperatorSeesCustomerNamesName => 'اسم العميل لموظفي التحقق';
+
+  @override
+  String get settingOperatorSeesCustomerNamesRole => 'هل يرى موظفو التحقق اسم العميل في الطلبات والتنبيهات';
+
+  @override
+  String get settingOperatorSeesCustomerNamesHelp => 'لا يرى السائقون ولا المطاعم اسم العميل أبدًا، بل رقم هاتفه والعنوان والطلب فقط. ويراه موظفو التحقق ما دام هذا الإعداد مفعّلًا، في الطلبات التي يتحققون منها والطلبات المتعثرة وتنبيهاتها. وعند تعطيله يرون رقم الهاتف دون الاسم.';
+
+  @override
   String get settingOtpValidityMinutesName => 'مدة صلاحية الرمز (بالدقائق)';
 
   @override

@@ -138,6 +138,11 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingNumberOfOrdersToBeTrustedRole,
     help: l10n.settingNumberOfOrdersToBeTrustedHelp,
   ),
+  'operator_sees_customer_names' => SettingTexts(
+    name: l10n.settingOperatorSeesCustomerNamesName,
+    role: l10n.settingOperatorSeesCustomerNamesRole,
+    help: l10n.settingOperatorSeesCustomerNamesHelp,
+  ),
   'otp_validity_minutes' => SettingTexts(
     name: l10n.settingOtpValidityMinutesName,
     role: l10n.settingOtpValidityMinutesRole,

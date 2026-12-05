@@ -3427,6 +3427,24 @@ abstract class AppLocalizations {
   /// **'A new customer\'s orders are checked by an operator before they reach the restaurant. Once a customer has this many delivered orders, they become \"trusted\" and their next orders go straight to the restaurant. Lower it to trust sooner; raise it for more checking.'**
   String get settingNumberOfOrdersToBeTrustedHelp;
 
+  /// The platform setting operator_sees_customer_names: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Operators see customers\' names'**
+  String get settingOperatorSeesCustomerNamesName;
+
+  /// The platform setting operator_sees_customer_names: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'Whether operators read the customer\'s name on orders and alerts'**
+  String get settingOperatorSeesCustomerNamesRole;
+
+  /// The platform setting operator_sees_customer_names: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers and restaurants never see the customer\'s name: only the phone number, the address and the order. Operators see it while this is switched on, on the orders to check, the problem orders and their alerts. Switched off, operators see the phone number without a name.'**
+  String get settingOperatorSeesCustomerNamesHelp;
+
   /// The platform setting otp_validity_minutes: its name
   ///
   /// In en, this message translates to:

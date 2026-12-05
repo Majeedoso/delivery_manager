@@ -1700,6 +1700,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingNumberOfOrdersToBeTrustedHelp => 'A new customer\'s orders are checked by an operator before they reach the restaurant. Once a customer has this many delivered orders, they become \"trusted\" and their next orders go straight to the restaurant. Lower it to trust sooner; raise it for more checking.';
 
   @override
+  String get settingOperatorSeesCustomerNamesName => 'Operators see customers\' names';
+
+  @override
+  String get settingOperatorSeesCustomerNamesRole => 'Whether operators read the customer\'s name on orders and alerts';
+
+  @override
+  String get settingOperatorSeesCustomerNamesHelp => 'Drivers and restaurants never see the customer\'s name: only the phone number, the address and the order. Operators see it while this is switched on, on the orders to check, the problem orders and their alerts. Switched off, operators see the phone number without a name.';
+
+  @override
   String get settingOtpValidityMinutesName => 'Code validity (minutes)';
 
   @override
