@@ -166,6 +166,7 @@ class CouponsRepository implements BaseCouponsRepository {
     int? maxDiscountAmount,
     String? description,
     List<int>? deliveryZoneIds,
+    bool isSingleDish = false,
   }) async {
     try {
       final data = <String, dynamic>{
@@ -197,6 +198,7 @@ class CouponsRepository implements BaseCouponsRepository {
       if (deliveryZoneIds != null && deliveryZoneIds.isNotEmpty) {
         data['zone_ids'] = deliveryZoneIds;
       }
+      if (isSingleDish) data['is_single_dish'] = true;
 
       final result = await remoteDataSource.createCoupon(data);
       return Right(result);
@@ -226,6 +228,7 @@ class CouponsRepository implements BaseCouponsRepository {
     int? maxDiscountAmount,
     String? description,
     List<int>? deliveryZoneIds,
+    bool? isSingleDish,
   }) async {
     try {
       final data = <String, dynamic>{};
@@ -256,6 +259,7 @@ class CouponsRepository implements BaseCouponsRepository {
       if (deliveryZoneIds != null) {
         data['zone_ids'] = deliveryZoneIds;
       }
+      if (isSingleDish != null) data['is_single_dish'] = isSingleDish;
 
       final result = await remoteDataSource.updateCoupon(id, data);
       return Right(result);

@@ -1080,6 +1080,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maxDiscountDzd => 'الحد الأقصى للخصم (دج)';
 
   @override
+  String get singleDishOnly => 'طبق واحد فقط';
+
+  @override
+  String get singleDishOnlyHint => 'لطلب من طبق واحد بكمية واحدة فقط';
+
+  @override
   String get descriptionOptional => 'الوصف (اختياري)';
 
   @override

@@ -190,6 +190,41 @@ void main() {
       ]);
     });
 
+    testForm('on the dishes, may be for an order of one dish only', (
+      tester,
+    ) async {
+      await open(tester);
+      added();
+
+      // Before typing: a focused field scrolls the page back to itself
+      await scrollTo(tester, find.text('One dish only'));
+      await tester.tap(find.text('One dish only'));
+      await tester.pump();
+      await tester.enterText(field('e.g. SUMMER20'), 'unplat');
+      await tester.enterText(field('Value'), '20');
+      await save(tester, 'Create');
+
+      expect(added(), [
+        CreateCouponEvent(
+          code: 'UNPLAT',
+          type: 'percentage',
+          value: 20,
+          status: 'draft',
+          startDate: testNow,
+          endDate: testNow.add(const Duration(days: 30)),
+          deliveryZoneIds: const [],
+          isSingleDish: true,
+        ),
+      ]);
+    });
+
+    testForm('on the delivery fee or the whole order, never one dish only', (
+      tester,
+    ) async {
+      await open(tester, discountTarget: 'delivery_fee');
+      expect(find.text('One dish only'), findsNothing);
+    });
+
     testForm('of the page\'s kind: what the discount applies to', (
       tester,
     ) async {
@@ -241,6 +276,7 @@ void main() {
           maxDiscountAmount: 500,
           description: 'The first orders of the school year',
           deliveryZoneIds: const [3],
+          isSingleDish: false,
         ),
       ]);
     });

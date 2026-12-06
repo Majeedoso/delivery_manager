@@ -222,6 +222,7 @@ void main() {
           maxDiscountAmount: any(named: 'maxDiscountAmount'),
           description: any(named: 'description'),
           deliveryZoneIds: any(named: 'deliveryZoneIds'),
+          isSingleDish: any(named: 'isSingleDish'),
         ),
       ).thenAnswer((_) async => Right(midi)),
       build: build,
@@ -236,6 +237,7 @@ void main() {
           endDate: DateTime(2026, 10, 31),
           restaurantId: 4,
           deliveryZoneIds: const [3],
+          isSingleDish: true,
         ),
       ),
       expect: () => [
@@ -266,6 +268,7 @@ void main() {
           maxDiscountAmount: null,
           description: null,
           deliveryZoneIds: [3],
+          isSingleDish: true,
         ),
       ).called(1),
     );
@@ -290,6 +293,7 @@ void main() {
               maxDiscountAmount: any(named: 'maxDiscountAmount'),
               description: any(named: 'description'),
               deliveryZoneIds: any(named: 'deliveryZoneIds'),
+              isSingleDish: any(named: 'isSingleDish'),
             ),
           ).thenAnswer(
             (_) async =>
@@ -336,6 +340,7 @@ void main() {
               maxDiscountAmount: any(named: 'maxDiscountAmount'),
               description: any(named: 'description'),
               deliveryZoneIds: any(named: 'deliveryZoneIds'),
+              isSingleDish: any(named: 'isSingleDish'),
             ),
           ).thenAnswer(
             (_) async => const Left(

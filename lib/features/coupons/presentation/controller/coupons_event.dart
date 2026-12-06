@@ -125,6 +125,7 @@ class CreateCouponEvent extends CouponsEvent {
   final String? description;
   final String discountTarget;
   final List<int>? deliveryZoneIds;
+  final bool isSingleDish;
 
   const CreateCouponEvent({
     required this.code,
@@ -141,6 +142,7 @@ class CreateCouponEvent extends CouponsEvent {
     this.description,
     this.discountTarget = 'subtotal',
     this.deliveryZoneIds,
+    this.isSingleDish = false,
   });
 
   @override
@@ -159,6 +161,7 @@ class CreateCouponEvent extends CouponsEvent {
     description,
     discountTarget,
     deliveryZoneIds,
+    isSingleDish,
   ];
 }
 
@@ -179,6 +182,7 @@ class UpdateCouponEvent extends CouponsEvent {
   final String? description;
   final String? discountTarget;
   final List<int>? deliveryZoneIds;
+  final bool? isSingleDish;
 
   const UpdateCouponEvent({
     required this.id,
@@ -196,6 +200,7 @@ class UpdateCouponEvent extends CouponsEvent {
     this.description,
     this.discountTarget,
     this.deliveryZoneIds,
+    this.isSingleDish,
   });
 
   @override
@@ -215,5 +220,6 @@ class UpdateCouponEvent extends CouponsEvent {
     description,
     discountTarget,
     deliveryZoneIds,
+    isSingleDish,
   ];
 }

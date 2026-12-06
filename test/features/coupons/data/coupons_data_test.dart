@@ -58,6 +58,11 @@ void main() {
       );
       expect(coupon.discountTarget, 'subtotal');
       expect(coupon.deliveryZoneIds, [3, 5]);
+      expect(coupon.isSingleDish, isFalse);
+      expect(
+        CouponModel.fromJson(couponJson(isSingleDish: true)).isSingleDish,
+        isTrue,
+      );
     });
 
     test('a coupon for every restaurant, with no limit', () {
@@ -476,6 +481,28 @@ void main() {
           'restaurant_id': null,
           'zone_ids': <int>[],
         },
+      );
+    });
+
+    test('one dish only is sent when set, on a new coupon and a change', () async {
+      await repository.createCoupon(
+        code: 'UNPLAT',
+        type: 'percentage',
+        value: 20,
+        status: 'active',
+        startDate: DateTime(2026, 10, 1),
+        endDate: DateTime(2026, 10, 15),
+        isSingleDish: true,
+      );
+      await repository.updateCoupon(id: 31, isSingleDish: false);
+
+      expect(
+        verify(() => remote.createCoupon(captureAny())).captured.single,
+        containsPair('is_single_dish', true),
+      );
+      expect(
+        verify(() => remote.updateCoupon(31, captureAny())).captured.single,
+        containsPair('is_single_dish', false),
       );
     });
 

@@ -357,6 +357,8 @@
   "orderConstraintsOptional": "قيود الطلب (اختياري)",
   "minOrderDzd": "الحد الأدنى للطلب (دج)",
   "maxDiscountDzd": "الحد الأقصى للخصم (دج)",
+  "singleDishOnly": "طبق واحد فقط",
+  "singleDishOnlyHint": "لطلب من طبق واحد بكمية واحدة فقط",
   "descriptionOptional": "الوصف (اختياري)",
   "internalNoteHint": "ملاحظة داخلية عن هذه القسيمة...",
   "noCouponZonesAvailable": "لا توجد مناطق متاحة للقسيمة. أنشئ مناطق لقصر القسيمة عليها.",

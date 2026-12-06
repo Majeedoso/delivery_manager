@@ -1280,6 +1280,8 @@
   "orderConstraintsOptional": "Order Constraints (Optional)",
   "minOrderDzd": "Min order (DZD)",
   "maxDiscountDzd": "Max discount (DZD)",
+  "singleDishOnly": "One dish only",
+  "singleDishOnlyHint": "Only for an order of one dish, once",
   "descriptionOptional": "Description (Optional)",
   "internalNoteHint": "Internal note about this coupon...",
   "noCouponZonesAvailable": "No coupon zones available. Create zones to restrict coupon availability.",

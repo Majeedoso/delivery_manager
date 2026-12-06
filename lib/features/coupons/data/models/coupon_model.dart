@@ -23,6 +23,7 @@ class CouponModel extends Coupon {
     super.restaurantName,
     super.discountTarget,
     super.deliveryZoneIds,
+    super.isSingleDish,
   });
 
   /// Create a CouponModel from JSON data.
@@ -71,6 +72,7 @@ class CouponModel extends Coupon {
       restaurantName: firstRestaurant?['name'] as String?,
       discountTarget: json['discount_target'] as String? ?? 'subtotal',
       deliveryZoneIds: deliveryZoneIds,
+      isSingleDish: json['is_single_dish'] as bool? ?? false,
     );
   }
 
@@ -94,6 +96,7 @@ class CouponModel extends Coupon {
       if (discountTarget.isNotEmpty) 'discount_target': discountTarget,
       if (deliveryZoneIds.isNotEmpty)
         'delivery_zone_ids': deliveryZoneIds,
+      if (isSingleDish) 'is_single_dish': true,
     };
   }
 }

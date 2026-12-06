@@ -1072,6 +1072,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maxDiscountDzd => 'Max discount (DZD)';
 
   @override
+  String get singleDishOnly => 'One dish only';
+
+  @override
+  String get singleDishOnlyHint => 'Only for an order of one dish, once';
+
+  @override
   String get descriptionOptional => 'Description (Optional)';
 
   @override

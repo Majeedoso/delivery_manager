@@ -67,6 +67,7 @@ abstract class BaseCouponsRepository {
     int? maxDiscountAmount,
     String? description,
     List<int>? deliveryZoneIds,
+    bool isSingleDish,
   });
 
   /// Update an existing coupon.
@@ -86,5 +87,6 @@ abstract class BaseCouponsRepository {
     int? maxDiscountAmount,
     String? description,
     List<int>? deliveryZoneIds,
+    bool? isSingleDish,
   });
 }

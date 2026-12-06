@@ -357,6 +357,8 @@
   "orderConstraintsOptional": "Contraintes de commande (Optionnel)",
   "minOrderDzd": "Commande min (DZD)",
   "maxDiscountDzd": "Remise max (DZD)",
+  "singleDishOnly": "Un seul plat",
+  "singleDishOnlyHint": "Uniquement pour une commande d'un seul plat, en un exemplaire",
   "descriptionOptional": "Description (Optionnel)",
   "internalNoteHint": "Note interne sur ce coupon...",
   "noCouponZonesAvailable": "Aucune zone de coupon disponible. Créez des zones pour restreindre la disponibilité du coupon.",

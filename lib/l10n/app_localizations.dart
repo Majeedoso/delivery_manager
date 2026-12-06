@@ -2203,6 +2203,18 @@ abstract class AppLocalizations {
   /// **'Max discount (DZD)'**
   String get maxDiscountDzd;
 
+  /// No description provided for @singleDishOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'One dish only'**
+  String get singleDishOnly;
+
+  /// No description provided for @singleDishOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for an order of one dish, once'**
+  String get singleDishOnlyHint;
+
   /// No description provided for @descriptionOptional.
   ///
   /// In en, this message translates to:

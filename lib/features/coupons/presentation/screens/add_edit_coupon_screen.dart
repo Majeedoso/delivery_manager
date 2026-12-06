@@ -49,6 +49,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
   DateTime _startDate = clock.now();
   DateTime _endDate = clock.now().add(const Duration(days: 30));
   late String _discountTarget;
+  bool _isSingleDish = false;
 
   int? _selectedRestaurantId;
 
@@ -93,6 +94,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
       // Load selected zone IDs from existing coupon
       _selectedDeliveryZoneIds = widget.coupon!.deliveryZoneIds.toSet();
       _selectedRestaurantId = widget.coupon!.restaurantId;
+      _isSingleDish = widget.coupon!.isSingleDish;
     } else {
       _discountTarget = widget.discountTarget;
     }
@@ -248,6 +250,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
           maxDiscountAmount: maxDiscountAmount,
           description: description.isNotEmpty ? description : null,
           deliveryZoneIds: deliveryZoneIds,
+          isSingleDish: _discountTarget == 'subtotal' ? _isSingleDish : null,
         ),
       );
     } else {
@@ -267,6 +270,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
           maxDiscountAmount: maxDiscountAmount,
           description: description.isNotEmpty ? description : null,
           deliveryZoneIds: deliveryZoneIds,
+          isSingleDish: _discountTarget == 'subtotal' && _isSingleDish,
         ),
       );
     }
@@ -713,6 +717,28 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                     ],
                   ),
                   SizedBox(height: 3.h),
+
+                  // A dish coupon may be only for an order of one dish, once
+                  if (_discountTarget == 'subtotal') ...[
+                    Semantics(
+                      identifier: 'coupon.single_dish',
+                      container: true,
+                      child: SwitchListTile(
+                        value: _isSingleDish,
+                        onChanged: (value) => setState(() {
+                          _isSingleDish = value;
+                          _hasChanges = true;
+                        }),
+                        title: Text(localizations.singleDishOnly),
+                        subtitle: Text(localizations.singleDishOnlyHint),
+                        tileColor: _boxColour,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 3.h),
+                  ],
 
                   // Description
                   _buildSectionTitle(localizations.descriptionOptional),

@@ -24,6 +24,9 @@ class Coupon extends Equatable {
   final String discountTarget;
   final List<int> deliveryZoneIds;
 
+  /// Only for an order of exactly one dish, once (a dish coupon)
+  final bool isSingleDish;
+
   const Coupon({
     required this.id,
     required this.code,
@@ -45,6 +48,7 @@ class Coupon extends Equatable {
     this.restaurantName,
     this.discountTarget = 'subtotal',
     this.deliveryZoneIds = const [],
+    this.isSingleDish = false,
   });
 
   /// Whether the coupon's last day has passed. The server keeps the days
@@ -78,5 +82,6 @@ class Coupon extends Equatable {
     restaurantName,
     discountTarget,
     deliveryZoneIds,
+    isSingleDish,
   ];
 }

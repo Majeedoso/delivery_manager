@@ -482,6 +482,40 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                 ],
               ),
 
+              // Only for an order of one dish, once
+              if (coupon.isSingleDish) ...[
+                SizedBox(height: 1.h),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 2.w,
+                    vertical: 0.5.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.looks_one,
+                        color: Theme.of(context).colorScheme.primary,
+                        size: 14.sp,
+                      ),
+                      SizedBox(width: 1.w),
+                      Text(
+                        localizations.singleDishOnly,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+
               if (coupon.description != null &&
                   coupon.description!.isNotEmpty) ...[
                 SizedBox(height: 1.h),

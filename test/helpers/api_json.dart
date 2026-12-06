@@ -224,6 +224,7 @@ Map<String, dynamic> couponJson({
     'name': 'Pizzeria Le Phare',
   },
   List<Map<String, dynamic>> zones = const [],
+  bool isSingleDish = false,
 }) => {
   'id': id,
   'code': code,
@@ -241,6 +242,7 @@ Map<String, dynamic> couponJson({
   'max_discount_amount': maxDiscountAmount,
   'discount_target': discountTarget,
   'is_stackable': false,
+  'is_single_dish': isSingleDish,
   'description': description,
   'restricted_to_customer_id': null,
   'created_at': '2026-09-24T09:00:00.000000Z',

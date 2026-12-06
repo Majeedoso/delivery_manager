@@ -48,6 +48,7 @@ void main() {
       issuerType: 'restaurant',
       startDate: '2026-10-01',
       endDate: '2026-10-15',
+      isSingleDish: true,
     ),
   );
   final ended = coupon(
@@ -128,6 +129,8 @@ void main() {
     expect(find.text('300 DZD'), findsOneWidget);
     expect(find.text('Global (all restaurants)'), findsOneWidget);
     expect(find.text('12 (unlimited)'), findsOneWidget);
+    // Only NUIT20 is for an order of one dish
+    expect(find.text('One dish only'), findsOneWidget);
   });
 
   // M17: the status, who issued it, "(unlimited)", "DZD" and the months
@@ -141,7 +144,8 @@ void main() {
     expect(find.textContaining(fr.restaurant), findsWidgets);
     expect(find.text('25 sept. 2026 - 31 oct. 2026'), findsOneWidget);
     expect(find.text('12 (illimité)'), findsOneWidget);
-    for (final english in ['ACTIVE', 'DRAFT', '12 (unlimited)']) {
+    expect(find.text(fr.singleDishOnly), findsOneWidget);
+    for (final english in ['ACTIVE', 'DRAFT', '12 (unlimited)', 'One dish only']) {
       expect(find.text(english), findsNothing, reason: english);
     }
     expect(find.textContaining('manager'), findsNothing);
