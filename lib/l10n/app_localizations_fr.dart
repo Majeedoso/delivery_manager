@@ -1496,7 +1496,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingSystemManagerOrderPercentageRole => 'La part de la plateforme sur le sous-total des plats';
 
   @override
-  String get settingSystemManagerOrderPercentageHelp => 'Le pourcentage du sous-total des plats de chaque commande que la plateforme garde comme commission. Par exemple, 10 signifie que la plateforme gagne 10 DZD pour chaque tranche de 100 DZD de plats commandés. Quand une commande est livrée, la banque l\'enregistre comme due par le restaurant à la plateforme (le livreur doit au restaurant tout le sous-total des plats).';
+  String get settingSystemManagerOrderPercentageHelp => 'Le pourcentage du sous-total des plats de chaque commande que la plateforme garde comme commission. Par exemple, 10 signifie que la plateforme gagne 10 DZD pour chaque tranche de 100 DZD de plats commandés. Quand une commande est livrée, la banque l\'enregistre comme due par le restaurant à la plateforme (le livreur doit au restaurant tout le sous-total des plats). Un restaurant qui a son propre taux (Commissions des restaurants, sur cette page) paie celui-là à la place.';
 
   @override
   String get settingSystemManagerDeliveryFeePercentageName => 'Part des frais de livraison (%)';
@@ -1505,7 +1505,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingSystemManagerDeliveryFeePercentageRole => 'La part de la plateforme sur chaque frais de livraison';
 
   @override
-  String get settingSystemManagerDeliveryFeePercentageHelp => 'Le pourcentage des frais de livraison qui revient à la plateforme ; le livreur garde le reste. Par exemple, avec 30, la plateforme garde 30 % de chaque frais de livraison et le livreur 70 %. La banque l\'applique chaque fois qu\'une commande est livrée.';
+  String get settingSystemManagerDeliveryFeePercentageHelp => 'Le pourcentage des frais de livraison qui revient à la plateforme ; le livreur garde le reste. Par exemple, avec 30, la plateforme garde 30 % de chaque frais de livraison et le livreur 70 %. La banque l\'applique chaque fois qu\'une commande est livrée. Un livreur qui a son propre taux (Commissions des livreurs, sur cette page) paie celui-là à la place.';
 
   @override
   String get settingContactEmailName => 'E-mail du support';
@@ -2189,4 +2189,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ordersCompleted => 'Terminées';
+
+  @override
+  String get restaurantCommissions => 'Commissions des restaurants';
+
+  @override
+  String get restaurantCommissionsEntryHint => 'Un taux convenu avec un restaurant, à la place du taux général';
+
+  @override
+  String get restaurantCommissionsHelp => 'Un restaurant sans taux propre paie le taux général. 0 signifie aucune commission. Un changement s\'applique aux commandes passées après lui.';
+
+  @override
+  String get searchRestaurantsByName => 'Rechercher un restaurant par son nom';
+
+  @override
+  String get noRestaurantsFound => 'Aucun restaurant trouvé';
+
+  @override
+  String commissionGlobalRate(String rate) {
+    return 'Taux général · $rate %';
+  }
+
+  @override
+  String commissionOwnRate(String rate) {
+    return 'Taux propre · $rate %';
+  }
+
+  @override
+  String useGlobalCommission(String rate) {
+    return 'Appliquer le taux général ($rate %)';
+  }
+
+  @override
+  String get commissionPercentLabel => 'Commission (%)';
+
+  @override
+  String get commissionPercentInvalid => 'Saisissez un pourcentage de 0 à 100';
+
+  @override
+  String get driverCommissions => 'Commissions des livreurs';
+
+  @override
+  String get driverCommissionsEntryHint => 'Un taux convenu avec un livreur, à la place du taux général';
+
+  @override
+  String get driverCommissionsHelp => 'Un livreur sans taux propre paie le taux général sur chaque frais de livraison. 0 signifie aucune commission. Un changement s\'applique aux commandes qu\'il prend après lui.';
+
+  @override
+  String get searchDriversByName => 'Rechercher un livreur par son nom';
+
+  @override
+  String get noDriversFound => 'Aucun livreur trouvé';
 }

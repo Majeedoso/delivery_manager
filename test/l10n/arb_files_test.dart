@@ -156,6 +156,7 @@ void main() {
 /// Texts French writes like English (words, units, store names).
 const _sameInFrench = {
   'appName',
+  'commissionPercentLabel',
   'notifications',
   'version',
   'total',

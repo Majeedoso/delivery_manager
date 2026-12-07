@@ -1506,7 +1506,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingSystemManagerOrderPercentageRole => 'حصة المنصة من المجموع الفرعي للأطباق';
 
   @override
-  String get settingSystemManagerOrderPercentageHelp => 'النسبة المئوية التي تقتطعها المنصة عمولةً من قيمة أطباق كل طلب. فالقيمة 10 مثلًا تعني أن المنصة تكسب 10 دج عن كل 100 دج من الأطباق المطلوبة. وعند توصيل الطلب تسجّل صفحة الحسابات هذا المبلغ دينًا على المطعم للمنصة (أما السائق فيدين للمطعم بقيمة الأطباق كاملة).';
+  String get settingSystemManagerOrderPercentageHelp => 'النسبة المئوية التي تقتطعها المنصة عمولةً من قيمة أطباق كل طلب. فالقيمة 10 مثلًا تعني أن المنصة تكسب 10 دج عن كل 100 دج من الأطباق المطلوبة. وعند توصيل الطلب تسجّل صفحة الحسابات هذا المبلغ دينًا على المطعم للمنصة (أما السائق فيدين للمطعم بقيمة الأطباق كاملة). أما المطعم الذي له نسبة خاصة (عمولات المطاعم، في هذه الصفحة) فيدفع نسبته الخاصة بدلًا منها.';
 
   @override
   String get settingSystemManagerDeliveryFeePercentageName => 'الحصة من رسوم التوصيل (%)';
@@ -1515,7 +1515,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingSystemManagerDeliveryFeePercentageRole => 'حصة المنصة من رسوم كل توصيلة';
 
   @override
-  String get settingSystemManagerDeliveryFeePercentageHelp => 'النسبة المئوية التي تذهب إلى المنصة من رسوم التوصيل، ويحتفظ السائق بالباقي. فمع القيمة 30 مثلًا تأخذ المنصة 30% من رسوم كل توصيلة ويأخذ السائق 70%. وتُطبَّق هذه النسبة في الحسابات كلما سُلِّم طلب.';
+  String get settingSystemManagerDeliveryFeePercentageHelp => 'النسبة المئوية التي تذهب إلى المنصة من رسوم التوصيل، ويحتفظ السائق بالباقي. فمع القيمة 30 مثلًا تأخذ المنصة 30% من رسوم كل توصيلة ويأخذ السائق 70%. وتُطبَّق هذه النسبة في الحسابات كلما سُلِّم طلب. أما السائق الذي له نسبة خاصة (عمولات السائقين، في هذه الصفحة) فيدفع نسبته الخاصة بدلًا منها.';
 
   @override
   String get settingContactEmailName => 'بريد الدعم الإلكتروني';
@@ -2202,4 +2202,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ordersCompleted => 'مكتملة';
+
+  @override
+  String get restaurantCommissions => 'عمولات المطاعم';
+
+  @override
+  String get restaurantCommissionsEntryHint => 'نسبة متفق عليها مع مطعم بعينه بدلًا من النسبة العامة';
+
+  @override
+  String get restaurantCommissionsHelp => 'يدفع المطعم الذي ليست له نسبة خاصة النسبةَ العامة، والقيمة 0 تعني عدم اقتطاع أي عمولة. ولا يسري التغيير إلا على الطلبات التي تُقدَّم بعده.';
+
+  @override
+  String get searchRestaurantsByName => 'ابحث عن مطعم باسمه';
+
+  @override
+  String get noRestaurantsFound => 'لم يُعثر على أي مطعم';
+
+  @override
+  String commissionGlobalRate(String rate) {
+    return 'النسبة العامة · $rate%';
+  }
+
+  @override
+  String commissionOwnRate(String rate) {
+    return 'نسبة خاصة · $rate%';
+  }
+
+  @override
+  String useGlobalCommission(String rate) {
+    return 'تطبيق النسبة العامة ($rate%)';
+  }
+
+  @override
+  String get commissionPercentLabel => 'العمولة (%)';
+
+  @override
+  String get commissionPercentInvalid => 'أدخل نسبة مئوية من 0 إلى 100';
+
+  @override
+  String get driverCommissions => 'عمولات السائقين';
+
+  @override
+  String get driverCommissionsEntryHint => 'نسبة متفق عليها مع سائق بعينه بدلًا من النسبة العامة';
+
+  @override
+  String get driverCommissionsHelp => 'يدفع السائق الذي ليست له نسبة خاصة النسبةَ العامة من رسوم كل توصيلة، والقيمة 0 تعني عدم اقتطاع أي عمولة. ولا يسري التغيير إلا على الطلبات التي يقبلها بعده.';
+
+  @override
+  String get searchDriversByName => 'ابحث عن سائق باسمه';
+
+  @override
+  String get noDriversFound => 'لم يُعثر على أي سائق';
 }

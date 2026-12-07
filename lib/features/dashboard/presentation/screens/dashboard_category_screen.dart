@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
+import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
@@ -131,13 +132,62 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
             },
             child: ListView.builder(
               padding: EdgeInsets.symmetric(vertical: 1.h, horizontal: 2.w),
-              itemCount: state.settings.length,
+              itemCount: state.settings.length + (_hasCommissions ? 2 : 0),
               itemBuilder: (context, index) {
+                // The global commissions' page leads to each restaurant's and
+                // each driver's own
+                if (_hasCommissions) {
+                  if (index == 0) {
+                    return _buildCommissionsCard(
+                      context,
+                      icon: Icons.storefront_outlined,
+                      title: l10n.restaurantCommissions,
+                      hint: l10n.restaurantCommissionsEntryHint,
+                      route: AppRoutes.restaurantCommissions,
+                    );
+                  }
+                  if (index == 1) {
+                    return _buildCommissionsCard(
+                      context,
+                      icon: Icons.delivery_dining_outlined,
+                      title: l10n.driverCommissions,
+                      hint: l10n.driverCommissionsEntryHint,
+                      route: AppRoutes.driverCommissions,
+                    );
+                  }
+                  index -= 2;
+                }
                 return _buildSettingCard(context, state.settings[index], state);
               },
             ),
           );
         },
+      ),
+    );
+  }
+
+  bool get _hasCommissions => widget.category == 'financials';
+
+  Widget _buildCommissionsCard(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String hint,
+    required String route,
+  }) {
+    return Card(
+      margin: EdgeInsets.symmetric(vertical: 0.4.h, horizontal: 1.w),
+      child: ListTile(
+        leading: Icon(icon),
+        title: Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(hint),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).pushNamed(route),
       ),
     );
   }

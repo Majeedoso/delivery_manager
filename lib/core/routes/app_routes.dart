@@ -77,6 +77,10 @@ class AppRoutes {
   // the coupons')
   static const String deliveryAreas = '/delivery-areas';
 
+  // Each restaurant's and each driver's own commission (Settings → Financials)
+  static const String restaurantCommissions = '/restaurant-commissions';
+  static const String driverCommissions = '/driver-commissions';
+
   // User management routes
   static const String users = '/users';
 

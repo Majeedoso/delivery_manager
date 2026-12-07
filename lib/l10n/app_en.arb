@@ -1670,7 +1670,7 @@
   "@settingSystemManagerOrderPercentageRole": {
     "description": "The platform setting system_manager_order_percentage: its what it is for, in a line"
   },
-  "settingSystemManagerOrderPercentageHelp": "The percentage of every order's food subtotal that the platform keeps as its commission. For example, 10 means the platform earns 10 DZD for every 100 DZD of food ordered. When an order is delivered, the bank records it as owed by the restaurant to the platform (the driver owes the restaurant the whole food subtotal).",
+  "settingSystemManagerOrderPercentageHelp": "The percentage of every order's food subtotal that the platform keeps as its commission. For example, 10 means the platform earns 10 DZD for every 100 DZD of food ordered. When an order is delivered, the bank records it as owed by the restaurant to the platform (the driver owes the restaurant the whole food subtotal). A restaurant with a rate of its own (Restaurant commissions, on this page) pays that one instead.",
   "@settingSystemManagerOrderPercentageHelp": {
     "description": "The platform setting system_manager_order_percentage: its how it works"
   },
@@ -1682,7 +1682,7 @@
   "@settingSystemManagerDeliveryFeePercentageRole": {
     "description": "The platform setting system_manager_delivery_fee_percentage: its what it is for, in a line"
   },
-  "settingSystemManagerDeliveryFeePercentageHelp": "The percentage of the delivery fee that goes to the platform; the driver keeps the rest. For example, with 30 the platform keeps 30% of each delivery fee and the driver 70%. The bank applies it every time an order is delivered.",
+  "settingSystemManagerDeliveryFeePercentageHelp": "The percentage of the delivery fee that goes to the platform; the driver keeps the rest. For example, with 30 the platform keeps 30% of each delivery fee and the driver 70%. The bank applies it every time an order is delivered. A driver with a rate of their own (Driver commissions, on this page) pays that one instead.",
   "@settingSystemManagerDeliveryFeePercentageHelp": {
     "description": "The platform setting system_manager_delivery_fee_percentage: its how it works"
   },
@@ -2598,5 +2598,83 @@
   "ordersCompleted": "Completed",
   "@ordersCompleted": {
     "description": "Statistics: orders finished, delivered by a driver or handed over by the restaurant (takeout, dine-in)"
+  },
+  "restaurantCommissions": "Restaurant commissions",
+  "@restaurantCommissions": {
+    "description": "The manager's page of each restaurant's commission, and its entry on Settings → Financials"
+  },
+  "restaurantCommissionsEntryHint": "A rate agreed with a restaurant, instead of the global one",
+  "@restaurantCommissionsEntryHint": {
+    "description": "Under the entry to the restaurant commissions page, on Settings → Financials"
+  },
+  "restaurantCommissionsHelp": "A restaurant without a rate of its own pays the global one. 0 means no commission. A change applies to the orders placed after it.",
+  "@restaurantCommissionsHelp": {
+    "description": "Restaurant commissions page: how a rate works"
+  },
+  "searchRestaurantsByName": "Search a restaurant by name",
+  "@searchRestaurantsByName": {
+    "description": "Restaurant commissions page: the search field"
+  },
+  "noRestaurantsFound": "No restaurants found",
+  "@noRestaurantsFound": {
+    "description": "Restaurant commissions page: nothing to list, or nothing matches the search"
+  },
+  "commissionGlobalRate": "Global rate · {rate}%",
+  "@commissionGlobalRate": {
+    "description": "Restaurant commissions page: a restaurant without a rate of its own pays the global one",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "commissionOwnRate": "Own rate · {rate}%",
+  "@commissionOwnRate": {
+    "description": "Restaurant commissions page: the rate agreed with the restaurant",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "useGlobalCommission": "Use the global rate ({rate}%)",
+  "@useGlobalCommission": {
+    "description": "Restaurant commission dialog: the switch that gives the restaurant the global rate",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "commissionPercentLabel": "Commission (%)",
+  "@commissionPercentLabel": {
+    "description": "Restaurant commission dialog: the field for the restaurant's own rate"
+  },
+  "commissionPercentInvalid": "Enter a percentage from 0 to 100",
+  "@commissionPercentInvalid": {
+    "description": "Restaurant commission dialog: the typed rate is not a percentage from 0 to 100"
+  },
+  "driverCommissions": "Driver commissions",
+  "@driverCommissions": {
+    "description": "The manager's page of each driver's commission on the delivery fee, and its entry on Settings → Financials"
+  },
+  "driverCommissionsEntryHint": "A rate agreed with a driver, instead of the global one",
+  "@driverCommissionsEntryHint": {
+    "description": "Under the entry to the driver commissions page, on Settings → Financials"
+  },
+  "driverCommissionsHelp": "A driver without a rate of their own pays the global one on each delivery fee. 0 means no commission. A change applies to the orders they take after it.",
+  "@driverCommissionsHelp": {
+    "description": "Driver commissions page: how a rate works"
+  },
+  "searchDriversByName": "Search a driver by name",
+  "@searchDriversByName": {
+    "description": "Driver commissions page: the search field"
+  },
+  "noDriversFound": "No drivers found",
+  "@noDriversFound": {
+    "description": "Driver commissions page: nothing to list, or nothing matches the search"
   }
 }

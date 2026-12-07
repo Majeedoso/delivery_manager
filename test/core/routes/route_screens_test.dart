@@ -49,6 +49,11 @@ import 'package:delivery_manager/features/delivery_areas/presentation/controller
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_event.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_state.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/screens/delivery_areas_screen.dart';
+import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_state.dart';
+import 'package:delivery_manager/features/commissions/presentation/screens/commissions_screen.dart';
 import 'package:delivery_manager/features/dashboard/presentation/controller/dashboard_event.dart';
 import 'package:delivery_manager/features/dashboard/presentation/controller/dashboard_state.dart';
 import 'package:delivery_manager/features/dashboard/presentation/screens/dashboard_category_screen.dart';
@@ -135,6 +140,7 @@ void main() {
   late MockDashboardBloc dashboard;
   late MockBankBloc bank;
   late MockDeliveryAreasBloc deliveryAreas;
+  late MockCommissionsBloc commissions;
 
   setUp(() async {
     T stub<T extends BlocBase<S>, S>(T bloc, S state) {
@@ -204,6 +210,12 @@ void main() {
       deliveryAreas = stub<MockDeliveryAreasBloc, DeliveryAreasState>(
         MockDeliveryAreasBloc(),
         const DeliveryAreasState(),
+      ),
+    );
+    registerBloc<CommissionsBloc>(
+      commissions = stub<MockCommissionsBloc, CommissionsState>(
+        MockCommissionsBloc(),
+        const CommissionsState(),
       ),
     );
     registerBloc<CouponsBloc>(
@@ -405,6 +417,8 @@ void main() {
     AppRoutes.globalCoupons: (null, CouponsListScreen),
     AppRoutes.deliveryZones: (null, DeliveryZonesScreen),
     AppRoutes.deliveryAreas: (null, DeliveryAreasScreen),
+    AppRoutes.restaurantCommissions: (null, CommissionsScreen),
+    AppRoutes.driverCommissions: (null, CommissionsScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
     AppRoutes.dashboardCategory: (
@@ -551,6 +565,32 @@ void main() {
         AppRoutes.deliveryAreas,
         deliveryAreas,
         const LoadDeliveryAreasEvent(),
+      );
+    });
+
+    testWidgets('each restaurant\'s commission', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.restaurantCommissions,
+        commissions,
+        const LoadCommissionsEvent(party: CommissionParty.restaurants),
+      );
+      expect(
+        tester.widget<CommissionsScreen>(find.byType(CommissionsScreen)).party,
+        CommissionParty.restaurants,
+      );
+    });
+
+    testWidgets('each driver\'s commission', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.driverCommissions,
+        commissions,
+        const LoadCommissionsEvent(party: CommissionParty.drivers),
+      );
+      expect(
+        tester.widget<CommissionsScreen>(find.byType(CommissionsScreen)).party,
+        CommissionParty.drivers,
       );
     });
 

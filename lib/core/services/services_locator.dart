@@ -100,6 +100,11 @@ import '../../features/delivery_areas/data/repository/delivery_areas_repository_
 import '../../features/delivery_areas/domain/repository/base_delivery_areas_repository.dart';
 import '../../features/delivery_areas/domain/usecases/delivery_areas_usecases.dart';
 import '../../features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
+import '../../features/commissions/data/datasource/commissions_remote_data_source.dart';
+import '../../features/commissions/data/repository/commissions_repository_impl.dart';
+import '../../features/commissions/domain/repository/base_commissions_repository.dart';
+import '../../features/commissions/domain/usecases/commissions_usecases.dart';
+import '../../features/commissions/presentation/controller/commissions_bloc.dart';
 import '../../features/dashboard/data/datasource/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repository/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repository/base_dashboard_repository.dart';
@@ -534,6 +539,19 @@ class ServicesLocator {
         switchArea: sl(),
         deleteArea: sl(),
       ),
+    );
+
+    // Each restaurant's own commission
+    sl.registerLazySingleton<BaseCommissionsRemoteDataSource>(
+      () => CommissionsRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseCommissionsRepository>(
+      () => CommissionsRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetCommissionsUseCase(sl()));
+    sl.registerLazySingleton(() => SetCommissionUseCase(sl()));
+    sl.registerFactory(
+      () => CommissionsBloc(getCommissions: sl(), setCommission: sl()),
     );
 
     // Dashboard Remote Data Source

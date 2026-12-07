@@ -282,6 +282,41 @@ void main() {
       expect(help, isNot(contains('deducted')));
     });
 
+    // The owner's ask (2026-12-06): a rate agreed with a restaurant
+    for (final (title, hint, route) in [
+      (
+        en.restaurantCommissions,
+        en.restaurantCommissionsEntryHint,
+        AppRoutes.restaurantCommissions,
+      ),
+      (
+        en.driverCommissions,
+        en.driverCommissionsEntryHint,
+        AppRoutes.driverCommissions,
+      ),
+    ]) {
+      testWidgets('the commissions\' page leads to "$title"', (tester) async {
+        await pump(
+          tester,
+          const DashboardCategoryScreen(category: 'financials'),
+          state: loaded([commission]),
+        );
+
+        expect(find.text(hint), findsOneWidget);
+        await tester.tap(find.text(title));
+        await tester.pumpAndSettle();
+
+        expect(routes.names.last, route);
+      });
+    }
+
+    testWidgets('no other group\'s page leads there', (tester) async {
+      await pump(tester, delivery, state: loaded([fee, pricePerMeter]));
+
+      expect(find.text(en.restaurantCommissions), findsNothing);
+      expect(find.text(en.driverCommissions), findsNothing);
+    });
+
     testWidgets('a setting the app has no help for: its key, readable, and '
         'its value', (tester) async {
       await pump(

@@ -4,6 +4,10 @@ import 'package:delivery_manager/features/delivery_areas/data/datasource/deliver
 import 'package:delivery_manager/features/delivery_areas/domain/repository/base_delivery_areas_repository.dart';
 import 'package:delivery_manager/features/delivery_areas/domain/usecases/delivery_areas_usecases.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
+import 'package:delivery_manager/features/commissions/data/datasource/commissions_remote_data_source.dart';
+import 'package:delivery_manager/features/commissions/domain/repository/base_commissions_repository.dart';
+import 'package:delivery_manager/features/commissions/domain/usecases/commissions_usecases.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
 import 'package:delivery_manager/core/services/device_info_service.dart';
 import 'package:delivery_manager/core/services/logging_service.dart';
 import 'package:delivery_manager/core/services/public_settings_service.dart';
@@ -297,6 +301,11 @@ final registrations = Map.fromEntries([
   _entry<SwitchDeliveryAreaUseCase>(),
   _entry<DeleteDeliveryAreaUseCase>(),
   _entry<DeliveryAreasBloc>(),
+  _entry<BaseCommissionsRemoteDataSource>(),
+  _entry<BaseCommissionsRepository>(),
+  _entry<GetCommissionsUseCase>(),
+  _entry<SetCommissionUseCase>(),
+  _entry<CommissionsBloc>(),
   _entry<BaseDashboardRemoteDataSource>(),
   _entry<BaseDashboardRepository>(),
   _entry<DashboardBloc>(),

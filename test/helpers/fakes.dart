@@ -81,6 +81,11 @@ import 'package:delivery_manager/features/delivery_areas/domain/usecases/deliver
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_event.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_state.dart';
+import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
+import 'package:delivery_manager/features/commissions/domain/usecases/commissions_usecases.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_state.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_event.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_state.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -218,6 +223,16 @@ class MockGetUsersUseCase extends Mock implements GetUsersUseCase {}
 class MockRecordPlatformPaymentUseCase extends Mock
     implements RecordPlatformPaymentUseCase {}
 
+class MockCommissionsBloc
+    extends MockBloc<CommissionsEvent, CommissionsState>
+    implements CommissionsBloc {}
+
+class MockGetCommissionsUseCase extends Mock
+    implements GetCommissionsUseCase {}
+
+class MockSetCommissionUseCase extends Mock
+    implements SetCommissionUseCase {}
+
 class MockDeliveryAreasBloc
     extends MockBloc<DeliveryAreasEvent, DeliveryAreasState>
     implements DeliveryAreasBloc {}
@@ -296,6 +311,9 @@ class _AnyUsersEvent extends Fake implements UsersEvent {}
 
 class _AnyDeliveryAreasEvent extends Fake implements DeliveryAreasEvent {}
 
+class _AnyCommissionsEvent extends Fake
+    implements CommissionsEvent {}
+
 class _AnyCouponsEvent extends Fake implements CouponsEvent {}
 
 class _AnyDashboardEvent extends Fake implements DashboardEvent {}
@@ -344,6 +362,13 @@ void registerFallbacks() {
   registerFallbackValue(_AnyDeliveryAreasEvent());
   registerFallbackValue(
     const DeliveryAreaDraft(name: '', latitude: 0, longitude: 0, radiusKm: 1),
+  );
+  registerFallbackValue(_AnyCommissionsEvent());
+  registerFallbackValue(
+    const CommissionsQuery(party: CommissionParty.restaurants),
+  );
+  registerFallbackValue(
+    const CommissionChange(party: CommissionParty.restaurants, id: 0),
   );
   registerFallbackValue(_AnyCouponsEvent());
   registerFallbackValue(_AnyDashboardEvent());

@@ -110,6 +110,16 @@ class ApiConstance {
       "/manager/restaurants/$id/statistics";
   static const String managerRestaurantStatisticsOverviewPath =
       "/manager/restaurants/statistics/overview";
+  // Each restaurant's own commission on its dishes and each driver's on the
+  // delivery fee (null: the global rate); a driver is named by their user id
+  static const String managerRestaurantCommissionsPath =
+      "/manager/restaurant-commissions";
+  static String managerRestaurantCommissionPath(int id) =>
+      "/manager/restaurants/$id/commission";
+  static const String managerDriverCommissionsPath =
+      "/manager/driver-commissions";
+  static String managerDriverCommissionPath(int id) =>
+      "/manager/drivers/$id/commission";
   static const String managerDriversPath = "/manager/drivers";
   static String managerDriverRatingsPath(int id) =>
       "/manager/drivers/$id/ratings";

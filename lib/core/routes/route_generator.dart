@@ -60,6 +60,10 @@ import 'package:delivery_manager/features/coupons/presentation/screens/delivery_
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_event.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/screens/delivery_areas_screen.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
+import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
+import 'package:delivery_manager/features/commissions/presentation/screens/commissions_screen.dart';
+import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/users/presentation/screens/users_screen.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_bloc.dart';
@@ -381,6 +385,20 @@ class RouteGenerator {
         create: (context) =>
             sl<DeliveryAreasBloc>()..add(const LoadDeliveryAreasEvent()),
         child: const DeliveryAreasScreen(),
+      ),
+      // Each restaurant's and each driver's own commission
+      AppRoutes.restaurantCommissions: (context) => BlocProvider(
+        create: (context) =>
+            sl<CommissionsBloc>()..add(
+              const LoadCommissionsEvent(party: CommissionParty.restaurants),
+            ),
+        child: const CommissionsScreen(party: CommissionParty.restaurants),
+      ),
+      AppRoutes.driverCommissions: (context) => BlocProvider(
+        create: (context) =>
+            sl<CommissionsBloc>()
+              ..add(const LoadCommissionsEvent(party: CommissionParty.drivers)),
+        child: const CommissionsScreen(party: CommissionParty.drivers),
       ),
       // User management routes
       AppRoutes.users: (context) => BlocProvider(

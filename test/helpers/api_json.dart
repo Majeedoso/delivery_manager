@@ -398,6 +398,50 @@ Map<String, dynamic> managerRestaurantsJson(
   },
 };
 
+/// A restaurant's commission as `/manager/restaurant-commissions` sends it,
+/// or a driver's as `/manager/driver-commissions` does ([driver]): their own
+/// rate (null: the global one) and the rate their orders are charged.
+Map<String, dynamic> commissionJson({
+  bool driver = false,
+  int id = 4,
+  String name = 'Pizzeria Le Phare',
+  num? own,
+  num effective = 10,
+}) => {
+  'id': id,
+  'name': name,
+  if (driver) ...{
+    'system_manager_delivery_fee_percentage': own,
+    'effective_delivery_fee_percentage': effective,
+  } else ...{
+    'system_manager_order_percentage': own,
+    'effective_order_percentage': effective,
+  },
+};
+
+/// GET /manager/restaurant-commissions (or /manager/driver-commissions,
+/// [driver]): a page by name, with the global rate.
+Map<String, dynamic> commissionsJson(
+  List<Map<String, dynamic>> items, {
+  bool driver = false,
+  num global = 10,
+  int currentPage = 1,
+  int lastPage = 1,
+}) => {
+  'success': true,
+  'message': driver
+      ? 'Driver commissions retrieved successfully'
+      : 'Restaurant commissions retrieved successfully',
+  'data': items,
+  driver ? 'global_delivery_fee_percentage' : 'global_order_percentage': global,
+  'pagination': {
+    'current_page': currentPage,
+    'last_page': lastPage,
+    'per_page': 10,
+    'total': items.length,
+  },
+};
+
 // ------------------------------------------------------------- Settings
 
 /// One platform setting as SettingsController sends it (its description in

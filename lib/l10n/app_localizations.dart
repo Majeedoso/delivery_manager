@@ -3022,7 +3022,7 @@ abstract class AppLocalizations {
   /// The platform setting system_manager_order_percentage: its how it works
   ///
   /// In en, this message translates to:
-  /// **'The percentage of every order\'s food subtotal that the platform keeps as its commission. For example, 10 means the platform earns 10 DZD for every 100 DZD of food ordered. When an order is delivered, the bank records it as owed by the restaurant to the platform (the driver owes the restaurant the whole food subtotal).'**
+  /// **'The percentage of every order\'s food subtotal that the platform keeps as its commission. For example, 10 means the platform earns 10 DZD for every 100 DZD of food ordered. When an order is delivered, the bank records it as owed by the restaurant to the platform (the driver owes the restaurant the whole food subtotal). A restaurant with a rate of its own (Restaurant commissions, on this page) pays that one instead.'**
   String get settingSystemManagerOrderPercentageHelp;
 
   /// The platform setting system_manager_delivery_fee_percentage: its name
@@ -3040,7 +3040,7 @@ abstract class AppLocalizations {
   /// The platform setting system_manager_delivery_fee_percentage: its how it works
   ///
   /// In en, this message translates to:
-  /// **'The percentage of the delivery fee that goes to the platform; the driver keeps the rest. For example, with 30 the platform keeps 30% of each delivery fee and the driver 70%. The bank applies it every time an order is delivered.'**
+  /// **'The percentage of the delivery fee that goes to the platform; the driver keeps the rest. For example, with 30 the platform keeps 30% of each delivery fee and the driver 70%. The bank applies it every time an order is delivered. A driver with a rate of their own (Driver commissions, on this page) pays that one instead.'**
   String get settingSystemManagerDeliveryFeePercentageHelp;
 
   /// The platform setting contact_email: its name
@@ -4368,6 +4368,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed'**
   String get ordersCompleted;
+
+  /// The manager's page of each restaurant's commission, and its entry on Settings → Financials
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant commissions'**
+  String get restaurantCommissions;
+
+  /// Under the entry to the restaurant commissions page, on Settings → Financials
+  ///
+  /// In en, this message translates to:
+  /// **'A rate agreed with a restaurant, instead of the global one'**
+  String get restaurantCommissionsEntryHint;
+
+  /// Restaurant commissions page: how a rate works
+  ///
+  /// In en, this message translates to:
+  /// **'A restaurant without a rate of its own pays the global one. 0 means no commission. A change applies to the orders placed after it.'**
+  String get restaurantCommissionsHelp;
+
+  /// Restaurant commissions page: the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search a restaurant by name'**
+  String get searchRestaurantsByName;
+
+  /// Restaurant commissions page: nothing to list, or nothing matches the search
+  ///
+  /// In en, this message translates to:
+  /// **'No restaurants found'**
+  String get noRestaurantsFound;
+
+  /// Restaurant commissions page: a restaurant without a rate of its own pays the global one
+  ///
+  /// In en, this message translates to:
+  /// **'Global rate · {rate}%'**
+  String commissionGlobalRate(String rate);
+
+  /// Restaurant commissions page: the rate agreed with the restaurant
+  ///
+  /// In en, this message translates to:
+  /// **'Own rate · {rate}%'**
+  String commissionOwnRate(String rate);
+
+  /// Restaurant commission dialog: the switch that gives the restaurant the global rate
+  ///
+  /// In en, this message translates to:
+  /// **'Use the global rate ({rate}%)'**
+  String useGlobalCommission(String rate);
+
+  /// Restaurant commission dialog: the field for the restaurant's own rate
+  ///
+  /// In en, this message translates to:
+  /// **'Commission (%)'**
+  String get commissionPercentLabel;
+
+  /// Restaurant commission dialog: the typed rate is not a percentage from 0 to 100
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percentage from 0 to 100'**
+  String get commissionPercentInvalid;
+
+  /// The manager's page of each driver's commission on the delivery fee, and its entry on Settings → Financials
+  ///
+  /// In en, this message translates to:
+  /// **'Driver commissions'**
+  String get driverCommissions;
+
+  /// Under the entry to the driver commissions page, on Settings → Financials
+  ///
+  /// In en, this message translates to:
+  /// **'A rate agreed with a driver, instead of the global one'**
+  String get driverCommissionsEntryHint;
+
+  /// Driver commissions page: how a rate works
+  ///
+  /// In en, this message translates to:
+  /// **'A driver without a rate of their own pays the global one on each delivery fee. 0 means no commission. A change applies to the orders they take after it.'**
+  String get driverCommissionsHelp;
+
+  /// Driver commissions page: the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search a driver by name'**
+  String get searchDriversByName;
+
+  /// Driver commissions page: nothing to list, or nothing matches the search
+  ///
+  /// In en, this message translates to:
+  /// **'No drivers found'**
+  String get noDriversFound;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

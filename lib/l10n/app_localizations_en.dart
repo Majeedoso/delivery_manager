@@ -1496,7 +1496,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingSystemManagerOrderPercentageRole => 'The platform\'s part of the food subtotal';
 
   @override
-  String get settingSystemManagerOrderPercentageHelp => 'The percentage of every order\'s food subtotal that the platform keeps as its commission. For example, 10 means the platform earns 10 DZD for every 100 DZD of food ordered. When an order is delivered, the bank records it as owed by the restaurant to the platform (the driver owes the restaurant the whole food subtotal).';
+  String get settingSystemManagerOrderPercentageHelp => 'The percentage of every order\'s food subtotal that the platform keeps as its commission. For example, 10 means the platform earns 10 DZD for every 100 DZD of food ordered. When an order is delivered, the bank records it as owed by the restaurant to the platform (the driver owes the restaurant the whole food subtotal). A restaurant with a rate of its own (Restaurant commissions, on this page) pays that one instead.';
 
   @override
   String get settingSystemManagerDeliveryFeePercentageName => 'Share of the delivery fee (%)';
@@ -1505,7 +1505,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingSystemManagerDeliveryFeePercentageRole => 'The platform\'s part of each delivery fee';
 
   @override
-  String get settingSystemManagerDeliveryFeePercentageHelp => 'The percentage of the delivery fee that goes to the platform; the driver keeps the rest. For example, with 30 the platform keeps 30% of each delivery fee and the driver 70%. The bank applies it every time an order is delivered.';
+  String get settingSystemManagerDeliveryFeePercentageHelp => 'The percentage of the delivery fee that goes to the platform; the driver keeps the rest. For example, with 30 the platform keeps 30% of each delivery fee and the driver 70%. The bank applies it every time an order is delivered. A driver with a rate of their own (Driver commissions, on this page) pays that one instead.';
 
   @override
   String get settingContactEmailName => 'Support email';
@@ -2189,4 +2189,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordersCompleted => 'Completed';
+
+  @override
+  String get restaurantCommissions => 'Restaurant commissions';
+
+  @override
+  String get restaurantCommissionsEntryHint => 'A rate agreed with a restaurant, instead of the global one';
+
+  @override
+  String get restaurantCommissionsHelp => 'A restaurant without a rate of its own pays the global one. 0 means no commission. A change applies to the orders placed after it.';
+
+  @override
+  String get searchRestaurantsByName => 'Search a restaurant by name';
+
+  @override
+  String get noRestaurantsFound => 'No restaurants found';
+
+  @override
+  String commissionGlobalRate(String rate) {
+    return 'Global rate · $rate%';
+  }
+
+  @override
+  String commissionOwnRate(String rate) {
+    return 'Own rate · $rate%';
+  }
+
+  @override
+  String useGlobalCommission(String rate) {
+    return 'Use the global rate ($rate%)';
+  }
+
+  @override
+  String get commissionPercentLabel => 'Commission (%)';
+
+  @override
+  String get commissionPercentInvalid => 'Enter a percentage from 0 to 100';
+
+  @override
+  String get driverCommissions => 'Driver commissions';
+
+  @override
+  String get driverCommissionsEntryHint => 'A rate agreed with a driver, instead of the global one';
+
+  @override
+  String get driverCommissionsHelp => 'A driver without a rate of their own pays the global one on each delivery fee. 0 means no commission. A change applies to the orders they take after it.';
+
+  @override
+  String get searchDriversByName => 'Search a driver by name';
+
+  @override
+  String get noDriversFound => 'No drivers found';
 }
