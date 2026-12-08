@@ -768,9 +768,19 @@ void main() {
               c.counterpartyType == 'restaurant' &&
               c.restaurantId == restaurantId,
         );
-        final share = restaurant.details.firstWhere(
-          (d) => d.orderNumber == deliveredNumber,
-        );
+        // The list carries its totals only: the rows come with the details
+        // page's own request (2026-11-15)
+        final rows = ok(
+          await bank().getDriverBalance(
+            from: today,
+            to: today,
+            counterpartyType: restaurant.counterpartyType,
+            counterpartyId: restaurant.counterpartyId,
+            side: 'credits',
+          ),
+          'the restaurant\'s rows',
+        ).restaurantCredits.single.details;
+        final share = rows.firstWhere((d) => d.orderNumber == deliveredNumber);
         expect(share.amount, closeTo(deliveredSubtotal * 0.15, 0.01));
       },
     );
@@ -941,8 +951,9 @@ void main() {
   // no payment from it could be recorded. Anyone may pay more than they owe,
   // the difference owed back (the owner's rule, 2026-10-08)
   group('what the platform owes', () {
-    test('the coupon\'s discount owed to the restaurant, paid from the bank '
-        'with 100 more: the restaurant owes the platform the 100', () async {
+    test('the coupon\'s discount owed to the restaurant, less what it owes, '
+        'paid from the bank with 100 more: the restaurant owes the platform '
+        'the 100', () async {
       // The coupon's order, let through earlier, reaches the customer: the
       // platform owes the restaurant the 20 % it took off
       await deliver(couponOrderId, letThrough: false);
@@ -955,15 +966,18 @@ void main() {
       final before = ok(await bank().getDriverBalance(), 'the balance');
       final owed = withTheRestaurant(before.restaurantDebts).single;
       expect(owed.amount, greaterThan(0));
-      // What the restaurant owes the platform meanwhile: the order's share
+      // What the restaurant owes the platform meanwhile, the order's share,
+      // is set off first: a payment asks only the rest (the owner's rule,
+      // 2026-11-14)
       final itOwed = withTheRestaurant(
         before.restaurantCredits,
       ).fold<double>(0, (sum, line) => sum + line.amount);
+      expect(owed.balanceAfterSetOff, closeTo(owed.amount - itOwed, 0.01));
 
       final paid = ok(
         await bank().recordPlatformPayment(
           restaurantId: restaurantId,
-          amount: owed.amount + 100,
+          amount: owed.balanceAfterSetOff! + 100,
           notes: 'Remise du coupon',
         ),
         'the platform pays 100 more than it owes',
@@ -976,8 +990,8 @@ void main() {
       expect(withTheRestaurant(after.restaurantDebts), isEmpty);
       expect(
         withTheRestaurant(after.restaurantCredits).single.amount,
-        closeTo(itOwed + 100, 0.01),
-        reason: 'the 100 more is the restaurant\'s debt',
+        closeTo(100, 0.01),
+        reason: 'its share was set off; the 100 more is the restaurant\'s debt',
       );
 
       // The restaurant's app: the payment in its archive, and it owes the
