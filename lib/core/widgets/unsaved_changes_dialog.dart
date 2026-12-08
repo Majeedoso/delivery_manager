@@ -35,21 +35,6 @@ class UnsavedChangesDialog {
             children: [
               Expanded(
                 child: ElevatedButton(
-                  onPressed: () => Navigator.of(context).pop(true), // Discard
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: ThemeColors.brandOrange,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size(0, 40),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: Text(AppLocalizations.of(context)!.discard),
-                ),
-              ),
-              SizedBox(width: 2.w),
-              Expanded(
-                child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pop(false); // Don't pop yet, caller will handle
                     onSave();
@@ -63,6 +48,21 @@ class UnsavedChangesDialog {
                     ),
                   ),
                   child: Text(AppLocalizations.of(context)!.save),
+                ),
+              ),
+              SizedBox(width: 2.w),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop(true), // Discard
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: ThemeColors.brandOrange,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(0, 40),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Text(AppLocalizations.of(context)!.discard),
                 ),
               ),
             ],

@@ -380,11 +380,11 @@ class _CommissionDialogState extends State<_CommissionDialog> {
       actions: [
         EqualButtonRow(
           children: [
+            ElevatedButton(onPressed: _save, child: Text(l10n.save)),
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
               child: Text(l10n.cancel),
             ),
-            ElevatedButton(onPressed: _save, child: Text(l10n.save)),
           ],
         ),
       ],

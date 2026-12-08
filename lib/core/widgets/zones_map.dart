@@ -694,10 +694,6 @@ class _RadiusDialogState extends State<_RadiusDialog> {
       actions: [
         EqualButtonRow(
           children: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(l10n.cancel),
-            ),
             ElevatedButton(
               onPressed: () => _done(l10n),
               style: ElevatedButton.styleFrom(
@@ -705,6 +701,10 @@ class _RadiusDialogState extends State<_RadiusDialog> {
                 foregroundColor: Colors.white,
               ),
               child: Text(l10n.ok),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.cancel),
             ),
           ],
         ),

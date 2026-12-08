@@ -881,11 +881,11 @@ class _PlatformPaymentDialogState extends State<_PlatformPaymentDialog> {
       actions: [
         EqualButtonRow(
           children: [
+            ElevatedButton(onPressed: () => _send(l10n), child: Text(l10n.confirm)),
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
               child: Text(l10n.cancel),
             ),
-            ElevatedButton(onPressed: () => _send(l10n), child: Text(l10n.confirm)),
           ],
         ),
       ],

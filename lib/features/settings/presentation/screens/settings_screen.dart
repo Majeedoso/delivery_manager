@@ -259,17 +259,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   localizations,
                 ),
                 actions: [
-                  TextButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(),
-                    child: Text(
-                      localizations.cancel,
-                      style: TextStyle(
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? Colors.white
-                            : Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
                   if (state.appVersion != null &&
                       state.userCurrentVersion != null)
                     Builder(
@@ -307,6 +296,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         return const SizedBox.shrink();
                       },
                     ),
+                  TextButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(),
+                    child: Text(
+                      localizations.cancel,
+                      style: TextStyle(
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? Colors.white
+                            : Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
                 ],
               );
             },

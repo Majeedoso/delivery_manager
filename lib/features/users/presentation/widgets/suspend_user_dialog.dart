@@ -97,13 +97,6 @@ class _SuspendUserDialogState extends State<SuspendUserDialog> {
             EqualButtonRow(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(localizations.cancel),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
                   child: ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
@@ -115,6 +108,13 @@ class _SuspendUserDialogState extends State<SuspendUserDialog> {
                       foregroundColor: Colors.white,
                     ),
                     child: Text(localizations.suspendUser),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(localizations.cancel),
                   ),
                 ),
               ],

@@ -96,13 +96,6 @@ class _RejectUserDialogState extends State<RejectUserDialog> {
             EqualButtonRow(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(localizations.cancel),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
                   child: ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
@@ -114,6 +107,13 @@ class _RejectUserDialogState extends State<RejectUserDialog> {
                       foregroundColor: Colors.white,
                     ),
                     child: Text(localizations.rejectUser),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(localizations.cancel),
                   ),
                 ),
               ],

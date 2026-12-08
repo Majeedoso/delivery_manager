@@ -538,10 +538,6 @@ class _SettingEditDialogState extends State<_SettingEditDialog> {
       actions: [
         EqualButtonRow(
           children: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(AppLocalizations.of(context)!.cancel),
-            ),
             ElevatedButton(
               onPressed: () {
                 final newValue = _controller.text.trim();
@@ -551,6 +547,10 @@ class _SettingEditDialogState extends State<_SettingEditDialog> {
                 widget.onConfirm(newValue);
               },
               child: Text(AppLocalizations.of(context)!.confirm),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(AppLocalizations.of(context)!.cancel),
             ),
           ],
         ),

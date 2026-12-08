@@ -229,19 +229,6 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.yellow.shade700,
-                      foregroundColor: Colors.black,
-                      minimumSize: const Size(0, 48),
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    ),
-                    child: Text(localizations.cancel),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: ElevatedButton(
                     onPressed: () {
                       Navigator.of(dialogContext).pop();
                       // Navigate to OTP verification screen
@@ -254,6 +241,19 @@ class ProfileScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
                     child: Text(localizations.continueButton),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.yellow.shade700,
+                      foregroundColor: Colors.black,
+                      minimumSize: const Size(0, 48),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    ),
+                    child: Text(localizations.cancel),
                   ),
                 ),
               ],
@@ -275,14 +275,6 @@ class ProfileScreen extends StatelessWidget {
             EqualButtonRow(
               children: [
                 ElevatedButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.yellow.shade700,
-                    foregroundColor: Colors.black,
-                  ),
-                  child: Text(AppLocalizations.of(context)!.cancel),
-                ),
-                ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pop();
                     authBloc.add(LogoutEvent());
@@ -297,6 +289,14 @@ class ProfileScreen extends StatelessWidget {
                     foregroundColor: Colors.white,
                   ),
                   child: Text(AppLocalizations.of(context)!.logout),
+                ),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.yellow.shade700,
+                    foregroundColor: Colors.black,
+                  ),
+                  child: Text(AppLocalizations.of(context)!.cancel),
                 ),
               ],
             ),

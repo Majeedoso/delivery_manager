@@ -144,13 +144,13 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
           EqualButtonRow(
             children: [
               TextButton(
-                onPressed: () => Navigator.pop(dialogContext, false),
-                child: Text(localizations.cancel),
-              ),
-              TextButton(
                 onPressed: () => Navigator.pop(dialogContext, true),
                 style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
                 child: Text(localizations.discard),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: Text(localizations.cancel),
               ),
             ],
           ),

@@ -122,13 +122,13 @@ class _BankArchiveScreenState extends State<BankArchiveScreen> {
         actions: [
           EqualButtonRow(
             children: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(l10n.cancel),
-              ),
               ElevatedButton(
                 onPressed: () => Navigator.of(dialogContext).pop(true),
                 child: Text(l10n.confirm),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(l10n.cancel),
               ),
             ],
           ),
@@ -523,10 +523,6 @@ class _RefusePaymentDialogState extends State<_RefusePaymentDialog> {
       actions: [
         EqualButtonRow(
           children: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(l10n.cancel),
-            ),
             ElevatedButton(
               onPressed: reason.isEmpty
                   ? null
@@ -536,6 +532,10 @@ class _RefusePaymentDialogState extends State<_RefusePaymentDialog> {
                 foregroundColor: Colors.white,
               ),
               child: Text(l10n.reject),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.cancel),
             ),
           ],
         ),

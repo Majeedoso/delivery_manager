@@ -143,10 +143,6 @@ class DeliveryAreasScreen extends StatelessWidget {
           actions: [
             EqualButtonRow(
               children: [
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: Text(l10n.cancel),
-                ),
                 ElevatedButton(
                   onPressed: () {
                     bloc.add(DeleteDeliveryAreaEvent(area.id));
@@ -157,6 +153,10 @@ class DeliveryAreasScreen extends StatelessWidget {
                     foregroundColor: Colors.white,
                   ),
                   child: Text(l10n.delete),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(l10n.cancel),
                 ),
               ],
             ),
@@ -514,10 +514,6 @@ class _AreaFormState extends State<_AreaForm> {
       actions: [
         EqualButtonRow(
           children: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(l10n.cancel),
-            ),
             ElevatedButton(
               onPressed: () => _save(l10n),
               style: ElevatedButton.styleFrom(
@@ -525,6 +521,10 @@ class _AreaFormState extends State<_AreaForm> {
                 foregroundColor: Colors.white,
               ),
               child: Text(widget.area == null ? l10n.create : l10n.update),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.cancel),
             ),
           ],
         ),

@@ -529,10 +529,6 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
           actions: [
             EqualButtonRow(
               children: [
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: Text(localizations.cancel),
-                ),
                 ElevatedButton(
                   onPressed: () {
                     final name = nameController.text.trim();
@@ -586,6 +582,10 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                     isEditing ? localizations.update : localizations.create,
                   ),
                 ),
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(localizations.cancel),
+                ),
               ],
             ),
           ],
@@ -605,10 +605,6 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
           actions: [
             EqualButtonRow(
               children: [
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: Text(localizations.cancel),
-                ),
                 ElevatedButton(
                   onPressed: () {
                     context.read<CouponsBloc>().add(
@@ -618,6 +614,10 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                   },
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
                   child: Text(localizations.delete),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(localizations.cancel),
                 ),
               ],
             ),

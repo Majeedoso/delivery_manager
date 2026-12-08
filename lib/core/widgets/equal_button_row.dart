@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 /// width and the same height, even when one label takes two lines (the
 /// owner's rule for every app, 2026-11-21). A text button among them is
 /// outlined, so its size shows like the others'.
+///
+/// The accepting button comes first: on the left in English and French, on
+/// the right in Arabic (the owner's rule, 2026-12-08). Never force the row's
+/// direction.
 class EqualButtonRow extends StatelessWidget {
   const EqualButtonRow({super.key, required this.children, this.spacing = 12});
 
