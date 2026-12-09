@@ -69,6 +69,8 @@ void main() {
     for (final (door, route) in [
       (en.bank, AppRoutes.bank),
       (en.statistics, AppRoutes.statistics),
+      // Every order (the owner's ask, 2026-12-09)
+      (en.orders, AppRoutes.orders),
       (en.coupons, AppRoutes.coupons),
       (en.userManagement, AppRoutes.users),
       (en.dashboard, AppRoutes.dashboard),
@@ -96,6 +98,7 @@ void main() {
       await pump(tester, locale: locale);
 
       for (final door in [
+        l10n.orders,
         l10n.coupons,
         l10n.userManagement,
         l10n.dashboard,
@@ -104,6 +107,7 @@ void main() {
         expect(find.text(door), findsOneWidget, reason: door);
       }
       for (final english in [
+        'Orders',
         'Coupons',
         'User Management',
         'Dashboard',

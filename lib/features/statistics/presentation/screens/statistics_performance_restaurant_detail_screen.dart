@@ -105,9 +105,9 @@ class _StatisticsPerformanceRestaurantDetailScreenState
     DateTime? dateFrom;
     DateTime? dateTo;
     if (period == 'dateRange') {
-      final now = clock.now();
-      dateFrom = now.subtract(const Duration(days: 6));
-      dateTo = now;
+      final range = PeriodCalculator.getDefaultDateRange();
+      dateFrom = range.startDate;
+      dateTo = range.endDate;
     } else if (period != 'all') {
       final range = PeriodCalculator.calculatePeriodRange(period);
       dateFrom = range.startDate;
@@ -117,6 +117,22 @@ class _StatisticsPerformanceRestaurantDetailScreenState
       _selectedPeriod = period;
       _dateFrom = dateFrom;
       _dateTo = dateTo;
+      _statsFuture = _fetchStats();
+    });
+  }
+
+  Future<void> _pickDay({required bool first}) async {
+    final range = await pickRangeDay(
+      context,
+      first: first,
+      from: _dateFrom,
+      to: _dateTo,
+    );
+    if (range == null || !mounted) return;
+    setState(() {
+      _selectedPeriod = 'dateRange';
+      _dateFrom = range.from;
+      _dateTo = range.to;
       _statsFuture = _fetchStats();
     });
   }
@@ -148,39 +164,8 @@ class _StatisticsPerformanceRestaurantDetailScreenState
                 dateFrom: _dateFrom,
                 dateTo: _dateTo,
                 onPeriodChanged: _onPeriodChanged,
-                onDateFromSelected: (currentDate) async {
-                  final picked = await showDatePicker(
-                    context: context,
-                    initialDate: currentDate ?? clock.now(),
-                    firstDate: DateTime(2020),
-                    lastDate: clock.now(),
-                  );
-                  if (picked != null) {
-                    setState(() {
-                      _selectedPeriod = 'dateRange';
-                      _dateFrom = picked;
-                      if (_dateTo != null && _dateTo!.isBefore(picked)) {
-                        _dateTo = picked;
-                      }
-                      _statsFuture = _fetchStats();
-                    });
-                  }
-                },
-                onDateToSelected: (currentDate) async {
-                  final picked = await showDatePicker(
-                    context: context,
-                    initialDate: currentDate ?? clock.now(),
-                    firstDate: _dateFrom ?? DateTime(2020),
-                    lastDate: clock.now(),
-                  );
-                  if (picked != null) {
-                    setState(() {
-                      _selectedPeriod = 'dateRange';
-                      _dateTo = picked;
-                      _statsFuture = _fetchStats();
-                    });
-                  }
-                },
+                onDateFromSelected: (_) => _pickDay(first: true),
+                onDateToSelected: (_) => _pickDay(first: false),
                 firstDate: DateTime(2020),
                 lastDate: clock.now(),
               ),

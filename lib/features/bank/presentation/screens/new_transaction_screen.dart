@@ -1,5 +1,4 @@
 ﻿import 'package:flutter/material.dart';
-import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:sizer/sizer.dart';
@@ -97,22 +96,17 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
   }
 
   Future<void> _selectDate(bool isStartDate) async {
-    final currentDate = isStartDate ? _dateFrom : _dateTo;
-
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: currentDate ?? clock.now(),
-      firstDate: DateTime(2020),
-      lastDate: clock.now(),
+    final range = await pickRangeDay(
+      context,
+      first: isStartDate,
+      from: _dateFrom,
+      to: _dateTo,
     );
 
-    if (picked != null) {
+    if (range != null && mounted) {
       setState(() {
-        if (isStartDate) {
-          _dateFrom = picked;
-        } else {
-          _dateTo = picked;
-        }
+        _dateFrom = range.from;
+        _dateTo = range.to;
       });
       // Recalculate amount when date changes
       if (_selectedPaymentType == 'restaurant') {

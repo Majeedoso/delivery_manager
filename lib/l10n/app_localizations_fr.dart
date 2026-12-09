@@ -2240,4 +2240,230 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noDriversFound => 'Aucun livreur trouvé';
+
+  @override
+  String get orders => 'Commandes';
+
+  @override
+  String get orderDetails => 'Détails de la commande';
+
+  @override
+  String orderNumber(String number) {
+    return 'Commande $number';
+  }
+
+  @override
+  String get noOrdersForFilters => 'Aucune commande pour ces filtres';
+
+  @override
+  String get orderGroupAll => 'Tous les statuts';
+
+  @override
+  String get orderGroupCurrent => 'En cours';
+
+  @override
+  String get orderGroupFinished => 'Terminées';
+
+  @override
+  String get orderGroupRejected => 'Refusées';
+
+  @override
+  String get orderGroupCancelled => 'Annulées';
+
+  @override
+  String get orderStatusPendingVerification => 'En attente de vérification';
+
+  @override
+  String get orderStatusWaitingForRestaurant => 'En attente du restaurant';
+
+  @override
+  String get orderStatusRefusedByOperator => 'Refusée par l\'opérateur';
+
+  @override
+  String get orderStatusAcceptedByRestaurant => 'Acceptée par le restaurant';
+
+  @override
+  String get orderStatusRefusedByRestaurant => 'Refusée par le restaurant';
+
+  @override
+  String get orderStatusCancelledByRestaurant => 'Annulée par le restaurant';
+
+  @override
+  String get orderStatusPreparing => 'En préparation';
+
+  @override
+  String get orderStatusReady => 'Prête à être récupérée';
+
+  @override
+  String get orderStatusDriverAssigned => 'Livreur assigné';
+
+  @override
+  String get orderStatusPickedUp => 'Récupérée par le livreur';
+
+  @override
+  String get orderStatusOnItsWay => 'En cours de livraison';
+
+  @override
+  String get orderStatusDriverAtDoor => 'Livreur à la porte';
+
+  @override
+  String get orderStatusDelivered => 'Livrée';
+
+  @override
+  String get orderStatusHandedToCustomer => 'Remise au client';
+
+  @override
+  String get orderStatusServed => 'Servie';
+
+  @override
+  String get orderStatusCancelledByCustomer => 'Annulée par le client';
+
+  @override
+  String get orderStatusCancelledByOperator => 'Annulée par l\'opérateur';
+
+  @override
+  String get orderStatusCancelledByManager => 'Annulée par le gestionnaire';
+
+  @override
+  String get orderStatusRefunded => 'Remboursée';
+
+  @override
+  String get orderTypeDelivery => 'Livraison';
+
+  @override
+  String get orderTypeTakeout => 'À emporter';
+
+  @override
+  String get orderTypeDineIn => 'Sur place';
+
+  @override
+  String orderScheduledFor(String time) {
+    return 'Programmée : $time';
+  }
+
+  @override
+  String orderPreviousDriver(String name) {
+    return 'Livreur précédent : $name';
+  }
+
+  @override
+  String get orderNoDriverYet => 'Pas encore de livreur';
+
+  @override
+  String orderConfirmedByOperator(String name) {
+    return 'Confirmée par l\'opérateur : $name';
+  }
+
+  @override
+  String orderRefusedByOperator(String name) {
+    return 'Refusée par l\'opérateur : $name';
+  }
+
+  @override
+  String get paymentCash => 'Espèces';
+
+  @override
+  String get paymentPaid => 'Payée';
+
+  @override
+  String get paymentNotPaidYet => 'Pas encore payée';
+
+  @override
+  String get paymentFailed => 'Paiement échoué';
+
+  @override
+  String get orderTimeline => 'Chronologie';
+
+  @override
+  String get orderDishes => 'Plats';
+
+  @override
+  String get orderPrice => 'Prix';
+
+  @override
+  String get orderPayment => 'Paiement';
+
+  @override
+  String get orderAddress => 'Adresse';
+
+  @override
+  String get orderInstructions => 'Instructions de livraison';
+
+  @override
+  String orderCoupon(String code) {
+    return 'Coupon $code';
+  }
+
+  @override
+  String get orderBirthdayGift => 'Cadeau d\'anniversaire';
+
+  @override
+  String platformShareOfDishes(String percent) {
+    return 'Part de la plateforme sur les plats ($percent %)';
+  }
+
+  @override
+  String platformShareOfDelivery(String percent) {
+    return 'Part de la plateforme sur la livraison ($percent %)';
+  }
+
+  @override
+  String dishOptionNo(String name) {
+    return 'Sans $name';
+  }
+
+  @override
+  String dishOptionExtra(String name) {
+    return '$name en plus';
+  }
+
+  @override
+  String dishOptionWith(String name) {
+    return 'Avec $name';
+  }
+
+  @override
+  String dishOptionRegular(String name) {
+    return '$name normal';
+  }
+
+  @override
+  String get stepPlaced => 'Commande passée';
+
+  @override
+  String get stepAutoConfirmed => 'Transmise sans vérification (client de confiance)';
+
+  @override
+  String get stepOperatorConfirmed => 'Confirmée par l\'opérateur';
+
+  @override
+  String get stepReceivedByRestaurant => 'Reçue par le restaurant';
+
+  @override
+  String get stepPrepareAgain => 'Renvoyée au restaurant pour être préparée à nouveau';
+
+  @override
+  String get stepPreparing => 'Préparation commencée';
+
+  @override
+  String stepDriverAssigned(String name) {
+    return 'Livreur assigné : $name';
+  }
+
+  @override
+  String get stepDriverDeclined => 'Un livreur l\'a refusée';
+
+  @override
+  String get stepDriverGaveBack => 'Le livreur l\'a rendue';
+
+  @override
+  String get stepResentToPool => 'Proposée de nouveau aux livreurs';
+
+  @override
+  String get stepNoDriverAlert => 'Aucun livreur ne l\'a prise : les opérateurs ont été alertés';
+
+  @override
+  String stepStatusChanged(String status) {
+    return 'Statut modifié : $status';
+  }
 }

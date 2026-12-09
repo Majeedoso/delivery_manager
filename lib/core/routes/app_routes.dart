@@ -81,6 +81,10 @@ class AppRoutes {
   static const String restaurantCommissions = '/restaurant-commissions';
   static const String driverCommissions = '/driver-commissions';
 
+  // Every order, and one whole with its timeline (arguments {'id': int})
+  static const String orders = '/orders';
+  static const String orderDetails = '/order-details';
+
   // User management routes
   static const String users = '/users';
 

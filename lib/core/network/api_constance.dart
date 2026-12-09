@@ -120,6 +120,9 @@ class ApiConstance {
       "/manager/driver-commissions";
   static String managerDriverCommissionPath(int id) =>
       "/manager/drivers/$id/commission";
+  // Every order, of a group and some days; one whole, with its timeline
+  static const String managerOrdersPath = "/manager/orders";
+  static String managerOrderPath(int id) => "/manager/orders/$id";
   static const String managerDriversPath = "/manager/drivers";
   static String managerDriverRatingsPath(int id) =>
       "/manager/drivers/$id/ratings";

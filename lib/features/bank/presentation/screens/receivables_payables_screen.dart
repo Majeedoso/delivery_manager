@@ -1,6 +1,5 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
-import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
@@ -74,22 +73,17 @@ class _ReceivablesPayablesScreenState extends State<ReceivablesPayablesScreen>
   }
 
   Future<void> _selectDate(BuildContext context, bool isStartDate) async {
-    final currentDate = isStartDate ? _dateFrom : _dateTo;
-
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: currentDate ?? clock.now(),
-      firstDate: DateTime(2020),
-      lastDate: clock.now(),
+    final range = await pickRangeDay(
+      context,
+      first: isStartDate,
+      from: _dateFrom,
+      to: _dateTo,
     );
 
-    if (picked != null) {
+    if (range != null && mounted) {
       setState(() {
-        if (isStartDate) {
-          _dateFrom = picked;
-        } else {
-          _dateTo = picked;
-        }
+        _dateFrom = range.from;
+        _dateTo = range.to;
       });
       _fetchData();
     }

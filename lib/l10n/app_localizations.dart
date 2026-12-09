@@ -4458,6 +4458,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No drivers found'**
   String get noDriversFound;
+
+  /// Home door and title of the page listing every order
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get orders;
+
+  /// Title of one order's page
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get orderDetails;
+
+  /// An order card's heading: its number (K7R3X)
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String orderNumber(String number);
+
+  /// Orders page: nothing matches the status and the days chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No orders for these filters'**
+  String get noOrdersForFilters;
+
+  /// Orders page, status filter: every order
+  ///
+  /// In en, this message translates to:
+  /// **'All statuses'**
+  String get orderGroupAll;
+
+  /// Orders page, status filter: the orders on their way
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get orderGroupCurrent;
+
+  /// Orders page, status filter: the delivered orders
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get orderGroupFinished;
+
+  /// Orders page, status filter: refused by the operator or the restaurant
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get orderGroupRejected;
+
+  /// Orders page, status filter: cancelled by anyone
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderGroupCancelled;
+
+  /// An order's status: an operator has to verify it
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for verification'**
+  String get orderStatusPendingVerification;
+
+  /// An order's status: let through, the restaurant has to accept it
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the restaurant'**
+  String get orderStatusWaitingForRestaurant;
+
+  /// An order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the operator'**
+  String get orderStatusRefusedByOperator;
+
+  /// An order's status, and a step of its timeline
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by the restaurant'**
+  String get orderStatusAcceptedByRestaurant;
+
+  /// An order's status, and a step of its timeline
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the restaurant'**
+  String get orderStatusRefusedByRestaurant;
+
+  /// A step of an order's timeline: the restaurant cancelled it while preparing it
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by the restaurant'**
+  String get orderStatusCancelledByRestaurant;
+
+  /// An order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get orderStatusPreparing;
+
+  /// An order's status, and a step of its timeline
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for pickup'**
+  String get orderStatusReady;
+
+  /// An order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Driver assigned'**
+  String get orderStatusDriverAssigned;
+
+  /// An order's status, and a step of its timeline
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up by the driver'**
+  String get orderStatusPickedUp;
+
+  /// An order's status, and a step of its timeline
+  ///
+  /// In en, this message translates to:
+  /// **'On its way to the customer'**
+  String get orderStatusOnItsWay;
+
+  /// An order's status, and a step of its timeline
+  ///
+  /// In en, this message translates to:
+  /// **'Driver at the door'**
+  String get orderStatusDriverAtDoor;
+
+  /// A delivered order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderStatusDelivered;
+
+  /// A finished takeout order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Handed to customer'**
+  String get orderStatusHandedToCustomer;
+
+  /// A finished dine-in order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Served'**
+  String get orderStatusServed;
+
+  /// An order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by the customer'**
+  String get orderStatusCancelledByCustomer;
+
+  /// An order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by the operator'**
+  String get orderStatusCancelledByOperator;
+
+  /// An order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by the manager'**
+  String get orderStatusCancelledByManager;
+
+  /// An order's status
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get orderStatusRefunded;
+
+  /// How the customer gets the order
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get orderTypeDelivery;
+
+  /// How the customer gets the order
+  ///
+  /// In en, this message translates to:
+  /// **'Takeout'**
+  String get orderTypeTakeout;
+
+  /// How the customer gets the order
+  ///
+  /// In en, this message translates to:
+  /// **'Dine-in'**
+  String get orderTypeDineIn;
+
+  /// The time a scheduled order is for
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled: {time}'**
+  String orderScheduledFor(String time);
+
+  /// The last driver who gave the order back, while no other has it
+  ///
+  /// In en, this message translates to:
+  /// **'Previous driver: {name}'**
+  String orderPreviousDriver(String name);
+
+  /// A delivery no driver has taken
+  ///
+  /// In en, this message translates to:
+  /// **'No driver yet'**
+  String get orderNoDriverYet;
+
+  /// Order card: the operator who let the order through
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by operator: {name}'**
+  String orderConfirmedByOperator(String name);
+
+  /// Order card: the operator who refused the order
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by operator: {name}'**
+  String orderRefusedByOperator(String name);
+
+  /// How an order is paid
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get paymentCash;
+
+  /// An order's payment: done
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paymentPaid;
+
+  /// An order's payment: not yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet'**
+  String get paymentNotPaidYet;
+
+  /// An order's payment: failed
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get paymentFailed;
+
+  /// Order page: the steps of the order, oldest first
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get orderTimeline;
+
+  /// Order page: the dishes ordered, and their price
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes'**
+  String get orderDishes;
+
+  /// Order page: what the customer pays and the platform's shares
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get orderPrice;
+
+  /// Order page: how the order is paid and whether it is
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get orderPayment;
+
+  /// Order page: the delivery address, the restaurant's address
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get orderAddress;
+
+  /// Order page: what the customer wrote for the driver
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery instructions'**
+  String get orderInstructions;
+
+  /// Order page: a coupon taken off the price
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon {code}'**
+  String orderCoupon(String code);
+
+  /// Order page: the birthday gift taken off the price
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday gift'**
+  String get orderBirthdayGift;
+
+  /// Order page: the commission on the dishes, at the rate fixed on the order
+  ///
+  /// In en, this message translates to:
+  /// **'Platform\'s share of the dishes ({percent}%)'**
+  String platformShareOfDishes(String percent);
+
+  /// Order page: the commission on the delivery fee, at the rate fixed on the order
+  ///
+  /// In en, this message translates to:
+  /// **'Platform\'s share of the delivery fee ({percent}%)'**
+  String platformShareOfDelivery(String percent);
+
+  /// A dish option the customer removed
+  ///
+  /// In en, this message translates to:
+  /// **'No {name}'**
+  String dishOptionNo(String name);
+
+  /// A dish option the customer doubled
+  ///
+  /// In en, this message translates to:
+  /// **'Extra {name}'**
+  String dishOptionExtra(String name);
+
+  /// A dish option normally left out that the customer added
+  ///
+  /// In en, this message translates to:
+  /// **'With {name}'**
+  String dishOptionWith(String name);
+
+  /// A dish option normally doubled that the customer wants as usual
+  ///
+  /// In en, this message translates to:
+  /// **'Regular {name}'**
+  String dishOptionRegular(String name);
+
+  /// Timeline: the customer placed the order
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed'**
+  String get stepPlaced;
+
+  /// Timeline: a trusted customer's order skips the operator
+  ///
+  /// In en, this message translates to:
+  /// **'Let through without verification (trusted customer)'**
+  String get stepAutoConfirmed;
+
+  /// Timeline: an operator let the order through
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the operator'**
+  String get stepOperatorConfirmed;
+
+  /// Timeline: the order reached the restaurant
+  ///
+  /// In en, this message translates to:
+  /// **'Received by the restaurant'**
+  String get stepReceivedByRestaurant;
+
+  /// Timeline: an operator had an order given back after its pickup prepared again
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back to the restaurant to prepare again'**
+  String get stepPrepareAgain;
+
+  /// Timeline: the restaurant started preparing it
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation started'**
+  String get stepPreparing;
+
+  /// Timeline: a driver took the order or was given it
+  ///
+  /// In en, this message translates to:
+  /// **'Driver assigned: {name}'**
+  String stepDriverAssigned(String name);
+
+  /// Timeline: a driver turned the offer down
+  ///
+  /// In en, this message translates to:
+  /// **'A driver declined it'**
+  String get stepDriverDeclined;
+
+  /// Timeline: the driver gave the order back
+  ///
+  /// In en, this message translates to:
+  /// **'The driver gave it back'**
+  String get stepDriverGaveBack;
+
+  /// Timeline: an operator sent the order to the drivers again
+  ///
+  /// In en, this message translates to:
+  /// **'Offered to the drivers again'**
+  String get stepResentToPool;
+
+  /// Timeline: the order waited too long without a driver
+  ///
+  /// In en, this message translates to:
+  /// **'No driver took it: the operators were alerted'**
+  String get stepNoDriverAlert;
+
+  /// Timeline: a manager set the status, or a status the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Status changed: {status}'**
+  String stepStatusChanged(String status);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

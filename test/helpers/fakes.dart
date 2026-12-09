@@ -86,6 +86,11 @@ import 'package:delivery_manager/features/commissions/domain/usecases/commission
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_state.dart';
+import 'package:delivery_manager/features/orders/domain/entities/manager_order.dart';
+import 'package:delivery_manager/features/orders/domain/usecases/orders_usecases.dart';
+import 'package:delivery_manager/features/orders/presentation/controller/orders_bloc.dart';
+import 'package:delivery_manager/features/orders/presentation/controller/orders_event.dart';
+import 'package:delivery_manager/features/orders/presentation/controller/orders_state.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_event.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_state.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -233,6 +238,14 @@ class MockGetCommissionsUseCase extends Mock
 class MockSetCommissionUseCase extends Mock
     implements SetCommissionUseCase {}
 
+class MockOrdersBloc extends MockBloc<OrdersEvent, OrdersState>
+    implements OrdersBloc {}
+
+class MockGetOrdersUseCase extends Mock implements GetOrdersUseCase {}
+
+class MockGetOrderDetailsUseCase extends Mock
+    implements GetOrderDetailsUseCase {}
+
 class MockDeliveryAreasBloc
     extends MockBloc<DeliveryAreasEvent, DeliveryAreasState>
     implements DeliveryAreasBloc {}
@@ -314,6 +327,8 @@ class _AnyDeliveryAreasEvent extends Fake implements DeliveryAreasEvent {}
 class _AnyCommissionsEvent extends Fake
     implements CommissionsEvent {}
 
+class _AnyOrdersEvent extends Fake implements OrdersEvent {}
+
 class _AnyCouponsEvent extends Fake implements CouponsEvent {}
 
 class _AnyDashboardEvent extends Fake implements DashboardEvent {}
@@ -370,6 +385,8 @@ void registerFallbacks() {
   registerFallbackValue(
     const CommissionChange(party: CommissionParty.restaurants, id: 0),
   );
+  registerFallbackValue(_AnyOrdersEvent());
+  registerFallbackValue(const OrdersQuery());
   registerFallbackValue(_AnyCouponsEvent());
   registerFallbackValue(_AnyDashboardEvent());
   registerFallbackValue(_AnyBankEvent());

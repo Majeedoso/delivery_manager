@@ -54,6 +54,12 @@ import 'package:delivery_manager/features/commissions/presentation/controller/co
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_state.dart';
 import 'package:delivery_manager/features/commissions/presentation/screens/commissions_screen.dart';
+import 'package:delivery_manager/features/orders/domain/entities/manager_order.dart';
+import 'package:delivery_manager/features/orders/presentation/controller/orders_bloc.dart';
+import 'package:delivery_manager/features/orders/presentation/controller/orders_event.dart';
+import 'package:delivery_manager/features/orders/presentation/controller/orders_state.dart';
+import 'package:delivery_manager/features/orders/presentation/screens/order_details_screen.dart';
+import 'package:delivery_manager/features/orders/presentation/screens/orders_screen.dart';
 import 'package:delivery_manager/features/dashboard/presentation/controller/dashboard_event.dart';
 import 'package:delivery_manager/features/dashboard/presentation/controller/dashboard_state.dart';
 import 'package:delivery_manager/features/dashboard/presentation/screens/dashboard_category_screen.dart';
@@ -141,6 +147,7 @@ void main() {
   late MockBankBloc bank;
   late MockDeliveryAreasBloc deliveryAreas;
   late MockCommissionsBloc commissions;
+  late MockOrdersBloc orders;
 
   setUp(() async {
     T stub<T extends BlocBase<S>, S>(T bloc, S state) {
@@ -216,6 +223,12 @@ void main() {
       commissions = stub<MockCommissionsBloc, CommissionsState>(
         MockCommissionsBloc(),
         const CommissionsState(),
+      ),
+    );
+    registerBloc<OrdersBloc>(
+      orders = stub<MockOrdersBloc, OrdersState>(
+        MockOrdersBloc(),
+        const OrdersState(),
       ),
     );
     registerBloc<CouponsBloc>(
@@ -419,6 +432,8 @@ void main() {
     AppRoutes.deliveryAreas: (null, DeliveryAreasScreen),
     AppRoutes.restaurantCommissions: (null, CommissionsScreen),
     AppRoutes.driverCommissions: (null, CommissionsScreen),
+    AppRoutes.orders: (null, OrdersScreen),
+    AppRoutes.orderDetails: (<String, dynamic>{'id': 41}, OrderDetailsScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
     AppRoutes.dashboardCategory: (
@@ -591,6 +606,31 @@ void main() {
       expect(
         tester.widget<CommissionsScreen>(find.byType(CommissionsScreen)).party,
         CommissionParty.drivers,
+      );
+    });
+
+    testWidgets('today\'s orders', (tester) async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      await asksOnce(
+        tester,
+        AppRoutes.orders,
+        orders,
+        LoadOrdersEvent(OrdersQuery(from: today, to: today)),
+      );
+    });
+
+    testWidgets('one order, whole', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.orderDetails,
+        orders,
+        const LoadOrderDetailsEvent(41),
+        <String, dynamic>{'id': 41},
+      );
+      expect(
+        tester.widget<OrderDetailsScreen>(find.byType(OrderDetailsScreen)).orderId,
+        41,
       );
     });
 

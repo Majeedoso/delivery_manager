@@ -89,14 +89,17 @@ class _BankArchiveScreenState extends State<BankArchiveScreen> {
   }
 
   Future<void> _chooseDay({required bool from}) async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: (from ? _dateFrom : _dateTo) ?? clock.now(),
-      firstDate: DateTime(2020),
-      lastDate: clock.now(),
+    final range = await pickRangeDay(
+      context,
+      first: from,
+      from: _dateFrom,
+      to: _dateTo,
     );
-    if (picked == null || !mounted || _answering) return;
-    setState(() => from ? _dateFrom = picked : _dateTo = picked);
+    if (range == null || !mounted || _answering) return;
+    setState(() {
+      _dateFrom = range.from;
+      _dateTo = range.to;
+    });
     _load();
   }
 

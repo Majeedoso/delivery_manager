@@ -105,6 +105,11 @@ import '../../features/commissions/data/repository/commissions_repository_impl.d
 import '../../features/commissions/domain/repository/base_commissions_repository.dart';
 import '../../features/commissions/domain/usecases/commissions_usecases.dart';
 import '../../features/commissions/presentation/controller/commissions_bloc.dart';
+import '../../features/orders/data/datasource/orders_remote_data_source.dart';
+import '../../features/orders/data/repository/orders_repository_impl.dart';
+import '../../features/orders/domain/repository/base_orders_repository.dart';
+import '../../features/orders/domain/usecases/orders_usecases.dart';
+import '../../features/orders/presentation/controller/orders_bloc.dart';
 import '../../features/dashboard/data/datasource/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repository/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repository/base_dashboard_repository.dart';
@@ -552,6 +557,19 @@ class ServicesLocator {
     sl.registerLazySingleton(() => SetCommissionUseCase(sl()));
     sl.registerFactory(
       () => CommissionsBloc(getCommissions: sl(), setCommission: sl()),
+    );
+
+    // Every order on the platform
+    sl.registerLazySingleton<BaseOrdersRemoteDataSource>(
+      () => OrdersRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseOrdersRepository>(
+      () => OrdersRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetOrdersUseCase(sl()));
+    sl.registerLazySingleton(() => GetOrderDetailsUseCase(sl()));
+    sl.registerFactory(
+      () => OrdersBloc(getOrders: sl(), getOrderDetails: sl()),
     );
 
     // Dashboard Remote Data Source

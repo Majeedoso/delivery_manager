@@ -89,6 +89,9 @@ class _MainScreenState extends State<MainScreen> {
                       // Statistics Container
                       _buildStatisticsContainer(context),
 
+                      // Every order, and each one's timeline
+                      _buildOrdersContainer(context),
+
                       // Coupons Container
                       _buildCouponsContainer(context),
 
@@ -239,6 +242,15 @@ class _MainScreenState extends State<MainScreen> {
       title: AppLocalizations.of(context)!.statistics,
       iconPath: 'assets/images/statistics.ico',
       onTap: () => _navigateToStatistics(context),
+    );
+  }
+
+  Widget _buildOrdersContainer(BuildContext context) {
+    return _buildIconContainer(
+      context,
+      title: AppLocalizations.of(context)!.orders,
+      iconPath: 'assets/images/orders.ico',
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.orders),
     );
   }
 

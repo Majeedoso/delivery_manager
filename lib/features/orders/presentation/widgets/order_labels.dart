@@ -1,0 +1,173 @@
+import 'package:delivery_manager/features/orders/domain/entities/manager_order.dart';
+import 'package:delivery_manager/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+
+/// An order's status in the manager's language, worded as the operator and
+/// restaurant apps word it: a takeout or dine-in order is handed over or
+/// served, not delivered. A status the app does not know keeps the server's
+/// name.
+String orderStatusLabel(AppLocalizations l10n, String status, {String? type}) =>
+    switch (status) {
+      'pending_verification' => l10n.orderStatusPendingVerification,
+      'operator_confirmed' => l10n.orderStatusWaitingForRestaurant,
+      'operator_rejected' => l10n.orderStatusRefusedByOperator,
+      'restaurant_confirmed' => l10n.orderStatusAcceptedByRestaurant,
+      'restaurant_rejected' => l10n.orderStatusRefusedByRestaurant,
+      'preparing' => l10n.orderStatusPreparing,
+      'ready_for_pickup' => l10n.orderStatusReady,
+      'driver_assigned' => l10n.orderStatusDriverAssigned,
+      'picked_up' => l10n.orderStatusPickedUp,
+      'on_delivery' => l10n.orderStatusOnItsWay,
+      'driver_arrived' => l10n.orderStatusDriverAtDoor,
+      'delivered' => switch (type) {
+        'takeout' => l10n.orderStatusHandedToCustomer,
+        'dine_in' => l10n.orderStatusServed,
+        _ => l10n.orderStatusDelivered,
+      },
+      'cancelled_by_customer' => l10n.orderStatusCancelledByCustomer,
+      'cancelled_by_operator' => l10n.orderStatusCancelledByOperator,
+      'cancelled_by_manager' => l10n.orderStatusCancelledByManager,
+      'refunded' => l10n.orderStatusRefunded,
+      _ => status,
+    };
+
+/// The color of a status, as the restaurant app's cards: green done or
+/// ready, purple on the road, orange in the kitchen, red refused or
+/// cancelled, grey waiting.
+MaterialColor orderStatusColor(String status) => switch (status) {
+  'delivered' || 'ready_for_pickup' => Colors.green,
+  'picked_up' || 'on_delivery' || 'driver_arrived' => Colors.purple,
+  'restaurant_confirmed' || 'preparing' => Colors.orange,
+  'operator_rejected' ||
+  'restaurant_rejected' ||
+  'cancelled_by_customer' ||
+  'cancelled_by_operator' ||
+  'cancelled_by_manager' ||
+  'refunded' => Colors.red,
+  _ => Colors.grey,
+};
+
+IconData orderStatusIcon(String status) => switch (status) {
+  'delivered' => Icons.done_all,
+  'ready_for_pickup' => Icons.check_circle,
+  'picked_up' || 'on_delivery' || 'driver_arrived' => Icons.local_shipping,
+  'restaurant_confirmed' || 'preparing' => Icons.restaurant,
+  'operator_rejected' ||
+  'restaurant_rejected' ||
+  'cancelled_by_customer' ||
+  'cancelled_by_operator' ||
+  'cancelled_by_manager' ||
+  'refunded' => Icons.cancel,
+  _ => Icons.info,
+};
+
+String orderGroupLabel(AppLocalizations l10n, OrderGroup group) =>
+    switch (group) {
+      OrderGroup.all => l10n.orderGroupAll,
+      OrderGroup.current => l10n.orderGroupCurrent,
+      OrderGroup.finished => l10n.orderGroupFinished,
+      OrderGroup.rejected => l10n.orderGroupRejected,
+      OrderGroup.cancelled => l10n.orderGroupCancelled,
+    };
+
+String orderTypeLabel(AppLocalizations l10n, String type) => switch (type) {
+  'takeout' => l10n.orderTypeTakeout,
+  'dine_in' => l10n.orderTypeDineIn,
+  _ => l10n.orderTypeDelivery,
+};
+
+IconData orderTypeIcon(String type) => switch (type) {
+  'takeout' => Icons.shopping_bag_outlined,
+  'dine_in' => Icons.restaurant_outlined,
+  _ => Icons.delivery_dining,
+};
+
+/// How the order is paid, and whether it is: "Cash · Paid".
+String orderPaymentLabel(AppLocalizations l10n, ManagerOrder order) {
+  final method = order.paymentMethod == 'cash'
+      ? l10n.paymentCash
+      : order.paymentMethod;
+  final status = switch (order.paymentStatus) {
+    'paid' => l10n.paymentPaid,
+    'failed' => l10n.paymentFailed,
+    'refunded' => l10n.orderStatusRefunded,
+    _ => l10n.paymentNotPaidYet,
+  };
+  return '$method · $status';
+}
+
+/// A step of the order's timeline in the manager's language.
+String orderStepLabel(AppLocalizations l10n, OrderStep step, String type) =>
+    switch (step.type) {
+      'placed' => l10n.stepPlaced,
+      'auto_confirmed' => l10n.stepAutoConfirmed,
+      'operator_confirmed' => l10n.stepOperatorConfirmed,
+      'operator_rejected' => l10n.orderStatusRefusedByOperator,
+      'received_by_restaurant' => l10n.stepReceivedByRestaurant,
+      'restaurant_accepted' => l10n.orderStatusAcceptedByRestaurant,
+      'restaurant_rejected' => l10n.orderStatusRefusedByRestaurant,
+      'restaurant_cancelled' => l10n.orderStatusCancelledByRestaurant,
+      'prepare_again' => l10n.stepPrepareAgain,
+      'preparing' => l10n.stepPreparing,
+      'ready' => l10n.orderStatusReady,
+      'driver_assigned' => switch (step.driver) {
+        final driver? => l10n.stepDriverAssigned(driver),
+        null => l10n.orderStatusDriverAssigned,
+      },
+      'driver_declined' => l10n.stepDriverDeclined,
+      'driver_gave_back' => l10n.stepDriverGaveBack,
+      'resent_to_pool' => l10n.stepResentToPool,
+      'no_driver_alert' => l10n.stepNoDriverAlert,
+      // Their status says which (a cancellation, who cancelled)
+      'picked_up' ||
+      'on_delivery' ||
+      'driver_arrived' ||
+      'delivered' ||
+      'cancelled' ||
+      'refunded' => orderStatusLabel(l10n, step.status ?? step.type, type: type),
+      _ => l10n.stepStatusChanged(
+        orderStatusLabel(l10n, step.status ?? '', type: type),
+      ),
+    };
+
+/// Who took a step: "Operator: Nadia", "Manager"; null for the system.
+String? orderStepActor(AppLocalizations l10n, OrderStep step) {
+  final role = switch (step.byRole) {
+    'customer' => l10n.customer,
+    'restaurant' => l10n.restaurant,
+    'operator' => l10n.operator,
+    'driver' => l10n.driver,
+    'manager' => l10n.manager,
+    _ => null,
+  };
+  if (role == null) return step.byName;
+  return step.byName == null ? role : '$role: ${step.byName}';
+}
+
+/// A dish's options the customer changed, as the restaurant reads them:
+/// "No Olives, Extra Cheese". An option left as it is says nothing.
+String dishOptionChanges(AppLocalizations l10n, OrderDish dish) => [
+  for (final option in dish.options)
+    if (option.state != option.defaultState)
+      switch (option.state) {
+        'no' => l10n.dishOptionNo(option.name),
+        'extra' => l10n.dishOptionExtra(option.name),
+        _ =>
+          option.defaultState == 'extra'
+              ? l10n.dishOptionRegular(option.name)
+              : l10n.dishOptionWith(option.name),
+      },
+].join(', ');
+
+/// An amount in dinars, without cents when it has none: "1600 DZD".
+String orderMoney(AppLocalizations l10n, num amount) {
+  final text = amount == amount.roundToDouble()
+      ? '${amount.round()}'
+      : amount.toStringAsFixed(2);
+  return '$text ${l10n.currency}';
+}
+
+/// A moment, as the restaurant's cards write it: "15/1/2026 9:05".
+String orderTime(DateTime time) =>
+    '${time.day}/${time.month}/${time.year} '
+    '${time.hour}:${time.minute.toString().padLeft(2, '0')}';

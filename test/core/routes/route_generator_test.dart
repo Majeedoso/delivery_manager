@@ -77,6 +77,16 @@ void main() {
         null,
         l10n.invalidRouteArguments,
       ),
+      'an order with nothing': (
+        AppRoutes.orderDetails,
+        null,
+        l10n.invalidRouteArguments,
+      ),
+      'an order named by its number, not its id': (
+        AppRoutes.orderDetails,
+        <String, dynamic>{'id': 'K7R3X'},
+        l10n.invalidRouteArguments,
+      ),
       for (final route in [
         AppRoutes.statisticsMoneyDriverDetail,
         AppRoutes.statisticsMoneyRestaurantDetail,

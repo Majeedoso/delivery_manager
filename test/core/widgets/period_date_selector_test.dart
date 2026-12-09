@@ -1,9 +1,12 @@
+import 'package:clock/clock.dart';
 import 'package:delivery_manager/core/widgets/period_date_selector.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sizer/sizer.dart';
+
+import '../../helpers/fixtures.dart';
 
 /// The period filter of the bank and the statistics. A period that has a name
 /// is the calendar one (the owner's rule): this week since Sunday, this month
@@ -130,5 +133,96 @@ void main() {
       ],
       ['All', 'Today', 'This Week', 'This Month', 'This Year', 'Date Range'],
     );
+  });
+
+  // The owner's rule, 2026-12-09: every app picks a range's days as the
+  // restaurant's lists do
+  group('a day of a range, picked as on the restaurant\'s lists', () {
+    final sep = [for (var day = 0; day <= 31; day++) DateTime(2026, 9, day)];
+    late ({DateTime? from, DateTime? to})? picked;
+
+    /// Opens the picker of the From ([first]) or the To, on 30 September.
+    Future<void> openPicker(
+      WidgetTester tester, {
+      required bool first,
+      DateTime? from,
+      DateTime? to,
+    }) async {
+      picked = null;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async => picked = await pickRangeDay(
+                context,
+                first: first,
+                from: from,
+                to: to,
+              ),
+              child: const Text('pick'),
+            ),
+          ),
+        ),
+      );
+      await withClock(Clock.fixed(testNow), () async {
+        await tester.tap(find.text('pick'));
+        await tester.pumpAndSettle();
+      });
+    }
+
+    DatePickerDialog dialog(WidgetTester tester) =>
+        tester.widget<DatePickerDialog>(find.byType(DatePickerDialog));
+
+    Future<void> choose(WidgetTester tester, String day) async {
+      await tester.tap(find.text(day));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the From: a day from 2020 to today, the To kept', (
+      tester,
+    ) async {
+      await openPicker(tester, first: true, from: sep[24], to: sep[30]);
+
+      expect(dialog(tester).firstDate, DateTime(2020));
+      expect(dialog(tester).lastDate, sep[30]);
+      expect(dialog(tester).initialDate, sep[24]);
+      await choose(tester, '26');
+
+      expect(picked, (from: sep[26], to: sep[30]));
+    });
+
+    testWidgets('a From after the To moves the To six days after it', (
+      tester,
+    ) async {
+      await openPicker(tester, first: true, from: sep[24], to: sep[25]);
+      await choose(tester, '28');
+
+      expect(picked, (from: sep[28], to: DateTime(2026, 10, 4)));
+    });
+
+    testWidgets('the To: from the From to today', (tester) async {
+      await openPicker(tester, first: false, from: sep[24], to: sep[30]);
+
+      expect(dialog(tester).firstDate, sep[24]);
+      expect(dialog(tester).lastDate, sep[30]);
+      await choose(tester, '27');
+
+      expect(picked, (from: sep[24], to: sep[27]));
+    });
+
+    testWidgets('the same day again, or none: nothing changes', (
+      tester,
+    ) async {
+      await openPicker(tester, first: false, from: sep[24], to: sep[30]);
+      await choose(tester, '30');
+      expect(picked, isNull);
+
+      await openPicker(tester, first: true, from: sep[24], to: sep[30]);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(picked, isNull);
+    });
   });
 }

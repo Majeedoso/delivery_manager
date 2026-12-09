@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:sizer/sizer.dart';
@@ -18,6 +19,47 @@ String periodLabel(AppLocalizations l10n, String period) => switch (period) {
   'year' => l10n.thisYear,
   _ => l10n.dateRange,
 };
+
+/// The From ([first]) or To day of a date range, picked as on the restaurant
+/// app's lists, which every app follows (the owner's rule, 2026-12-09): the
+/// day alone, from 2020 to today; the To from the From on; a From after the To
+/// moves the To six days after it. Null when nothing changed.
+Future<({DateTime? from, DateTime? to})?> pickRangeDay(
+  BuildContext context, {
+  required bool first,
+  required DateTime? from,
+  required DateTime? to,
+}) async {
+  final now = clock.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final current = first ? from : to;
+  final earliest = first || from == null || from.isAfter(today)
+      ? DateTime(2020)
+      : DateTime(from.year, from.month, from.day);
+  var initial = current ?? today;
+  if (initial.isBefore(earliest)) initial = earliest;
+  if (initial.isAfter(today)) initial = today;
+
+  final picked = await showDatePicker(
+    context: context,
+    initialDate: initial,
+    firstDate: earliest,
+    lastDate: today,
+  );
+  if (picked == null) return null;
+  final day = DateTime(picked.year, picked.month, picked.day);
+  if (current != null &&
+      day == DateTime(current.year, current.month, current.day)) {
+    return null;
+  }
+  if (!first) return (from: from, to: day);
+  return (
+    from: day,
+    to: to != null && day.isAfter(to)
+        ? DateTime(day.year, day.month, day.day + 6)
+        : to,
+  );
+}
 
 /// Complete period and date range selector widget
 /// 

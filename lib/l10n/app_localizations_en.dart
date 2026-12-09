@@ -2240,4 +2240,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDriversFound => 'No drivers found';
+
+  @override
+  String get orders => 'Orders';
+
+  @override
+  String get orderDetails => 'Order details';
+
+  @override
+  String orderNumber(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String get noOrdersForFilters => 'No orders for these filters';
+
+  @override
+  String get orderGroupAll => 'All statuses';
+
+  @override
+  String get orderGroupCurrent => 'Current';
+
+  @override
+  String get orderGroupFinished => 'Finished';
+
+  @override
+  String get orderGroupRejected => 'Rejected';
+
+  @override
+  String get orderGroupCancelled => 'Cancelled';
+
+  @override
+  String get orderStatusPendingVerification => 'Waiting for verification';
+
+  @override
+  String get orderStatusWaitingForRestaurant => 'Waiting for the restaurant';
+
+  @override
+  String get orderStatusRefusedByOperator => 'Refused by the operator';
+
+  @override
+  String get orderStatusAcceptedByRestaurant => 'Accepted by the restaurant';
+
+  @override
+  String get orderStatusRefusedByRestaurant => 'Refused by the restaurant';
+
+  @override
+  String get orderStatusCancelledByRestaurant => 'Cancelled by the restaurant';
+
+  @override
+  String get orderStatusPreparing => 'Preparing';
+
+  @override
+  String get orderStatusReady => 'Ready for pickup';
+
+  @override
+  String get orderStatusDriverAssigned => 'Driver assigned';
+
+  @override
+  String get orderStatusPickedUp => 'Picked up by the driver';
+
+  @override
+  String get orderStatusOnItsWay => 'On its way to the customer';
+
+  @override
+  String get orderStatusDriverAtDoor => 'Driver at the door';
+
+  @override
+  String get orderStatusDelivered => 'Delivered';
+
+  @override
+  String get orderStatusHandedToCustomer => 'Handed to customer';
+
+  @override
+  String get orderStatusServed => 'Served';
+
+  @override
+  String get orderStatusCancelledByCustomer => 'Cancelled by the customer';
+
+  @override
+  String get orderStatusCancelledByOperator => 'Cancelled by the operator';
+
+  @override
+  String get orderStatusCancelledByManager => 'Cancelled by the manager';
+
+  @override
+  String get orderStatusRefunded => 'Refunded';
+
+  @override
+  String get orderTypeDelivery => 'Delivery';
+
+  @override
+  String get orderTypeTakeout => 'Takeout';
+
+  @override
+  String get orderTypeDineIn => 'Dine-in';
+
+  @override
+  String orderScheduledFor(String time) {
+    return 'Scheduled: $time';
+  }
+
+  @override
+  String orderPreviousDriver(String name) {
+    return 'Previous driver: $name';
+  }
+
+  @override
+  String get orderNoDriverYet => 'No driver yet';
+
+  @override
+  String orderConfirmedByOperator(String name) {
+    return 'Confirmed by operator: $name';
+  }
+
+  @override
+  String orderRefusedByOperator(String name) {
+    return 'Refused by operator: $name';
+  }
+
+  @override
+  String get paymentCash => 'Cash';
+
+  @override
+  String get paymentPaid => 'Paid';
+
+  @override
+  String get paymentNotPaidYet => 'Not paid yet';
+
+  @override
+  String get paymentFailed => 'Payment failed';
+
+  @override
+  String get orderTimeline => 'Timeline';
+
+  @override
+  String get orderDishes => 'Dishes';
+
+  @override
+  String get orderPrice => 'Price';
+
+  @override
+  String get orderPayment => 'Payment';
+
+  @override
+  String get orderAddress => 'Address';
+
+  @override
+  String get orderInstructions => 'Delivery instructions';
+
+  @override
+  String orderCoupon(String code) {
+    return 'Coupon $code';
+  }
+
+  @override
+  String get orderBirthdayGift => 'Birthday gift';
+
+  @override
+  String platformShareOfDishes(String percent) {
+    return 'Platform\'s share of the dishes ($percent%)';
+  }
+
+  @override
+  String platformShareOfDelivery(String percent) {
+    return 'Platform\'s share of the delivery fee ($percent%)';
+  }
+
+  @override
+  String dishOptionNo(String name) {
+    return 'No $name';
+  }
+
+  @override
+  String dishOptionExtra(String name) {
+    return 'Extra $name';
+  }
+
+  @override
+  String dishOptionWith(String name) {
+    return 'With $name';
+  }
+
+  @override
+  String dishOptionRegular(String name) {
+    return 'Regular $name';
+  }
+
+  @override
+  String get stepPlaced => 'Order placed';
+
+  @override
+  String get stepAutoConfirmed => 'Let through without verification (trusted customer)';
+
+  @override
+  String get stepOperatorConfirmed => 'Confirmed by the operator';
+
+  @override
+  String get stepReceivedByRestaurant => 'Received by the restaurant';
+
+  @override
+  String get stepPrepareAgain => 'Sent back to the restaurant to prepare again';
+
+  @override
+  String get stepPreparing => 'Preparation started';
+
+  @override
+  String stepDriverAssigned(String name) {
+    return 'Driver assigned: $name';
+  }
+
+  @override
+  String get stepDriverDeclined => 'A driver declined it';
+
+  @override
+  String get stepDriverGaveBack => 'The driver gave it back';
+
+  @override
+  String get stepResentToPool => 'Offered to the drivers again';
+
+  @override
+  String get stepNoDriverAlert => 'No driver took it: the operators were alerted';
+
+  @override
+  String stepStatusChanged(String status) {
+    return 'Status changed: $status';
+  }
 }

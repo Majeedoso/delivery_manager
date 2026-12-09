@@ -2676,5 +2676,339 @@
   "noDriversFound": "No drivers found",
   "@noDriversFound": {
     "description": "Driver commissions page: nothing to list, or nothing matches the search"
+  },
+  "orders": "Orders",
+  "@orders": {
+    "description": "Home door and title of the page listing every order"
+  },
+  "orderDetails": "Order details",
+  "@orderDetails": {
+    "description": "Title of one order's page"
+  },
+  "orderNumber": "Order {number}",
+  "@orderNumber": {
+    "description": "An order card's heading: its number (K7R3X)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "noOrdersForFilters": "No orders for these filters",
+  "@noOrdersForFilters": {
+    "description": "Orders page: nothing matches the status and the days chosen"
+  },
+  "orderGroupAll": "All statuses",
+  "@orderGroupAll": {
+    "description": "Orders page, status filter: every order"
+  },
+  "orderGroupCurrent": "Current",
+  "@orderGroupCurrent": {
+    "description": "Orders page, status filter: the orders on their way"
+  },
+  "orderGroupFinished": "Finished",
+  "@orderGroupFinished": {
+    "description": "Orders page, status filter: the delivered orders"
+  },
+  "orderGroupRejected": "Rejected",
+  "@orderGroupRejected": {
+    "description": "Orders page, status filter: refused by the operator or the restaurant"
+  },
+  "orderGroupCancelled": "Cancelled",
+  "@orderGroupCancelled": {
+    "description": "Orders page, status filter: cancelled by anyone"
+  },
+  "orderStatusPendingVerification": "Waiting for verification",
+  "@orderStatusPendingVerification": {
+    "description": "An order's status: an operator has to verify it"
+  },
+  "orderStatusWaitingForRestaurant": "Waiting for the restaurant",
+  "@orderStatusWaitingForRestaurant": {
+    "description": "An order's status: let through, the restaurant has to accept it"
+  },
+  "orderStatusRefusedByOperator": "Refused by the operator",
+  "@orderStatusRefusedByOperator": {
+    "description": "An order's status"
+  },
+  "orderStatusAcceptedByRestaurant": "Accepted by the restaurant",
+  "@orderStatusAcceptedByRestaurant": {
+    "description": "An order's status, and a step of its timeline"
+  },
+  "orderStatusRefusedByRestaurant": "Refused by the restaurant",
+  "@orderStatusRefusedByRestaurant": {
+    "description": "An order's status, and a step of its timeline"
+  },
+  "orderStatusCancelledByRestaurant": "Cancelled by the restaurant",
+  "@orderStatusCancelledByRestaurant": {
+    "description": "A step of an order's timeline: the restaurant cancelled it while preparing it"
+  },
+  "orderStatusPreparing": "Preparing",
+  "@orderStatusPreparing": {
+    "description": "An order's status"
+  },
+  "orderStatusReady": "Ready for pickup",
+  "@orderStatusReady": {
+    "description": "An order's status, and a step of its timeline"
+  },
+  "orderStatusDriverAssigned": "Driver assigned",
+  "@orderStatusDriverAssigned": {
+    "description": "An order's status"
+  },
+  "orderStatusPickedUp": "Picked up by the driver",
+  "@orderStatusPickedUp": {
+    "description": "An order's status, and a step of its timeline"
+  },
+  "orderStatusOnItsWay": "On its way to the customer",
+  "@orderStatusOnItsWay": {
+    "description": "An order's status, and a step of its timeline"
+  },
+  "orderStatusDriverAtDoor": "Driver at the door",
+  "@orderStatusDriverAtDoor": {
+    "description": "An order's status, and a step of its timeline"
+  },
+  "orderStatusDelivered": "Delivered",
+  "@orderStatusDelivered": {
+    "description": "A delivered order's status"
+  },
+  "orderStatusHandedToCustomer": "Handed to customer",
+  "@orderStatusHandedToCustomer": {
+    "description": "A finished takeout order's status"
+  },
+  "orderStatusServed": "Served",
+  "@orderStatusServed": {
+    "description": "A finished dine-in order's status"
+  },
+  "orderStatusCancelledByCustomer": "Cancelled by the customer",
+  "@orderStatusCancelledByCustomer": {
+    "description": "An order's status"
+  },
+  "orderStatusCancelledByOperator": "Cancelled by the operator",
+  "@orderStatusCancelledByOperator": {
+    "description": "An order's status"
+  },
+  "orderStatusCancelledByManager": "Cancelled by the manager",
+  "@orderStatusCancelledByManager": {
+    "description": "An order's status"
+  },
+  "orderStatusRefunded": "Refunded",
+  "@orderStatusRefunded": {
+    "description": "An order's status"
+  },
+  "orderTypeDelivery": "Delivery",
+  "@orderTypeDelivery": {
+    "description": "How the customer gets the order"
+  },
+  "orderTypeTakeout": "Takeout",
+  "@orderTypeTakeout": {
+    "description": "How the customer gets the order"
+  },
+  "orderTypeDineIn": "Dine-in",
+  "@orderTypeDineIn": {
+    "description": "How the customer gets the order"
+  },
+  "orderScheduledFor": "Scheduled: {time}",
+  "@orderScheduledFor": {
+    "description": "The time a scheduled order is for",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPreviousDriver": "Previous driver: {name}",
+  "@orderPreviousDriver": {
+    "description": "The last driver who gave the order back, while no other has it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderNoDriverYet": "No driver yet",
+  "@orderNoDriverYet": {
+    "description": "A delivery no driver has taken"
+  },
+  "orderConfirmedByOperator": "Confirmed by operator: {name}",
+  "@orderConfirmedByOperator": {
+    "description": "Order card: the operator who let the order through",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRefusedByOperator": "Refused by operator: {name}",
+  "@orderRefusedByOperator": {
+    "description": "Order card: the operator who refused the order",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentCash": "Cash",
+  "@paymentCash": {
+    "description": "How an order is paid"
+  },
+  "paymentPaid": "Paid",
+  "@paymentPaid": {
+    "description": "An order's payment: done"
+  },
+  "paymentNotPaidYet": "Not paid yet",
+  "@paymentNotPaidYet": {
+    "description": "An order's payment: not yet"
+  },
+  "paymentFailed": "Payment failed",
+  "@paymentFailed": {
+    "description": "An order's payment: failed"
+  },
+  "orderTimeline": "Timeline",
+  "@orderTimeline": {
+    "description": "Order page: the steps of the order, oldest first"
+  },
+  "orderDishes": "Dishes",
+  "@orderDishes": {
+    "description": "Order page: the dishes ordered, and their price"
+  },
+  "orderPrice": "Price",
+  "@orderPrice": {
+    "description": "Order page: what the customer pays and the platform's shares"
+  },
+  "orderPayment": "Payment",
+  "@orderPayment": {
+    "description": "Order page: how the order is paid and whether it is"
+  },
+  "orderAddress": "Address",
+  "@orderAddress": {
+    "description": "Order page: the delivery address, the restaurant's address"
+  },
+  "orderInstructions": "Delivery instructions",
+  "@orderInstructions": {
+    "description": "Order page: what the customer wrote for the driver"
+  },
+  "orderCoupon": "Coupon {code}",
+  "@orderCoupon": {
+    "description": "Order page: a coupon taken off the price",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "orderBirthdayGift": "Birthday gift",
+  "@orderBirthdayGift": {
+    "description": "Order page: the birthday gift taken off the price"
+  },
+  "platformShareOfDishes": "Platform's share of the dishes ({percent}%)",
+  "@platformShareOfDishes": {
+    "description": "Order page: the commission on the dishes, at the rate fixed on the order",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "platformShareOfDelivery": "Platform's share of the delivery fee ({percent}%)",
+  "@platformShareOfDelivery": {
+    "description": "Order page: the commission on the delivery fee, at the rate fixed on the order",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "dishOptionNo": "No {name}",
+  "@dishOptionNo": {
+    "description": "A dish option the customer removed",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dishOptionExtra": "Extra {name}",
+  "@dishOptionExtra": {
+    "description": "A dish option the customer doubled",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dishOptionWith": "With {name}",
+  "@dishOptionWith": {
+    "description": "A dish option normally left out that the customer added",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dishOptionRegular": "Regular {name}",
+  "@dishOptionRegular": {
+    "description": "A dish option normally doubled that the customer wants as usual",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepPlaced": "Order placed",
+  "@stepPlaced": {
+    "description": "Timeline: the customer placed the order"
+  },
+  "stepAutoConfirmed": "Let through without verification (trusted customer)",
+  "@stepAutoConfirmed": {
+    "description": "Timeline: a trusted customer's order skips the operator"
+  },
+  "stepOperatorConfirmed": "Confirmed by the operator",
+  "@stepOperatorConfirmed": {
+    "description": "Timeline: an operator let the order through"
+  },
+  "stepReceivedByRestaurant": "Received by the restaurant",
+  "@stepReceivedByRestaurant": {
+    "description": "Timeline: the order reached the restaurant"
+  },
+  "stepPrepareAgain": "Sent back to the restaurant to prepare again",
+  "@stepPrepareAgain": {
+    "description": "Timeline: an operator had an order given back after its pickup prepared again"
+  },
+  "stepPreparing": "Preparation started",
+  "@stepPreparing": {
+    "description": "Timeline: the restaurant started preparing it"
+  },
+  "stepDriverAssigned": "Driver assigned: {name}",
+  "@stepDriverAssigned": {
+    "description": "Timeline: a driver took the order or was given it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepDriverDeclined": "A driver declined it",
+  "@stepDriverDeclined": {
+    "description": "Timeline: a driver turned the offer down"
+  },
+  "stepDriverGaveBack": "The driver gave it back",
+  "@stepDriverGaveBack": {
+    "description": "Timeline: the driver gave the order back"
+  },
+  "stepResentToPool": "Offered to the drivers again",
+  "@stepResentToPool": {
+    "description": "Timeline: an operator sent the order to the drivers again"
+  },
+  "stepNoDriverAlert": "No driver took it: the operators were alerted",
+  "@stepNoDriverAlert": {
+    "description": "Timeline: the order waited too long without a driver"
+  },
+  "stepStatusChanged": "Status changed: {status}",
+  "@stepStatusChanged": {
+    "description": "Timeline: a manager set the status, or a status the app does not know",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
   }
 }

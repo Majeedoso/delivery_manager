@@ -64,6 +64,10 @@ import 'package:delivery_manager/features/commissions/presentation/controller/co
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
 import 'package:delivery_manager/features/commissions/presentation/screens/commissions_screen.dart';
 import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
+import 'package:delivery_manager/features/orders/presentation/controller/orders_bloc.dart';
+import 'package:delivery_manager/features/orders/presentation/controller/orders_event.dart';
+import 'package:delivery_manager/features/orders/presentation/screens/order_details_screen.dart';
+import 'package:delivery_manager/features/orders/presentation/screens/orders_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/users/presentation/screens/users_screen.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_bloc.dart';
@@ -400,6 +404,25 @@ class RouteGenerator {
               ..add(const LoadCommissionsEvent(party: CommissionParty.drivers)),
         child: const CommissionsScreen(party: CommissionParty.drivers),
       ),
+      // Every order; one whole, with its timeline
+      AppRoutes.orders: (context) => BlocProvider(
+        create: (context) => sl<OrdersBloc>(),
+        child: const OrdersScreen(),
+      ),
+      AppRoutes.orderDetails: (context) {
+        final args = ModalRoute.of(context)?.settings.arguments;
+        if (args is! Map<String, dynamic> || args['id'] is! int) {
+          final l10n = AppLocalizations.of(context)!;
+          return Scaffold(
+            body: Center(child: Text(l10n.invalidRouteArguments)),
+          );
+        }
+        final id = args['id'] as int;
+        return BlocProvider(
+          create: (context) => sl<OrdersBloc>()..add(LoadOrderDetailsEvent(id)),
+          child: OrderDetailsScreen(orderId: id),
+        );
+      },
       // User management routes
       AppRoutes.users: (context) => BlocProvider(
         create: (context) => sl<UsersBloc>()..add(const LoadUsersEvent()),

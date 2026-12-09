@@ -666,6 +666,221 @@ Map<String, dynamic> paymentAmountJson({
   'existing_transaction_status': waiting ? 'pending' : null,
 }, message: 'Amount calculated successfully');
 
+// --------------------------------------------------------------- Orders
+
+/// An order as GET /manager/orders lists it (ManagerOrderResource), placed
+/// at [placedAt] (UTC): 1600 of dishes and 200 of delivery, a driver and the
+/// operator who let it through.
+Map<String, dynamic> managerOrderJson({
+  int id = 41,
+  String number = 'K7R3X',
+  String status = 'delivered',
+  String type = 'delivery',
+  String paymentStatus = 'paid',
+  String placedAt = '2026-09-30T10:40:00.000000Z',
+  String? scheduledFor,
+  String customerName = 'Samir Haddad',
+  String customerPhone = '+213555111222',
+  Map<String, dynamic>? restaurant = const {
+    'id': 3,
+    'name': 'Chez Lyes',
+    'phone': '+213555000111',
+    'address': '12 rue Didouche Mourad, Alger',
+  },
+  Map<String, dynamic>? driver = const {
+    'id': 12,
+    'name': 'Karim',
+    'phone': '+213555999888',
+  },
+  Map<String, dynamic>? previousDriver,
+  Map<String, dynamic>? operator = const {
+    'name': 'Nadia',
+    'decision': 'confirmed',
+  },
+  List<Map<String, dynamic>> coupons = const [],
+  int birthdayGift = 0,
+  String? reason,
+}) => {
+  'id': id,
+  'order_number': number,
+  'status': status,
+  'delivery_method': type,
+  'payment_method': 'cash',
+  'payment_status': paymentStatus,
+  'created_at': placedAt,
+  'scheduled_for': scheduledFor,
+  'customer_name': customerName,
+  'customer_phone': customerPhone,
+  'restaurant': restaurant,
+  'driver': driver,
+  'previous_driver': previousDriver,
+  'operator': operator,
+  'price_breakdown': {
+    'subtotal': 1600,
+    'coupons': coupons,
+    'birthday_gift': birthdayGift,
+    'delivery_fee': type == 'delivery' ? 200 : 0,
+    'total':
+        (type == 'delivery' ? 1800 : 1600) -
+        coupons.fold<int>(0, (sum, coupon) => sum + (coupon['amount'] as int)) -
+        birthdayGift,
+  },
+  'rejection_reason': reason,
+};
+
+/// GET /manager/orders: a page of [orders], the newest placed first.
+Map<String, dynamic> managerOrdersJson(
+  List<Map<String, dynamic>> orders, {
+  int currentPage = 1,
+  bool hasMore = false,
+}) => ok({
+  'orders': orders,
+  'pagination': {
+    'current_page': currentPage,
+    'last_page': hasMore ? currentPage + 1 : currentPage,
+    'per_page': 10,
+    'total': orders.length,
+    'has_more_pages': hasMore,
+  },
+}, message: 'Orders retrieved successfully');
+
+/// A step of an order's timeline (OrderTimeline::of), at [at] (UTC).
+Map<String, dynamic> orderStepJson(
+  String type,
+  String at, {
+  String? status,
+  String? role,
+  String? name,
+  String? driver,
+  String? reason,
+  String? notes,
+}) => {
+  'at': at,
+  'type': type,
+  'status': status,
+  'by': role == null && name == null ? null : {'role': role, 'name': name},
+  'driver': driver,
+  'reason': reason,
+  'notes': notes,
+};
+
+/// The timeline of an order an operator let through, delivered by Karim.
+List<Map<String, dynamic>> deliveredTimelineJson() => [
+  orderStepJson(
+    'placed',
+    '2026-09-30T10:40:00.000000Z',
+    status: 'pending_verification',
+    role: 'customer',
+    name: 'Samir Haddad',
+  ),
+  orderStepJson(
+    'operator_confirmed',
+    '2026-09-30T10:42:00.000000Z',
+    status: 'operator_confirmed',
+    role: 'operator',
+    name: 'Nadia',
+    notes: 'Called the customer',
+  ),
+  orderStepJson('received_by_restaurant', '2026-09-30T10:42:00.000000Z'),
+  orderStepJson(
+    'restaurant_accepted',
+    '2026-09-30T10:44:00.000000Z',
+    status: 'restaurant_confirmed',
+    role: 'restaurant',
+    name: 'Chez Lyes',
+  ),
+  orderStepJson(
+    'preparing',
+    '2026-09-30T10:46:00.000000Z',
+    status: 'preparing',
+    role: 'restaurant',
+    name: 'Chez Lyes',
+  ),
+  orderStepJson(
+    'ready',
+    '2026-09-30T11:00:00.000000Z',
+    status: 'ready_for_pickup',
+    role: 'restaurant',
+    name: 'Chez Lyes',
+  ),
+  orderStepJson(
+    'driver_assigned',
+    '2026-09-30T11:02:00.000000Z',
+    status: 'driver_assigned',
+    driver: 'Karim',
+  ),
+  orderStepJson(
+    'picked_up',
+    '2026-09-30T11:10:00.000000Z',
+    status: 'picked_up',
+    role: 'driver',
+    name: 'Karim',
+  ),
+  orderStepJson(
+    'driver_arrived',
+    '2026-09-30T11:25:00.000000Z',
+    status: 'driver_arrived',
+    role: 'driver',
+    name: 'Karim',
+  ),
+  orderStepJson(
+    'delivered',
+    '2026-09-30T11:28:00.000000Z',
+    status: 'delivered',
+    role: 'driver',
+    name: 'Karim',
+  ),
+];
+
+/// GET /manager/orders/{id}: [order] whole, its customer, two dishes, the
+/// platform's shares (10 % and 20 %) and its [timeline].
+Map<String, dynamic> orderDetailsJson({
+  Map<String, dynamic>? order,
+  List<Map<String, dynamic>>? timeline,
+  Map<String, dynamic> commission = const {
+    'order_percentage': '10.00',
+    'order_amount': '160.00',
+    'delivery_percentage': '20.00',
+    'delivery_amount': '40.00',
+  },
+}) => ok({
+  ...(order ?? managerOrderJson()),
+  'customer': {
+    'name': 'Samir Haddad',
+    'phone': '+213555111222',
+    'email': 'samir@example.com',
+    'address': '5 rue Larbi Ben M\'hidi, Alger',
+    'instructions': 'Second floor',
+  },
+  'items': [
+    {
+      'id': 1,
+      'name': 'Pizza Margherita',
+      'quantity': 2,
+      'unit_price': '600.00',
+      'total_price': '1200.00',
+      'selected_options': [
+        {'name': 'Olives', 'state': 'no', 'default_state': 'normal'},
+        {'name': 'Cheese', 'state': 'extra', 'default_state': 'normal'},
+        {'name': 'Onions', 'state': 'no', 'default_state': 'no'},
+      ],
+      'special_instructions': 'Well done',
+    },
+    {
+      'id': 2,
+      'name': 'Lemonade',
+      'quantity': 1,
+      'unit_price': '400.00',
+      'total_price': '400.00',
+      'selected_options': [],
+      'special_instructions': null,
+    },
+  ],
+  'commission': commission,
+  'timeline': timeline ?? deliveredTimelineJson(),
+  'delivery_tracking': {'step_positions': {}},
+}, message: 'Order details retrieved successfully');
+
 // ----------------------------------------------------------- Statistics
 
 /// GET /manager/analytics/revenue (ManagerController::getRevenueSummary): the

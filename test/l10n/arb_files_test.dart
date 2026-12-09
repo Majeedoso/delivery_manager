@@ -157,6 +157,7 @@ void main() {
 const _sameInFrench = {
   'appName',
   'commissionPercentLabel',
+  'orderCoupon',
   'notifications',
   'version',
   'total',

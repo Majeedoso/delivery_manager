@@ -2253,4 +2253,230 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noDriversFound => 'لم يُعثر على أي سائق';
+
+  @override
+  String get orders => 'الطلبات';
+
+  @override
+  String get orderDetails => 'تفاصيل الطلب';
+
+  @override
+  String orderNumber(String number) {
+    return 'الطلب $number';
+  }
+
+  @override
+  String get noOrdersForFilters => 'لا توجد طلبات تطابق هذا الاختيار';
+
+  @override
+  String get orderGroupAll => 'كل الحالات';
+
+  @override
+  String get orderGroupCurrent => 'الجارية';
+
+  @override
+  String get orderGroupFinished => 'المكتملة';
+
+  @override
+  String get orderGroupRejected => 'المرفوضة';
+
+  @override
+  String get orderGroupCancelled => 'الملغاة';
+
+  @override
+  String get orderStatusPendingVerification => 'في انتظار التحقق';
+
+  @override
+  String get orderStatusWaitingForRestaurant => 'في انتظار المطعم';
+
+  @override
+  String get orderStatusRefusedByOperator => 'رفضه موظف التحقق';
+
+  @override
+  String get orderStatusAcceptedByRestaurant => 'قبله المطعم';
+
+  @override
+  String get orderStatusRefusedByRestaurant => 'رفضه المطعم';
+
+  @override
+  String get orderStatusCancelledByRestaurant => 'ألغاه المطعم';
+
+  @override
+  String get orderStatusPreparing => 'قيد التحضير';
+
+  @override
+  String get orderStatusReady => 'جاهز للاستلام';
+
+  @override
+  String get orderStatusDriverAssigned => 'تم تعيين السائق';
+
+  @override
+  String get orderStatusPickedUp => 'استلمه السائق';
+
+  @override
+  String get orderStatusOnItsWay => 'في الطريق إلى العميل';
+
+  @override
+  String get orderStatusDriverAtDoor => 'السائق عند الباب';
+
+  @override
+  String get orderStatusDelivered => 'تم التوصيل';
+
+  @override
+  String get orderStatusHandedToCustomer => 'تم التسليم للعميل';
+
+  @override
+  String get orderStatusServed => 'تم التقديم';
+
+  @override
+  String get orderStatusCancelledByCustomer => 'ألغاه العميل';
+
+  @override
+  String get orderStatusCancelledByOperator => 'ألغاه موظف التحقق';
+
+  @override
+  String get orderStatusCancelledByManager => 'ألغاه المدير';
+
+  @override
+  String get orderStatusRefunded => 'تم استرداد المبلغ';
+
+  @override
+  String get orderTypeDelivery => 'توصيل';
+
+  @override
+  String get orderTypeTakeout => 'استلام من المطعم';
+
+  @override
+  String get orderTypeDineIn => 'تناول في المطعم';
+
+  @override
+  String orderScheduledFor(String time) {
+    return 'مجدول: $time';
+  }
+
+  @override
+  String orderPreviousDriver(String name) {
+    return 'السائق السابق: $name';
+  }
+
+  @override
+  String get orderNoDriverYet => 'لا سائق بعد';
+
+  @override
+  String orderConfirmedByOperator(String name) {
+    return 'أكّده موظف التحقق: $name';
+  }
+
+  @override
+  String orderRefusedByOperator(String name) {
+    return 'رفضه موظف التحقق: $name';
+  }
+
+  @override
+  String get paymentCash => 'نقدًا';
+
+  @override
+  String get paymentPaid => 'مدفوع';
+
+  @override
+  String get paymentNotPaidYet => 'لم يُدفع بعد';
+
+  @override
+  String get paymentFailed => 'تعذّر الدفع';
+
+  @override
+  String get orderTimeline => 'مراحل الطلب';
+
+  @override
+  String get orderDishes => 'الأطباق';
+
+  @override
+  String get orderPrice => 'السعر';
+
+  @override
+  String get orderPayment => 'الدفع';
+
+  @override
+  String get orderAddress => 'العنوان';
+
+  @override
+  String get orderInstructions => 'تعليمات التوصيل';
+
+  @override
+  String orderCoupon(String code) {
+    return 'قسيمة $code';
+  }
+
+  @override
+  String get orderBirthdayGift => 'هدية عيد الميلاد';
+
+  @override
+  String platformShareOfDishes(String percent) {
+    return 'حصة المنصة من الأطباق ($percent%)';
+  }
+
+  @override
+  String platformShareOfDelivery(String percent) {
+    return 'حصة المنصة من رسوم التوصيل ($percent%)';
+  }
+
+  @override
+  String dishOptionNo(String name) {
+    return 'بدون $name';
+  }
+
+  @override
+  String dishOptionExtra(String name) {
+    return 'زيادة $name';
+  }
+
+  @override
+  String dishOptionWith(String name) {
+    return 'مع $name';
+  }
+
+  @override
+  String dishOptionRegular(String name) {
+    return '$name بكمية عادية';
+  }
+
+  @override
+  String get stepPlaced => 'تم تقديم الطلب';
+
+  @override
+  String get stepAutoConfirmed => 'مرّ دون تحقق (عميل موثوق)';
+
+  @override
+  String get stepOperatorConfirmed => 'أكّده موظف التحقق';
+
+  @override
+  String get stepReceivedByRestaurant => 'وصل إلى المطعم';
+
+  @override
+  String get stepPrepareAgain => 'أُعيد إلى المطعم ليُحضَّر من جديد';
+
+  @override
+  String get stepPreparing => 'بدأ التحضير';
+
+  @override
+  String stepDriverAssigned(String name) {
+    return 'عُيّن السائق: $name';
+  }
+
+  @override
+  String get stepDriverDeclined => 'رفضه سائق';
+
+  @override
+  String get stepDriverGaveBack => 'تخلّى السائق عن الطلب';
+
+  @override
+  String get stepResentToPool => 'عُرض على السائقين من جديد';
+
+  @override
+  String get stepNoDriverAlert => 'لم يأخذه أي سائق: نُبّه موظفو التحقق';
+
+  @override
+  String stepStatusChanged(String status) {
+    return 'تغيّرت الحالة: $status';
+  }
 }

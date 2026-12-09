@@ -1,0 +1,310 @@
+import 'package:equatable/equatable.dart';
+
+/// What became of an order, the manager's first filter (the owner's choice,
+/// 2026-12-09): on its way, delivered, refused by the operator or the
+/// restaurant, cancelled by whoever cancelled it; or every order. The server
+/// takes the same names (`status_group`).
+enum OrderGroup { all, current, finished, rejected, cancelled }
+
+/// Someone an order names: its restaurant, its driver.
+class OrderContact extends Equatable {
+  final String name;
+  final String? phone;
+  final String? address;
+
+  const OrderContact({required this.name, this.phone, this.address});
+
+  @override
+  List<Object?> get props => [name, phone, address];
+}
+
+/// The operator who let the order through or refused it. [name] is null
+/// when nobody knows any more (an older order another operator cancelled).
+class OrderOperator extends Equatable {
+  final String? name;
+  final bool refused;
+
+  const OrderOperator({this.name, required this.refused});
+
+  @override
+  List<Object?> get props => [name, refused];
+}
+
+/// A coupon taken off an order, in dinars.
+class OrderCoupon extends Equatable {
+  final String code;
+  final int amount;
+
+  const OrderCoupon({required this.code, required this.amount});
+
+  @override
+  List<Object?> get props => [code, amount];
+}
+
+/// What the customer pays, in dinars: the dishes, each coupon, the birthday
+/// gift, the delivery fee and the total.
+class OrderPrice extends Equatable {
+  final int dishes;
+  final List<OrderCoupon> coupons;
+  final int birthdayGift;
+  final int deliveryFee;
+  final int total;
+
+  const OrderPrice({
+    required this.dishes,
+    this.coupons = const [],
+    this.birthdayGift = 0,
+    required this.deliveryFee,
+    required this.total,
+  });
+
+  @override
+  List<Object?> get props => [dishes, coupons, birthdayGift, deliveryFee, total];
+}
+
+/// An order as the manager's list shows it.
+class ManagerOrder extends Equatable {
+  final int id;
+  final String number;
+
+  /// The server's status: `delivered`, `cancelled_by_operator`...
+  final String status;
+
+  /// `delivery`, `takeout` or `dine_in`.
+  final String type;
+  final String paymentMethod;
+
+  /// `pending`, `paid`, `failed` or `refunded`.
+  final String paymentStatus;
+  final DateTime placedAt;
+  final DateTime? scheduledFor;
+
+  /// The name and phone on the order: "-" for an erased account.
+  final String customerName;
+  final String customerPhone;
+  final OrderContact? restaurant;
+  final OrderContact? driver;
+
+  /// The last driver who gave it back, while no other has it.
+  final OrderContact? previousDriver;
+
+  /// Only when an operator decided: a trusted customer's order had none.
+  final OrderOperator? operator;
+  final OrderPrice price;
+
+  /// Why it was refused or cancelled.
+  final String? reason;
+
+  const ManagerOrder({
+    required this.id,
+    required this.number,
+    required this.status,
+    required this.type,
+    required this.paymentMethod,
+    required this.paymentStatus,
+    required this.placedAt,
+    this.scheduledFor,
+    required this.customerName,
+    required this.customerPhone,
+    this.restaurant,
+    this.driver,
+    this.previousDriver,
+    this.operator,
+    required this.price,
+    this.reason,
+  });
+
+  @override
+  List<Object?> get props => [
+    id,
+    number,
+    status,
+    type,
+    paymentMethod,
+    paymentStatus,
+    placedAt,
+    scheduledFor,
+    customerName,
+    customerPhone,
+    restaurant,
+    driver,
+    previousDriver,
+    operator,
+    price,
+    reason,
+  ];
+}
+
+/// A dish of the order: [options] are the ones the customer changed, as the
+/// restaurant reads them ("No Olives").
+class OrderDish extends Equatable {
+  final String name;
+  final int quantity;
+  final double total;
+  final List<DishOption> options;
+  final String? instructions;
+
+  const OrderDish({
+    required this.name,
+    required this.quantity,
+    required this.total,
+    this.options = const [],
+    this.instructions,
+  });
+
+  @override
+  List<Object?> get props => [name, quantity, total, options, instructions];
+}
+
+/// An option of a dish: `normal`, `extra` or `no`, and what it is without a
+/// change.
+class DishOption extends Equatable {
+  final String name;
+  final String state;
+  final String defaultState;
+
+  const DishOption({
+    required this.name,
+    required this.state,
+    this.defaultState = 'normal',
+  });
+
+  @override
+  List<Object?> get props => [name, state, defaultState];
+}
+
+/// The platform's shares as the order keeps them: the rates fixed at
+/// checkout (dishes) and when a driver took it (delivery fee), the amounts
+/// once it is delivered.
+class OrderCommission extends Equatable {
+  final double? dishesPercentage;
+  final double? dishesAmount;
+  final double? deliveryPercentage;
+  final double? deliveryAmount;
+
+  const OrderCommission({
+    this.dishesPercentage,
+    this.dishesAmount,
+    this.deliveryPercentage,
+    this.deliveryAmount,
+  });
+
+  @override
+  List<Object?> get props => [
+    dishesPercentage,
+    dishesAmount,
+    deliveryPercentage,
+    deliveryAmount,
+  ];
+}
+
+/// A step of the order's life, as the server tells it: [type] names it
+/// (`placed`, `operator_confirmed`, `driver_gave_back`...), [byRole] and
+/// [byName] who took it (none: the system), [driver] the driver it was given
+/// to.
+class OrderStep extends Equatable {
+  final String type;
+  final DateTime at;
+
+  /// The order's status after it.
+  final String? status;
+  final String? byRole;
+  final String? byName;
+  final String? driver;
+  final String? reason;
+  final String? notes;
+
+  const OrderStep({
+    required this.type,
+    required this.at,
+    this.status,
+    this.byRole,
+    this.byName,
+    this.driver,
+    this.reason,
+    this.notes,
+  });
+
+  @override
+  List<Object?> get props => [
+    type,
+    at,
+    status,
+    byRole,
+    byName,
+    driver,
+    reason,
+    notes,
+  ];
+}
+
+/// The whole order: its row, the customer's details, the dishes, the
+/// platform's shares and its timeline, oldest first.
+class OrderDetails extends Equatable {
+  final ManagerOrder order;
+  final String? customerEmail;
+  final String address;
+  final String? instructions;
+  final List<OrderDish> dishes;
+  final OrderCommission commission;
+  final List<OrderStep> timeline;
+
+  const OrderDetails({
+    required this.order,
+    this.customerEmail,
+    required this.address,
+    this.instructions,
+    this.dishes = const [],
+    this.commission = const OrderCommission(),
+    this.timeline = const [],
+  });
+
+  @override
+  List<Object?> get props => [
+    order,
+    customerEmail,
+    address,
+    instructions,
+    dishes,
+    commission,
+    timeline,
+  ];
+}
+
+/// A page of orders, the newest placed first.
+class OrdersPage extends Equatable {
+  final List<ManagerOrder> orders;
+  final int currentPage;
+  final bool hasMore;
+
+  const OrdersPage({
+    required this.orders,
+    required this.currentPage,
+    required this.hasMore,
+  });
+
+  @override
+  List<Object?> get props => [orders, currentPage, hasMore];
+}
+
+/// The orders asked for: of a [group], placed on the local days [from] to
+/// [to] (null: any day).
+class OrdersQuery extends Equatable {
+  final OrderGroup group;
+  final DateTime? from;
+  final DateTime? to;
+  final int page;
+
+  const OrdersQuery({
+    this.group = OrderGroup.all,
+    this.from,
+    this.to,
+    this.page = 1,
+  });
+
+  OrdersQuery nextPage() =>
+      OrdersQuery(group: group, from: from, to: to, page: page + 1);
+
+  @override
+  List<Object?> get props => [group, from, to, page];
+}
