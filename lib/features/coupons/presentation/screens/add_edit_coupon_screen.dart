@@ -327,10 +327,13 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
         child: Scaffold(
           backgroundColor: isDark ? null : Colors.grey.shade50,
           appBar: AppBar(
-            title: Text(
-              widget.isEditing
-                  ? localizations.editCoupon
-                  : localizations.newCoupon,
+            title: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                widget.isEditing
+                    ? localizations.editCoupon
+                    : localizations.newCoupon,
+              ),
             ),
             backgroundColor: isDark ? Colors.black : Colors.white,
             foregroundColor: isDark ? Colors.white : Colors.black,
@@ -406,66 +409,60 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
 
                   // Discount type and value
                   _buildSectionTitle(localizations.discount),
-                  Row(
+                  Column(
                     children: [
-                      Expanded(
-                        flex: 2,
-                        child: DropdownButtonFormField<String>(
-                          value: _selectedType,
-                          decoration: _inputDecoration(
-                            hint: localizations.type,
-                            prefixIcon: Icons.discount,
-                          ),
-                          items: [
-                            DropdownMenuItem(
-                              value: 'percentage',
-                              child: Text(localizations.percentage),
-                            ),
-                            DropdownMenuItem(
-                              value: 'fixed_amount',
-                              child: Text(localizations.fixedAmount),
-                            ),
-                          ],
-                          onChanged: (value) {
-                            if (value != null) {
-                              setState(() {
-                                _selectedType = value;
-                                _hasChanges = true;
-                              });
-                            }
-                          },
+                      DropdownButtonFormField<String>(
+                        value: _selectedType,
+                        decoration: _inputDecoration(
+                          hint: localizations.type,
+                          prefixIcon: Icons.discount,
                         ),
+                        items: [
+                          DropdownMenuItem(
+                            value: 'percentage',
+                            child: Text(localizations.percentage),
+                          ),
+                          DropdownMenuItem(
+                            value: 'fixed_amount',
+                            child: Text(localizations.fixedAmount),
+                          ),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) {
+                            setState(() {
+                              _selectedType = value;
+                              _hasChanges = true;
+                            });
+                          }
+                        },
                       ),
-                      SizedBox(width: 3.w),
-                      Expanded(
-                        flex: 1,
-                        child: TextFormField(
-                          controller: _valueController,
-                          keyboardType: TextInputType.number,
-                          decoration: _inputDecoration(
-                            hint: localizations.value,
-                            suffix: _selectedType == 'percentage'
-                                ? '%'
-                                : localizations.dzd,
-                          ),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
-                              return localizations.required;
-                            }
-                            final intValue = int.tryParse(value.trim());
-                            if (intValue == null || intValue < 1) {
-                              return localizations.min1;
-                            }
-                            if (_selectedType == 'percentage' &&
-                                intValue > 100) {
-                              return localizations.max100Percent;
-                            }
-                            return null;
-                          },
+                      SizedBox(height: 2.h),
+                      TextFormField(
+                        controller: _valueController,
+                        keyboardType: TextInputType.number,
+                        decoration: _inputDecoration(
+                          hint: localizations.value,
+                          suffix: _selectedType == 'percentage'
+                              ? '%'
+                              : localizations.dzd,
                         ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return localizations.required;
+                          }
+                          final intValue = int.tryParse(value.trim());
+                          if (intValue == null || intValue < 1) {
+                            return localizations.min1;
+                          }
+                          if (_selectedType == 'percentage' &&
+                              intValue > 100) {
+                            return localizations.max100Percent;
+                          }
+                          return null;
+                        },
                       ),
                     ],
                   ),
@@ -632,52 +629,48 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
 
                   // Usage limits
                   _buildSectionTitle(localizations.usageLimitsOptional),
-                  Row(
+                  Column(
                     children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: _maxUsesTotalController,
-                          keyboardType: TextInputType.number,
-                          decoration: _inputDecoration(
-                            hint: localizations.totalUses,
-                            prefixIcon: Icons.all_inclusive,
-                          ),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          validator: (value) {
-                            if (value != null && value.isNotEmpty) {
-                              final intValue = int.tryParse(value);
-                              if (intValue == null || intValue < 1) {
-                                return localizations.min1;
-                              }
-                            }
-                            return null;
-                          },
+                      TextFormField(
+                        controller: _maxUsesTotalController,
+                        keyboardType: TextInputType.number,
+                        decoration: _inputDecoration(
+                          hint: localizations.totalUses,
+                          prefixIcon: Icons.all_inclusive,
                         ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value != null && value.isNotEmpty) {
+                            final intValue = int.tryParse(value);
+                            if (intValue == null || intValue < 1) {
+                              return localizations.min1;
+                            }
+                          }
+                          return null;
+                        },
                       ),
-                      SizedBox(width: 3.w),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _maxUsesPerCustomerController,
-                          keyboardType: TextInputType.number,
-                          decoration: _inputDecoration(
-                            hint: localizations.perCustomer,
-                            prefixIcon: Icons.person,
-                          ),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          validator: (value) {
-                            if (value != null && value.isNotEmpty) {
-                              final intValue = int.tryParse(value);
-                              if (intValue == null || intValue < 1) {
-                                return localizations.min1;
-                              }
-                            }
-                            return null;
-                          },
+                      SizedBox(height: 2.h),
+                      TextFormField(
+                        controller: _maxUsesPerCustomerController,
+                        keyboardType: TextInputType.number,
+                        decoration: _inputDecoration(
+                          hint: localizations.perCustomer,
+                          prefixIcon: Icons.person,
                         ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value != null && value.isNotEmpty) {
+                            final intValue = int.tryParse(value);
+                            if (intValue == null || intValue < 1) {
+                              return localizations.min1;
+                            }
+                          }
+                          return null;
+                        },
                       ),
                     ],
                   ),
@@ -685,34 +678,30 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
 
                   // Order constraints
                   _buildSectionTitle(localizations.orderConstraintsOptional),
-                  Row(
+                  Column(
                     children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: _minOrderValueController,
-                          keyboardType: TextInputType.number,
-                          decoration: _inputDecoration(
-                            hint: localizations.minOrderDzd,
-                            prefixIcon: Icons.shopping_cart,
-                          ),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
+                      TextFormField(
+                        controller: _minOrderValueController,
+                        keyboardType: TextInputType.number,
+                        decoration: _inputDecoration(
+                          hint: localizations.minOrderDzd,
+                          prefixIcon: Icons.shopping_cart,
                         ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
                       ),
-                      SizedBox(width: 3.w),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _maxDiscountAmountController,
-                          keyboardType: TextInputType.number,
-                          decoration: _inputDecoration(
-                            hint: localizations.maxDiscountDzd,
-                            prefixIcon: Icons.money,
-                          ),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
+                      SizedBox(height: 2.h),
+                      TextFormField(
+                        controller: _maxDiscountAmountController,
+                        keyboardType: TextInputType.number,
+                        decoration: _inputDecoration(
+                          hint: localizations.maxDiscountDzd,
+                          prefixIcon: Icons.money,
                         ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
                       ),
                     ],
                   ),

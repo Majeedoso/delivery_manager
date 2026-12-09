@@ -156,9 +156,11 @@ class _SplashScreenState extends State<SplashScreen> {
           textAlign: TextAlign.center,
         ),
         SizedBox(height: 3.h),
-        SizedBox(
-          width: double.infinity,
-          height: 6.h,
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: double.infinity,
+            minHeight: 6.h,
+          ),
           child: ElevatedButton(
             onPressed: () {
               // Reset the force show refresh flag and restart timer

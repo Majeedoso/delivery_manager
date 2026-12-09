@@ -84,9 +84,11 @@ class ErrorDialog {
                       ),
                       SizedBox(height: 3.h),
                       // Button
-                      SizedBox(
-                        width: double.infinity,
-                        height: 6.h,
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minWidth: double.infinity,
+                          minHeight: 6.h,
+                        ),
                         child: ElevatedButton(
                           onPressed: () {
                             Navigator.of(dialogContext).pop();

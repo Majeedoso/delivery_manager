@@ -405,12 +405,16 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
 
                             return DropdownButton2<int>(
                               value: _selectedRestaurantId,
-                              hint: Text(
-                                AppLocalizations.of(context)!.selectRestaurant,
-                                style: Theme.of(context).textTheme.bodyMedium
-                                    ?.copyWith(
-                                      color: Theme.of(context).colorScheme.onSurface,
-                                    ),
+                              hint: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerStart,
+                                child: Text(
+                                  AppLocalizations.of(context)!.selectRestaurant,
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(
+                                        color: Theme.of(context).colorScheme.onSurface,
+                                      ),
+                                ),
                               ),
                               isExpanded: true,
                               underline: const SizedBox.shrink(),

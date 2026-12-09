@@ -133,6 +133,9 @@ class ThemeDataBuilder {
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
+        // A rule or an error says all of itself: one line cut it short.
+        helperMaxLines: 3,
+        errorMaxLines: 3,
         filled: true,
         fillColor: ThemeColors.getLightFillColor(),
         contentPadding: EdgeInsets.symmetric(
@@ -287,6 +290,9 @@ class ThemeDataBuilder {
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
+        // A rule or an error says all of itself: one line cut it short.
+        helperMaxLines: 3,
+        errorMaxLines: 3,
         filled: true,
         fillColor: const Color(0xFF111827),
         contentPadding: EdgeInsets.symmetric(

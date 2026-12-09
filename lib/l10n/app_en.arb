@@ -1227,7 +1227,7 @@
   "@suspensionReasonRequired": {
     "description": "Validation error for empty suspension reason"
   },
-  "searchUsers": "Search by name, email or phone",
+  "searchUsers": "Name, email or phone",
   "@searchUsers": {
     "description": "Search users hint text"
   },

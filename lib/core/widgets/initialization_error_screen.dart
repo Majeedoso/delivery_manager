@@ -87,9 +87,11 @@ class InitializationErrorScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
                   if (onRetry != null)
-                    SizedBox(
-                      width: double.infinity,
-                      height: 50,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: double.infinity,
+                        minHeight: 50,
+                      ),
                       child: ElevatedButton(
                         onPressed: onRetry,
                         style: ElevatedButton.styleFrom(

@@ -930,7 +930,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get suspensionReasonRequired => 'سبب الإيقاف مطلوب';
 
   @override
-  String get searchUsers => 'البحث بالاسم أو البريد الإلكتروني أو الهاتف';
+  String get searchUsers => 'الاسم أو البريد الإلكتروني أو الهاتف';
 
   @override
   String get coupons => 'القسائم';

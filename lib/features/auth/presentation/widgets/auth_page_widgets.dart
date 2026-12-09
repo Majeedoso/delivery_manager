@@ -41,7 +41,7 @@ class GoogleAuthButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 7.h,
+      constraints: BoxConstraints(minHeight: 7.h),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [Color(0xFFFFB824), Color(0xFFFF5000)],
@@ -120,9 +120,8 @@ class EmailAuthButton extends StatelessWidget {
           ),
         ],
       ),
-      child: SizedBox(
-        width: double.infinity,
-        height: 7.h,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minWidth: double.infinity, minHeight: 7.h),
         child: OutlinedButton(
           onPressed: onPressed,
           style: OutlinedButton.styleFrom(

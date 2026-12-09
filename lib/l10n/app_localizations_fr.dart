@@ -922,7 +922,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suspensionReasonRequired => 'Le motif de suspension est obligatoire';
 
   @override
-  String get searchUsers => 'Rechercher par nom, e-mail ou téléphone';
+  String get searchUsers => 'Nom, e-mail ou téléphone';
 
   @override
   String get coupons => 'Coupons';
@@ -2200,7 +2200,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get restaurantCommissionsHelp => 'Un restaurant sans taux propre paie le taux général. 0 signifie aucune commission. Un changement s\'applique aux commandes passées après lui.';
 
   @override
-  String get searchRestaurantsByName => 'Rechercher un restaurant par son nom';
+  String get searchRestaurantsByName => 'Nom du restaurant';
 
   @override
   String get noRestaurantsFound => 'Aucun restaurant trouvé';
@@ -2236,7 +2236,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get driverCommissionsHelp => 'Un livreur sans taux propre paie le taux général sur chaque frais de livraison. 0 signifie aucune commission. Un changement s\'applique aux commandes qu\'il prend après lui.';
 
   @override
-  String get searchDriversByName => 'Rechercher un livreur par son nom';
+  String get searchDriversByName => 'Nom du livreur';
 
   @override
   String get noDriversFound => 'Aucun livreur trouvé';

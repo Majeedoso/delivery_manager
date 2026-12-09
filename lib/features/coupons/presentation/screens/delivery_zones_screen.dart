@@ -464,46 +464,42 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                   maxLines: 2,
                 ),
                 SizedBox(height: 2.h),
-                Row(
+                Column(
                   children: [
-                    Expanded(
-                      child: TextField(
-                        controller: latController,
-                        decoration: InputDecoration(
-                          labelText: localizations.latitude,
-                          hintText: localizations.latitudeHint,
-                          border: const OutlineInputBorder(),
-                        ),
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                          signed: true,
-                        ),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExp(r'^-?\d*\.?\d*$'),
-                          ),
-                        ],
+                    TextField(
+                      controller: latController,
+                      decoration: InputDecoration(
+                        labelText: localizations.latitude,
+                        hintText: localizations.latitudeHint,
+                        border: const OutlineInputBorder(),
                       ),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                        signed: true,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'^-?\d*\.?\d*$'),
+                        ),
+                      ],
                     ),
-                    SizedBox(width: 3.w),
-                    Expanded(
-                      child: TextField(
-                        controller: lngController,
-                        decoration: InputDecoration(
-                          labelText: localizations.longitude,
-                          hintText: localizations.longitudeHint,
-                          border: const OutlineInputBorder(),
-                        ),
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                          signed: true,
-                        ),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExp(r'^-?\d*\.?\d*$'),
-                          ),
-                        ],
+                    SizedBox(height: 2.h),
+                    TextField(
+                      controller: lngController,
+                      decoration: InputDecoration(
+                        labelText: localizations.longitude,
+                        hintText: localizations.longitudeHint,
+                        border: const OutlineInputBorder(),
                       ),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                        signed: true,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'^-?\d*\.?\d*$'),
+                        ),
+                      ],
                     ),
                   ],
                 ),

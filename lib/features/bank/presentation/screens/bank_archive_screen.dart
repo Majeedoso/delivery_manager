@@ -520,7 +520,10 @@ class _RefusePaymentDialogState extends State<_RefusePaymentDialog> {
         controller: _reason,
         autofocus: true,
         maxLength: 500,
-        decoration: InputDecoration(hintText: l10n.refusePaymentReasonHint),
+        decoration: InputDecoration(
+          hintText: l10n.refusePaymentReasonHint,
+          hintMaxLines: 2,
+        ),
         onChanged: (_) => setState(() {}),
       ),
       actions: [

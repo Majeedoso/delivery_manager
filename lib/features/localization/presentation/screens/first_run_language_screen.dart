@@ -152,9 +152,11 @@ class FirstRunLanguageScreen extends StatelessWidget {
                       ),
                     ),
                     // Confirm button - text updates based on selected language
-                    SizedBox(
-                      width: double.infinity,
-                      height: 7.h,
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minWidth: double.infinity,
+                        minHeight: 7.h,
+                      ),
                       child: ElevatedButton(
                         onPressed: () {
                           // Ensure the current language is saved even if the user didn't tap a card

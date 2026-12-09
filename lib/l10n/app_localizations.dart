@@ -1906,7 +1906,7 @@ abstract class AppLocalizations {
   /// Search users hint text
   ///
   /// In en, this message translates to:
-  /// **'Search by name, email or phone'**
+  /// **'Name, email or phone'**
   String get searchUsers;
 
   /// No description provided for @coupons.

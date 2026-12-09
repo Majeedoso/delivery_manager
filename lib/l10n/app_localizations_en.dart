@@ -922,7 +922,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suspensionReasonRequired => 'Suspension reason is required';
 
   @override
-  String get searchUsers => 'Search by name, email or phone';
+  String get searchUsers => 'Name, email or phone';
 
   @override
   String get coupons => 'Coupons';

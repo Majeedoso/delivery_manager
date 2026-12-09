@@ -58,10 +58,13 @@ class _CommissionsScreenState extends State<CommissionsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(switch (widget.party) {
-          CommissionParty.restaurants => l10n.restaurantCommissions,
-          CommissionParty.drivers => l10n.driverCommissions,
-        }),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(switch (widget.party) {
+            CommissionParty.restaurants => l10n.restaurantCommissions,
+            CommissionParty.drivers => l10n.driverCommissions,
+          }),
+        ),
         backgroundColor: isDark ? Colors.black : CommissionsScreen._orange,
         foregroundColor: Colors.white,
         elevation: 0,

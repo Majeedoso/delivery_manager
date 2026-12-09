@@ -560,7 +560,6 @@ class _SettingsTile extends StatelessWidget {
               fontWeight: FontWeight.bold,
               color: isDark ? Colors.white : Colors.black87,
             ),
-            overflow: TextOverflow.ellipsis,
           ),
           subtitle: subtitle != null
               ? Text(
@@ -569,7 +568,6 @@ class _SettingsTile extends StatelessWidget {
                     fontSize: 16.sp,
                     color: isDark ? Colors.white : Colors.grey[600],
                   ),
-                  overflow: TextOverflow.ellipsis,
                 )
               : null,
           trailing: Icon(

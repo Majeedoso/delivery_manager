@@ -249,7 +249,6 @@ class _RestaurantOrderCard extends StatelessWidget {
                                   ).colorScheme.onSurface,
                                   fontWeight: FontWeight.w600,
                                 ),
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         Container(

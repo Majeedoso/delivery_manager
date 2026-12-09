@@ -716,7 +716,6 @@ class _DriverReviewCard extends StatelessWidget {
                                         .onSurface
                                         .withValues(alpha: 0.5),
                                   ),
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           Text(
