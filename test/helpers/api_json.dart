@@ -202,7 +202,8 @@ Map<String, dynamic> userDecisionJson({
 
 /// One coupon as CouponController's manager endpoints send it: its columns
 /// (its days at midnight UTC), who issued it, its restaurant and its zones
-/// (pivots and all), and how many times it was used.
+/// (pivots and all), how many times it was used, its campaign and the one
+/// customer it is for ([customerId] alone: the account is gone).
 Map<String, dynamic> couponJson({
   int id = 31,
   String code = 'RENTREE10',
@@ -225,6 +226,13 @@ Map<String, dynamic> couponJson({
   },
   List<Map<String, dynamic>> zones = const [],
   bool isSingleDish = false,
+  bool isStackable = false,
+  bool isFirstOrderOnly = false,
+  int? maxDishes,
+  int? maxOrderValue,
+  Map<String, dynamic>? campaign,
+  Map<String, dynamic>? customer,
+  int? customerId,
 }) => {
   'id': id,
   'code': code,
@@ -241,14 +249,20 @@ Map<String, dynamic> couponJson({
   'min_order_value': minOrderValue,
   'max_discount_amount': maxDiscountAmount,
   'discount_target': discountTarget,
-  'is_stackable': false,
+  'is_stackable': isStackable,
   'is_single_dish': isSingleDish,
+  'is_first_order_only': isFirstOrderOnly,
+  'max_dishes': maxDishes,
+  'max_order_value': maxOrderValue,
   'description': description,
-  'restricted_to_customer_id': null,
+  'restricted_to_customer_id': customerId ?? customer?['id'],
+  'campaign_id': campaign?['id'],
   'created_at': '2026-09-24T09:00:00.000000Z',
   'updated_at': '2026-09-24T09:00:00.000000Z',
   'usages_count': usagesCount,
   'issuer': {'id': 7, 'name': 'Karim Haddad', 'role': 'manager'},
+  'campaign': campaign,
+  'restricted_to_customer': customer,
   'restaurants': [
     if (restaurant != null)
       {
@@ -282,6 +296,153 @@ Map<String, dynamic> couponsPageJson(
     total: total,
   ),
 };
+
+// ------------------------------------------------------------ Campaigns
+
+/// A campaign as ManagerCampaignsController sends it: its codes and their
+/// days (from the first code's first day to the last code's last); on the
+/// list ([brought]) also what its codes brought.
+Map<String, dynamic> campaignJson({
+  int id = 8,
+  String name = 'Ramadan',
+  String? description = 'Facebook and the flyers',
+  int codesCount = 3,
+  int activeCodesCount = 2,
+  String? startsOn = '2026-03-01',
+  String? endsOn = '2026-03-30',
+  bool brought = true,
+  int orders = 95,
+  int customers = 80,
+  int discount = 39000,
+}) => {
+  'id': id,
+  'name': name,
+  'description': description,
+  'codes_count': codesCount,
+  'active_codes_count': activeCodesCount,
+  'starts_on': startsOn,
+  'ends_on': endsOn,
+  'created_at': '2026-02-20T09:00:00.000000Z',
+  if (brought) ...{
+    'orders': orders,
+    'customers': customers,
+    'discount': discount,
+  },
+};
+
+/// GET /manager/campaigns: a page of campaigns, newest first.
+Map<String, dynamic> campaignsPageJson(
+  List<Map<String, dynamic>> campaigns, {
+  int currentPage = 1,
+  bool hasMore = false,
+}) => ok({
+  'campaigns': campaigns,
+  'pagination': {
+    'current_page': currentPage,
+    'last_page': hasMore ? currentPage + 1 : currentPage,
+    'per_page': 10,
+    'total': campaigns.length,
+    'has_more_pages': hasMore,
+  },
+}, message: 'Campaigns retrieved successfully');
+
+/// What a set of codes brought (CampaignResults): its numbers, those the
+/// server works out from them as it does, and for a whole set the days and
+/// the restaurants (null: a code's line on a campaign's page, which has
+/// neither).
+Map<String, dynamic> campaignResultsJson({
+  int orders = 12,
+  int delivered = 9,
+  int failed = 2,
+  int customers = 10,
+  int newCustomers = 6,
+  int discountPlatform = 2700,
+  int discountRestaurants = 500,
+  int sales = 36000,
+  int platformEarned = 4100,
+  int afterCustomers = 4,
+  int afterOrders = 7,
+  int afterSales = 21000,
+  int afterPlatformEarned = 2300,
+  List<Map<String, dynamic>>? byDay = const [
+    {'date': '2026-03-01', 'orders': 5},
+    {'date': '2026-03-02', 'orders': 4},
+    {'date': '2026-03-04', 'orders': 3},
+  ],
+  List<Map<String, dynamic>>? restaurants = const [
+    {'id': 4, 'name': 'Pizzeria Le Phare', 'orders': 8},
+    {'id': 9, 'name': 'Tacos Hydra', 'orders': 4},
+  ],
+}) => {
+  'orders': orders,
+  'delivered': delivered,
+  'failed': failed,
+  'in_progress': orders - delivered - failed,
+  'customers': customers,
+  'new_customers': newCustomers,
+  'discount_platform': discountPlatform,
+  'discount_restaurants': discountRestaurants,
+  'sales': sales,
+  'average_order': delivered > 0 ? (sales / delivered).round() : null,
+  'platform_earned': platformEarned,
+  'after': {
+    'customers': afterCustomers,
+    'orders': afterOrders,
+    'sales': afterSales,
+    'platform_earned': afterPlatformEarned,
+  },
+  'platform_balance': platformEarned + afterPlatformEarned - discountPlatform,
+  'cost_per_new_customer': newCustomers > 0
+      ? (discountPlatform / newCustomers).round()
+      : null,
+  'by_day': ?byDay,
+  'restaurants': ?restaurants,
+};
+
+/// A code on its campaign's page: its columns, and what it brought alone.
+Map<String, dynamic> campaignCodeJson({
+  int id = 31,
+  String code = 'FB10',
+  String discountTarget = 'subtotal',
+  String type = 'percentage',
+  int value = 10,
+  String status = 'active',
+  String issuerType = 'manager',
+  Map<String, dynamic>? results,
+}) => {
+  'id': id,
+  'code': code,
+  'discount_target': discountTarget,
+  'type': type,
+  'value': value,
+  'status': status,
+  'issuer_type': issuerType,
+  'start_date': '2026-03-01T00:00:00.000000Z',
+  'end_date': '2026-03-30T00:00:00.000000Z',
+  'results':
+      results ?? campaignResultsJson(byDay: null, restaurants: null),
+};
+
+/// GET /manager/campaigns/{id}: the campaign, what its codes brought
+/// together, and a line per code, oldest first.
+Map<String, dynamic> campaignDetailsJson({
+  Map<String, dynamic>? campaign,
+  Map<String, dynamic>? results,
+  List<Map<String, dynamic>>? codes,
+}) => ok({
+  'campaign': campaign ?? campaignJson(brought: false),
+  'results': results ?? campaignResultsJson(),
+  'codes': codes ?? [campaignCodeJson()],
+}, message: 'Campaign retrieved successfully');
+
+/// GET /manager/coupons/{id}: the coupon and what it brought.
+Map<String, dynamic> couponResultsJson({
+  Map<String, dynamic>? coupon,
+  Map<String, dynamic>? results,
+}) => ok({
+  'coupon': coupon ?? couponJson(),
+  'results': results ?? campaignResultsJson(),
+}, message: 'Coupon retrieved successfully');
 
 /// A coupon zone (CouponController::managerZonesIndex): its position as the
 /// decimal strings MySQL gives.

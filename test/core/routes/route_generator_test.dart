@@ -87,6 +87,21 @@ void main() {
         <String, dynamic>{'id': 'K7R3X'},
         l10n.invalidRouteArguments,
       ),
+      'a campaign with nothing': (
+        AppRoutes.campaign,
+        null,
+        l10n.invalidRouteArguments,
+      ),
+      'a campaign named by its name, not its id': (
+        AppRoutes.campaign,
+        <String, dynamic>{'id': 'Ramadan'},
+        l10n.invalidRouteArguments,
+      ),
+      'a code\'s results with nothing': (
+        AppRoutes.couponResults,
+        null,
+        l10n.invalidRouteArguments,
+      ),
       for (final route in [
         AppRoutes.statisticsMoneyDriverDetail,
         AppRoutes.statisticsMoneyRestaurantDetail,

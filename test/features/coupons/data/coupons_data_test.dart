@@ -63,6 +63,39 @@ void main() {
         CouponModel.fromJson(couponJson(isSingleDish: true)).isSingleDish,
         isTrue,
       );
+      expect((coupon.isStackable, coupon.isFirstOrderOnly), (false, false));
+      expect((coupon.maxDishes, coupon.maxOrderValue), (null, null));
+      expect((coupon.campaignId, coupon.campaignName), (null, null));
+      expect(coupon.customerId, isNull);
+    });
+
+    test('reads its rules, its campaign and the customer it is for', () {
+      final coupon = CouponModel.fromJson(
+        couponJson(
+          isStackable: true,
+          isFirstOrderOnly: true,
+          maxDishes: 2,
+          maxOrderValue: 3000,
+          campaign: {'id': 8, 'name': 'Ramadan'},
+          customer: {'id': 52, 'name': 'Amina Saidi', 'phone': '0555000111'},
+        ),
+      );
+
+      expect((coupon.isStackable, coupon.isFirstOrderOnly), (true, true));
+      expect((coupon.maxDishes, coupon.maxOrderValue), (2, 3000));
+      expect((coupon.campaignId, coupon.campaignName), (8, 'Ramadan'));
+      expect(
+        (coupon.customerId, coupon.customerName, coupon.customerPhone),
+        (52, 'Amina Saidi', '0555000111'),
+      );
+    });
+
+    // A form that lost the id would send none, and open the coupon to
+    // everyone
+    test('keeps the customer it is for when the account is gone', () {
+      final coupon = CouponModel.fromJson(couponJson(customerId: 52));
+
+      expect((coupon.customerId, coupon.customerName), (52, null));
     });
 
     test('a coupon for every restaurant, with no limit', () {
@@ -464,8 +497,8 @@ void main() {
       },
     );
 
-    test('a change sends the restaurant even when there is none: the '
-        'coupon is then for every restaurant', () async {
+    test('a change sends the restaurant, the conditions, the customer and '
+        'the campaign even when there are none: each is then cleared', () async {
       await repository.updateCoupon(
         id: 31,
         status: 'active',
@@ -480,11 +513,16 @@ void main() {
           'start_date': '2026-09-25',
           'restaurant_id': null,
           'zone_ids': <int>[],
+          'max_dishes': null,
+          'max_order_value': null,
+          'customer_id': null,
+          'campaign_id': null,
         },
       );
     });
 
-    test('one dish only is sent when set, on a new coupon and a change', () async {
+    test('its rules, customer and campaign are sent when set, on a new coupon '
+        'and a change', () async {
       await repository.createCoupon(
         code: 'UNPLAT',
         type: 'percentage',
@@ -492,17 +530,45 @@ void main() {
         status: 'active',
         startDate: DateTime(2026, 10, 1),
         endDate: DateTime(2026, 10, 15),
-        isSingleDish: true,
+        discountTarget: 'final_total',
+        maxDishes: 1,
+        maxOrderValue: 3000,
+        isStackable: true,
+        isFirstOrderOnly: true,
+        customerId: 52,
+        campaignId: 8,
       );
-      await repository.updateCoupon(id: 31, isSingleDish: false);
+      await repository.updateCoupon(
+        id: 31,
+        maxDishes: 3,
+        maxOrderValue: 2500,
+        isStackable: false,
+        isFirstOrderOnly: false,
+        customerId: 52,
+        campaignId: 8,
+      );
 
       expect(
         verify(() => remote.createCoupon(captureAny())).captured.single,
-        containsPair('is_single_dish', true),
+        allOf(
+          containsPair('max_dishes', 1),
+          containsPair('max_order_value', 3000),
+          containsPair('is_stackable', true),
+          containsPair('is_first_order_only', true),
+          containsPair('customer_id', 52),
+          containsPair('campaign_id', 8),
+        ),
       );
       expect(
         verify(() => remote.updateCoupon(31, captureAny())).captured.single,
-        containsPair('is_single_dish', false),
+        allOf(
+          containsPair('max_dishes', 3),
+          containsPair('max_order_value', 2500),
+          containsPair('is_stackable', false),
+          containsPair('is_first_order_only', false),
+          containsPair('customer_id', 52),
+          containsPair('campaign_id', 8),
+        ),
       );
     });
 

@@ -273,6 +273,27 @@ void main() {
       });
     });
 
+    test('the orders of a code, or of a campaign, page after page', () async {
+      backend.reply('GET', '/manager/orders', body: managerOrdersJson([]));
+
+      await source.getOrders(const OrdersQuery(couponId: 31).nextPage());
+      expect(backend.last('GET', '/manager/orders').query, {
+        'page': 2,
+        'per_page': 10,
+        'coupon_id': 31,
+      });
+
+      await source.getOrders(
+        const OrdersQuery(group: OrderGroup.finished, campaignId: 8),
+      );
+      expect(backend.last('GET', '/manager/orders').query, {
+        'page': 1,
+        'per_page': 10,
+        'status_group': 'finished',
+        'campaign_id': 8,
+      });
+    });
+
     test('reads one order, whole', () async {
       backend.reply('GET', '/manager/orders/41', body: orderDetailsJson());
 

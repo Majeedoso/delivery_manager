@@ -27,6 +27,27 @@ class Coupon extends Equatable {
   /// Only for an order of exactly one dish, once (a dish coupon)
   final bool isSingleDish;
 
+  /// May go on an order beside another coupon of its kind
+  final bool isStackable;
+
+  /// Only for a customer whose orders were all refused or cancelled
+  final bool isFirstOrderOnly;
+
+  /// The most dishes the order may hold, quantities counted (1: one dish only)
+  final int? maxDishes;
+
+  /// The largest order it takes: measured as the minimum is
+  final int? maxOrderValue;
+
+  final int? campaignId;
+  final String? campaignName;
+
+  /// The one customer who may use it (null: every customer). The id the
+  /// coupon keeps: an erased customer's account has no name left
+  final int? customerId;
+  final String? customerName;
+  final String? customerPhone;
+
   const Coupon({
     required this.id,
     required this.code,
@@ -49,6 +70,15 @@ class Coupon extends Equatable {
     this.discountTarget = 'subtotal',
     this.deliveryZoneIds = const [],
     this.isSingleDish = false,
+    this.isStackable = false,
+    this.isFirstOrderOnly = false,
+    this.maxDishes,
+    this.maxOrderValue,
+    this.campaignId,
+    this.campaignName,
+    this.customerId,
+    this.customerName,
+    this.customerPhone,
   });
 
   /// Whether the coupon's last day has passed. The server keeps the days
@@ -83,5 +113,14 @@ class Coupon extends Equatable {
     discountTarget,
     deliveryZoneIds,
     isSingleDish,
+    isStackable,
+    isFirstOrderOnly,
+    maxDishes,
+    maxOrderValue,
+    campaignId,
+    campaignName,
+    customerId,
+    customerName,
+    customerPhone,
   ];
 }

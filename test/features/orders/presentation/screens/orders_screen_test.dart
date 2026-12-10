@@ -64,11 +64,12 @@ void main() {
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
     RouteLog? routes,
+    OrdersScreen screen = const OrdersScreen(),
   }) => withClock(Clock.fixed(testNow), () {
     whenListen(orders, states.stream, initialState: state ?? listOf([delivered]));
     return pumpPage(
       tester,
-      const OrdersScreen(),
+      screen,
       locale: locale,
       themeMode: themeMode,
       routes: routes,
@@ -193,6 +194,35 @@ void main() {
           OrdersQuery(from: sep[28], to: DateTime(2026, 10, 4)),
         ),
       ], reason: 'a From after the To moves the To six days after it');
+    });
+  });
+
+  group('the orders of a code or a campaign', () {
+    testWidgets('a code\'s: named in the title, of every day', (tester) async {
+      await pump(
+        tester,
+        screen: const OrdersScreen(couponId: 31, label: 'FB10'),
+      );
+
+      expect(added(), [const LoadOrdersEvent(OrdersQuery(couponId: 31))]);
+      expect(find.widgetWithText(AppBar, en.ordersWith('FB10')), findsOneWidget);
+      expect(find.text(en.all), findsOneWidget);
+    });
+
+    testWidgets('a campaign\'s, whatever status is chosen', (tester) async {
+      await pump(
+        tester,
+        screen: const OrdersScreen(campaignId: 8, label: 'Ramadan'),
+      );
+      expect(added(), [const LoadOrdersEvent(OrdersQuery(campaignId: 8))]);
+
+      await choose(tester, 0, en.orderGroupFinished);
+
+      expect(added(), [
+        const LoadOrdersEvent(
+          OrdersQuery(group: OrderGroup.finished, campaignId: 8),
+        ),
+      ]);
     });
   });
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
@@ -482,37 +483,16 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                 ],
               ),
 
-              // Only for an order of one dish, once
-              if (coupon.isSingleDish) ...[
+              // The rules it sets, for whom, and its campaign
+              if (_rules(localizations, coupon) case final rules
+                  when rules.isNotEmpty) ...[
                 SizedBox(height: 1.h),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 2.w,
-                    vertical: 0.5.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.looks_one,
-                        color: Theme.of(context).colorScheme.primary,
-                        size: 14.sp,
-                      ),
-                      SizedBox(width: 1.w),
-                      Text(
-                        localizations.singleDishOnly,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurface,
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
+                Wrap(
+                  spacing: 2.w,
+                  runSpacing: 0.8.h,
+                  children: [
+                    for (final (icon, text) in rules) _buildRuleChip(icon, text),
+                  ],
                 ),
               ],
 
@@ -565,6 +545,34 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                 ],
               ),
 
+              // What the code brought
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                // Every card has one: the E2E flows tell them by the code
+                child: Semantics(
+                  identifier: 'coupon.results.${coupon.code}',
+                  container: true,
+                  child: TextButton.icon(
+                    onPressed: () async {
+                      await Navigator.of(context).pushNamed(
+                        AppRoutes.couponResults,
+                        arguments: {'id': coupon.id},
+                      );
+                      if (!context.mounted) return;
+                      // It may have been changed from there
+                      context.read<CouponsBloc>().add(
+                        LoadCouponsEvent(
+                          refresh: true,
+                          discountTarget: widget.discountTarget,
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.insights),
+                    label: Text(localizations.results),
+                  ),
+                ),
+              ),
+
               // Expiry warning
               if (coupon.isExpired) ...[
                 SizedBox(height: 1.5.h),
@@ -597,6 +605,48 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  /// What a coupon asks of an order and of its customer, and its campaign:
+  /// none for a coupon that sets nothing.
+  List<(IconData, String)> _rules(AppLocalizations l10n, Coupon coupon) => [
+    if (coupon.maxDishes ?? (coupon.isSingleDish ? 1 : null) case final dishes?)
+      (Icons.looks_one, l10n.upToDishes(dishes)),
+    if (coupon.maxOrderValue case final most?)
+      (Icons.receipt, l10n.ordersUpTo('$most ${l10n.dzd}')),
+    if (coupon.isFirstOrderOnly) (Icons.fiber_new, l10n.firstOrderOnly),
+    if (coupon.isStackable) (Icons.layers, l10n.canBeCombined),
+    if (coupon.customerId != null)
+      (Icons.person, l10n.forCustomer(coupon.customerName ?? '#${coupon.customerId}')),
+    if (coupon.campaignName case final campaign?) (Icons.campaign, campaign),
+  ];
+
+  Widget _buildRuleChip(IconData icon, String text) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 0.5.h),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: scheme.primary, size: 14.sp),
+          SizedBox(width: 1.w),
+          Flexible(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: scheme.onSurface,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

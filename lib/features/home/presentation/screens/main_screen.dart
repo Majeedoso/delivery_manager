@@ -95,6 +95,15 @@ class _MainScreenState extends State<MainScreen> {
                       // Coupons Container
                       _buildCouponsContainer(context),
 
+                      // Advertising campaigns: what their codes brought
+                      _buildIconContainer(
+                        context,
+                        title: AppLocalizations.of(context)!.campaigns,
+                        iconData: Icons.campaign_outlined,
+                        onTap: () =>
+                            Navigator.of(context).pushNamed(AppRoutes.campaigns),
+                      ),
+
                       // Users Container
                       _buildUsersContainer(context),
 

@@ -19,9 +19,14 @@ import 'package:sizer/sizer.dart';
 /// Every order on the platform (the owner's ask, 2026-12-09), the newest
 /// placed first, 10 at a time as the list is scrolled: of one status group
 /// and some local days, chosen as on the restaurant app's lists. It opens on
-/// today's orders. Pulled, it reads them again: no polling.
+/// today's orders; those of a code ([couponId]) or a campaign ([campaignId]),
+/// named [label], on every day. Pulled, it reads them again: no polling.
 class OrdersScreen extends StatefulWidget {
-  const OrdersScreen({super.key});
+  final int? couponId;
+  final int? campaignId;
+  final String? label;
+
+  const OrdersScreen({super.key, this.couponId, this.campaignId, this.label});
 
   static const _orange = ThemeColors.brandOrange;
 
@@ -38,14 +43,23 @@ class _OrdersScreenState extends State<OrdersScreen> {
   @override
   void initState() {
     super.initState();
-    final today = PeriodCalculator.calculatePeriodRange(_period);
-    _from = today.startDate;
-    _to = today.endDate;
+    if (widget.couponId != null || widget.campaignId != null) _period = 'all';
+    final opening = PeriodCalculator.calculatePeriodRange(_period);
+    _from = opening.startDate;
+    _to = opening.endDate;
     _load();
   }
 
   void _load() => context.read<OrdersBloc>().add(
-    LoadOrdersEvent(OrdersQuery(group: _group, from: _from, to: _to)),
+    LoadOrdersEvent(
+      OrdersQuery(
+        group: _group,
+        from: _from,
+        to: _to,
+        couponId: widget.couponId,
+        campaignId: widget.campaignId,
+      ),
+    ),
   );
 
   void _chooseGroup(String name) {
@@ -89,7 +103,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.orders),
+        title: Text(
+          widget.label == null ? l10n.orders : l10n.ordersWith(widget.label!),
+        ),
         backgroundColor: isDark ? Colors.black : OrdersScreen._orange,
         foregroundColor: Colors.white,
         elevation: 0,

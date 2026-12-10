@@ -5,6 +5,7 @@ import 'package:clock/clock.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/routes/route_generator.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
+import 'package:delivery_manager/core/utils/app_navigator.dart';
 import 'package:delivery_manager/features/coupons/data/models/coupon_model.dart';
 import 'package:delivery_manager/features/coupons/domain/entities/coupon.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
@@ -23,6 +24,7 @@ import '../../../../helpers/fakes.dart';
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
+import '../../../../helpers/routes.dart';
 
 /// A list of one kind of coupon (restaurant, delivery or global): each card
 /// says the discount, for whom, when and how often; a filter by status, the
@@ -63,6 +65,18 @@ void main() {
   final lastDay = coupon(
     couponJson(id: 34, code: 'DERNIER', endDate: '2026-09-30'),
   );
+  final forAmina = coupon(
+    couponJson(
+      id: 35,
+      code: 'AMINA',
+      maxDishes: 2,
+      maxOrderValue: 3000,
+      isFirstOrderOnly: true,
+      isStackable: true,
+      customer: {'id': 52, 'name': 'Amina Saidi', 'phone': '0555000111'},
+      campaign: {'id': 8, 'name': 'Ramadan'},
+    ),
+  );
 
   setUpAll(registerFallbacks);
 
@@ -79,6 +93,7 @@ void main() {
     ThemeMode themeMode = ThemeMode.light,
     String discountTarget = 'subtotal',
     bool settle = true,
+    RouteLog? routes,
   }) {
     whenListen(
       coupons,
@@ -96,6 +111,7 @@ void main() {
         locale: locale,
         themeMode: themeMode,
         settle: settle,
+        routes: routes,
         blocs: [BlocProvider<CouponsBloc>.value(value: coupons)],
       ),
     );
@@ -149,6 +165,49 @@ void main() {
       expect(find.text(english), findsNothing, reason: english);
     }
     expect(find.textContaining('manager'), findsNothing);
+  });
+
+  testWidgets('the rules it sets, for whom, and its campaign', (tester) async {
+    await pump(tester, state: CouponsState(coupons: [forAmina], total: 1));
+
+    for (final chip in [
+      'Up to 2 dishes',
+      'Orders up to 3000 DZD',
+      'First order only',
+      'Can be combined',
+      'For Amina Saidi',
+      'Ramadan',
+    ]) {
+      expect(find.text(chip), findsOneWidget, reason: chip);
+    }
+  });
+
+  testWidgets('a coupon setting none says none', (tester) async {
+    await pump(tester, state: CouponsState(coupons: [rentree], total: 1));
+
+    for (final chip in ['First order only', 'Can be combined', 'Ramadan']) {
+      expect(find.text(chip), findsNothing, reason: chip);
+    }
+    expect(find.textContaining('dish'), findsNothing);
+    expect(find.textContaining('Orders up to'), findsNothing);
+  });
+
+  testWidgets('Results opens what the code brought; back, the list is '
+      'asked for again', (tester) async {
+    final routes = RouteLog();
+    await pump(tester, routes: routes);
+    added();
+
+    await tester.tap(find.text('Results').first);
+    await tester.pumpAndSettle();
+    expect(routes.last.name, AppRoutes.couponResults);
+    expect(routes.lastArguments, {'id': 31});
+
+    navigatorKey.currentState!.pop();
+    await tester.pumpAndSettle();
+    expect(added(), [
+      const LoadCouponsEvent(refresh: true, discountTarget: 'subtotal'),
+    ]);
   });
 
   testWidgets('in Arabic, the amount in dinars', (tester) async {
@@ -412,7 +471,7 @@ void main() {
       await pump(
         tester,
         locale: locale,
-        state: CouponsState(coupons: [rentree, nuit, ended], total: 3),
+        state: CouponsState(coupons: [rentree, nuit, ended, forAmina], total: 4),
       );
 
       expect(tester.takeException(), isNull);

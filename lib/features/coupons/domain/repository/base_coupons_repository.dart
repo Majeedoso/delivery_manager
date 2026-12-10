@@ -67,10 +67,16 @@ abstract class BaseCouponsRepository {
     int? maxDiscountAmount,
     String? description,
     List<int>? deliveryZoneIds,
-    bool isSingleDish,
+    int? maxDishes,
+    int? maxOrderValue,
+    bool isStackable,
+    bool isFirstOrderOnly,
+    int? customerId,
+    int? campaignId,
   });
 
-  /// Update an existing coupon.
+  /// Update an existing coupon. The order conditions, the customer and the
+  /// campaign are always sent: null clears them.
   Future<Either<Failure, Coupon>> updateCoupon({
     required int id,
     String? code,
@@ -87,6 +93,11 @@ abstract class BaseCouponsRepository {
     int? maxDiscountAmount,
     String? description,
     List<int>? deliveryZoneIds,
-    bool? isSingleDish,
+    int? maxDishes,
+    int? maxOrderValue,
+    bool? isStackable,
+    bool? isFirstOrderOnly,
+    int? customerId,
+    int? campaignId,
   });
 }

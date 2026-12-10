@@ -3010,5 +3010,268 @@
         "type": "String"
       }
     }
+  },
+  "maxOrderDzd": "Max order (DZD)",
+  "@maxOrderDzd": {
+    "description": "Coupon form: the largest order the coupon takes, in dinars"
+  },
+  "maxOrderBelowMin": "Must be at least the min order",
+  "@maxOrderBelowMin": {
+    "description": "Coupon form: the maximum order typed is below the minimum"
+  },
+  "maxDishesInOrder": "Max dishes in the order",
+  "@maxDishesInOrder": {
+    "description": "Coupon form: the most dishes an order may hold to use the coupon"
+  },
+  "maxDishesHelp": "1: one dish only. The same dish twice counts as two.",
+  "@maxDishesHelp": {
+    "description": "Coupon form: under the maximum of dishes"
+  },
+  "whoCanUseIt": "Who can use it",
+  "@whoCanUseIt": {
+    "description": "Coupon form: section of who may use the coupon"
+  },
+  "everyCustomer": "Every customer",
+  "@everyCustomer": {
+    "description": "Coupon form: the coupon is for every customer (and the button that makes it so)"
+  },
+  "chooseCustomer": "Choose a customer",
+  "@chooseCustomer": {
+    "description": "Coupon form: button and page title to pick the one customer the coupon is for"
+  },
+  "changeCustomer": "Change",
+  "@changeCustomer": {
+    "description": "Coupon form: pick another customer for the coupon"
+  },
+  "firstOrderOnly": "First order only",
+  "@firstOrderOnly": {
+    "description": "Coupon form switch and coupon card: only for a customer who has not ordered yet"
+  },
+  "firstOrderOnlyHint": "For a customer who has never ordered: a refused or cancelled order does not count",
+  "@firstOrderOnlyHint": {
+    "description": "Coupon form: under the first-order-only switch"
+  },
+  "canBeCombined": "Can be combined",
+  "@canBeCombined": {
+    "description": "Coupon form switch and coupon card: may go on an order beside another coupon of its kind"
+  },
+  "canBeCombinedHint": "Beside another coupon of its kind on one order, once Settings allow more than one per order",
+  "@canBeCombinedHint": {
+    "description": "Coupon form: under the can-be-combined switch (the setting: coupons of one kind per order)"
+  },
+  "campaignOptional": "Campaign (Optional)",
+  "@campaignOptional": {
+    "description": "Coupon form: the advertising campaign the coupon belongs to"
+  },
+  "noCampaign": "No campaign",
+  "@noCampaign": {
+    "description": "Coupon form: the coupon is in no campaign (and the button that makes it so)"
+  },
+  "chooseCampaign": "Choose a campaign",
+  "@chooseCampaign": {
+    "description": "Coupon form: button and page title to pick the campaign the coupon belongs to"
+  },
+  "changeCampaign": "Change",
+  "@changeCampaign": {
+    "description": "Coupon form: pick another campaign for the coupon"
+  },
+  "searchCustomers": "Search by name or phone",
+  "@searchCustomers": {
+    "description": "Customer picker: the search field"
+  },
+  "noCustomersFound": "No customers found",
+  "@noCustomersFound": {
+    "description": "Customer picker: nothing matches"
+  },
+  "upToDishes": "{count, plural, =1{One dish only} other{Up to {count} dishes}}",
+  "@upToDishes": {
+    "description": "Coupon card: the most dishes an order may hold",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersUpTo": "Orders up to {amount}",
+  "@ordersUpTo": {
+    "description": "Coupon card: the largest order the coupon takes (amount with its currency)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forCustomer": "For {name}",
+  "@forCustomer": {
+    "description": "Coupon card: the one customer the coupon is for",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "results": "Results",
+  "@results": {
+    "description": "Coupon card button: what the coupon brought"
+  },
+  "campaigns": "Campaigns",
+  "@campaigns": {
+    "description": "Home door and page title: the advertising campaigns"
+  },
+  "newCampaign": "New campaign",
+  "@newCampaign": {
+    "description": "Campaigns: button and dialog title"
+  },
+  "editCampaign": "Edit campaign",
+  "@editCampaign": {
+    "description": "Campaign page: dialog title"
+  },
+  "campaignName": "Campaign name",
+  "@campaignName": {
+    "description": "Campaign dialog: the name field"
+  },
+  "campaignNameRequired": "Enter the campaign's name",
+  "@campaignNameRequired": {
+    "description": "Campaign dialog: the name is missing"
+  },
+  "searchCampaigns": "Search a campaign by name",
+  "@searchCampaigns": {
+    "description": "Campaigns: the search field"
+  },
+  "noCampaignsYet": "No campaigns yet",
+  "@noCampaignsYet": {
+    "description": "Campaigns: the list is empty"
+  },
+  "noCampaignsYetHint": "A campaign groups the codes you spread, to see what they brought",
+  "@noCampaignsYetHint": {
+    "description": "Campaigns: under the empty list"
+  },
+  "noCampaignsFound": "No campaigns found",
+  "@noCampaignsFound": {
+    "description": "Campaigns: nothing matches the search"
+  },
+  "campaignCodesCount": "{count, plural, =0{No codes yet} =1{1 code} other{{count} codes}}",
+  "@campaignCodesCount": {
+    "description": "Campaign card: how many coupon codes the campaign holds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activeCodesCount": "Active: {count}",
+  "@activeCodesCount": {
+    "description": "Campaign card: how many of its codes are active",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customersLabel": "Customers",
+  "@customersLabel": {
+    "description": "Campaign results: customers"
+  },
+  "newCode": "New code",
+  "@newCode": {
+    "description": "Campaign page: button to make a coupon code in the campaign"
+  },
+  "whichKindOfCode": "Which kind of code?",
+  "@whichKindOfCode": {
+    "description": "Campaign page: what the new code discounts"
+  },
+  "seeItsOrders": "See its orders",
+  "@seeItsOrders": {
+    "description": "Campaign and coupon results: the orders placed with its codes"
+  },
+  "ordersWith": "Orders with {label}",
+  "@ordersWith": {
+    "description": "Orders page title when it shows the orders of a coupon or a campaign",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignCodes": "Codes",
+  "@campaignCodes": {
+    "description": "Campaign page: the coupon codes in it"
+  },
+  "noCodesInCampaign": "No codes yet: add one with \"New code\", or choose this campaign on a coupon",
+  "@noCodesInCampaign": {
+    "description": "Campaign page: the campaign holds no code"
+  },
+  "resultsOf": "Results of {code}",
+  "@resultsOf": {
+    "description": "Coupon results page title",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notUsedYet": "No order has used it yet",
+  "@notUsedYet": {
+    "description": "Campaign and coupon results: no order yet"
+  },
+  "resultsPlaced": "Placed",
+  "@resultsPlaced": {
+    "description": "Results: orders placed with the codes"
+  },
+  "resultsFailed": "Refused or cancelled",
+  "@resultsFailed": {
+    "description": "Results: orders refused or cancelled"
+  },
+  "newCustomers": "New customers",
+  "@newCustomers": {
+    "description": "Results: customers with no completed order before"
+  },
+  "resultsSales": "Sales of the completed orders",
+  "@resultsSales": {
+    "description": "Results: what the completed orders sold"
+  },
+  "discountPaidByPlatform": "Discount paid by the platform",
+  "@discountPaidByPlatform": {
+    "description": "Results: the discount of the manager's and loyalty codes"
+  },
+  "discountPaidByRestaurants": "Discount paid by restaurants",
+  "@discountPaidByRestaurants": {
+    "description": "Results: the discount of the restaurants' own codes"
+  },
+  "platformShare": "Platform's share",
+  "@platformShare": {
+    "description": "Results: the platform's commissions on those orders"
+  },
+  "afterwards": "Afterwards",
+  "@afterwards": {
+    "description": "Results: what the same customers ordered later"
+  },
+  "cameBack": "Came back",
+  "@cameBack": {
+    "description": "Results: customers who ordered again later"
+  },
+  "afterwardsInfo": "Completed orders the same customers placed later, without these codes, up to today",
+  "@afterwardsInfo": {
+    "description": "Results: what the afterwards section counts"
+  },
+  "sales": "Sales",
+  "@sales": {
+    "description": "Results: money of the orders"
+  },
+  "platformBalance": "Platform's balance",
+  "@platformBalance": {
+    "description": "Results: what the codes brought the platform, less what they cost it"
+  },
+  "platformBalanceInfo": "Its share of these orders and of the later ones, less the discount it paid. A customer is new with no completed order before, on the same account.",
+  "@platformBalanceInfo": {
+    "description": "Results: how the balance is worked out"
+  },
+  "costPerNewCustomer": "Cost per new customer",
+  "@costPerNewCustomer": {
+    "description": "Results: the platform's discount divided by the new customers"
+  },
+  "byDay": "By day",
+  "@byDay": {
+    "description": "Results: orders day by day"
   }
 }

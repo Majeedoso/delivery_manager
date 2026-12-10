@@ -2466,4 +2466,202 @@ class AppLocalizationsFr extends AppLocalizations {
   String stepStatusChanged(String status) {
     return 'Statut modifié : $status';
   }
+
+  @override
+  String get maxOrderDzd => 'Commande max (DZD)';
+
+  @override
+  String get maxOrderBelowMin => 'Au moins la commande min';
+
+  @override
+  String get maxDishesInOrder => 'Plats max dans la commande';
+
+  @override
+  String get maxDishesHelp => '1 : un seul plat. Le même plat deux fois compte pour deux.';
+
+  @override
+  String get whoCanUseIt => 'Qui peut l\'utiliser';
+
+  @override
+  String get everyCustomer => 'Tous les clients';
+
+  @override
+  String get chooseCustomer => 'Choisir un client';
+
+  @override
+  String get changeCustomer => 'Changer';
+
+  @override
+  String get firstOrderOnly => 'Première commande seulement';
+
+  @override
+  String get firstOrderOnlyHint => 'Pour un client qui n\'a jamais commandé : une commande refusée ou annulée ne compte pas';
+
+  @override
+  String get canBeCombined => 'Cumulable';
+
+  @override
+  String get canBeCombinedHint => 'Avec un autre coupon du même type sur une commande, si les paramètres en permettent plus d\'un';
+
+  @override
+  String get campaignOptional => 'Campagne (Optionnel)';
+
+  @override
+  String get noCampaign => 'Aucune campagne';
+
+  @override
+  String get chooseCampaign => 'Choisir une campagne';
+
+  @override
+  String get changeCampaign => 'Changer';
+
+  @override
+  String get searchCustomers => 'Nom ou téléphone';
+
+  @override
+  String get noCustomersFound => 'Aucun client trouvé';
+
+  @override
+  String upToDishes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Jusqu\'à $count plats',
+      one: 'Un seul plat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersUpTo(String amount) {
+    return 'Commandes jusqu\'à $amount';
+  }
+
+  @override
+  String forCustomer(String name) {
+    return 'Pour $name';
+  }
+
+  @override
+  String get results => 'Résultats';
+
+  @override
+  String get campaigns => 'Campagnes';
+
+  @override
+  String get newCampaign => 'Nouvelle campagne';
+
+  @override
+  String get editCampaign => 'Modifier la campagne';
+
+  @override
+  String get campaignName => 'Nom de la campagne';
+
+  @override
+  String get campaignNameRequired => 'Saisissez le nom de la campagne';
+
+  @override
+  String get searchCampaigns => 'Rechercher une campagne';
+
+  @override
+  String get noCampaignsYet => 'Aucune campagne pour le moment';
+
+  @override
+  String get noCampaignsYetHint => 'Une campagne regroupe les codes que vous diffusez, pour voir ce qu\'ils ont rapporté';
+
+  @override
+  String get noCampaignsFound => 'Aucune campagne trouvée';
+
+  @override
+  String campaignCodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codes',
+      one: '1 code',
+      zero: 'Aucun code pour le moment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String activeCodesCount(int count) {
+    return 'Actifs : $count';
+  }
+
+  @override
+  String get customersLabel => 'Clients';
+
+  @override
+  String get newCode => 'Nouveau code';
+
+  @override
+  String get whichKindOfCode => 'Quel type de code ?';
+
+  @override
+  String get seeItsOrders => 'Voir ses commandes';
+
+  @override
+  String ordersWith(String label) {
+    return 'Commandes avec $label';
+  }
+
+  @override
+  String get campaignCodes => 'Codes';
+
+  @override
+  String get noCodesInCampaign => 'Aucun code pour le moment : ajoutez-en un avec « Nouveau code », ou choisissez cette campagne sur un coupon';
+
+  @override
+  String resultsOf(String code) {
+    return 'Résultats de $code';
+  }
+
+  @override
+  String get notUsedYet => 'Aucune commande ne l\'a encore utilisé';
+
+  @override
+  String get resultsPlaced => 'Passées';
+
+  @override
+  String get resultsFailed => 'Refusées ou annulées';
+
+  @override
+  String get newCustomers => 'Nouveaux clients';
+
+  @override
+  String get resultsSales => 'Ventes des commandes terminées';
+
+  @override
+  String get discountPaidByPlatform => 'Remise payée par la plateforme';
+
+  @override
+  String get discountPaidByRestaurants => 'Remise payée par les restaurants';
+
+  @override
+  String get platformShare => 'Part de la plateforme';
+
+  @override
+  String get afterwards => 'Ensuite';
+
+  @override
+  String get cameBack => 'Revenus';
+
+  @override
+  String get afterwardsInfo => 'Commandes terminées que les mêmes clients ont passées ensuite, sans ces codes, jusqu\'à aujourd\'hui';
+
+  @override
+  String get sales => 'Ventes';
+
+  @override
+  String get platformBalance => 'Bilan de la plateforme';
+
+  @override
+  String get platformBalanceInfo => 'Sa part de ces commandes et des suivantes, moins la remise qu\'elle a payée. Un client est nouveau sans commande terminée avant, sur le même compte.';
+
+  @override
+  String get costPerNewCustomer => 'Coût par nouveau client';
+
+  @override
+  String get byDay => 'Par jour';
 }

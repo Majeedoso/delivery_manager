@@ -166,7 +166,12 @@ class CouponsRepository implements BaseCouponsRepository {
     int? maxDiscountAmount,
     String? description,
     List<int>? deliveryZoneIds,
-    bool isSingleDish = false,
+    int? maxDishes,
+    int? maxOrderValue,
+    bool isStackable = false,
+    bool isFirstOrderOnly = false,
+    int? customerId,
+    int? campaignId,
   }) async {
     try {
       final data = <String, dynamic>{
@@ -198,7 +203,13 @@ class CouponsRepository implements BaseCouponsRepository {
       if (deliveryZoneIds != null && deliveryZoneIds.isNotEmpty) {
         data['zone_ids'] = deliveryZoneIds;
       }
-      if (isSingleDish) data['is_single_dish'] = true;
+      // The server sets one dish only from the maximum (1)
+      if (maxDishes != null) data['max_dishes'] = maxDishes;
+      if (maxOrderValue != null) data['max_order_value'] = maxOrderValue;
+      if (isStackable) data['is_stackable'] = true;
+      if (isFirstOrderOnly) data['is_first_order_only'] = true;
+      if (customerId != null) data['customer_id'] = customerId;
+      if (campaignId != null) data['campaign_id'] = campaignId;
 
       final result = await remoteDataSource.createCoupon(data);
       return Right(result);
@@ -228,7 +239,12 @@ class CouponsRepository implements BaseCouponsRepository {
     int? maxDiscountAmount,
     String? description,
     List<int>? deliveryZoneIds,
-    bool? isSingleDish,
+    int? maxDishes,
+    int? maxOrderValue,
+    bool? isStackable,
+    bool? isFirstOrderOnly,
+    int? customerId,
+    int? campaignId,
   }) async {
     try {
       final data = <String, dynamic>{};
@@ -259,7 +275,14 @@ class CouponsRepository implements BaseCouponsRepository {
       if (deliveryZoneIds != null) {
         data['zone_ids'] = deliveryZoneIds;
       }
-      if (isSingleDish != null) data['is_single_dish'] = isSingleDish;
+      data['max_dishes'] = maxDishes;
+      data['max_order_value'] = maxOrderValue;
+      if (isStackable != null) data['is_stackable'] = isStackable;
+      if (isFirstOrderOnly != null) {
+        data['is_first_order_only'] = isFirstOrderOnly;
+      }
+      data['customer_id'] = customerId;
+      data['campaign_id'] = campaignId;
 
       final result = await remoteDataSource.updateCoupon(id, data);
       return Right(result);

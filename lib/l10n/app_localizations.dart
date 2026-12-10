@@ -4854,6 +4854,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status changed: {status}'**
   String stepStatusChanged(String status);
+
+  /// Coupon form: the largest order the coupon takes, in dinars
+  ///
+  /// In en, this message translates to:
+  /// **'Max order (DZD)'**
+  String get maxOrderDzd;
+
+  /// Coupon form: the maximum order typed is below the minimum
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at least the min order'**
+  String get maxOrderBelowMin;
+
+  /// Coupon form: the most dishes an order may hold to use the coupon
+  ///
+  /// In en, this message translates to:
+  /// **'Max dishes in the order'**
+  String get maxDishesInOrder;
+
+  /// Coupon form: under the maximum of dishes
+  ///
+  /// In en, this message translates to:
+  /// **'1: one dish only. The same dish twice counts as two.'**
+  String get maxDishesHelp;
+
+  /// Coupon form: section of who may use the coupon
+  ///
+  /// In en, this message translates to:
+  /// **'Who can use it'**
+  String get whoCanUseIt;
+
+  /// Coupon form: the coupon is for every customer (and the button that makes it so)
+  ///
+  /// In en, this message translates to:
+  /// **'Every customer'**
+  String get everyCustomer;
+
+  /// Coupon form: button and page title to pick the one customer the coupon is for
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a customer'**
+  String get chooseCustomer;
+
+  /// Coupon form: pick another customer for the coupon
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeCustomer;
+
+  /// Coupon form switch and coupon card: only for a customer who has not ordered yet
+  ///
+  /// In en, this message translates to:
+  /// **'First order only'**
+  String get firstOrderOnly;
+
+  /// Coupon form: under the first-order-only switch
+  ///
+  /// In en, this message translates to:
+  /// **'For a customer who has never ordered: a refused or cancelled order does not count'**
+  String get firstOrderOnlyHint;
+
+  /// Coupon form switch and coupon card: may go on an order beside another coupon of its kind
+  ///
+  /// In en, this message translates to:
+  /// **'Can be combined'**
+  String get canBeCombined;
+
+  /// Coupon form: under the can-be-combined switch (the setting: coupons of one kind per order)
+  ///
+  /// In en, this message translates to:
+  /// **'Beside another coupon of its kind on one order, once Settings allow more than one per order'**
+  String get canBeCombinedHint;
+
+  /// Coupon form: the advertising campaign the coupon belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign (Optional)'**
+  String get campaignOptional;
+
+  /// Coupon form: the coupon is in no campaign (and the button that makes it so)
+  ///
+  /// In en, this message translates to:
+  /// **'No campaign'**
+  String get noCampaign;
+
+  /// Coupon form: button and page title to pick the campaign the coupon belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a campaign'**
+  String get chooseCampaign;
+
+  /// Coupon form: pick another campaign for the coupon
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeCampaign;
+
+  /// Customer picker: the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone'**
+  String get searchCustomers;
+
+  /// Customer picker: nothing matches
+  ///
+  /// In en, this message translates to:
+  /// **'No customers found'**
+  String get noCustomersFound;
+
+  /// Coupon card: the most dishes an order may hold
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One dish only} other{Up to {count} dishes}}'**
+  String upToDishes(int count);
+
+  /// Coupon card: the largest order the coupon takes (amount with its currency)
+  ///
+  /// In en, this message translates to:
+  /// **'Orders up to {amount}'**
+  String ordersUpTo(String amount);
+
+  /// Coupon card: the one customer the coupon is for
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}'**
+  String forCustomer(String name);
+
+  /// Coupon card button: what the coupon brought
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get results;
+
+  /// Home door and page title: the advertising campaigns
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get campaigns;
+
+  /// Campaigns: button and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'New campaign'**
+  String get newCampaign;
+
+  /// Campaign page: dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit campaign'**
+  String get editCampaign;
+
+  /// Campaign dialog: the name field
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign name'**
+  String get campaignName;
+
+  /// Campaign dialog: the name is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the campaign\'s name'**
+  String get campaignNameRequired;
+
+  /// Campaigns: the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search a campaign by name'**
+  String get searchCampaigns;
+
+  /// Campaigns: the list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No campaigns yet'**
+  String get noCampaignsYet;
+
+  /// Campaigns: under the empty list
+  ///
+  /// In en, this message translates to:
+  /// **'A campaign groups the codes you spread, to see what they brought'**
+  String get noCampaignsYetHint;
+
+  /// Campaigns: nothing matches the search
+  ///
+  /// In en, this message translates to:
+  /// **'No campaigns found'**
+  String get noCampaignsFound;
+
+  /// Campaign card: how many coupon codes the campaign holds
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No codes yet} =1{1 code} other{{count} codes}}'**
+  String campaignCodesCount(int count);
+
+  /// Campaign card: how many of its codes are active
+  ///
+  /// In en, this message translates to:
+  /// **'Active: {count}'**
+  String activeCodesCount(int count);
+
+  /// Campaign results: customers
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get customersLabel;
+
+  /// Campaign page: button to make a coupon code in the campaign
+  ///
+  /// In en, this message translates to:
+  /// **'New code'**
+  String get newCode;
+
+  /// Campaign page: what the new code discounts
+  ///
+  /// In en, this message translates to:
+  /// **'Which kind of code?'**
+  String get whichKindOfCode;
+
+  /// Campaign and coupon results: the orders placed with its codes
+  ///
+  /// In en, this message translates to:
+  /// **'See its orders'**
+  String get seeItsOrders;
+
+  /// Orders page title when it shows the orders of a coupon or a campaign
+  ///
+  /// In en, this message translates to:
+  /// **'Orders with {label}'**
+  String ordersWith(String label);
+
+  /// Campaign page: the coupon codes in it
+  ///
+  /// In en, this message translates to:
+  /// **'Codes'**
+  String get campaignCodes;
+
+  /// Campaign page: the campaign holds no code
+  ///
+  /// In en, this message translates to:
+  /// **'No codes yet: add one with \"New code\", or choose this campaign on a coupon'**
+  String get noCodesInCampaign;
+
+  /// Coupon results page title
+  ///
+  /// In en, this message translates to:
+  /// **'Results of {code}'**
+  String resultsOf(String code);
+
+  /// Campaign and coupon results: no order yet
+  ///
+  /// In en, this message translates to:
+  /// **'No order has used it yet'**
+  String get notUsedYet;
+
+  /// Results: orders placed with the codes
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get resultsPlaced;
+
+  /// Results: orders refused or cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Refused or cancelled'**
+  String get resultsFailed;
+
+  /// Results: customers with no completed order before
+  ///
+  /// In en, this message translates to:
+  /// **'New customers'**
+  String get newCustomers;
+
+  /// Results: what the completed orders sold
+  ///
+  /// In en, this message translates to:
+  /// **'Sales of the completed orders'**
+  String get resultsSales;
+
+  /// Results: the discount of the manager's and loyalty codes
+  ///
+  /// In en, this message translates to:
+  /// **'Discount paid by the platform'**
+  String get discountPaidByPlatform;
+
+  /// Results: the discount of the restaurants' own codes
+  ///
+  /// In en, this message translates to:
+  /// **'Discount paid by restaurants'**
+  String get discountPaidByRestaurants;
+
+  /// Results: the platform's commissions on those orders
+  ///
+  /// In en, this message translates to:
+  /// **'Platform\'s share'**
+  String get platformShare;
+
+  /// Results: what the same customers ordered later
+  ///
+  /// In en, this message translates to:
+  /// **'Afterwards'**
+  String get afterwards;
+
+  /// Results: customers who ordered again later
+  ///
+  /// In en, this message translates to:
+  /// **'Came back'**
+  String get cameBack;
+
+  /// Results: what the afterwards section counts
+  ///
+  /// In en, this message translates to:
+  /// **'Completed orders the same customers placed later, without these codes, up to today'**
+  String get afterwardsInfo;
+
+  /// Results: money of the orders
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get sales;
+
+  /// Results: what the codes brought the platform, less what they cost it
+  ///
+  /// In en, this message translates to:
+  /// **'Platform\'s balance'**
+  String get platformBalance;
+
+  /// Results: how the balance is worked out
+  ///
+  /// In en, this message translates to:
+  /// **'Its share of these orders and of the later ones, less the discount it paid. A customer is new with no completed order before, on the same account.'**
+  String get platformBalanceInfo;
+
+  /// Results: the platform's discount divided by the new customers
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per new customer'**
+  String get costPerNewCustomer;
+
+  /// Results: orders day by day
+  ///
+  /// In en, this message translates to:
+  /// **'By day'**
+  String get byDay;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

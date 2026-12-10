@@ -34,6 +34,8 @@ class OrdersRemoteDataSource implements BaseOrdersRemoteDataSource {
           if (query.group != OrderGroup.all) 'status_group': query.group.name,
           if (query.from case final from?) 'date_from': day(from),
           if (query.to case final to?) 'date_to': day(to),
+          'coupon_id': ?query.couponId,
+          'campaign_id': ?query.campaignId,
         },
       );
       return OrdersPageModel.fromJson(

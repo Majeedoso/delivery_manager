@@ -105,6 +105,11 @@ import '../../features/commissions/data/repository/commissions_repository_impl.d
 import '../../features/commissions/domain/repository/base_commissions_repository.dart';
 import '../../features/commissions/domain/usecases/commissions_usecases.dart';
 import '../../features/commissions/presentation/controller/commissions_bloc.dart';
+import '../../features/campaigns/data/datasource/campaigns_remote_data_source.dart';
+import '../../features/campaigns/data/repository/campaigns_repository_impl.dart';
+import '../../features/campaigns/domain/repository/base_campaigns_repository.dart';
+import '../../features/campaigns/domain/usecases/campaigns_usecases.dart';
+import '../../features/campaigns/presentation/controller/campaigns_bloc.dart';
 import '../../features/orders/data/datasource/orders_remote_data_source.dart';
 import '../../features/orders/data/repository/orders_repository_impl.dart';
 import '../../features/orders/domain/repository/base_orders_repository.dart';
@@ -570,6 +575,26 @@ class ServicesLocator {
     sl.registerLazySingleton(() => GetOrderDetailsUseCase(sl()));
     sl.registerFactory(
       () => OrdersBloc(getOrders: sl(), getOrderDetails: sl()),
+    );
+
+    // The advertising campaigns, and what their codes brought
+    sl.registerLazySingleton<BaseCampaignsRemoteDataSource>(
+      () => CampaignsRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseCampaignsRepository>(
+      () => CampaignsRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetCampaignsUseCase(sl()));
+    sl.registerLazySingleton(() => SaveCampaignUseCase(sl()));
+    sl.registerLazySingleton(() => GetCampaignDetailsUseCase(sl()));
+    sl.registerLazySingleton(() => GetCouponResultsUseCase(sl()));
+    sl.registerFactory(
+      () => CampaignsBloc(
+        getCampaigns: sl(),
+        saveCampaign: sl(),
+        getCampaign: sl(),
+        getCouponResults: sl(),
+      ),
     );
 
     // Dashboard Remote Data Source

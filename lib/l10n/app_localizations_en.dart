@@ -2466,4 +2466,202 @@ class AppLocalizationsEn extends AppLocalizations {
   String stepStatusChanged(String status) {
     return 'Status changed: $status';
   }
+
+  @override
+  String get maxOrderDzd => 'Max order (DZD)';
+
+  @override
+  String get maxOrderBelowMin => 'Must be at least the min order';
+
+  @override
+  String get maxDishesInOrder => 'Max dishes in the order';
+
+  @override
+  String get maxDishesHelp => '1: one dish only. The same dish twice counts as two.';
+
+  @override
+  String get whoCanUseIt => 'Who can use it';
+
+  @override
+  String get everyCustomer => 'Every customer';
+
+  @override
+  String get chooseCustomer => 'Choose a customer';
+
+  @override
+  String get changeCustomer => 'Change';
+
+  @override
+  String get firstOrderOnly => 'First order only';
+
+  @override
+  String get firstOrderOnlyHint => 'For a customer who has never ordered: a refused or cancelled order does not count';
+
+  @override
+  String get canBeCombined => 'Can be combined';
+
+  @override
+  String get canBeCombinedHint => 'Beside another coupon of its kind on one order, once Settings allow more than one per order';
+
+  @override
+  String get campaignOptional => 'Campaign (Optional)';
+
+  @override
+  String get noCampaign => 'No campaign';
+
+  @override
+  String get chooseCampaign => 'Choose a campaign';
+
+  @override
+  String get changeCampaign => 'Change';
+
+  @override
+  String get searchCustomers => 'Search by name or phone';
+
+  @override
+  String get noCustomersFound => 'No customers found';
+
+  @override
+  String upToDishes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Up to $count dishes',
+      one: 'One dish only',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersUpTo(String amount) {
+    return 'Orders up to $amount';
+  }
+
+  @override
+  String forCustomer(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String get results => 'Results';
+
+  @override
+  String get campaigns => 'Campaigns';
+
+  @override
+  String get newCampaign => 'New campaign';
+
+  @override
+  String get editCampaign => 'Edit campaign';
+
+  @override
+  String get campaignName => 'Campaign name';
+
+  @override
+  String get campaignNameRequired => 'Enter the campaign\'s name';
+
+  @override
+  String get searchCampaigns => 'Search a campaign by name';
+
+  @override
+  String get noCampaignsYet => 'No campaigns yet';
+
+  @override
+  String get noCampaignsYetHint => 'A campaign groups the codes you spread, to see what they brought';
+
+  @override
+  String get noCampaignsFound => 'No campaigns found';
+
+  @override
+  String campaignCodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codes',
+      one: '1 code',
+      zero: 'No codes yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String activeCodesCount(int count) {
+    return 'Active: $count';
+  }
+
+  @override
+  String get customersLabel => 'Customers';
+
+  @override
+  String get newCode => 'New code';
+
+  @override
+  String get whichKindOfCode => 'Which kind of code?';
+
+  @override
+  String get seeItsOrders => 'See its orders';
+
+  @override
+  String ordersWith(String label) {
+    return 'Orders with $label';
+  }
+
+  @override
+  String get campaignCodes => 'Codes';
+
+  @override
+  String get noCodesInCampaign => 'No codes yet: add one with \"New code\", or choose this campaign on a coupon';
+
+  @override
+  String resultsOf(String code) {
+    return 'Results of $code';
+  }
+
+  @override
+  String get notUsedYet => 'No order has used it yet';
+
+  @override
+  String get resultsPlaced => 'Placed';
+
+  @override
+  String get resultsFailed => 'Refused or cancelled';
+
+  @override
+  String get newCustomers => 'New customers';
+
+  @override
+  String get resultsSales => 'Sales of the completed orders';
+
+  @override
+  String get discountPaidByPlatform => 'Discount paid by the platform';
+
+  @override
+  String get discountPaidByRestaurants => 'Discount paid by restaurants';
+
+  @override
+  String get platformShare => 'Platform\'s share';
+
+  @override
+  String get afterwards => 'Afterwards';
+
+  @override
+  String get cameBack => 'Came back';
+
+  @override
+  String get afterwardsInfo => 'Completed orders the same customers placed later, without these codes, up to today';
+
+  @override
+  String get sales => 'Sales';
+
+  @override
+  String get platformBalance => 'Platform\'s balance';
+
+  @override
+  String get platformBalanceInfo => 'Its share of these orders and of the later ones, less the discount it paid. A customer is new with no completed order before, on the same account.';
+
+  @override
+  String get costPerNewCustomer => 'Cost per new customer';
+
+  @override
+  String get byDay => 'By day';
 }

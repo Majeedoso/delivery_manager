@@ -2479,4 +2479,208 @@ class AppLocalizationsAr extends AppLocalizations {
   String stepStatusChanged(String status) {
     return 'تغيّرت الحالة: $status';
   }
+
+  @override
+  String get maxOrderDzd => 'الحد الأقصى للطلب (دج)';
+
+  @override
+  String get maxOrderBelowMin => 'لا يقل عن الحد الأدنى للطلب';
+
+  @override
+  String get maxDishesInOrder => 'أقصى عدد من الأطباق في الطلب';
+
+  @override
+  String get maxDishesHelp => '1 يعني طبقًا واحدًا فقط، والطبق نفسه مرتين يُحسب طبقين.';
+
+  @override
+  String get whoCanUseIt => 'من يمكنه استخدامها';
+
+  @override
+  String get everyCustomer => 'كل العملاء';
+
+  @override
+  String get chooseCustomer => 'اختيار عميل';
+
+  @override
+  String get changeCustomer => 'تغيير';
+
+  @override
+  String get firstOrderOnly => 'للطلب الأول فقط';
+
+  @override
+  String get firstOrderOnlyHint => 'لعميل لم يطلب من قبل، ولا يُحتسب طلب مرفوض أو ملغى';
+
+  @override
+  String get canBeCombined => 'قابلة للجمع';
+
+  @override
+  String get canBeCombinedHint => 'مع قسيمة أخرى من نوعها في الطلب نفسه، متى سمحت الإعدادات بأكثر من واحدة';
+
+  @override
+  String get campaignOptional => 'الحملة الإعلانية (اختياري)';
+
+  @override
+  String get noCampaign => 'بلا حملة إعلانية';
+
+  @override
+  String get chooseCampaign => 'اختيار حملة إعلانية';
+
+  @override
+  String get changeCampaign => 'تغيير';
+
+  @override
+  String get searchCustomers => 'ابحث بالاسم أو الهاتف';
+
+  @override
+  String get noCustomersFound => 'لم يُعثر على أي عميل';
+
+  @override
+  String upToDishes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طبق على الأكثر',
+      many: '$count طبقًا على الأكثر',
+      few: '$count أطباق على الأكثر',
+      two: 'طبقان على الأكثر',
+      one: 'طبق واحد فقط',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersUpTo(String amount) {
+    return 'للطلبات حتى $amount';
+  }
+
+  @override
+  String forCustomer(String name) {
+    return 'للعميل $name';
+  }
+
+  @override
+  String get results => 'النتائج';
+
+  @override
+  String get campaigns => 'الحملات الإعلانية';
+
+  @override
+  String get newCampaign => 'حملة إعلانية جديدة';
+
+  @override
+  String get editCampaign => 'تعديل الحملة الإعلانية';
+
+  @override
+  String get campaignName => 'اسم الحملة الإعلانية';
+
+  @override
+  String get campaignNameRequired => 'أدخل اسم الحملة الإعلانية';
+
+  @override
+  String get searchCampaigns => 'ابحث عن حملة باسمها';
+
+  @override
+  String get noCampaignsYet => 'لا توجد حملات إعلانية بعد';
+
+  @override
+  String get noCampaignsYetHint => 'تجمع الحملة الإعلانية الرموز التي تنشرها لترى ما جلبته';
+
+  @override
+  String get noCampaignsFound => 'لم يُعثر على أي حملة إعلانية';
+
+  @override
+  String campaignCodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رمز',
+      many: '$count رمزًا',
+      few: '$count رموز',
+      two: 'رمزان',
+      one: 'رمز واحد',
+      zero: 'لا رموز بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String activeCodesCount(int count) {
+    return 'النشطة: $count';
+  }
+
+  @override
+  String get customersLabel => 'العملاء';
+
+  @override
+  String get newCode => 'رمز جديد';
+
+  @override
+  String get whichKindOfCode => 'أي نوع من الرموز؟';
+
+  @override
+  String get seeItsOrders => 'عرض طلباتها';
+
+  @override
+  String ordersWith(String label) {
+    return 'طلبات $label';
+  }
+
+  @override
+  String get campaignCodes => 'الرموز';
+
+  @override
+  String get noCodesInCampaign => 'لا رموز بعد: أضف رمزًا بزر «رمز جديد»، أو اختر هذه الحملة في قسيمة';
+
+  @override
+  String resultsOf(String code) {
+    return 'نتائج $code';
+  }
+
+  @override
+  String get notUsedYet => 'لم يُستعمل في أي طلب بعد';
+
+  @override
+  String get resultsPlaced => 'المقدَّمة';
+
+  @override
+  String get resultsFailed => 'المرفوضة أو الملغاة';
+
+  @override
+  String get newCustomers => 'العملاء الجدد';
+
+  @override
+  String get resultsSales => 'مبيعات الطلبات المكتملة';
+
+  @override
+  String get discountPaidByPlatform => 'الخصم الذي دفعته المنصة';
+
+  @override
+  String get discountPaidByRestaurants => 'الخصم الذي دفعته المطاعم';
+
+  @override
+  String get platformShare => 'حصة المنصة';
+
+  @override
+  String get afterwards => 'بعد ذلك';
+
+  @override
+  String get cameBack => 'عادوا';
+
+  @override
+  String get afterwardsInfo => 'الطلبات المكتملة التي قدّمها العملاء أنفسهم لاحقًا دون هذه الرموز، حتى اليوم';
+
+  @override
+  String get sales => 'المبيعات';
+
+  @override
+  String get platformBalance => 'حصيلة المنصة';
+
+  @override
+  String get platformBalanceInfo => 'حصتها من هذه الطلبات ومن الطلبات اللاحقة، مطروحًا منها الخصم الذي دفعته. والعميل جديد إن لم يكن له طلب مكتمل قبلها في الحساب نفسه.';
+
+  @override
+  String get costPerNewCustomer => 'تكلفة العميل الجديد';
+
+  @override
+  String get byDay => 'حسب اليوم';
 }

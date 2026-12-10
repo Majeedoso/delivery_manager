@@ -46,6 +46,11 @@ import 'package:delivery_manager/features/auth/presentation/controller/auth_stat
 import 'package:delivery_manager/features/auth/presentation/controller/splash_bloc.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/splash_event.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/splash_state.dart';
+import 'package:delivery_manager/features/campaigns/domain/entities/campaign.dart';
+import 'package:delivery_manager/features/campaigns/domain/usecases/campaigns_usecases.dart';
+import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_bloc.dart';
+import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_event.dart';
+import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_state.dart';
 import 'package:delivery_manager/features/coupons/data/datasource/coupons_remote_data_source.dart';
 import 'package:delivery_manager/features/coupons/domain/repository/base_coupons_repository.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
@@ -246,6 +251,19 @@ class MockGetOrdersUseCase extends Mock implements GetOrdersUseCase {}
 class MockGetOrderDetailsUseCase extends Mock
     implements GetOrderDetailsUseCase {}
 
+class MockCampaignsBloc extends MockBloc<CampaignsEvent, CampaignsState>
+    implements CampaignsBloc {}
+
+class MockGetCampaignsUseCase extends Mock implements GetCampaignsUseCase {}
+
+class MockSaveCampaignUseCase extends Mock implements SaveCampaignUseCase {}
+
+class MockGetCampaignDetailsUseCase extends Mock
+    implements GetCampaignDetailsUseCase {}
+
+class MockGetCouponResultsUseCase extends Mock
+    implements GetCouponResultsUseCase {}
+
 class MockDeliveryAreasBloc
     extends MockBloc<DeliveryAreasEvent, DeliveryAreasState>
     implements DeliveryAreasBloc {}
@@ -329,6 +347,8 @@ class _AnyCommissionsEvent extends Fake
 
 class _AnyOrdersEvent extends Fake implements OrdersEvent {}
 
+class _AnyCampaignsEvent extends Fake implements CampaignsEvent {}
+
 class _AnyCouponsEvent extends Fake implements CouponsEvent {}
 
 class _AnyDashboardEvent extends Fake implements DashboardEvent {}
@@ -387,6 +407,9 @@ void registerFallbacks() {
   );
   registerFallbackValue(_AnyOrdersEvent());
   registerFallbackValue(const OrdersQuery());
+  registerFallbackValue(_AnyCampaignsEvent());
+  registerFallbackValue(const CampaignsQuery());
+  registerFallbackValue(const CampaignDraft(name: ''));
   registerFallbackValue(_AnyCouponsEvent());
   registerFallbackValue(_AnyDashboardEvent());
   registerFallbackValue(_AnyBankEvent());

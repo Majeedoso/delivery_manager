@@ -39,6 +39,19 @@ void main() {
       ],
     ),
   );
+  // Everything a coupon can hold: a customer, a campaign, its conditions
+  final forAmina = CouponModel.fromJson(
+    couponJson(
+      code: 'AMINA10',
+      discountTarget: 'final_total',
+      maxDishes: 2,
+      maxOrderValue: 4000,
+      isFirstOrderOnly: true,
+      isStackable: true,
+      campaign: {'id': 8, 'name': 'Ramadan'},
+      customer: {'id': 52, 'name': 'Amina Saidi', 'phone': '0555000111'},
+    ),
+  );
   final babEzzouar = DeliveryZoneModel.fromJson(couponZoneJson());
   final hydra = DeliveryZoneModel.fromJson(
     couponZoneJson(id: 5, name: 'Hydra', description: null),
@@ -72,6 +85,8 @@ void main() {
     WidgetTester tester, {
     Coupon? coupon,
     String discountTarget = 'subtotal',
+    int? campaignId,
+    String? campaignName,
     CouponsState? state,
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
@@ -87,6 +102,8 @@ void main() {
             child: AddEditCouponScreen(
               coupon: coupon,
               discountTarget: discountTarget,
+              campaignId: campaignId,
+              campaignName: campaignName,
             ),
           ),
         ),
@@ -190,16 +207,13 @@ void main() {
       ]);
     });
 
-    testForm('on the dishes, may be for an order of one dish only', (
-      tester,
-    ) async {
-      await open(tester);
+    testForm('its order conditions, on every kind: the most dishes and the '
+        'largest order', (tester) async {
+      await open(tester, discountTarget: 'final_total');
       added();
 
-      // Before typing: a focused field scrolls the page back to itself
-      await scrollTo(tester, find.text('One dish only'));
-      await tester.tap(find.text('One dish only'));
-      await tester.pump();
+      await tester.enterText(field('Max dishes in the order'), '1');
+      await tester.enterText(field('Max order (DZD)'), '3000');
       await tester.enterText(field('e.g. SUMMER20'), 'unplat');
       await tester.enterText(field('Value'), '20');
       await save(tester, 'Create');
@@ -212,17 +226,114 @@ void main() {
           status: 'draft',
           startDate: testNow,
           endDate: testNow.add(const Duration(days: 30)),
+          discountTarget: 'final_total',
           deliveryZoneIds: const [],
-          isSingleDish: true,
+          maxDishes: 1,
+          maxOrderValue: 3000,
         ),
       ]);
     });
 
-    testForm('on the delivery fee or the whole order, never one dish only', (
+    testForm('a largest order below the smallest is not sent', (tester) async {
+      await open(tester);
+      added();
+
+      await tester.enterText(field('e.g. SUMMER20'), 'midi15');
+      await tester.enterText(field('Value'), '15');
+      await tester.enterText(field('Min order (DZD)'), '2000');
+      await tester.enterText(field('Max order (DZD)'), '1500');
+      await save(tester, 'Create');
+
+      await scrollTo(tester, find.text('Must be at least the min order'));
+      verifyNever(() => coupons.add(any()));
+    });
+
+    testForm('its rules: beside another coupon, on a first order only, for '
+        'one customer, in a campaign', (tester) async {
+      await open(tester);
+      added();
+
+      await scrollTo(tester, find.text('Can be combined'));
+      await tester.tap(find.text('Can be combined'));
+      await scrollTo(tester, find.text('First order only'));
+      await tester.tap(find.text('First order only'));
+      await tester.pump();
+      await scrollTo(tester, find.text('Choose a customer'));
+      await tester.tap(find.text('Choose a customer'));
+      await tester.pumpAndSettle();
+      expect(routes.names.last, AppRoutes.customerPicker);
+      navigatorKey.currentState!.pop((
+        id: 52,
+        name: 'Amina Saidi',
+        phone: '0555000111',
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text('Amina Saidi'), findsOneWidget);
+      // Any campaign, the oldest too: the picker searches them all
+      await scrollTo(tester, find.text('Choose a campaign'));
+      await tester.tap(find.text('Choose a campaign'));
+      await tester.pumpAndSettle();
+      expect(routes.names.last, AppRoutes.campaignPicker);
+      navigatorKey.currentState!.pop((id: 8, name: 'Ramadan'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ramadan'), findsOneWidget);
+      await tester.enterText(field('e.g. SUMMER20'), 'bienvenue');
+      await tester.enterText(field('Value'), '10');
+      await save(tester, 'Create');
+
+      expect(added(), [
+        CreateCouponEvent(
+          code: 'BIENVENUE',
+          type: 'percentage',
+          value: 10,
+          status: 'draft',
+          startDate: testNow,
+          endDate: testNow.add(const Duration(days: 30)),
+          deliveryZoneIds: const [],
+          isStackable: true,
+          isFirstOrderOnly: true,
+          customerId: 52,
+          campaignId: 8,
+        ),
+      ]);
+    });
+
+    // On a phone the keyboard came back on the last field typed in, the form
+    // scrolled up to it and the campaign just chosen was out of sight
+    testForm('a choice made in a picker leaves the keyboard closed', (
       tester,
     ) async {
-      await open(tester, discountTarget: 'delivery_fee');
-      expect(find.text('One dish only'), findsNothing);
+      await open(tester);
+      bool typing() => tester.testTextInput.isVisible;
+
+      for (final (choose, picked) in <(String, Object)>[
+        ('Choose a customer', (id: 52, name: 'Amina Saidi', phone: '0555000111')),
+        ('Choose a campaign', (id: 8, name: 'Ramadan')),
+      ]) {
+        await tester.enterText(field('Max order (DZD)'), '3000');
+        // The form's scroll to the caret, before the one to the button
+        await tester.pumpAndSettle();
+        expect(typing(), isTrue);
+        await scrollTo(tester, find.text(choose));
+        await tester.tap(find.text(choose));
+        await tester.pumpAndSettle();
+        navigatorKey.currentState!.pop(picked);
+        await tester.pumpAndSettle();
+
+        expect(typing(), isFalse, reason: 'back from "$choose"');
+      }
+    });
+
+    testForm('a new code of a campaign is in it', (tester) async {
+      await open(tester, campaignId: 8, campaignName: 'Ramadan');
+      added();
+
+      await scrollTo(tester, find.text('Ramadan'));
+      await tester.enterText(field('e.g. SUMMER20'), 'fb10');
+      await tester.enterText(field('Value'), '10');
+      await save(tester, 'Create');
+
+      expect((added().single as CreateCouponEvent).campaignId, 8);
     });
 
     testForm('of the page\'s kind: what the discount applies to', (
@@ -276,9 +387,76 @@ void main() {
           maxDiscountAmount: 500,
           description: 'The first orders of the school year',
           deliveryZoneIds: const [3],
-          isSingleDish: false,
+          isStackable: false,
+          isFirstOrderOnly: false,
         ),
       ]);
+    });
+
+    testForm('keeps its customer, its campaign and its conditions; "Every '
+        'customer" opens it to all', (tester) async {
+      await open(tester, coupon: forAmina);
+      added();
+
+      await scrollTo(tester, find.text('Amina Saidi'));
+      expect(find.text('Ramadan'), findsOneWidget);
+      await save(tester, 'Update');
+      final kept = added().single as UpdateCouponEvent;
+      expect(
+        (
+          kept.customerId,
+          kept.campaignId,
+          kept.maxDishes,
+          kept.maxOrderValue,
+          kept.isStackable,
+          kept.isFirstOrderOnly,
+        ),
+        (52, 8, 2, 4000, true, true),
+      );
+
+      await scrollTo(tester, find.text('Every customer'));
+      await tester.tap(find.text('Every customer'));
+      await tester.pump();
+      await scrollTo(tester, find.text('No campaign'));
+      await tester.tap(find.text('No campaign'));
+      await tester.pump();
+      expect(find.text('Choose a campaign'), findsOneWidget);
+      await save(tester, 'Update');
+      final freed = added().single as UpdateCouponEvent;
+      expect((freed.customerId, freed.campaignId), (null, null));
+    });
+
+    // The account is gone: the id is still the coupon's, never dropped
+    testForm('for a customer whose account is gone, still for them', (
+      tester,
+    ) async {
+      await open(tester, coupon: CouponModel.fromJson(couponJson(customerId: 52)));
+      added();
+
+      await scrollTo(tester, find.text('#52'));
+      await save(tester, 'Update');
+
+      expect((added().single as UpdateCouponEvent).customerId, 52);
+    });
+
+    testForm('one dish only reads as at most 1 dish', (tester) async {
+      await open(
+        tester,
+        coupon: CouponModel.fromJson(couponJson(isSingleDish: true)),
+      );
+      added();
+
+      await scrollTo(tester, field('Max dishes in the order'));
+      expect(
+        find.descendant(
+          of: field('Max dishes in the order'),
+          matching: find.text('1'),
+        ),
+        findsOneWidget,
+      );
+      await save(tester, 'Update');
+
+      expect((added().single as UpdateCouponEvent).maxDishes, 1);
     });
 
     // It started before today: the calendar refused to open on it
@@ -555,10 +733,12 @@ void main() {
 
   group('can be read', () {
     testForm('in dark mode', (tester) async {
-      await open(tester, coupon: rentree, themeMode: ThemeMode.dark);
+      await open(tester, coupon: forAmina, themeMode: ThemeMode.dark);
       expectReadable(tester);
 
       await scrollTo(tester, find.text('Hydra'));
+      expectReadable(tester);
+      await scrollTo(tester, find.text('Amina Saidi'));
       expectReadable(tester);
       await scrollTo(tester, find.text('The first orders of the school year'));
       expectReadable(tester);
@@ -572,7 +752,10 @@ void main() {
 
   for (final locale in const [Locale('fr'), Locale('ar')]) {
     testForm('fits a phone in ${locale.languageCode}', (tester) async {
-      await open(tester, coupon: rentree, locale: locale);
+      await open(tester, coupon: forAmina, locale: locale);
+      expect(tester.takeException(), isNull);
+
+      await scrollTo(tester, find.text('Amina Saidi'));
       expect(tester.takeException(), isNull);
 
       await scrollTo(tester, find.text('The first orders of the school year'));

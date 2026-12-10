@@ -24,6 +24,15 @@ class CouponModel extends Coupon {
     super.discountTarget,
     super.deliveryZoneIds,
     super.isSingleDish,
+    super.isStackable,
+    super.isFirstOrderOnly,
+    super.maxDishes,
+    super.maxOrderValue,
+    super.campaignId,
+    super.campaignName,
+    super.customerId,
+    super.customerName,
+    super.customerPhone,
   });
 
   /// Create a CouponModel from JSON data.
@@ -50,6 +59,8 @@ class CouponModel extends Coupon {
         : <int>[];
     final deliveryZoneIds =
         zoneIdsFromZones.isNotEmpty ? zoneIdsFromZones : zoneIdsFromColumn;
+    final campaign = json['campaign'] as Map<String, dynamic>?;
+    final customer = json['restricted_to_customer'] as Map<String, dynamic>?;
 
     return CouponModel(
       id: json['id'] as int,
@@ -73,6 +84,15 @@ class CouponModel extends Coupon {
       discountTarget: json['discount_target'] as String? ?? 'subtotal',
       deliveryZoneIds: deliveryZoneIds,
       isSingleDish: json['is_single_dish'] as bool? ?? false,
+      isStackable: json['is_stackable'] as bool? ?? false,
+      isFirstOrderOnly: json['is_first_order_only'] as bool? ?? false,
+      maxDishes: json['max_dishes'] as int?,
+      maxOrderValue: json['max_order_value'] as int?,
+      campaignId: json['campaign_id'] as int?,
+      campaignName: campaign?['name'] as String?,
+      customerId: json['restricted_to_customer_id'] as int?,
+      customerName: customer?['name'] as String?,
+      customerPhone: customer?['phone'] as String?,
     );
   }
 

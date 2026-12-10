@@ -288,23 +288,34 @@ class OrdersPage extends Equatable {
 }
 
 /// The orders asked for: of a [group], placed on the local days [from] to
-/// [to] (null: any day).
+/// [to] (null: any day); only those with the coupon [couponId], or with a
+/// code of the campaign [campaignId].
 class OrdersQuery extends Equatable {
   final OrderGroup group;
   final DateTime? from;
   final DateTime? to;
   final int page;
+  final int? couponId;
+  final int? campaignId;
 
   const OrdersQuery({
     this.group = OrderGroup.all,
     this.from,
     this.to,
     this.page = 1,
+    this.couponId,
+    this.campaignId,
   });
 
-  OrdersQuery nextPage() =>
-      OrdersQuery(group: group, from: from, to: to, page: page + 1);
+  OrdersQuery nextPage() => OrdersQuery(
+    group: group,
+    from: from,
+    to: to,
+    page: page + 1,
+    couponId: couponId,
+    campaignId: campaignId,
+  );
 
   @override
-  List<Object?> get props => [group, from, to, page];
+  List<Object?> get props => [group, from, to, page, couponId, campaignId];
 }

@@ -8,6 +8,10 @@ import 'package:delivery_manager/features/commissions/data/datasource/commission
 import 'package:delivery_manager/features/commissions/domain/repository/base_commissions_repository.dart';
 import 'package:delivery_manager/features/commissions/domain/usecases/commissions_usecases.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
+import 'package:delivery_manager/features/campaigns/data/datasource/campaigns_remote_data_source.dart';
+import 'package:delivery_manager/features/campaigns/domain/repository/base_campaigns_repository.dart';
+import 'package:delivery_manager/features/campaigns/domain/usecases/campaigns_usecases.dart';
+import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_bloc.dart';
 import 'package:delivery_manager/features/orders/data/datasource/orders_remote_data_source.dart';
 import 'package:delivery_manager/features/orders/domain/repository/base_orders_repository.dart';
 import 'package:delivery_manager/features/orders/domain/usecases/orders_usecases.dart';
@@ -315,6 +319,13 @@ final registrations = Map.fromEntries([
   _entry<GetOrdersUseCase>(),
   _entry<GetOrderDetailsUseCase>(),
   _entry<OrdersBloc>(),
+  _entry<BaseCampaignsRemoteDataSource>(),
+  _entry<BaseCampaignsRepository>(),
+  _entry<GetCampaignsUseCase>(),
+  _entry<SaveCampaignUseCase>(),
+  _entry<GetCampaignDetailsUseCase>(),
+  _entry<GetCouponResultsUseCase>(),
+  _entry<CampaignsBloc>(),
   _entry<BaseDashboardRemoteDataSource>(),
   _entry<BaseDashboardRepository>(),
   _entry<DashboardBloc>(),

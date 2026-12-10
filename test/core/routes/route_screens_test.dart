@@ -38,11 +38,18 @@ import 'package:delivery_manager/features/bank/presentation/screens/new_transact
 import 'package:delivery_manager/features/bank/presentation/screens/receivables_payables_screen.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_bloc.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_state.dart';
+import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_bloc.dart';
+import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_event.dart';
+import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_state.dart';
+import 'package:delivery_manager/features/campaigns/presentation/screens/campaign_screen.dart';
+import 'package:delivery_manager/features/campaigns/presentation/screens/campaigns_screen.dart';
+import 'package:delivery_manager/features/campaigns/presentation/screens/coupon_results_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_event.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_state.dart';
 import 'package:delivery_manager/features/coupons/presentation/screens/coupons_home_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/screens/coupons_list_screen.dart';
+import 'package:delivery_manager/features/coupons/presentation/screens/customer_picker_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/screens/delivery_zones_screen.dart';
 import 'package:delivery_manager/features/dashboard/presentation/controller/dashboard_bloc.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
@@ -148,6 +155,7 @@ void main() {
   late MockDeliveryAreasBloc deliveryAreas;
   late MockCommissionsBloc commissions;
   late MockOrdersBloc orders;
+  late MockCampaignsBloc campaigns;
 
   setUp(() async {
     T stub<T extends BlocBase<S>, S>(T bloc, S state) {
@@ -229,6 +237,12 @@ void main() {
       orders = stub<MockOrdersBloc, OrdersState>(
         MockOrdersBloc(),
         const OrdersState(),
+      ),
+    );
+    registerBloc<CampaignsBloc>(
+      campaigns = stub<MockCampaignsBloc, CampaignsState>(
+        MockCampaignsBloc(),
+        const CampaignsState(),
       ),
     );
     registerBloc<CouponsBloc>(
@@ -429,11 +443,16 @@ void main() {
     AppRoutes.deliveryCoupons: (null, CouponsListScreen),
     AppRoutes.globalCoupons: (null, CouponsListScreen),
     AppRoutes.deliveryZones: (null, DeliveryZonesScreen),
+    AppRoutes.customerPicker: (null, CustomerPickerScreen),
+    AppRoutes.campaignPicker: (null, CampaignsScreen),
     AppRoutes.deliveryAreas: (null, DeliveryAreasScreen),
     AppRoutes.restaurantCommissions: (null, CommissionsScreen),
     AppRoutes.driverCommissions: (null, CommissionsScreen),
     AppRoutes.orders: (null, OrdersScreen),
     AppRoutes.orderDetails: (<String, dynamic>{'id': 41}, OrderDetailsScreen),
+    AppRoutes.campaigns: (null, CampaignsScreen),
+    AppRoutes.campaign: (<String, dynamic>{'id': 8}, CampaignScreen),
+    AppRoutes.couponResults: (<String, dynamic>{'id': 31}, CouponResultsScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
     AppRoutes.dashboardCategory: (
@@ -617,6 +636,84 @@ void main() {
         AppRoutes.orders,
         orders,
         LoadOrdersEvent(OrdersQuery(from: today, to: today)),
+      );
+    });
+
+    testWidgets('the orders of a code, of every day', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.orders,
+        orders,
+        const LoadOrdersEvent(OrdersQuery(couponId: 31)),
+        <String, dynamic>{'couponId': 31, 'label': 'FB10'},
+      );
+      expect(
+        tester.widget<OrdersScreen>(find.byType(OrdersScreen)).label,
+        'FB10',
+      );
+    });
+
+    testWidgets('the orders of a campaign, of every day', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.orders,
+        orders,
+        const LoadOrdersEvent(OrdersQuery(campaignId: 8)),
+        <String, dynamic>{'campaignId': 8, 'label': 'Ramadan'},
+      );
+    });
+
+    testWidgets('the campaigns', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.campaigns,
+        campaigns,
+        const LoadCampaignsEvent(),
+      );
+    });
+
+    testWidgets('the campaigns a code can join, to choose one', (
+      tester,
+    ) async {
+      await asksOnce(
+        tester,
+        AppRoutes.campaignPicker,
+        campaigns,
+        const LoadCampaignsEvent(),
+      );
+      expect(
+        tester.widget<CampaignsScreen>(find.byType(CampaignsScreen)).picking,
+        isTrue,
+      );
+    });
+
+    testWidgets('one campaign', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.campaign,
+        campaigns,
+        const LoadCampaignEvent(8),
+        <String, dynamic>{'id': 8},
+      );
+      expect(tester.widget<CampaignScreen>(find.byType(CampaignScreen)).id, 8);
+    });
+
+    testWidgets('what one code brought', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.couponResults,
+        campaigns,
+        const LoadCouponResultsEvent(31),
+        <String, dynamic>{'id': 31},
+      );
+    });
+
+    testWidgets('the customers a coupon can be for', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.customerPicker,
+        users,
+        const FilterUsersEvent(role: UserRole.customer),
       );
     });
 

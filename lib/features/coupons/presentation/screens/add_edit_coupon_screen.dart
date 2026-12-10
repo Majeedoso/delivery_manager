@@ -14,6 +14,9 @@ import 'package:delivery_manager/features/coupons/domain/entities/delivery_zone.
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_event.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_state.dart';
+import 'package:delivery_manager/features/coupons/presentation/screens/customer_picker_screen.dart';
+import 'package:delivery_manager/features/campaigns/presentation/screens/campaigns_screen.dart';
+import 'package:delivery_manager/features/coupons/presentation/widgets/coupon_rules_fields.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 /// Screen for creating or editing a coupon.
@@ -21,10 +24,16 @@ class AddEditCouponScreen extends StatefulWidget {
   final Coupon? coupon;
   final String discountTarget;
 
+  /// A new code made from a campaign's page starts in that campaign
+  final int? campaignId;
+  final String? campaignName;
+
   const AddEditCouponScreen({
     super.key,
     this.coupon,
     this.discountTarget = 'subtotal',
+    this.campaignId,
+    this.campaignName,
   });
 
   bool get isEditing => coupon != null;
@@ -43,13 +52,18 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
   late final TextEditingController _maxUsesPerCustomerController;
   late final TextEditingController _minOrderValueController;
   late final TextEditingController _maxDiscountAmountController;
+  late final TextEditingController _maxOrderValueController;
+  late final TextEditingController _maxDishesController;
 
   String _selectedType = 'percentage';
   String _selectedStatus = 'draft';
   DateTime _startDate = clock.now();
   DateTime _endDate = clock.now().add(const Duration(days: 30));
   late String _discountTarget;
-  bool _isSingleDish = false;
+  bool _isStackable = false;
+  bool _isFirstOrderOnly = false;
+  PickedCustomer? _customer;
+  PickedCampaign? _campaign;
 
   int? _selectedRestaurantId;
 
@@ -84,6 +98,30 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     _maxDiscountAmountController = TextEditingController(
       text: widget.coupon?.maxDiscountAmount?.toString() ?? '',
     );
+    _maxOrderValueController = TextEditingController(
+      text: widget.coupon?.maxOrderValue?.toString() ?? '',
+    );
+    // A coupon for one dish only, made before the maximum, opens with 1
+    final coupon = widget.coupon;
+    final maxDishes =
+        coupon?.maxDishes ?? (coupon?.isSingleDish == true ? 1 : null);
+    _maxDishesController = TextEditingController(
+      text: maxDishes?.toString() ?? '',
+    );
+    if (coupon?.campaignId ?? widget.campaignId case final campaignId?) {
+      _campaign = (
+        id: campaignId,
+        name: coupon?.campaignName ?? widget.campaignName ?? '#$campaignId',
+      );
+    }
+    final customerId = coupon?.customerId;
+    if (customerId != null) {
+      _customer = (
+        id: customerId,
+        name: coupon!.customerName ?? '#$customerId',
+        phone: coupon.customerPhone ?? '',
+      );
+    }
 
     if (widget.coupon != null) {
       _selectedType = widget.coupon!.type;
@@ -94,7 +132,8 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
       // Load selected zone IDs from existing coupon
       _selectedDeliveryZoneIds = widget.coupon!.deliveryZoneIds.toSet();
       _selectedRestaurantId = widget.coupon!.restaurantId;
-      _isSingleDish = widget.coupon!.isSingleDish;
+      _isStackable = widget.coupon!.isStackable;
+      _isFirstOrderOnly = widget.coupon!.isFirstOrderOnly;
     } else {
       _discountTarget = widget.discountTarget;
     }
@@ -107,6 +146,8 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     _maxUsesPerCustomerController.addListener(_onFieldChanged);
     _minOrderValueController.addListener(_onFieldChanged);
     _maxDiscountAmountController.addListener(_onFieldChanged);
+    _maxOrderValueController.addListener(_onFieldChanged);
+    _maxDishesController.addListener(_onFieldChanged);
 
     // Load coupon zones and restaurants
     context.read<CouponsBloc>().add(const LoadDeliveryZonesEvent());
@@ -128,6 +169,8 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     _maxUsesPerCustomerController.dispose();
     _minOrderValueController.dispose();
     _maxDiscountAmountController.dispose();
+    _maxOrderValueController.dispose();
+    _maxDishesController.dispose();
     super.dispose();
   }
 
@@ -226,6 +269,8 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     final maxDiscountAmount = _maxDiscountAmountController.text.isNotEmpty
         ? int.parse(_maxDiscountAmountController.text.trim())
         : null;
+    final maxOrderValue = int.tryParse(_maxOrderValueController.text.trim());
+    final maxDishes = int.tryParse(_maxDishesController.text.trim());
 
     // Get zone IDs list (empty list if none selected)
     final deliveryZoneIds = _selectedDeliveryZoneIds.isNotEmpty
@@ -250,7 +295,12 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
           maxDiscountAmount: maxDiscountAmount,
           description: description.isNotEmpty ? description : null,
           deliveryZoneIds: deliveryZoneIds,
-          isSingleDish: _discountTarget == 'subtotal' ? _isSingleDish : null,
+          maxDishes: maxDishes,
+          maxOrderValue: maxOrderValue,
+          isStackable: _isStackable,
+          isFirstOrderOnly: _isFirstOrderOnly,
+          customerId: _customer?.id,
+          campaignId: _campaign?.id,
         ),
       );
     } else {
@@ -270,7 +320,12 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
           maxDiscountAmount: maxDiscountAmount,
           description: description.isNotEmpty ? description : null,
           deliveryZoneIds: deliveryZoneIds,
-          isSingleDish: _discountTarget == 'subtotal' && _isSingleDish,
+          maxDishes: maxDishes,
+          maxOrderValue: maxOrderValue,
+          isStackable: _isStackable,
+          isFirstOrderOnly: _isFirstOrderOnly,
+          customerId: _customer?.id,
+          campaignId: _campaign?.id,
         ),
       );
     }
@@ -703,31 +758,94 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                           FilteringTextInputFormatter.digitsOnly,
                         ],
                       ),
+                      SizedBox(height: 2.h),
+                      // Measured as the minimum is (the whole order's total
+                      // so far for a whole-order coupon, the dishes otherwise)
+                      TextFormField(
+                        controller: _maxOrderValueController,
+                        keyboardType: TextInputType.number,
+                        decoration: _inputDecoration(
+                          hint: localizations.maxOrderDzd,
+                          prefixIcon: Icons.remove_shopping_cart_outlined,
+                        ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          final maximum = int.tryParse(value ?? '');
+                          if (maximum == null) return null;
+                          if (maximum < 1) return localizations.min1;
+                          final minimum = int.tryParse(
+                            _minOrderValueController.text.trim(),
+                          );
+                          return minimum != null && maximum < minimum
+                              ? localizations.maxOrderBelowMin
+                              : null;
+                        },
+                      ),
+                      SizedBox(height: 2.h),
+                      // Quantities counted; 1 is "one dish only"
+                      TextFormField(
+                        controller: _maxDishesController,
+                        keyboardType: TextInputType.number,
+                        decoration: _inputDecoration(
+                          hint: localizations.maxDishesInOrder,
+                          prefixIcon: Icons.restaurant_menu,
+                        ).copyWith(helperText: localizations.maxDishesHelp),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(3),
+                        ],
+                        validator: (value) {
+                          final maximum = int.tryParse(value ?? '');
+                          return maximum != null && maximum < 1
+                              ? localizations.min1
+                              : null;
+                        },
+                      ),
                     ],
                   ),
                   SizedBox(height: 3.h),
 
-                  // A dish coupon may be only for an order of one dish, once
-                  if (_discountTarget == 'subtotal') ...[
-                    Semantics(
-                      identifier: 'coupon.single_dish',
-                      container: true,
-                      child: SwitchListTile(
-                        value: _isSingleDish,
-                        onChanged: (value) => setState(() {
-                          _isSingleDish = value;
-                          _hasChanges = true;
-                        }),
-                        title: Text(localizations.singleDishOnly),
-                        subtitle: Text(localizations.singleDishOnlyHint),
-                        tileColor: _boxColour,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 3.h),
-                  ],
+                  // Who may use it (the owner's ask, 2026-12-09)
+                  _buildSectionTitle(localizations.whoCanUseIt),
+                  CouponCustomerChoice(
+                    customer: _customer,
+                    boxColour: _boxColour,
+                    onChanged: (customer) => setState(() {
+                      _customer = customer;
+                      _hasChanges = true;
+                    }),
+                  ),
+                  SizedBox(height: 2.h),
+                  _buildRuleSwitch(
+                    id: 'coupon.first_order_only',
+                    title: localizations.firstOrderOnly,
+                    hint: localizations.firstOrderOnlyHint,
+                    value: _isFirstOrderOnly,
+                    onChanged: (value) => _isFirstOrderOnly = value,
+                  ),
+                  SizedBox(height: 2.h),
+                  _buildRuleSwitch(
+                    id: 'coupon.stackable',
+                    title: localizations.canBeCombined,
+                    hint: localizations.canBeCombinedHint,
+                    value: _isStackable,
+                    onChanged: (value) => _isStackable = value,
+                  ),
+                  SizedBox(height: 3.h),
+
+                  // The campaign whose results count it
+                  _buildSectionTitle(localizations.campaignOptional),
+                  CouponCampaignChoice(
+                    campaign: _campaign,
+                    boxColour: _boxColour,
+                    onChanged: (campaign) => setState(() {
+                      _campaign = campaign;
+                      _hasChanges = true;
+                    }),
+                  ),
+                  SizedBox(height: 3.h),
 
                   // Description
                   _buildSectionTitle(localizations.descriptionOptional),
@@ -1098,6 +1216,31 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// A yes-or-no rule of the coupon, with what it means under it.
+  Widget _buildRuleSwitch({
+    required String id,
+    required String title,
+    required String hint,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return Semantics(
+      identifier: id,
+      container: true,
+      child: SwitchListTile(
+        value: value,
+        onChanged: (value) => setState(() {
+          onChanged(value);
+          _hasChanges = true;
+        }),
+        title: Text(title),
+        subtitle: Text(hint),
+        tileColor: _boxColour,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
   }

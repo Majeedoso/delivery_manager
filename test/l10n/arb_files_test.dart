@@ -210,6 +210,7 @@ const _sameInFrench = {
   'restaurantsTab',
   'statisticsPerformance',
   'minutesAbbr',
+  'campaignCodes',
   // Written the French way ("Note :")
   'paymentNote',
 };

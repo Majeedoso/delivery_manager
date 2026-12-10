@@ -57,6 +57,8 @@ import 'package:delivery_manager/features/statistics/presentation/screens/statis
 import 'package:delivery_manager/features/coupons/presentation/screens/coupons_home_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/screens/coupons_list_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/screens/delivery_zones_screen.dart';
+import 'package:delivery_manager/features/coupons/presentation/screens/customer_picker_screen.dart';
+import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_event.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/screens/delivery_areas_screen.dart';
@@ -64,6 +66,10 @@ import 'package:delivery_manager/features/commissions/presentation/controller/co
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
 import 'package:delivery_manager/features/commissions/presentation/screens/commissions_screen.dart';
 import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
+import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_bloc.dart';
+import 'package:delivery_manager/features/campaigns/presentation/screens/campaign_screen.dart';
+import 'package:delivery_manager/features/campaigns/presentation/screens/campaigns_screen.dart';
+import 'package:delivery_manager/features/campaigns/presentation/screens/coupon_results_screen.dart';
 import 'package:delivery_manager/features/orders/presentation/controller/orders_bloc.dart';
 import 'package:delivery_manager/features/orders/presentation/controller/orders_event.dart';
 import 'package:delivery_manager/features/orders/presentation/screens/order_details_screen.dart';
@@ -384,6 +390,11 @@ class RouteGenerator {
         create: (context) => sl<CouponsBloc>(),
         child: const DeliveryZonesScreen(),
       ),
+      AppRoutes.customerPicker: (context) => BlocProvider(
+        create: (context) => sl<UsersBloc>()
+          ..add(const FilterUsersEvent(role: UserRole.customer)),
+        child: const CustomerPickerScreen(),
+      ),
       // Where customers can order
       AppRoutes.deliveryAreas: (context) => BlocProvider(
         create: (context) =>
@@ -404,11 +415,31 @@ class RouteGenerator {
               ..add(const LoadCommissionsEvent(party: CommissionParty.drivers)),
         child: const CommissionsScreen(party: CommissionParty.drivers),
       ),
-      // Every order; one whole, with its timeline
-      AppRoutes.orders: (context) => BlocProvider(
-        create: (context) => sl<OrdersBloc>(),
-        child: const OrdersScreen(),
-      ),
+      // Every order, or a code's or a campaign's; one whole, with its timeline
+      AppRoutes.orders: (context) {
+        final (couponId, campaignId, label) =
+            switch (ModalRoute.of(context)?.settings.arguments) {
+              {'couponId': final int id, 'label': final String label} => (
+                id,
+                null,
+                label,
+              ),
+              {'campaignId': final int id, 'label': final String label} => (
+                null,
+                id,
+                label,
+              ),
+              _ => (null, null, null),
+            };
+        return BlocProvider(
+          create: (context) => sl<OrdersBloc>(),
+          child: OrdersScreen(
+            couponId: couponId,
+            campaignId: campaignId,
+            label: label,
+          ),
+        );
+      },
       AppRoutes.orderDetails: (context) {
         final args = ModalRoute.of(context)?.settings.arguments;
         if (args is! Map<String, dynamic> || args['id'] is! int) {
@@ -421,6 +452,43 @@ class RouteGenerator {
         return BlocProvider(
           create: (context) => sl<OrdersBloc>()..add(LoadOrderDetailsEvent(id)),
           child: OrderDetailsScreen(orderId: id),
+        );
+      },
+      // The advertising campaigns; one; what one code brought
+      AppRoutes.campaigns: (context) => BlocProvider(
+        create: (context) => sl<CampaignsBloc>(),
+        child: const CampaignsScreen(),
+      ),
+      AppRoutes.campaignPicker: (context) => BlocProvider(
+        create: (context) => sl<CampaignsBloc>(),
+        child: const CampaignsScreen(picking: true),
+      ),
+      AppRoutes.campaign: (context) {
+        final args = ModalRoute.of(context)?.settings.arguments;
+        if (args case {'id': final int id}) {
+          return BlocProvider(
+            create: (context) => sl<CampaignsBloc>(),
+            child: CampaignScreen(id: id),
+          );
+        }
+        return Scaffold(
+          body: Center(
+            child: Text(AppLocalizations.of(context)!.invalidRouteArguments),
+          ),
+        );
+      },
+      AppRoutes.couponResults: (context) {
+        final args = ModalRoute.of(context)?.settings.arguments;
+        if (args case {'id': final int id}) {
+          return BlocProvider(
+            create: (context) => sl<CampaignsBloc>(),
+            child: CouponResultsScreen(couponId: id),
+          );
+        }
+        return Scaffold(
+          body: Center(
+            child: Text(AppLocalizations.of(context)!.invalidRouteArguments),
+          ),
         );
       },
       // User management routes

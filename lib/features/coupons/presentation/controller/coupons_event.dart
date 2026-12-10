@@ -125,7 +125,12 @@ class CreateCouponEvent extends CouponsEvent {
   final String? description;
   final String discountTarget;
   final List<int>? deliveryZoneIds;
-  final bool isSingleDish;
+  final int? maxDishes;
+  final int? maxOrderValue;
+  final bool isStackable;
+  final bool isFirstOrderOnly;
+  final int? customerId;
+  final int? campaignId;
 
   const CreateCouponEvent({
     required this.code,
@@ -142,7 +147,12 @@ class CreateCouponEvent extends CouponsEvent {
     this.description,
     this.discountTarget = 'subtotal',
     this.deliveryZoneIds,
-    this.isSingleDish = false,
+    this.maxDishes,
+    this.maxOrderValue,
+    this.isStackable = false,
+    this.isFirstOrderOnly = false,
+    this.customerId,
+    this.campaignId,
   });
 
   @override
@@ -161,7 +171,12 @@ class CreateCouponEvent extends CouponsEvent {
     description,
     discountTarget,
     deliveryZoneIds,
-    isSingleDish,
+    maxDishes,
+    maxOrderValue,
+    isStackable,
+    isFirstOrderOnly,
+    customerId,
+    campaignId,
   ];
 }
 
@@ -182,7 +197,14 @@ class UpdateCouponEvent extends CouponsEvent {
   final String? description;
   final String? discountTarget;
   final List<int>? deliveryZoneIds;
-  final bool? isSingleDish;
+
+  /// Sent as they are: null clears them
+  final int? maxDishes;
+  final int? maxOrderValue;
+  final bool? isStackable;
+  final bool? isFirstOrderOnly;
+  final int? customerId;
+  final int? campaignId;
 
   const UpdateCouponEvent({
     required this.id,
@@ -200,7 +222,12 @@ class UpdateCouponEvent extends CouponsEvent {
     this.description,
     this.discountTarget,
     this.deliveryZoneIds,
-    this.isSingleDish,
+    this.maxDishes,
+    this.maxOrderValue,
+    this.isStackable,
+    this.isFirstOrderOnly,
+    this.customerId,
+    this.campaignId,
   });
 
   @override
@@ -220,6 +247,11 @@ class UpdateCouponEvent extends CouponsEvent {
     description,
     discountTarget,
     deliveryZoneIds,
-    isSingleDish,
+    maxDishes,
+    maxOrderValue,
+    isStackable,
+    isFirstOrderOnly,
+    customerId,
+    campaignId,
   ];
 }

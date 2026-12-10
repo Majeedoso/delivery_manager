@@ -294,7 +294,12 @@ class CouponsBloc extends Bloc<CouponsEvent, CouponsState> {
       maxDiscountAmount: event.maxDiscountAmount,
       description: event.description,
       deliveryZoneIds: event.deliveryZoneIds,
-      isSingleDish: event.isSingleDish,
+      maxDishes: event.maxDishes,
+      maxOrderValue: event.maxOrderValue,
+      isStackable: event.isStackable,
+      isFirstOrderOnly: event.isFirstOrderOnly,
+      customerId: event.customerId,
+      campaignId: event.campaignId,
     );
 
     result.fold(
@@ -346,7 +351,12 @@ class CouponsBloc extends Bloc<CouponsEvent, CouponsState> {
       maxDiscountAmount: event.maxDiscountAmount,
       description: event.description,
       deliveryZoneIds: event.deliveryZoneIds,
-      isSingleDish: event.isSingleDish,
+      maxDishes: event.maxDishes,
+      maxOrderValue: event.maxOrderValue,
+      isStackable: event.isStackable,
+      isFirstOrderOnly: event.isFirstOrderOnly,
+      customerId: event.customerId,
+      campaignId: event.campaignId,
     );
 
     result.fold(

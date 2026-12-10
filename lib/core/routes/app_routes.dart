@@ -72,6 +72,8 @@ class AppRoutes {
   static const String deliveryCoupons = '/coupons/delivery';
   static const String globalCoupons = '/coupons/global';
   static const String deliveryZones = '/delivery-zones';
+  // The one customer a coupon is for: pops a PickedCustomer
+  static const String customerPicker = '/customer-picker';
 
   // Where customers can order (the delivery zones; deliveryZones above are
   // the coupons')
@@ -81,9 +83,19 @@ class AppRoutes {
   static const String restaurantCommissions = '/restaurant-commissions';
   static const String driverCommissions = '/driver-commissions';
 
-  // Every order, and one whole with its timeline (arguments {'id': int})
+  // Every order, and one whole with its timeline (arguments {'id': int});
+  // the orders of a code or a campaign: {'couponId' or 'campaignId': int,
+  // 'label': String}
   static const String orders = '/orders';
   static const String orderDetails = '/order-details';
+
+  // The advertising campaigns; one ({'id': int}); what one code brought
+  // ({'id': int}, the coupon's)
+  static const String campaigns = '/campaigns';
+  // The campaign a code joins: pops a PickedCampaign
+  static const String campaignPicker = '/campaign-picker';
+  static const String campaign = '/campaign';
+  static const String couponResults = '/coupon-results';
 
   // User management routes
   static const String users = '/users';
