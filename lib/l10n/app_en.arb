@@ -2886,18 +2886,49 @@
   "@orderInstructions": {
     "description": "Order page: what the customer wrote for the driver"
   },
-  "orderCoupon": "Coupon {code}",
-  "@orderCoupon": {
-    "description": "Order page: a coupon taken off the price",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
   "orderBirthdayGift": "Birthday gift",
   "@orderBirthdayGift": {
     "description": "Order page: the birthday gift taken off the price"
+  },
+  "orderDishesTotal": "Dishes total",
+  "@orderDishesTotal": {
+    "description": "Order card and page, the price step by step: what the dishes cost"
+  },
+  "orderDishesDiscount": "Discount on the dishes",
+  "@orderDishesDiscount": {
+    "description": "Order card and page, the price step by step: the coupons taken off the dishes (their codes follow)"
+  },
+  "orderTotalAfterDishesDiscount": "Total after the dishes discount",
+  "@orderTotalAfterDishesDiscount": {
+    "description": "Order card and page, the price step by step: what is left once the dishes' coupons are taken off"
+  },
+  "orderLoyaltyDiscount": "Loyalty points discount",
+  "@orderLoyaltyDiscount": {
+    "description": "Order card and page, the price step by step: the coupon the customer got for their loyalty points (its code follows)"
+  },
+  "orderTotalAfterLoyaltyDiscount": "Total after the loyalty points discount",
+  "@orderTotalAfterLoyaltyDiscount": {
+    "description": "Order card and page, the price step by step: what is left once the loyalty points' coupon is taken off"
+  },
+  "orderDeliveryDiscount": "Discount on the delivery",
+  "@orderDeliveryDiscount": {
+    "description": "Order card and page, the price step by step: the coupons taken off the delivery fee (their codes follow)"
+  },
+  "orderTotalAfterDeliveryDiscount": "Total after the delivery discount",
+  "@orderTotalAfterDeliveryDiscount": {
+    "description": "Order card and page, the price step by step: what is left, with the delivery fee, once its coupons are taken off"
+  },
+  "orderWholeOrderDiscount": "Discount on the whole order",
+  "@orderWholeOrderDiscount": {
+    "description": "Order card and page, the price step by step: the coupons taken off the whole order (their codes follow)"
+  },
+  "orderTotalAfterWholeOrderDiscount": "Total after the whole-order discount",
+  "@orderTotalAfterWholeOrderDiscount": {
+    "description": "Order card and page, the price step by step: what is left once the whole-order coupons are taken off, before the birthday gift"
+  },
+  "orderNetTotal": "Net total",
+  "@orderNetTotal": {
+    "description": "Order card and page, the price step by step: what the customer pays, after every discount"
   },
   "platformShareOfDishes": "Platform's share of the dishes ({percent}%)",
   "@platformShareOfDishes": {

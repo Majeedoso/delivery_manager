@@ -35,10 +35,23 @@ class OrderCoupon extends Equatable {
   final String code;
   final int amount;
 
-  const OrderCoupon({required this.code, required this.amount});
+  /// What it was taken off: `subtotal` (the dishes), `delivery_fee` or
+  /// `final_total` (the whole order).
+  final String target;
+
+  /// Who made it: `manager`, `restaurant`, or `loyalty` (points the customer
+  /// spent).
+  final String? issuer;
+
+  const OrderCoupon({
+    required this.code,
+    required this.amount,
+    this.target = 'subtotal',
+    this.issuer,
+  });
 
   @override
-  List<Object?> get props => [code, amount];
+  List<Object?> get props => [code, amount, target, issuer];
 }
 
 /// What the customer pays, in dinars: the dishes, each coupon, the birthday

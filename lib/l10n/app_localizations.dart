@@ -4735,17 +4735,71 @@ abstract class AppLocalizations {
   /// **'Delivery instructions'**
   String get orderInstructions;
 
-  /// Order page: a coupon taken off the price
-  ///
-  /// In en, this message translates to:
-  /// **'Coupon {code}'**
-  String orderCoupon(String code);
-
   /// Order page: the birthday gift taken off the price
   ///
   /// In en, this message translates to:
   /// **'Birthday gift'**
   String get orderBirthdayGift;
+
+  /// Order card and page, the price step by step: what the dishes cost
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes total'**
+  String get orderDishesTotal;
+
+  /// Order card and page, the price step by step: the coupons taken off the dishes (their codes follow)
+  ///
+  /// In en, this message translates to:
+  /// **'Discount on the dishes'**
+  String get orderDishesDiscount;
+
+  /// Order card and page, the price step by step: what is left once the dishes' coupons are taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Total after the dishes discount'**
+  String get orderTotalAfterDishesDiscount;
+
+  /// Order card and page, the price step by step: the coupon the customer got for their loyalty points (its code follows)
+  ///
+  /// In en, this message translates to:
+  /// **'Loyalty points discount'**
+  String get orderLoyaltyDiscount;
+
+  /// Order card and page, the price step by step: what is left once the loyalty points' coupon is taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Total after the loyalty points discount'**
+  String get orderTotalAfterLoyaltyDiscount;
+
+  /// Order card and page, the price step by step: the coupons taken off the delivery fee (their codes follow)
+  ///
+  /// In en, this message translates to:
+  /// **'Discount on the delivery'**
+  String get orderDeliveryDiscount;
+
+  /// Order card and page, the price step by step: what is left, with the delivery fee, once its coupons are taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Total after the delivery discount'**
+  String get orderTotalAfterDeliveryDiscount;
+
+  /// Order card and page, the price step by step: the coupons taken off the whole order (their codes follow)
+  ///
+  /// In en, this message translates to:
+  /// **'Discount on the whole order'**
+  String get orderWholeOrderDiscount;
+
+  /// Order card and page, the price step by step: what is left once the whole-order coupons are taken off, before the birthday gift
+  ///
+  /// In en, this message translates to:
+  /// **'Total after the whole-order discount'**
+  String get orderTotalAfterWholeOrderDiscount;
+
+  /// Order card and page, the price step by step: what the customer pays, after every discount
+  ///
+  /// In en, this message translates to:
+  /// **'Net total'**
+  String get orderNetTotal;
 
   /// Order page: the commission on the dishes, at the rate fixed on the order
   ///

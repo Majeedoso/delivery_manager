@@ -41,6 +41,17 @@ void main() {
   final delivered = order(managerOrderJson());
   final placedAt = orderTime(DateTime.utc(2026, 9, 30, 10, 40).toLocal());
 
+  /// A coupon of every kind, out of the checkout's order: two on the dishes
+  /// (150), the loyalty points' (200), one on the delivery (100) and one on
+  /// the whole order (135).
+  const everyDiscount = <Map<String, dynamic>>[
+    {'code': 'GOLD10', 'amount': 135, 'target': 'final_total', 'issuer': 'manager'},
+    {'code': 'LOYAL-1A2B3C4D', 'amount': 200, 'target': 'subtotal', 'issuer': 'loyalty'},
+    {'code': 'WELCOME', 'amount': 100, 'target': 'subtotal', 'issuer': 'manager'},
+    {'code': 'FREEDEL', 'amount': 100, 'target': 'delivery_fee', 'issuer': 'manager'},
+    {'code': 'SPRING', 'amount': 50, 'target': 'subtotal', 'issuer': 'restaurant'},
+  ];
+
   OrdersState listOf(List<ManagerOrder> list, {bool hasMore = false}) =>
       OrdersState(
         query: today,
@@ -334,12 +345,18 @@ void main() {
       expect(find.text('Chez Lyes'), findsOneWidget);
       expect(find.text('Karim'), findsOneWidget);
       expect(find.text(en.orderConfirmedByOperator('Nadia')), findsOneWidget);
-      expect(find.text('${en.total}: 1800 DZD'), findsOneWidget);
-      expect(find.text('${en.paymentCash} · ${en.paymentPaid}'), findsOneWidget);
+      expect(find.text(en.orderDishesTotal), findsOneWidget);
+      expect(find.text('1600 DZD'), findsOneWidget);
+      expect(find.text(en.deliveryFee), findsOneWidget);
+      expect(find.text('200 DZD'), findsOneWidget);
+      expect(find.text(en.orderNetTotal), findsOneWidget);
+      expect(find.text('1800 DZD'), findsOneWidget);
       expect(
-        find.text('${en.orderDishes}: 1600 DZD · ${en.deliveryFee}: 200 DZD'),
-        findsOneWidget,
+        find.textContaining(en.orderDishesDiscount),
+        findsNothing,
+        reason: 'no coupon: no discount, nor a total after it',
       );
+      expect(find.text('${en.paymentCash} · ${en.paymentPaid}'), findsOneWidget);
       expect(find.text(placedAt), findsOneWidget);
       expect(find.text(en.orderStatusDelivered), findsOneWidget);
     });
@@ -402,7 +419,8 @@ void main() {
       expect(find.text(en.orderPreviousDriver('Karim')), findsOneWidget);
     });
 
-    testWidgets('a takeout has no driver, and is handed over', (tester) async {
+    testWidgets('a takeout has no driver and no delivery fee, and is handed '
+        'over', (tester) async {
       await pump(
         tester,
         state: listOf([
@@ -413,10 +431,16 @@ void main() {
       expect(find.text(en.orderTypeTakeout), findsOneWidget);
       expect(find.text(en.orderNoDriverYet), findsNothing);
       expect(find.text(en.orderStatusHandedToCustomer), findsOneWidget);
-      expect(find.text('${en.orderDishes}: 1600 DZD'), findsOneWidget);
+      expect(find.text(en.deliveryFee), findsNothing);
+      expect(
+        find.text('1600 DZD'),
+        findsNWidgets(2),
+        reason: 'the dishes are the net total',
+      );
     });
 
-    testWidgets('a scheduled order says for when; a discount is said', (
+    testWidgets('a scheduled order says for when; each discount is said with '
+        'its codes and the total it leaves, in the checkout\'s order', (
       tester,
     ) async {
       await pump(
@@ -425,9 +449,8 @@ void main() {
           order(
             managerOrderJson(
               scheduledFor: '2026-10-01T18:30:00.000000Z',
-              coupons: [
-                {'code': 'WELCOME', 'amount': 150},
-              ],
+              coupons: everyDiscount,
+              birthdayGift: 115,
             ),
           ),
         ]),
@@ -441,14 +464,106 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.textContaining('${en.discount}: −150 DZD'), findsOneWidget);
-      expect(find.text('${en.total}: 1650 DZD'), findsOneWidget);
+      var above = double.negativeInfinity;
+      for (final (label, amount) in [
+        (en.orderDishesTotal, '1600 DZD'),
+        (en.orderDishesDiscount, '−150 DZD'),
+        ('WELCOME, SPRING', null),
+        (en.orderTotalAfterDishesDiscount, '1450 DZD'),
+        (en.orderLoyaltyDiscount, '−200 DZD'),
+        ('LOYAL-1A2B3C4D', null),
+        (en.orderTotalAfterLoyaltyDiscount, '1250 DZD'),
+        (en.deliveryFee, '200 DZD'),
+        (en.orderDeliveryDiscount, '−100 DZD'),
+        ('FREEDEL', null),
+        (en.orderTotalAfterDeliveryDiscount, '1350 DZD'),
+        (en.orderWholeOrderDiscount, '−135 DZD'),
+        ('GOLD10', null),
+        (en.orderTotalAfterWholeOrderDiscount, '1215 DZD'),
+        (en.orderBirthdayGift, '−115 DZD'),
+        (en.orderNetTotal, '1100 DZD'),
+      ]) {
+        expect(find.text(label), findsOneWidget, reason: label);
+        if (amount != null) {
+          expect(find.text(amount), findsOneWidget, reason: amount);
+        }
+        final top = tester.getTopLeft(find.text(label)).dy;
+        expect(top, greaterThan(above), reason: '$label, under the line above');
+        above = top;
+      }
     });
 
     test('every status the server knows is said', () {
       for (final status in backendOrderStatuses) {
         expect(orderStatusLabel(en, status), isNot(status), reason: status);
       }
+    });
+  });
+
+  group('the price, step by step', () {
+    List<(String, String, bool, String?)> stepsOf(Map<String, dynamic> json) =>
+        orderPriceSteps(en, order(json));
+
+    test('no discount: the dishes, the delivery fee and the net total', () {
+      expect(stepsOf(managerOrderJson()), [
+        (en.orderDishesTotal, '1600 DZD', false, null),
+        (en.deliveryFee, '200 DZD', false, null),
+        (en.orderNetTotal, '1800 DZD', true, null),
+      ]);
+    });
+
+    test('every discount, in the order the checkout takes them off, with its '
+        'codes and the total it leaves', () {
+      expect(
+        stepsOf(managerOrderJson(coupons: everyDiscount, birthdayGift: 115)),
+        [
+          (en.orderDishesTotal, '1600 DZD', false, null),
+          (en.orderDishesDiscount, '−150 DZD', false, 'WELCOME, SPRING'),
+          (en.orderTotalAfterDishesDiscount, '1450 DZD', true, null),
+          (en.orderLoyaltyDiscount, '−200 DZD', false, 'LOYAL-1A2B3C4D'),
+          (en.orderTotalAfterLoyaltyDiscount, '1250 DZD', true, null),
+          (en.deliveryFee, '200 DZD', false, null),
+          (en.orderDeliveryDiscount, '−100 DZD', false, 'FREEDEL'),
+          (en.orderTotalAfterDeliveryDiscount, '1350 DZD', true, null),
+          (en.orderWholeOrderDiscount, '−135 DZD', false, 'GOLD10'),
+          (en.orderTotalAfterWholeOrderDiscount, '1215 DZD', true, null),
+          (en.orderBirthdayGift, '−115 DZD', false, null),
+          (en.orderNetTotal, '1100 DZD', true, null),
+        ],
+      );
+    });
+
+    test('the total the last discount leaves is the net total, said once', () {
+      expect(
+        stepsOf(
+          managerOrderJson(
+            type: 'takeout',
+            coupons: [
+              {'code': 'WELCOME', 'amount': 150, 'target': 'subtotal'},
+            ],
+          ),
+        ),
+        [
+          (en.orderDishesTotal, '1600 DZD', false, null),
+          (en.orderDishesDiscount, '−150 DZD', false, 'WELCOME'),
+          (en.orderNetTotal, '1450 DZD', true, null),
+        ],
+      );
+      expect(
+        stepsOf(
+          managerOrderJson(
+            coupons: [
+              {'code': 'GOLD10', 'amount': 180, 'target': 'final_total'},
+            ],
+          ),
+        ),
+        [
+          (en.orderDishesTotal, '1600 DZD', false, null),
+          (en.deliveryFee, '200 DZD', false, null),
+          (en.orderWholeOrderDiscount, '−180 DZD', false, 'GOLD10'),
+          (en.orderNetTotal, '1620 DZD', true, null),
+        ],
+      );
     });
   });
 
@@ -463,6 +578,8 @@ void main() {
           operator: {'name': 'Nadia Belkacem', 'decision': 'rejected'},
           reason: 'The restaurant was closed for the holiday',
           scheduledFor: '2026-10-01T18:30:00.000000Z',
+          coupons: everyDiscount,
+          birthdayGift: 115,
         ),
       ),
   ];

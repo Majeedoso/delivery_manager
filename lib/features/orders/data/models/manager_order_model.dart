@@ -72,6 +72,8 @@ class ManagerOrderModel extends ManagerOrder {
               OrderCoupon(
                 code: '${coupon['code'] ?? ''}',
                 amount: _amount(coupon['amount']),
+                target: '${coupon['target'] ?? 'subtotal'}',
+                issuer: _text(coupon['issuer']),
               ),
         ],
         birthdayGift: _amount(price['birthday_gift']),

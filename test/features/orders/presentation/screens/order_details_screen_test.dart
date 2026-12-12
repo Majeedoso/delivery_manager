@@ -410,9 +410,8 @@ void main() {
       await scrollTo(tester, find.text('1 × Lemonade'));
     });
 
-    testWidgets('its price, the platform\'s shares and its payment', (
-      tester,
-    ) async {
+    testWidgets('its price step by step, the platform\'s shares and its '
+        'payment', (tester) async {
       await pump(
         tester,
         state: shown(
@@ -428,9 +427,14 @@ void main() {
       );
 
       await scrollTo(tester, find.text('${en.paymentCash} · ${en.paymentPaid}'));
-      expect(find.text(en.orderCoupon('WELCOME')), findsOneWidget);
+      expect(find.text(en.orderDishesDiscount), findsOneWidget);
+      expect(find.text('WELCOME'), findsOneWidget);
       expect(find.text('−150 DZD'), findsOneWidget);
+      expect(find.text(en.orderTotalAfterDishesDiscount), findsOneWidget);
+      expect(find.text('1450 DZD'), findsOneWidget);
+      expect(find.text(en.orderBirthdayGift), findsOneWidget);
       expect(find.text('−100 DZD'), findsOneWidget);
+      expect(find.text(en.orderNetTotal), findsOneWidget);
       expect(find.text('1550 DZD'), findsOneWidget);
       expect(find.text(en.platformShareOfDishes('10')), findsOneWidget);
       expect(find.text('160 DZD'), findsOneWidget);
@@ -529,8 +533,17 @@ void main() {
       },
       scheduledFor: '2026-10-01T18:30:00.000000Z',
       coupons: [
-        {'code': 'BIENVENUE2026', 'amount': 150},
+        {'code': 'BIENVENUE2026', 'amount': 150, 'target': 'subtotal'},
+        {
+          'code': 'LOYAL-1A2B3C4D',
+          'amount': 200,
+          'target': 'subtotal',
+          'issuer': 'loyalty',
+        },
+        {'code': 'LIVRAISONOFFERTE', 'amount': 100, 'target': 'delivery_fee'},
+        {'code': 'GRANDEFETE2026', 'amount': 135, 'target': 'final_total'},
       ],
+      birthdayGift: 115,
       reason: 'The restaurant was closed for the holiday',
     ),
     timeline: [

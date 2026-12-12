@@ -55,11 +55,18 @@ void main() {
       expect(order.scheduledFor, DateTime.utc(2026, 10, 1, 18, 30).toLocal());
     });
 
-    test('reads its price: the dishes, each coupon, the gift, the fee', () {
+    test('reads its price: the dishes, each coupon with what it was on and '
+        'who made it, the gift, the fee', () {
       final order = ManagerOrderModel.fromJson(
         managerOrderJson(
           coupons: [
             {'code': 'WELCOME', 'amount': 150},
+            {
+              'code': 'FREEDEL',
+              'amount': 100,
+              'target': 'delivery_fee',
+              'issuer': 'restaurant',
+            },
           ],
           birthdayGift: 100,
         ),
@@ -69,10 +76,19 @@ void main() {
         order.price,
         const OrderPrice(
           dishes: 1600,
-          coupons: [OrderCoupon(code: 'WELCOME', amount: 150)],
+          coupons: [
+            // Without a target, on the dishes: the server's default
+            OrderCoupon(code: 'WELCOME', amount: 150),
+            OrderCoupon(
+              code: 'FREEDEL',
+              amount: 100,
+              target: 'delivery_fee',
+              issuer: 'restaurant',
+            ),
+          ],
           birthdayGift: 100,
           deliveryFee: 200,
-          total: 1550,
+          total: 1450,
         ),
       );
     });

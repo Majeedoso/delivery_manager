@@ -159,6 +159,82 @@ String dishOptionChanges(AppLocalizations l10n, OrderDish dish) => [
       },
 ].join(', ');
 
+/// What the customer pays, step by step, as the checkout counts it (the
+/// owner's ask, 2026-12-12): the dishes, their coupons, the loyalty points (a
+/// coupon on the dishes), the delivery fee, its coupons, the coupons on the
+/// whole order, then the birthday gift. Each discount names its codes and is
+/// followed by the total it leaves; the last total is the net total, what the
+/// customer was charged. A line: its label, its amount, whether it is a total,
+/// and a discount's codes.
+List<(String, String, bool, String?)> orderPriceSteps(
+  AppLocalizations l10n,
+  ManagerOrder order,
+) {
+  final price = order.price;
+  var total = price.dishes;
+  final steps = <(String, String, bool, String?)>[
+    (l10n.orderDishesTotal, orderMoney(l10n, total), false, null),
+  ];
+  void takeOff(String label, String totalAfter, bool Function(OrderCoupon) on) {
+    final coupons = price.coupons.where(on).toList();
+    if (coupons.isEmpty) return;
+    final amount = coupons.fold(0, (sum, coupon) => sum + coupon.amount);
+    total -= amount;
+    steps
+      ..add((
+        label,
+        '−${orderMoney(l10n, amount)}',
+        false,
+        coupons.map((coupon) => coupon.code).join(', '),
+      ))
+      ..add((totalAfter, orderMoney(l10n, total), true, null));
+  }
+
+  takeOff(
+    l10n.orderDishesDiscount,
+    l10n.orderTotalAfterDishesDiscount,
+    (coupon) => coupon.target == 'subtotal' && coupon.issuer != 'loyalty',
+  );
+  takeOff(
+    l10n.orderLoyaltyDiscount,
+    l10n.orderTotalAfterLoyaltyDiscount,
+    (coupon) => coupon.target == 'subtotal' && coupon.issuer == 'loyalty',
+  );
+  if (order.type == 'delivery') {
+    total += price.deliveryFee;
+    steps.add((
+      l10n.deliveryFee,
+      orderMoney(l10n, price.deliveryFee),
+      false,
+      null,
+    ));
+  }
+  takeOff(
+    l10n.orderDeliveryDiscount,
+    l10n.orderTotalAfterDeliveryDiscount,
+    (coupon) => coupon.target == 'delivery_fee',
+  );
+  takeOff(
+    l10n.orderWholeOrderDiscount,
+    l10n.orderTotalAfterWholeOrderDiscount,
+    (coupon) => coupon.target == 'final_total',
+  );
+  if (price.birthdayGift > 0) {
+    steps.add((
+      l10n.orderBirthdayGift,
+      '−${orderMoney(l10n, price.birthdayGift)}',
+      false,
+      null,
+    ));
+  }
+  // The total the last discount leaves is the net total: said once
+  if (steps.last.$3) steps.removeLast();
+  return [
+    ...steps,
+    (l10n.orderNetTotal, orderMoney(l10n, price.total), true, null),
+  ];
+}
+
 /// An amount in dinars, without cents when it has none: "1600 DZD".
 String orderMoney(AppLocalizations l10n, num amount) {
   final text = amount == amount.roundToDouble()

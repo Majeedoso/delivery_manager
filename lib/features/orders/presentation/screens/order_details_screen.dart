@@ -68,7 +68,6 @@ class _Details extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final order = details.order;
-    final price = order.price;
     final commission = details.commission;
     final delivery = order.type == 'delivery';
     final driver = order.driver ?? order.previousDriver;
@@ -189,31 +188,17 @@ class _Details extends StatelessWidget {
         _Section(
           title: l10n.orderPrice,
           children: [
-            _Amount(l10n.orderDishes, orderMoney(l10n, price.dishes)),
-            for (final coupon in price.coupons)
-              _Amount(
-                l10n.orderCoupon(coupon.code),
-                '−${orderMoney(l10n, coupon.amount)}',
-              ),
-            if (price.birthdayGift > 0)
-              _Amount(
-                l10n.orderBirthdayGift,
-                '−${orderMoney(l10n, price.birthdayGift)}',
-              ),
-            if (delivery)
-              _Amount(l10n.deliveryFee, orderMoney(l10n, price.deliveryFee)),
-            const Divider(height: 16),
-            _Amount(l10n.total, orderMoney(l10n, price.total), bold: true),
+            OrderPriceSteps(order: order),
             // The rates fixed on the order; the amounts once it is delivered
             if (commission.dishesPercentage case final rate?)
-              _Amount(
+              OrderAmount(
                 l10n.platformShareOfDishes(percentText(rate)),
                 commission.dishesAmount == null
                     ? '—'
                     : orderMoney(l10n, commission.dishesAmount!),
               ),
             if (commission.deliveryPercentage case final rate?)
-              _Amount(
+              OrderAmount(
                 l10n.platformShareOfDelivery(percentText(rate)),
                 commission.deliveryAmount == null
                     ? '—'
@@ -292,7 +277,7 @@ class _DishLine extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Amount(
+          OrderAmount(
             '${dish.quantity} × ${dish.name}',
             orderMoney(l10n, dish.total),
             bold: true,
@@ -313,33 +298,6 @@ class _DishLine extends StatelessWidget {
                 fontStyle: FontStyle.italic,
               ),
             ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A line of money: what, then how much at the end.
-class _Amount extends StatelessWidget {
-  final String label;
-  final String amount;
-  final bool bold;
-
-  const _Amount(this.label, this.amount, {this.bold = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyLarge?.copyWith(
-      fontWeight: bold ? FontWeight.bold : null,
-    );
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(child: Text(label, style: style)),
-          const SizedBox(width: 12),
-          Text(amount, style: style),
         ],
       ),
     );

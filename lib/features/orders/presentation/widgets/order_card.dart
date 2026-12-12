@@ -8,7 +8,8 @@ import 'package:sizer/sizer.dart';
 
 /// An order on the manager's list, on the restaurant app's card: its number
 /// and type, who placed, prepared, carried and let it through, what it
-/// costs, when it was placed and what became of it. A tap opens it.
+/// costs step by step, when it was placed and what became of it. A tap
+/// opens it.
 class ManagerOrderCard extends StatelessWidget {
   final ManagerOrder order;
   final VoidCallback onTap;
@@ -21,10 +22,6 @@ class ManagerOrderCard extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-    final price = order.price;
-    final discounts =
-        price.coupons.fold<int>(0, (sum, coupon) => sum + coupon.amount) +
-        price.birthdayGift;
 
     return Container(
       key: ValueKey('order_${order.id}'),
@@ -112,38 +109,11 @@ class ManagerOrderCard extends StatelessWidget {
                         : l10n.orderConfirmedByOperator(operator.name ?? '—'),
                   ),
                 const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 8,
-                    children: [
-                      Text(
-                        '${l10n.total}: ${orderMoney(l10n, price.total)}',
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: cs.primary,
-                        ),
-                      ),
-                      Text(
-                        orderPaymentLabel(l10n, order),
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                    ],
-                  ),
-                ),
+                OrderPriceSteps(order: order),
+                const SizedBox(height: 8),
                 Text(
-                  [
-                    '${l10n.orderDishes}: ${orderMoney(l10n, price.dishes)}',
-                    if (order.type == 'delivery')
-                      '${l10n.deliveryFee}: ${orderMoney(l10n, price.deliveryFee)}',
-                    if (discounts > 0)
-                      '${l10n.discount}: −${orderMoney(l10n, discounts)}',
-                  ].join(' · '),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: cs.onSurfaceVariant,
-                  ),
+                  orderPaymentLabel(l10n, order),
+                  style: theme.textTheme.bodyMedium,
                 ),
                 Text(
                   orderTime(order.placedAt),
@@ -167,6 +137,74 @@ class ManagerOrderCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// What the customer pays, step by step (orderPriceSteps), the net total
+/// under a line: the same on the card and on the order's page.
+class OrderPriceSteps extends StatelessWidget {
+  final ManagerOrder order;
+
+  const OrderPriceSteps({super.key, required this.order});
+
+  @override
+  Widget build(BuildContext context) {
+    final steps = orderPriceSteps(AppLocalizations.of(context)!, order);
+    return Column(
+      children: [
+        for (final (index, (label, amount, total, codes)) in steps.indexed) ...[
+          if (index == steps.length - 1) const Divider(height: 16),
+          OrderAmount(label, amount, bold: total, note: codes),
+        ],
+      ],
+    );
+  }
+}
+
+/// A line of money: what, then how much at the end; a [note] (a discount's
+/// codes) under it.
+class OrderAmount extends StatelessWidget {
+  final String label;
+  final String amount;
+  final bool bold;
+  final String? note;
+
+  const OrderAmount(
+    this.label,
+    this.amount, {
+    super.key,
+    this.bold = false,
+    this.note,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodyLarge?.copyWith(
+      fontWeight: bold ? FontWeight.bold : null,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Text(label, style: style)),
+              const SizedBox(width: 12),
+              Text(amount, style: style),
+            ],
+          ),
+          // On the whole width: beside the amount a long code broke in two
+          if (note case final note?)
+            Text(
+              note,
+              style: style?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+        ],
       ),
     );
   }

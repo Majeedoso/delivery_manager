@@ -2390,12 +2390,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderInstructions => 'Delivery instructions';
 
   @override
-  String orderCoupon(String code) {
-    return 'Coupon $code';
-  }
+  String get orderBirthdayGift => 'Birthday gift';
 
   @override
-  String get orderBirthdayGift => 'Birthday gift';
+  String get orderDishesTotal => 'Dishes total';
+
+  @override
+  String get orderDishesDiscount => 'Discount on the dishes';
+
+  @override
+  String get orderTotalAfterDishesDiscount => 'Total after the dishes discount';
+
+  @override
+  String get orderLoyaltyDiscount => 'Loyalty points discount';
+
+  @override
+  String get orderTotalAfterLoyaltyDiscount => 'Total after the loyalty points discount';
+
+  @override
+  String get orderDeliveryDiscount => 'Discount on the delivery';
+
+  @override
+  String get orderTotalAfterDeliveryDiscount => 'Total after the delivery discount';
+
+  @override
+  String get orderWholeOrderDiscount => 'Discount on the whole order';
+
+  @override
+  String get orderTotalAfterWholeOrderDiscount => 'Total after the whole-order discount';
+
+  @override
+  String get orderNetTotal => 'Net total';
 
   @override
   String platformShareOfDishes(String percent) {

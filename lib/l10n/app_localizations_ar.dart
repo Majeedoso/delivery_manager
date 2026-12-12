@@ -2403,12 +2403,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderInstructions => 'تعليمات التوصيل';
 
   @override
-  String orderCoupon(String code) {
-    return 'قسيمة $code';
-  }
+  String get orderBirthdayGift => 'هدية عيد الميلاد';
 
   @override
-  String get orderBirthdayGift => 'هدية عيد الميلاد';
+  String get orderDishesTotal => 'مجموع الأطباق';
+
+  @override
+  String get orderDishesDiscount => 'الخصم على الأطباق';
+
+  @override
+  String get orderTotalAfterDishesDiscount => 'المجموع بعد الخصم على الأطباق';
+
+  @override
+  String get orderLoyaltyDiscount => 'خصم نقاط الولاء';
+
+  @override
+  String get orderTotalAfterLoyaltyDiscount => 'المجموع بعد خصم نقاط الولاء';
+
+  @override
+  String get orderDeliveryDiscount => 'الخصم على التوصيل';
+
+  @override
+  String get orderTotalAfterDeliveryDiscount => 'المجموع بعد الخصم على التوصيل';
+
+  @override
+  String get orderWholeOrderDiscount => 'الخصم الإجمالي';
+
+  @override
+  String get orderTotalAfterWholeOrderDiscount => 'المجموع بعد الخصم الإجمالي';
+
+  @override
+  String get orderNetTotal => 'المجموع الصافي';
 
   @override
   String platformShareOfDishes(String percent) {
