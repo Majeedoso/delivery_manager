@@ -1832,6 +1832,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxArrivalNoticesHelp => 'On an order on its way, the driver\'s \"I\'ve Arrived\" button counts its notices: 0/3, then 1/3, and so on. Each tap sends the customer a notification; the first one also marks the order arrived. Once this many are sent, the button is disabled and the driver can still call the customer. Raise it if customers often miss the first notices; lower it to spare them repeated alerts.';
 
   @override
+  String get settingDriverBonusEnabledName => 'Driver bonuses';
+
+  @override
+  String get settingDriverBonusEnabledRole => 'Operators may add a bonus, paid by the platform, when they resend an order no driver takes';
+
+  @override
+  String get settingDriverBonusEnabledHelp => 'When every driver turns an order down, or none takes it in time, the operator who resends it may add a bonus for the driver, within the limits below. The customer pays the same and the restaurant\'s share does not change: the platform pays the bonus, out of the cash the driver would have held for it, or owes it to the driver. The driver sees it inside what they earn. A bonus is never lowered once given; a refused or cancelled order gives it back to the day\'s limits.';
+
+  @override
+  String get settingDriverBonusMaxPerOrderName => 'Driver bonus: most per order (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerOrderRole => 'The highest bonus one order can get, all its resends together';
+
+  @override
+  String get settingDriverBonusMaxPerOrderHelp => 'The operator types the order\'s whole bonus, which can never go above this. 0 allows no bonus.';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayName => 'Driver bonus: most per operator per day (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayRole => 'What one operator can give in bonuses in a day';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayHelp => 'Counted on the local day, from midnight. Only what the operator adds counts: raising a bonus from 40 to 70 counts 30. 0 allows no bonus.';
+
+  @override
+  String get settingDriverBonusMaxPerDayName => 'Driver bonus: most per day, all operators (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerDayRole => 'What all operators together can give in bonuses in a day';
+
+  @override
+  String get settingDriverBonusMaxPerDayHelp => 'Counted on the local day, from midnight, for every operator together, so the platform\'s cost for a day stays known. 0 allows no bonus.';
+
+  @override
   String get settingMapDefaultLatitudeName => 'Map centre: latitude';
 
   @override
@@ -2458,6 +2494,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moneyPlatformCoupons => 'Platform\'s coupons';
 
   @override
+  String get moneyDriverBonus => 'Driver\'s bonus';
+
+  @override
+  String get moneyCommissionAbsorbedByBonus => 'Commission absorbed by the driver\'s bonus';
+
+  @override
+  String get moneyCommissionAbsorbedByCouponsAndBonus => 'Commission absorbed by the coupons and the driver\'s bonus';
+
+  @override
   String get moneyRoundingIncome => 'Customer payment rounding';
 
   @override
@@ -2590,10 +2635,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeDiscountsDrivers => 'Discounts paid by drivers';
 
   @override
+  String get financeDriverBonuses => 'Drivers\' bonuses';
+
+  @override
+  String get financeDriverBonusesDesc => 'What operators added to drivers\' shares when resending orders no driver took. The platform pays them.';
+
+  @override
+  String get financeCommissionAbsorbedWithBonuses => 'Commission absorbed by the coupons and drivers\' bonuses';
+
+  @override
+  String get financeCommissionAbsorbedWithBonusesDesc => 'The commission the coupons and the drivers\' bonuses left no cash for. It is never owed to the platform.';
+
+  @override
   String get financePlatformResult => 'Platform\'s result';
 
   @override
-  String get financePlatformResultDesc => 'The commission earned, less the platform\'s coupons, plus the rounding.';
+  String get financePlatformResultDesc => 'The commission earned, less the platform\'s coupons and drivers\' bonuses, plus the rounding.';
 
   @override
   String dishOptionNo(String name) {

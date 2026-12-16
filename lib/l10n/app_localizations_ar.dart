@@ -1842,6 +1842,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxArrivalNoticesHelp => 'في الطلب الذي في الطريق، يَعُدّ زر «لقد وصلت» عند السائق إشعاراته: 0/3 ثم 1/3 وهكذا. كل ضغطة ترسل إشعارًا إلى العميل، وأولها يسجّل وصول السائق. وحين يبلغ هذا العدد يتعطّل الزر، ويبقى بوسع السائق الاتصال بالعميل. ارفعه إن كان العملاء يفوّتون الإشعارات الأولى كثيرًا، واخفضه لتجنيبهم التنبيهات المتكررة.';
 
   @override
+  String get settingDriverBonusEnabledName => 'مكافآت السائقين';
+
+  @override
+  String get settingDriverBonusEnabledRole => 'يمكن لموظفي التحقق إضافة مكافأة تدفعها المنصة عند إعادة إرسال طلب لم يأخذه أي سائق';
+
+  @override
+  String get settingDriverBonusEnabledHelp => 'حين يرفض كل السائقين طلبًا، أو لا يأخذه أحد في الوقت المحدد، يمكن لموظف التحقق الذي يعيد إرساله أن يضيف مكافأة للسائق ضمن الحدود أدناه. يدفع العميل المبلغ نفسه ولا تتغير حصة المطعم: تدفع المنصة المكافأة من النقود التي كان السائق سيحتفظ بها لها، أو تصبح دينًا عليها للسائق. ويرى السائق المكافأة ضمن أرباحه. لا تُخفَّض مكافأة بعد منحها، والطلب المرفوض أو الملغى يعيدها إلى حدود اليوم.';
+
+  @override
+  String get settingDriverBonusMaxPerOrderName => 'مكافأة السائق: الحد الأقصى للطلب الواحد (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerOrderRole => 'أعلى مكافأة يمكن أن ينالها طلب واحد، مهما تكررت إعادة إرساله';
+
+  @override
+  String get settingDriverBonusMaxPerOrderHelp => 'يكتب موظف التحقق مكافأة الطلب كاملة، ولا يمكن أن تتجاوز هذا المبلغ. القيمة 0 تعني عدم السماح بأي مكافأة.';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayName => 'مكافأة السائق: الحد الأقصى لكل موظف تحقق في اليوم (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayRole => 'ما يمكن أن يمنحه موظف التحقق الواحد من مكافآت في يوم واحد';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayHelp => 'يُحتسب على اليوم المحلي بدءًا من منتصف الليل، ولا يُحتسب إلا ما يضيفه الموظف: رفع مكافأة من 40 إلى 70 يُحتسب 30. القيمة 0 تعني عدم السماح بأي مكافأة.';
+
+  @override
+  String get settingDriverBonusMaxPerDayName => 'مكافأة السائق: الحد الأقصى في اليوم لجميع موظفي التحقق (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerDayRole => 'ما يمكن أن يمنحه جميع موظفي التحقق معًا من مكافآت في يوم واحد';
+
+  @override
+  String get settingDriverBonusMaxPerDayHelp => 'يُحتسب على اليوم المحلي بدءًا من منتصف الليل، لجميع موظفي التحقق معًا، لتبقى تكلفة اليوم على المنصة معروفة. القيمة 0 تعني عدم السماح بأي مكافأة.';
+
+  @override
   String get settingMapDefaultLatitudeName => 'مركز الخريطة: دوائر العرض';
 
   @override
@@ -2471,6 +2507,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moneyPlatformCoupons => 'قسائم المنصة';
 
   @override
+  String get moneyDriverBonus => 'مكافأة السائق';
+
+  @override
+  String get moneyCommissionAbsorbedByBonus => 'العمولة التي استهلكتها مكافأة السائق';
+
+  @override
+  String get moneyCommissionAbsorbedByCouponsAndBonus => 'العمولة التي استهلكتها القسائم ومكافأة السائق';
+
+  @override
   String get moneyRoundingIncome => 'تقريب دفعة العميل';
 
   @override
@@ -2606,10 +2651,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get financeDiscountsDrivers => 'خصومات دفعها السائقون';
 
   @override
+  String get financeDriverBonuses => 'مكافآت السائقين';
+
+  @override
+  String get financeDriverBonusesDesc => 'ما أضافه موظفو التحقق إلى حصص السائقين عند إعادة إرسال طلبات لم يأخذها أي سائق. تدفعها المنصة.';
+
+  @override
+  String get financeCommissionAbsorbedWithBonuses => 'العمولة التي استهلكتها القسائم ومكافآت السائقين';
+
+  @override
+  String get financeCommissionAbsorbedWithBonusesDesc => 'العمولة التي لم تترك لها القسائم ومكافآت السائقين نقدًا. لا تُستحق للمنصة أبدًا.';
+
+  @override
   String get financePlatformResult => 'نتيجة المنصة';
 
   @override
-  String get financePlatformResultDesc => 'العمولة المكتسبة، ناقص قسائم المنصة، زائد التقريب.';
+  String get financePlatformResultDesc => 'العمولة المكتسبة، ناقص قسائم المنصة ومكافآت السائقين، زائد التقريب.';
 
   @override
   String dishOptionNo(String name) {

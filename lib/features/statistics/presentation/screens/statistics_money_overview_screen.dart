@@ -351,6 +351,7 @@ class _FinanceReport extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     String dzd(String section, [String? name]) =>
         orderMoney(l, finance.amount(section, name));
+    final bonuses = finance.amount('driver_bonuses') > 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -409,10 +410,14 @@ class _FinanceReport extends StatelessWidget {
           description: l.financeCommissionCollectedDesc,
         ),
         _MoneyCard(
-          label: l.moneyCommissionAbsorbed,
+          label: bonuses
+              ? l.financeCommissionAbsorbedWithBonuses
+              : l.moneyCommissionAbsorbed,
           value: dzd('commission', 'not_collected'),
           icon: Icons.local_offer_outlined,
-          description: l.financeCommissionAbsorbedDesc,
+          description: bonuses
+              ? l.financeCommissionAbsorbedWithBonusesDesc
+              : l.financeCommissionAbsorbedDesc,
         ),
         _MoneyCard(
           label: l.financeDiscountsPlatform,
@@ -429,6 +434,13 @@ class _FinanceReport extends StatelessWidget {
             label: l.financeDiscountsDrivers,
             value: dzd('discounts', 'drivers'),
             icon: Icons.delivery_dining,
+          ),
+        if (bonuses)
+          _MoneyCard(
+            label: l.financeDriverBonuses,
+            value: dzd('driver_bonuses'),
+            icon: Icons.volunteer_activism_outlined,
+            description: l.financeDriverBonusesDesc,
           ),
         _MoneyCard(
           label: l.financePlatformResult,

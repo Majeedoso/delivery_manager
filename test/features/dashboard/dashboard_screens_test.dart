@@ -581,7 +581,7 @@ void main() {
     }
   });
 
-  // Every setting the server has today (51) has its texts in the three
+  // Every setting the server has today (55) has its texts in the three
   // languages; one added since shows its key
   test('every setting of the server has its name, its line and its help', () {
     const serverSettings = [
@@ -603,6 +603,10 @@ void main() {
       'customer_restaurant_prefilter_radius_km',
       'customer_restaurant_radius_km',
       'default_delivery_time_minutes',
+      'driver_bonus_enabled',
+      'driver_bonus_max_per_day',
+      'driver_bonus_max_per_operator_per_day',
+      'driver_bonus_max_per_order',
       'fixed_delivery_fee',
       'local_timezone',
       'loyalty_coupon_validity_days',

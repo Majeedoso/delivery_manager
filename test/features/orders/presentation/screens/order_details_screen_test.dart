@@ -520,6 +520,126 @@ void main() {
       expect(find.text(en.moneyOwedByRestaurant), findsNothing);
     });
 
+    // OrderSettlementCalculator's own figures: 1,200 of dishes at 10 %, an
+    // operator's bonus of 40 for the driver (the owner's ask, 2026-12-16)
+    Map<String, dynamic> bonusMoney(Map<String, dynamic> figures) =>
+        orderMoneyJson(
+          overrides: {
+            'food_subtotal': 1200,
+            'restaurant_rate': 10,
+            'restaurant_commission_base': 1200,
+            'restaurant_commission': 120,
+            'restaurant_net': 1080,
+            'restaurant_target': 1080,
+            'driver_bonus': 40,
+            ...figures,
+          },
+        );
+
+    testWidgets('a bonus an operator gave the driver: the platform pays it '
+        'out of its commission, the restaurant gets all its share', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            money: bonusMoney({
+              'delivery_fee': 50,
+              'order_total': 1250,
+              'system_funded_discount': 0,
+              'coupon_discount': 0,
+              'amount_before_rounding': 1250,
+              'customer_payment': 1250,
+              'customer_rounding': 0,
+              'driver_commission_base': 50,
+              'driver_commission': 10,
+              'driver_net': 40,
+              'system_commission': 130,
+              'driver_target': 80,
+              'driver_allocation': 80,
+              'restaurant_allocation': 1080,
+              'commission_collected': 90,
+              'rounding_to_restaurant': 0,
+              'driver_keeps': 80,
+              'driver_to_restaurant': 1080,
+              'driver_holds_for_system': 90,
+              'driver_owes_system': 90,
+              'system_owes_restaurant': 0,
+              'system_result': 90,
+            }),
+          ),
+        ),
+      );
+
+      for (final (label, amount) in [
+        (en.moneyCommissionCollected, '90 DZD'),
+        (en.moneyCommissionAbsorbedByBonus, '40 DZD'),
+        (en.moneyDriverBonus, '−40 DZD'),
+        (en.moneyOrderResult, '+90 DZD'),
+        (en.moneyCollected, '1250 DZD'),
+        (en.moneyDriverKeeps, '80 DZD'),
+        (en.moneyDriverToRestaurant, '1080 DZD'),
+        (en.moneyHeldForPlatform, '90 DZD'),
+        (en.moneyPayableToRestaurant, '0 DZD'),
+        (en.moneyOwedByDriver, '90 DZD'),
+      ]) {
+        await expectLine(tester, label, amount);
+      }
+      for (final absent in [
+        en.moneyCommissionAbsorbed,
+        en.moneyCommissionAbsorbedByCouponsAndBonus,
+        en.moneyPlatformCoupons,
+      ]) {
+        expect(find.text(absent), findsNothing, reason: absent);
+      }
+    });
+
+    testWidgets('a bonus on an order a platform coupon left short of cash: '
+        'the platform owes the restaurant the bonus too', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            money: bonusMoney({
+              'order_total': 1270,
+              'system_funded_discount': 762,
+              'coupon_discount': 762,
+              'amount_before_rounding': 508,
+              'customer_payment': 510,
+              'system_commission': 134,
+              'driver_target': 96,
+              'driver_allocation': 96,
+              'restaurant_allocation': 412,
+              'driver_keeps': 96,
+              'driver_to_restaurant': 414,
+              'system_owes_restaurant': 666,
+              'system_result': -666,
+            }),
+          ),
+        ),
+      );
+
+      for (final (label, amount) in [
+        (en.moneyCommissionCollected, '0 DZD'),
+        (en.moneyCommissionAbsorbedByCouponsAndBonus, '134 DZD'),
+        (en.moneyPlatformCoupons, '−762 DZD'),
+        (en.moneyDriverBonus, '−40 DZD'),
+        (en.moneyRoundingIncome, '+2 DZD'),
+        (en.moneyOrderResult, '−666 DZD'),
+        (en.moneyCollected, '510 DZD'),
+        (en.moneyDriverKeeps, '96 DZD'),
+        (en.moneyDriverToRestaurant, '414 DZD'),
+        (en.moneyHeldForPlatform, '0 DZD'),
+        (en.moneyPayableToRestaurantBefore, '668 DZD'),
+        (en.moneyRoundingApplied, '−2 DZD'),
+        (en.moneyPayableToRestaurant, '666 DZD'),
+        (en.moneyOwedByDriver, '0 DZD'),
+      ]) {
+        await expectLine(tester, label, amount);
+      }
+    });
+
     testWidgets('a delivery no driver took yet: the cash waits for one', (
       tester,
     ) async {
@@ -726,6 +846,7 @@ void main() {
         'rounding_to_driver': 1.25,
         'rounding_to_restaurant': 2.5,
         'system_owes_driver': 10,
+        'driver_bonus': 40,
         'reversed_at': '2026-12-17T09:00:00+00:00',
       },
     ),

@@ -208,6 +208,26 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingMaxArrivalNoticesRole,
     help: l10n.settingMaxArrivalNoticesHelp,
   ),
+  'driver_bonus_enabled' => SettingTexts(
+    name: l10n.settingDriverBonusEnabledName,
+    role: l10n.settingDriverBonusEnabledRole,
+    help: l10n.settingDriverBonusEnabledHelp,
+  ),
+  'driver_bonus_max_per_order' => SettingTexts(
+    name: l10n.settingDriverBonusMaxPerOrderName,
+    role: l10n.settingDriverBonusMaxPerOrderRole,
+    help: l10n.settingDriverBonusMaxPerOrderHelp,
+  ),
+  'driver_bonus_max_per_operator_per_day' => SettingTexts(
+    name: l10n.settingDriverBonusMaxPerOperatorPerDayName,
+    role: l10n.settingDriverBonusMaxPerOperatorPerDayRole,
+    help: l10n.settingDriverBonusMaxPerOperatorPerDayHelp,
+  ),
+  'driver_bonus_max_per_day' => SettingTexts(
+    name: l10n.settingDriverBonusMaxPerDayName,
+    role: l10n.settingDriverBonusMaxPerDayRole,
+    help: l10n.settingDriverBonusMaxPerDayHelp,
+  ),
   'map_default_latitude' => SettingTexts(
     name: l10n.settingMapDefaultLatitudeName,
     role: l10n.settingMapDefaultLatitudeRole,

@@ -2118,6 +2118,54 @@
   "@settingMaxArrivalNoticesHelp": {
     "description": "The platform setting max_arrival_notices: its how it works"
   },
+  "settingDriverBonusEnabledName": "Driver bonuses",
+  "@settingDriverBonusEnabledName": {
+    "description": "The platform setting driver_bonus_enabled: its name"
+  },
+  "settingDriverBonusEnabledRole": "Operators may add a bonus, paid by the platform, when they resend an order no driver takes",
+  "@settingDriverBonusEnabledRole": {
+    "description": "The platform setting driver_bonus_enabled: its what it is for, in a line"
+  },
+  "settingDriverBonusEnabledHelp": "When every driver turns an order down, or none takes it in time, the operator who resends it may add a bonus for the driver, within the limits below. The customer pays the same and the restaurant's share does not change: the platform pays the bonus, out of the cash the driver would have held for it, or owes it to the driver. The driver sees it inside what they earn. A bonus is never lowered once given; a refused or cancelled order gives it back to the day's limits.",
+  "@settingDriverBonusEnabledHelp": {
+    "description": "The platform setting driver_bonus_enabled: its how it works"
+  },
+  "settingDriverBonusMaxPerOrderName": "Driver bonus: most per order (DZD)",
+  "@settingDriverBonusMaxPerOrderName": {
+    "description": "The platform setting driver_bonus_max_per_order: its name"
+  },
+  "settingDriverBonusMaxPerOrderRole": "The highest bonus one order can get, all its resends together",
+  "@settingDriverBonusMaxPerOrderRole": {
+    "description": "The platform setting driver_bonus_max_per_order: its what it is for, in a line"
+  },
+  "settingDriverBonusMaxPerOrderHelp": "The operator types the order's whole bonus, which can never go above this. 0 allows no bonus.",
+  "@settingDriverBonusMaxPerOrderHelp": {
+    "description": "The platform setting driver_bonus_max_per_order: its how it works"
+  },
+  "settingDriverBonusMaxPerOperatorPerDayName": "Driver bonus: most per operator per day (DZD)",
+  "@settingDriverBonusMaxPerOperatorPerDayName": {
+    "description": "The platform setting driver_bonus_max_per_operator_per_day: its name"
+  },
+  "settingDriverBonusMaxPerOperatorPerDayRole": "What one operator can give in bonuses in a day",
+  "@settingDriverBonusMaxPerOperatorPerDayRole": {
+    "description": "The platform setting driver_bonus_max_per_operator_per_day: its what it is for, in a line"
+  },
+  "settingDriverBonusMaxPerOperatorPerDayHelp": "Counted on the local day, from midnight. Only what the operator adds counts: raising a bonus from 40 to 70 counts 30. 0 allows no bonus.",
+  "@settingDriverBonusMaxPerOperatorPerDayHelp": {
+    "description": "The platform setting driver_bonus_max_per_operator_per_day: its how it works"
+  },
+  "settingDriverBonusMaxPerDayName": "Driver bonus: most per day, all operators (DZD)",
+  "@settingDriverBonusMaxPerDayName": {
+    "description": "The platform setting driver_bonus_max_per_day: its name"
+  },
+  "settingDriverBonusMaxPerDayRole": "What all operators together can give in bonuses in a day",
+  "@settingDriverBonusMaxPerDayRole": {
+    "description": "The platform setting driver_bonus_max_per_day: its what it is for, in a line"
+  },
+  "settingDriverBonusMaxPerDayHelp": "Counted on the local day, from midnight, for every operator together, so the platform's cost for a day stays known. 0 allows no bonus.",
+  "@settingDriverBonusMaxPerDayHelp": {
+    "description": "The platform setting driver_bonus_max_per_day: its how it works"
+  },
   "settingMapDefaultLatitudeName": "Map centre: latitude",
   "@settingMapDefaultLatitudeName": {
     "description": "The platform setting map_default_latitude: its name"
@@ -2986,6 +3034,18 @@
   "@moneyPlatformCoupons": {
     "description": "Order page, settlement: the discounts the platform pays for (its coupons, loyalty points, the birthday gift)"
   },
+  "moneyDriverBonus": "Driver's bonus",
+  "@moneyDriverBonus": {
+    "description": "Order page, settlement: the bonus an operator added for the driver, which the platform pays"
+  },
+  "moneyCommissionAbsorbedByBonus": "Commission absorbed by the driver's bonus",
+  "@moneyCommissionAbsorbedByBonus": {
+    "description": "Order page: the commission the driver's bonus left no cash for (never owed to the platform)"
+  },
+  "moneyCommissionAbsorbedByCouponsAndBonus": "Commission absorbed by the coupons and the driver's bonus",
+  "@moneyCommissionAbsorbedByCouponsAndBonus": {
+    "description": "Order page: the commission the coupons and the driver's bonus left no cash for (never owed to the platform)"
+  },
   "moneyRoundingIncome": "Customer payment rounding",
   "@moneyRoundingIncome": {
     "description": "Order page, settlement: what rounding the customer's payment up to 5 DZD brought the platform"
@@ -3162,11 +3222,27 @@
   "@financeDiscountsDrivers": {
     "description": "Finance report: the discounts the drivers funded"
   },
+  "financeDriverBonuses": "Drivers' bonuses",
+  "@financeDriverBonuses": {
+    "description": "Finance report card: the bonuses the platform paid drivers on the orders of the period"
+  },
+  "financeDriverBonusesDesc": "What operators added to drivers' shares when resending orders no driver took. The platform pays them.",
+  "@financeDriverBonusesDesc": {
+    "description": "Finance report card: what the drivers' bonuses are"
+  },
+  "financeCommissionAbsorbedWithBonuses": "Commission absorbed by the coupons and drivers' bonuses",
+  "@financeCommissionAbsorbedWithBonuses": {
+    "description": "Finance report card, when the period has drivers' bonuses: the commission the cash did not bring in"
+  },
+  "financeCommissionAbsorbedWithBonusesDesc": "The commission the coupons and the drivers' bonuses left no cash for. It is never owed to the platform.",
+  "@financeCommissionAbsorbedWithBonusesDesc": {
+    "description": "Finance report card, when the period has drivers' bonuses: what that commission is"
+  },
   "financePlatformResult": "Platform's result",
   "@financePlatformResult": {
     "description": "Finance report: what the orders settled brought the platform, or cost it"
   },
-  "financePlatformResultDesc": "The commission earned, less the platform's coupons, plus the rounding.",
+  "financePlatformResultDesc": "The commission earned, less the platform's coupons and drivers' bonuses, plus the rounding.",
   "@financePlatformResultDesc": {
     "description": "Finance report: what the platform's result is"
   },

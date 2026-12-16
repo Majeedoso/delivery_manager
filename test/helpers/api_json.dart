@@ -1083,6 +1083,7 @@ Map<String, dynamic> orderMoneyJson({
   'driver_commission_base': 70,
   'driver_commission': 14,
   'driver_net': 56,
+  'driver_bonus': 0,
   'system_commission': 42,
   'restaurant_target': 322,
   'restaurant_funding_debt': 0,
@@ -1127,6 +1128,7 @@ const driverFiguresOfMoney = [
 Map<String, dynamic> financeReportJson({
   int orders = 3,
   num rounding = 7.5,
+  num driverBonuses = 0,
 }) => ok({
   'orders': orders,
   'rounding': {
@@ -1143,6 +1145,7 @@ Map<String, dynamic> financeReportJson({
     'not_collected': 42,
   },
   'discounts': {'platform': 252, 'restaurants': 70, 'drivers': 0},
+  'driver_bonuses': driverBonuses,
   'platform_result': -118.5,
 }, message: 'Finance report retrieved successfully');
 

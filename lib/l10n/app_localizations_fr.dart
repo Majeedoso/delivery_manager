@@ -1832,6 +1832,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxArrivalNoticesHelp => 'Sur une commande en route, le bouton « Je suis arrivé » du livreur compte ses avis : 0/3, puis 1/3, et ainsi de suite. Chaque appui envoie une notification au client ; le premier marque aussi la commande comme arrivée. Une fois ce nombre atteint, le bouton est désactivé et le livreur peut toujours appeler le client. Augmentez-le si les clients manquent souvent les premiers avis ; baissez-le pour leur épargner des alertes répétées.';
 
   @override
+  String get settingDriverBonusEnabledName => 'Bonus des livreurs';
+
+  @override
+  String get settingDriverBonusEnabledRole => 'Les opérateurs peuvent ajouter un bonus, payé par la plateforme, en renvoyant une commande qu\'aucun livreur ne prend';
+
+  @override
+  String get settingDriverBonusEnabledHelp => 'Quand chaque livreur refuse une commande, ou qu\'aucun ne la prend à temps, l\'opérateur qui la renvoie peut ajouter un bonus pour le livreur, dans les limites ci-dessous. Le client paie le même prix et la part du restaurant ne change pas : la plateforme paie le bonus, sur l\'argent que le livreur aurait gardé pour elle, ou le lui doit. Le livreur le voit dans ce qu\'il gagne. Un bonus accordé n\'est jamais réduit ; une commande refusée ou annulée le rend aux limites du jour.';
+
+  @override
+  String get settingDriverBonusMaxPerOrderName => 'Bonus livreur : maximum par commande (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerOrderRole => 'Le bonus le plus élevé qu\'une commande peut recevoir, tous ses renvois compris';
+
+  @override
+  String get settingDriverBonusMaxPerOrderHelp => 'L\'opérateur saisit le bonus total de la commande, qui ne peut jamais dépasser ce montant. 0 n\'autorise aucun bonus.';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayName => 'Bonus livreur : maximum par opérateur et par jour (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayRole => 'Ce qu\'un opérateur peut accorder en bonus en une journée';
+
+  @override
+  String get settingDriverBonusMaxPerOperatorPerDayHelp => 'Compté sur la journée locale, depuis minuit. Seul ce que l\'opérateur ajoute compte : passer un bonus de 40 à 70 compte 30. 0 n\'autorise aucun bonus.';
+
+  @override
+  String get settingDriverBonusMaxPerDayName => 'Bonus livreur : maximum par jour, tous les opérateurs (DZD)';
+
+  @override
+  String get settingDriverBonusMaxPerDayRole => 'Ce que tous les opérateurs ensemble peuvent accorder en bonus en une journée';
+
+  @override
+  String get settingDriverBonusMaxPerDayHelp => 'Compté sur la journée locale, depuis minuit, pour tous les opérateurs ensemble : le coût d\'une journée pour la plateforme reste connu. 0 n\'autorise aucun bonus.';
+
+  @override
   String get settingMapDefaultLatitudeName => 'Centre de la carte : latitude';
 
   @override
@@ -2458,6 +2494,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moneyPlatformCoupons => 'Coupons de la plateforme';
 
   @override
+  String get moneyDriverBonus => 'Bonus du livreur';
+
+  @override
+  String get moneyCommissionAbsorbedByBonus => 'Commission absorbée par le bonus du livreur';
+
+  @override
+  String get moneyCommissionAbsorbedByCouponsAndBonus => 'Commission absorbée par les coupons et le bonus du livreur';
+
+  @override
   String get moneyRoundingIncome => 'Arrondi du paiement client';
 
   @override
@@ -2590,10 +2635,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financeDiscountsDrivers => 'Remises payées par les livreurs';
 
   @override
+  String get financeDriverBonuses => 'Bonus des livreurs';
+
+  @override
+  String get financeDriverBonusesDesc => 'Ce que les opérateurs ont ajouté à la part des livreurs en renvoyant des commandes qu\'aucun livreur ne prenait. La plateforme les paie.';
+
+  @override
+  String get financeCommissionAbsorbedWithBonuses => 'Commission absorbée par les coupons et les bonus des livreurs';
+
+  @override
+  String get financeCommissionAbsorbedWithBonusesDesc => 'La commission pour laquelle les coupons et les bonus des livreurs n\'ont laissé aucune espèce. Elle n\'est jamais due à la plateforme.';
+
+  @override
   String get financePlatformResult => 'Résultat de la plateforme';
 
   @override
-  String get financePlatformResultDesc => 'La commission acquise, moins les coupons de la plateforme, plus l\'arrondi.';
+  String get financePlatformResultDesc => 'La commission acquise, moins les coupons de la plateforme et les bonus des livreurs, plus l\'arrondi.';
 
   @override
   String dishOptionNo(String name) {

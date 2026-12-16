@@ -130,6 +130,52 @@ void main() {
       );
     });
 
+    testWidgets('the drivers\' bonuses the operators gave: what they cost, '
+        'and the commission they took', (tester) async {
+      backend.reply(
+        'GET',
+        financePath,
+        body: financeReportJson(driverBonuses: 40),
+      );
+      await pump(tester, const StatisticsMoneyOverviewScreen());
+
+      for (final (label, amount) in [
+        (en.financeCommissionAbsorbedWithBonuses, '42'),
+        (en.financeDriverBonuses, '40'),
+      ]) {
+        await tester.scrollUntilVisible(
+          find.text(label),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+        expect(
+          find.descendant(
+            of: find.ancestor(of: find.text(label), matching: find.byType(Row)),
+            matching: find.text('$amount ${en.currency}'),
+          ),
+          findsOneWidget,
+          reason: label,
+        );
+      }
+      expect(find.text(en.moneyCommissionAbsorbed), findsNothing);
+
+      await tester.tap(find.text(en.financeDriverBonuses));
+      await tester.pumpAndSettle();
+      expect(find.text(en.financeDriverBonusesDesc), findsOneWidget);
+    });
+
+    testWidgets('no bonus given: no line for them', (tester) async {
+      await pump(tester, const StatisticsMoneyOverviewScreen());
+
+      await tester.scrollUntilVisible(
+        find.text(en.financePlatformResult),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text(en.financeDriverBonuses), findsNothing);
+      expect(find.text(en.financeCommissionAbsorbedWithBonuses), findsNothing);
+    });
+
     testWidgets('the rounding income explains what it is', (tester) async {
       await pump(tester, const StatisticsMoneyOverviewScreen());
 
@@ -221,15 +267,23 @@ void main() {
     });
 
     for (final locale in const [Locale('fr'), Locale('ar')]) {
-      testWidgets('fits a phone in ${locale.languageCode}', (tester) async {
-        await pump(
-          tester,
-          const StatisticsMoneyOverviewScreen(),
-          locale: locale,
-        );
+      for (final bonuses in const [0, 40]) {
+        testWidgets('fits a phone in ${locale.languageCode}'
+            '${bonuses > 0 ? ', with drivers\' bonuses' : ''}', (tester) async {
+          backend.reply(
+            'GET',
+            financePath,
+            body: financeReportJson(driverBonuses: bonuses),
+          );
+          await pump(
+            tester,
+            const StatisticsMoneyOverviewScreen(),
+            locale: locale,
+          );
 
-        expect(tester.takeException(), isNull);
-      });
+          expect(tester.takeException(), isNull);
+        });
+      }
     }
   });
 

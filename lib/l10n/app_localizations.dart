@@ -3691,6 +3691,78 @@ abstract class AppLocalizations {
   /// **'On an order on its way, the driver\'s \"I\'ve Arrived\" button counts its notices: 0/3, then 1/3, and so on. Each tap sends the customer a notification; the first one also marks the order arrived. Once this many are sent, the button is disabled and the driver can still call the customer. Raise it if customers often miss the first notices; lower it to spare them repeated alerts.'**
   String get settingMaxArrivalNoticesHelp;
 
+  /// The platform setting driver_bonus_enabled: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Driver bonuses'**
+  String get settingDriverBonusEnabledName;
+
+  /// The platform setting driver_bonus_enabled: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'Operators may add a bonus, paid by the platform, when they resend an order no driver takes'**
+  String get settingDriverBonusEnabledRole;
+
+  /// The platform setting driver_bonus_enabled: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'When every driver turns an order down, or none takes it in time, the operator who resends it may add a bonus for the driver, within the limits below. The customer pays the same and the restaurant\'s share does not change: the platform pays the bonus, out of the cash the driver would have held for it, or owes it to the driver. The driver sees it inside what they earn. A bonus is never lowered once given; a refused or cancelled order gives it back to the day\'s limits.'**
+  String get settingDriverBonusEnabledHelp;
+
+  /// The platform setting driver_bonus_max_per_order: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Driver bonus: most per order (DZD)'**
+  String get settingDriverBonusMaxPerOrderName;
+
+  /// The platform setting driver_bonus_max_per_order: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'The highest bonus one order can get, all its resends together'**
+  String get settingDriverBonusMaxPerOrderRole;
+
+  /// The platform setting driver_bonus_max_per_order: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'The operator types the order\'s whole bonus, which can never go above this. 0 allows no bonus.'**
+  String get settingDriverBonusMaxPerOrderHelp;
+
+  /// The platform setting driver_bonus_max_per_operator_per_day: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Driver bonus: most per operator per day (DZD)'**
+  String get settingDriverBonusMaxPerOperatorPerDayName;
+
+  /// The platform setting driver_bonus_max_per_operator_per_day: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'What one operator can give in bonuses in a day'**
+  String get settingDriverBonusMaxPerOperatorPerDayRole;
+
+  /// The platform setting driver_bonus_max_per_operator_per_day: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'Counted on the local day, from midnight. Only what the operator adds counts: raising a bonus from 40 to 70 counts 30. 0 allows no bonus.'**
+  String get settingDriverBonusMaxPerOperatorPerDayHelp;
+
+  /// The platform setting driver_bonus_max_per_day: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Driver bonus: most per day, all operators (DZD)'**
+  String get settingDriverBonusMaxPerDayName;
+
+  /// The platform setting driver_bonus_max_per_day: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'What all operators together can give in bonuses in a day'**
+  String get settingDriverBonusMaxPerDayRole;
+
+  /// The platform setting driver_bonus_max_per_day: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'Counted on the local day, from midnight, for every operator together, so the platform\'s cost for a day stays known. 0 allows no bonus.'**
+  String get settingDriverBonusMaxPerDayHelp;
+
   /// The platform setting map_default_latitude: its name
   ///
   /// In en, this message translates to:
@@ -4855,6 +4927,24 @@ abstract class AppLocalizations {
   /// **'Platform\'s coupons'**
   String get moneyPlatformCoupons;
 
+  /// Order page, settlement: the bonus an operator added for the driver, which the platform pays
+  ///
+  /// In en, this message translates to:
+  /// **'Driver\'s bonus'**
+  String get moneyDriverBonus;
+
+  /// Order page: the commission the driver's bonus left no cash for (never owed to the platform)
+  ///
+  /// In en, this message translates to:
+  /// **'Commission absorbed by the driver\'s bonus'**
+  String get moneyCommissionAbsorbedByBonus;
+
+  /// Order page: the commission the coupons and the driver's bonus left no cash for (never owed to the platform)
+  ///
+  /// In en, this message translates to:
+  /// **'Commission absorbed by the coupons and the driver\'s bonus'**
+  String get moneyCommissionAbsorbedByCouponsAndBonus;
+
   /// Order page, settlement: what rounding the customer's payment up to 5 DZD brought the platform
   ///
   /// In en, this message translates to:
@@ -5089,6 +5179,30 @@ abstract class AppLocalizations {
   /// **'Discounts paid by drivers'**
   String get financeDiscountsDrivers;
 
+  /// Finance report card: the bonuses the platform paid drivers on the orders of the period
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers\' bonuses'**
+  String get financeDriverBonuses;
+
+  /// Finance report card: what the drivers' bonuses are
+  ///
+  /// In en, this message translates to:
+  /// **'What operators added to drivers\' shares when resending orders no driver took. The platform pays them.'**
+  String get financeDriverBonusesDesc;
+
+  /// Finance report card, when the period has drivers' bonuses: the commission the cash did not bring in
+  ///
+  /// In en, this message translates to:
+  /// **'Commission absorbed by the coupons and drivers\' bonuses'**
+  String get financeCommissionAbsorbedWithBonuses;
+
+  /// Finance report card, when the period has drivers' bonuses: what that commission is
+  ///
+  /// In en, this message translates to:
+  /// **'The commission the coupons and the drivers\' bonuses left no cash for. It is never owed to the platform.'**
+  String get financeCommissionAbsorbedWithBonusesDesc;
+
   /// Finance report: what the orders settled brought the platform, or cost it
   ///
   /// In en, this message translates to:
@@ -5098,7 +5212,7 @@ abstract class AppLocalizations {
   /// Finance report: what the platform's result is
   ///
   /// In en, this message translates to:
-  /// **'The commission earned, less the platform\'s coupons, plus the rounding.'**
+  /// **'The commission earned, less the platform\'s coupons and drivers\' bonuses, plus the rounding.'**
   String get financePlatformResultDesc;
 
   /// A dish option the customer removed

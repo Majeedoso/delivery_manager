@@ -58,13 +58,23 @@ class OrderSettlementLines extends StatelessWidget {
             dzd(m['commission_collected']),
           ),
           if (absorbed > 0)
-            OrderAmount(l10n.moneyCommissionAbsorbed, dzd(absorbed)),
+            OrderAmount(
+              m['driver_bonus'] <= 0
+                  ? l10n.moneyCommissionAbsorbed
+                  : m['system_funded_discount'] > 0
+                  ? l10n.moneyCommissionAbsorbedByCouponsAndBonus
+                  : l10n.moneyCommissionAbsorbedByBonus,
+              dzd(absorbed),
+            ),
         ],
         if (m['system_funded_discount'] > 0)
           OrderAmount(
             l10n.moneyPlatformCoupons,
             '−${dzd(m['system_funded_discount'])}',
           ),
+        // An operator's bonus for the driver, paid by the platform
+        if (m['driver_bonus'] > 0)
+          OrderAmount(l10n.moneyDriverBonus, '−${dzd(m['driver_bonus'])}'),
         if (m['customer_rounding'] > 0)
           OrderAmount(
             l10n.moneyRoundingIncome,
