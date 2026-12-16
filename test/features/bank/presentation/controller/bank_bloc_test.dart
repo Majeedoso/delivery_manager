@@ -309,6 +309,28 @@ void main() {
     );
 
     blocTest<BankBloc, BankState>(
+      'what is due with centimes: the centimes stay owed',
+      setUp: () => dueAnswer(
+        paymentAmountJson(amount: 208.4)['data'] as Map<String, dynamic>,
+      ),
+      build: build,
+      act: (bloc) => bloc.add(
+        const CalculateSystemPaymentAmountEvent(
+          driverId: 25,
+          selectedPeriod: 'all',
+        ),
+      ),
+      expect: () => [
+        const SystemAmountCalculating(),
+        const SystemAmountCalculated(
+          amount: 208.4,
+          formattedAmount: '208.40 DZD',
+          carriedForward: 0.4,
+        ),
+      ],
+    );
+
+    blocTest<BankBloc, BankState>(
       'a payment of theirs waits for the manager: said',
       setUp: () => dueAnswer(
         paymentAmountJson(amount: 0, waiting: true)['data']

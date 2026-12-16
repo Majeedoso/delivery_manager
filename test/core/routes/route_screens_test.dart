@@ -287,6 +287,7 @@ void main() {
     // The statistics pages ask the server themselves
     final backend = FakeBackend()
       ..reply('GET', '/manager/analytics/revenue', body: revenueSummaryJson())
+      ..reply('GET', '/manager/finance/report', body: financeReportJson())
       ..reply('GET', '/manager/statistics/orders', body: orderStatisticsJson())
       ..reply(
         'GET',

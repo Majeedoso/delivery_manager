@@ -1763,10 +1763,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingAmountRoundingStepName => 'Rounding step (DZD)';
 
   @override
-  String get settingAmountRoundingStepRole => 'Rounding of delivery fees and coupon discounts';
+  String get settingAmountRoundingStepRole => 'Rounding of delivery fees';
 
   @override
-  String get settingAmountRoundingStepHelp => 'Delivery fees are rounded up, and coupon discounts down, to a multiple of this amount. With 5, a fee of 162 DZD becomes 165 and a discount of 312 DZD becomes 310. Set 1 to stop rounding.';
+  String get settingAmountRoundingStepHelp => 'Delivery fees are rounded up to a multiple of this amount. With 5, a fee of 162 DZD becomes 165. Set 1 to stop rounding them. Coupon discounts are never rounded: only what the customer pays is rounded up to the next 5 DZD, whatever this setting says.';
 
   @override
   String get settingLoyaltyCouponValidityDaysName => 'Loyalty coupon validity (days)';
@@ -2431,6 +2431,169 @@ class AppLocalizationsEn extends AppLocalizations {
   String platformShareOfDelivery(String percent) {
     return 'Platform\'s share of the delivery fee ($percent%)';
   }
+
+  @override
+  String get roundedUpTo5 => 'Rounded up to the next 5 DZD';
+
+  @override
+  String get orderSettlement => 'Settlement';
+
+  @override
+  String moneyRestaurantCommission(String percent) {
+    return 'Restaurant commission ($percent%)';
+  }
+
+  @override
+  String moneyDriverCommission(String percent) {
+    return 'Driver commission ($percent%)';
+  }
+
+  @override
+  String get moneyCommissionCollected => 'Commission collected in cash';
+
+  @override
+  String get moneyCommissionAbsorbed => 'Commission absorbed by the coupons';
+
+  @override
+  String get moneyPlatformCoupons => 'Platform\'s coupons';
+
+  @override
+  String get moneyRoundingIncome => 'Customer payment rounding';
+
+  @override
+  String get moneyWaitsForDriver => 'The cash is shared out once a driver takes the order.';
+
+  @override
+  String get moneyOrderResult => 'Order result';
+
+  @override
+  String get moneyCollected => 'Cash collected from the customer';
+
+  @override
+  String get moneyDriverKeeps => 'Kept by the driver';
+
+  @override
+  String get moneyDriverToRestaurant => 'Paid by the driver to the restaurant';
+
+  @override
+  String get moneyHeldForPlatform => 'Held for the platform';
+
+  @override
+  String get moneyRestaurantKeeps => 'Kept by the restaurant';
+
+  @override
+  String get moneyPayableToRestaurantBefore => 'Payable to the restaurant before the rounding';
+
+  @override
+  String get moneyPayableToRestaurant => 'Payable to the restaurant';
+
+  @override
+  String get moneyPayableToDriverBefore => 'Payable to the driver before the rounding';
+
+  @override
+  String get moneyPayableToDriver => 'Payable to the driver';
+
+  @override
+  String get moneyRoundingApplied => 'Rounding taken off';
+
+  @override
+  String get moneyOwedByDriver => 'Owed by the driver';
+
+  @override
+  String get moneyRoundingHeld => 'Of which rounding held by the driver';
+
+  @override
+  String get moneyOwedByRestaurant => 'Owed by the restaurant';
+
+  @override
+  String moneySettledAt(String time) {
+    return 'Settled on $time';
+  }
+
+  @override
+  String moneyReversedAt(String time) {
+    return 'Settlement reversed on $time';
+  }
+
+  @override
+  String get moneyNotSettled => 'Not settled yet';
+
+  @override
+  String get wholeDinarsOnly => 'Cash is paid in whole dinars.';
+
+  @override
+  String centimesKept(String amount) {
+    return '$amount stay owed for a later payment: cash is paid in whole dinars.';
+  }
+
+  @override
+  String get reasonOrderShare => 'Share the cash did not cover';
+
+  @override
+  String get financeReport => 'Finance report';
+
+  @override
+  String financeReportNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders settled under the rules of 16 December 2026, by the day they were delivered.',
+      one: '1 order settled under the rules of 16 December 2026, by the day it was delivered.',
+      zero: 'No order settled under the rules of 16 December 2026 on these days.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get financeRoundingIncome => 'Rounding income';
+
+  @override
+  String get financeRoundingIncomeDesc => 'What customers paid above their order\'s amount, up to the next 5 DZD. Recorded once per order.';
+
+  @override
+  String get financeRoundingToDrivers => 'Rounding taken off what the platform owes drivers';
+
+  @override
+  String get financeRoundingToRestaurants => 'Rounding taken off what the platform owes restaurants';
+
+  @override
+  String get financeRoundingHeld => 'Rounding held by drivers';
+
+  @override
+  String get financeRoundingHeldDesc => 'Rounding the drivers keep for the platform, until they pay what they owe it.';
+
+  @override
+  String get financeCommissionAccrued => 'Commission earned';
+
+  @override
+  String get financeCommissionAccruedDesc => 'The commission on the restaurants\' dishes and the drivers\' delivery fees, at each order\'s own rates.';
+
+  @override
+  String get financeCommissionFromRestaurants => 'From restaurants';
+
+  @override
+  String get financeCommissionFromDrivers => 'From drivers';
+
+  @override
+  String get financeCommissionCollectedDesc => 'The part of the commission the customers\' cash brought in.';
+
+  @override
+  String get financeCommissionAbsorbedDesc => 'The commission the coupons left no cash for. It is never owed to the platform.';
+
+  @override
+  String get financeDiscountsPlatform => 'Discounts paid by the platform';
+
+  @override
+  String get financeDiscountsRestaurants => 'Discounts paid by restaurants';
+
+  @override
+  String get financeDiscountsDrivers => 'Discounts paid by drivers';
+
+  @override
+  String get financePlatformResult => 'Platform\'s result';
+
+  @override
+  String get financePlatformResultDesc => 'The commission earned, less the platform\'s coupons, plus the rounding.';
 
   @override
   String dishOptionNo(String name) {

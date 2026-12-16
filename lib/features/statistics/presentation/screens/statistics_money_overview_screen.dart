@@ -7,6 +7,7 @@ import 'package:delivery_manager/core/network/api_constance.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
 import 'package:delivery_manager/core/utils/period_calculator.dart';
 import 'package:delivery_manager/core/widgets/period_date_selector.dart';
+import 'package:delivery_manager/features/orders/presentation/widgets/order_labels.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class StatisticsMoneyOverviewScreen extends StatefulWidget {
@@ -46,10 +47,20 @@ class _StatisticsMoneyOverviewScreenState
     if (_dateFrom != null) q['start_date'] = _fmt(_dateFrom!);
     if (_dateTo != null) q['end_date'] = _fmt(_dateTo!);
 
-    final response = await dio.get(
-      ApiConstance.managerAnalyticsRevenuePath,
-      queryParameters: q.isEmpty ? null : q,
-    );
+    final [response, finance] = await Future.wait([
+      dio.get(
+        ApiConstance.managerAnalyticsRevenuePath,
+        queryParameters: q.isEmpty ? null : q,
+      ),
+      // The platform's money from the orders settled on those days
+      dio.get(
+        ApiConstance.managerFinanceReportPath,
+        queryParameters: {
+          if (_dateFrom != null) 'date_from': _fmt(_dateFrom!),
+          if (_dateTo != null) 'date_to': _fmt(_dateTo!),
+        },
+      ),
+    ]);
 
     if (response.data is Map<String, dynamic> &&
         response.data['success'] == true) {
@@ -66,6 +77,9 @@ class _StatisticsMoneyOverviewScreenState
         driverEarnings: readStr('driver_earnings'),
         restaurantEarnings: readStr('restaurant_earnings'),
         averageOrderValue: readStr('average_order_value'),
+        finance: _Finance(
+          (finance.data as Map?)?['data'] as Map<String, dynamic>? ?? const {},
+        ),
       );
     }
     throw Exception('Failed to load money statistics');
@@ -271,6 +285,7 @@ class _StatisticsMoneyOverviewScreenState
                             description: l.averageOrderValueDesc,
                           ),
                           SizedBox(height: 2.h),
+                          _FinanceReport(finance: stats.finance),
                         ],
                       ),
                     ),
@@ -295,6 +310,7 @@ class _MoneyStats {
   final String driverEarnings;
   final String restaurantEarnings;
   final String averageOrderValue;
+  final _Finance finance;
 
   const _MoneyStats({
     required this.totalRevenue,
@@ -304,7 +320,126 @@ class _MoneyStats {
     required this.driverEarnings,
     required this.restaurantEarnings,
     required this.averageOrderValue,
+    this.finance = const _Finance(),
   });
+}
+
+/// The finance report (the owner's spec, 2026-12-16): the orders settled
+/// under the rules of that day, by the day they were delivered.
+class _Finance {
+  final Map<String, dynamic> json;
+
+  const _Finance([this.json = const {}]);
+
+  /// An amount of a section ("rounding", "total"), 0 when there is none.
+  num amount(String section, [String? name]) {
+    final value = name == null ? json[section] : (json[section] as Map?)?[name];
+    return value is num ? value : num.tryParse('$value') ?? 0;
+  }
+}
+
+/// The finance report's cards: the rounding the customers paid and what it
+/// paid for, the commission earned and collected, the discounts by who paid
+/// them, and the platform's result.
+class _FinanceReport extends StatelessWidget {
+  final _Finance finance;
+
+  const _FinanceReport({required this.finance});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    String dzd(String section, [String? name]) =>
+        orderMoney(l, finance.amount(section, name));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionHeader(title: l.financeReport),
+        Padding(
+          padding: EdgeInsets.only(top: 0.5.h, bottom: 1.h),
+          child: Text(
+            l.financeReportNote(finance.amount('orders').toInt()),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        _MoneyCard(
+          label: l.financeRoundingIncome,
+          value: dzd('rounding', 'total'),
+          icon: Icons.add_circle_outline,
+          description: l.financeRoundingIncomeDesc,
+        ),
+        _MoneyCard(
+          label: l.financeRoundingToDrivers,
+          value: dzd('rounding', 'to_drivers'),
+          icon: Icons.delivery_dining,
+        ),
+        _MoneyCard(
+          label: l.financeRoundingToRestaurants,
+          value: dzd('rounding', 'to_restaurants'),
+          icon: Icons.restaurant,
+        ),
+        _MoneyCard(
+          label: l.financeRoundingHeld,
+          value: dzd('rounding', 'held_for_platform'),
+          icon: Icons.account_balance_wallet_outlined,
+          description: l.financeRoundingHeldDesc,
+        ),
+        _MoneyCard(
+          label: l.financeCommissionAccrued,
+          value: dzd('commission', 'accrued'),
+          icon: Icons.percent,
+          description: l.financeCommissionAccruedDesc,
+        ),
+        _MoneyCard(
+          label: l.financeCommissionFromRestaurants,
+          value: dzd('commission', 'from_restaurants'),
+          icon: Icons.restaurant,
+        ),
+        _MoneyCard(
+          label: l.financeCommissionFromDrivers,
+          value: dzd('commission', 'from_drivers'),
+          icon: Icons.delivery_dining,
+        ),
+        _MoneyCard(
+          label: l.moneyCommissionCollected,
+          value: dzd('commission', 'collected'),
+          icon: Icons.payments_outlined,
+          description: l.financeCommissionCollectedDesc,
+        ),
+        _MoneyCard(
+          label: l.moneyCommissionAbsorbed,
+          value: dzd('commission', 'not_collected'),
+          icon: Icons.local_offer_outlined,
+          description: l.financeCommissionAbsorbedDesc,
+        ),
+        _MoneyCard(
+          label: l.financeDiscountsPlatform,
+          value: dzd('discounts', 'platform'),
+          icon: Icons.business,
+        ),
+        _MoneyCard(
+          label: l.financeDiscountsRestaurants,
+          value: dzd('discounts', 'restaurants'),
+          icon: Icons.restaurant,
+        ),
+        if (finance.amount('discounts', 'drivers') > 0)
+          _MoneyCard(
+            label: l.financeDiscountsDrivers,
+            value: dzd('discounts', 'drivers'),
+            icon: Icons.delivery_dining,
+          ),
+        _MoneyCard(
+          label: l.financePlatformResult,
+          value: dzd('platform_result'),
+          icon: Icons.account_balance,
+          description: l.financePlatformResultDesc,
+        ),
+        SizedBox(height: 2.h),
+      ],
+    );
+  }
 }
 
 // ─── Shared widgets ───────────────────────────────────────────────────────────

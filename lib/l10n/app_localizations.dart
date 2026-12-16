@@ -3556,13 +3556,13 @@ abstract class AppLocalizations {
   /// The platform setting amount_rounding_step: its what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'Rounding of delivery fees and coupon discounts'**
+  /// **'Rounding of delivery fees'**
   String get settingAmountRoundingStepRole;
 
   /// The platform setting amount_rounding_step: its how it works
   ///
   /// In en, this message translates to:
-  /// **'Delivery fees are rounded up, and coupon discounts down, to a multiple of this amount. With 5, a fee of 162 DZD becomes 165 and a discount of 312 DZD becomes 310. Set 1 to stop rounding.'**
+  /// **'Delivery fees are rounded up to a multiple of this amount. With 5, a fee of 162 DZD becomes 165. Set 1 to stop rounding them. Coupon discounts are never rounded: only what the customer pays is rounded up to the next 5 DZD, whatever this setting says.'**
   String get settingAmountRoundingStepHelp;
 
   /// The platform setting loyalty_coupon_validity_days: its name
@@ -4812,6 +4812,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Platform\'s share of the delivery fee ({percent}%)'**
   String platformShareOfDelivery(String percent);
+
+  /// Order card and page, the price step by step: what rounding the customer's payment up to the next 5 DZD added (orders placed since 2026-12-16)
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded up to the next 5 DZD'**
+  String get roundedUpTo5;
+
+  /// Order page: the title of the platform's account of the order (orders placed since 2026-12-16)
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement'**
+  String get orderSettlement;
+
+  /// Order page, settlement: the commission on the dishes, at the rate fixed on the order
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant commission ({percent}%)'**
+  String moneyRestaurantCommission(String percent);
+
+  /// Order page, settlement: the commission on the delivery fee, at the driver's rate fixed on the order
+  ///
+  /// In en, this message translates to:
+  /// **'Driver commission ({percent}%)'**
+  String moneyDriverCommission(String percent);
+
+  /// Order page and finance report: the part of the commission the customer's cash brought in
+  ///
+  /// In en, this message translates to:
+  /// **'Commission collected in cash'**
+  String get moneyCommissionCollected;
+
+  /// Order page and finance report: the commission the coupons left no cash for (never owed to the platform)
+  ///
+  /// In en, this message translates to:
+  /// **'Commission absorbed by the coupons'**
+  String get moneyCommissionAbsorbed;
+
+  /// Order page, settlement: the discounts the platform pays for (its coupons, loyalty points, the birthday gift)
+  ///
+  /// In en, this message translates to:
+  /// **'Platform\'s coupons'**
+  String get moneyPlatformCoupons;
+
+  /// Order page, settlement: what rounding the customer's payment up to 5 DZD brought the platform
+  ///
+  /// In en, this message translates to:
+  /// **'Customer payment rounding'**
+  String get moneyRoundingIncome;
+
+  /// Order page, settlement: a delivery no driver has taken yet
+  ///
+  /// In en, this message translates to:
+  /// **'The cash is shared out once a driver takes the order.'**
+  String get moneyWaitsForDriver;
+
+  /// Order page, settlement: what the order brings the platform, or costs it
+  ///
+  /// In en, this message translates to:
+  /// **'Order result'**
+  String get moneyOrderResult;
+
+  /// Order page, settlement: what the customer paid in cash
+  ///
+  /// In en, this message translates to:
+  /// **'Cash collected from the customer'**
+  String get moneyCollected;
+
+  /// Order page, settlement: the driver's share, kept out of the cash
+  ///
+  /// In en, this message translates to:
+  /// **'Kept by the driver'**
+  String get moneyDriverKeeps;
+
+  /// Order page, settlement: the cash the driver hands the restaurant
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by the driver to the restaurant'**
+  String get moneyDriverToRestaurant;
+
+  /// Order page, settlement: the cash kept for the platform, owed to it
+  ///
+  /// In en, this message translates to:
+  /// **'Held for the platform'**
+  String get moneyHeldForPlatform;
+
+  /// Order page, settlement: a takeout's cash the restaurant keeps as its share
+  ///
+  /// In en, this message translates to:
+  /// **'Kept by the restaurant'**
+  String get moneyRestaurantKeeps;
+
+  /// Order page, settlement: what the platform owed the restaurant before the rounding was taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Payable to the restaurant before the rounding'**
+  String get moneyPayableToRestaurantBefore;
+
+  /// Order page, settlement: what the platform owes the restaurant for the order
+  ///
+  /// In en, this message translates to:
+  /// **'Payable to the restaurant'**
+  String get moneyPayableToRestaurant;
+
+  /// Order page, settlement: what the platform owed the driver before the rounding was taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Payable to the driver before the rounding'**
+  String get moneyPayableToDriverBefore;
+
+  /// Order page, settlement: what the platform owes the driver for the order
+  ///
+  /// In en, this message translates to:
+  /// **'Payable to the driver'**
+  String get moneyPayableToDriver;
+
+  /// Order page, settlement: the rounding taken off what the platform owes
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding taken off'**
+  String get moneyRoundingApplied;
+
+  /// Order page, settlement: what the driver owes the platform for the order
+  ///
+  /// In en, this message translates to:
+  /// **'Owed by the driver'**
+  String get moneyOwedByDriver;
+
+  /// Order page, settlement: the part of the driver's debt that is rounding they keep for the platform
+  ///
+  /// In en, this message translates to:
+  /// **'Of which rounding held by the driver'**
+  String get moneyRoundingHeld;
+
+  /// Order page, settlement: what the restaurant owes the platform for the order
+  ///
+  /// In en, this message translates to:
+  /// **'Owed by the restaurant'**
+  String get moneyOwedByRestaurant;
+
+  /// Order page, settlement: when the order's money was settled (at delivery)
+  ///
+  /// In en, this message translates to:
+  /// **'Settled on {time}'**
+  String moneySettledAt(String time);
+
+  /// Order page, settlement: the manager took a delivered order back
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement reversed on {time}'**
+  String moneyReversedAt(String time);
+
+  /// Order page, settlement: the order is not delivered yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not settled yet'**
+  String get moneyNotSettled;
+
+  /// Bank payment forms: an amount with centimes was typed
+  ///
+  /// In en, this message translates to:
+  /// **'Cash is paid in whole dinars.'**
+  String get wholeDinarsOnly;
+
+  /// Bank payment forms: the centimes of the amount due, left on the balance
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stay owed for a later payment: cash is paid in whole dinars.'**
+  String centimesKept(String amount);
+
+  /// Bank details: what the platform owes for an order whose cash did not cover a share
+  ///
+  /// In en, this message translates to:
+  /// **'Share the cash did not cover'**
+  String get reasonOrderShare;
+
+  /// Money overview: the title of the finance report
+  ///
+  /// In en, this message translates to:
+  /// **'Finance report'**
+  String get financeReport;
+
+  /// Money overview, finance report: the orders it counts
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No order settled under the rules of 16 December 2026 on these days.} =1{1 order settled under the rules of 16 December 2026, by the day it was delivered.} other{{count} orders settled under the rules of 16 December 2026, by the day they were delivered.}}'**
+  String financeReportNote(int count);
+
+  /// Finance report: what rounding the customers' payments up to 5 DZD brought in
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding income'**
+  String get financeRoundingIncome;
+
+  /// Finance report: what the rounding income is
+  ///
+  /// In en, this message translates to:
+  /// **'What customers paid above their order\'s amount, up to the next 5 DZD. Recorded once per order.'**
+  String get financeRoundingIncomeDesc;
+
+  /// Finance report: the rounding that paid part of the platform's debts to drivers
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding taken off what the platform owes drivers'**
+  String get financeRoundingToDrivers;
+
+  /// Finance report: the rounding that paid part of the platform's debts to restaurants
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding taken off what the platform owes restaurants'**
+  String get financeRoundingToRestaurants;
+
+  /// Finance report: the rounding drivers keep for the platform
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding held by drivers'**
+  String get financeRoundingHeld;
+
+  /// Finance report: what the rounding held by drivers is
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding the drivers keep for the platform, until they pay what they owe it.'**
+  String get financeRoundingHeldDesc;
+
+  /// Finance report: the commission of the orders settled
+  ///
+  /// In en, this message translates to:
+  /// **'Commission earned'**
+  String get financeCommissionAccrued;
+
+  /// Finance report: what the commission earned is
+  ///
+  /// In en, this message translates to:
+  /// **'The commission on the restaurants\' dishes and the drivers\' delivery fees, at each order\'s own rates.'**
+  String get financeCommissionAccruedDesc;
+
+  /// Finance report: the commission on the dishes
+  ///
+  /// In en, this message translates to:
+  /// **'From restaurants'**
+  String get financeCommissionFromRestaurants;
+
+  /// Finance report: the commission on the delivery fees
+  ///
+  /// In en, this message translates to:
+  /// **'From drivers'**
+  String get financeCommissionFromDrivers;
+
+  /// Finance report: what the commission collected is
+  ///
+  /// In en, this message translates to:
+  /// **'The part of the commission the customers\' cash brought in.'**
+  String get financeCommissionCollectedDesc;
+
+  /// Finance report: what the commission absorbed by the coupons is
+  ///
+  /// In en, this message translates to:
+  /// **'The commission the coupons left no cash for. It is never owed to the platform.'**
+  String get financeCommissionAbsorbedDesc;
+
+  /// Finance report: the discounts the platform funded
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts paid by the platform'**
+  String get financeDiscountsPlatform;
+
+  /// Finance report: the discounts the restaurants funded
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts paid by restaurants'**
+  String get financeDiscountsRestaurants;
+
+  /// Finance report: the discounts the drivers funded
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts paid by drivers'**
+  String get financeDiscountsDrivers;
+
+  /// Finance report: what the orders settled brought the platform, or cost it
+  ///
+  /// In en, this message translates to:
+  /// **'Platform\'s result'**
+  String get financePlatformResult;
+
+  /// Finance report: what the platform's result is
+  ///
+  /// In en, this message translates to:
+  /// **'The commission earned, less the platform\'s coupons, plus the rounding.'**
+  String get financePlatformResultDesc;
 
   /// A dish option the customer removed
   ///

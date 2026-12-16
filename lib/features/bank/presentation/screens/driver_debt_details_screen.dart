@@ -775,6 +775,8 @@ class _DriverDebtDetailsScreenState extends State<DriverDebtDetailsScreen> {
         return l10n.reasonBirthdayCredit;
       case 'loyalty_coupon_credit':
         return l10n.reasonLoyaltyCouponCredit;
+      case 'order_share':
+        return l10n.reasonOrderShare;
       case 'overcharge':
         return l10n.reasonOvercharge;
       case 'overpay':
@@ -809,11 +811,11 @@ class _PlatformPaymentDialog extends StatefulWidget {
 }
 
 class _PlatformPaymentDialogState extends State<_PlatformPaymentDialog> {
-  late final _amount = TextEditingController(
-    // Only the difference: what they owe the platform is set off first
-    text: (widget.item.balanceAfterSetOff ?? widget.item.amount)
-        .toStringAsFixed(2),
-  );
+  // Only the difference: what they owe the platform is set off first
+  late final _due = widget.item.balanceAfterSetOff ?? widget.item.amount;
+
+  // Cash is paid in whole dinars: the centimes stay owed
+  late final _amount = TextEditingController(text: '${_due.truncate()}');
   final _notes = TextEditingController();
   String? _problem;
 
@@ -828,6 +830,10 @@ class _PlatformPaymentDialogState extends State<_PlatformPaymentDialog> {
     final amount = parseTypedAmount(_amount.text);
     if (amount == null || amount <= 0) {
       setState(() => _problem = l10n.invalidAmount);
+      return;
+    }
+    if (amount != amount.roundToDouble()) {
+      setState(() => _problem = l10n.wholeDinarsOnly);
       return;
     }
     Navigator.of(context).pop((amount, _notes.text.trim()));
@@ -847,11 +853,16 @@ class _PlatformPaymentDialogState extends State<_PlatformPaymentDialog> {
           const SizedBox(height: 16),
           TextField(
             controller: _amount,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            keyboardType: TextInputType.number,
             decoration: InputDecoration(
               labelText: l10n.amount,
               suffixText: l10n.currency,
               border: const OutlineInputBorder(),
+              helperText: _due > _due.truncate()
+                  ? l10n.centimesKept(
+                      '${(_due - _due.truncate()).toStringAsFixed(2)} ${l10n.currency}',
+                    )
+                  : null,
             ),
           ),
           const SizedBox(height: 12),

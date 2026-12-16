@@ -20,12 +20,14 @@ import '../../helpers/readable.dart';
 import '../../helpers/routes.dart';
 
 /// The money pages: the money of the orders delivered in some days (what the
-/// platform, the drivers and the restaurants earned of it), each driver's and
-/// each restaurant's. They ask the server themselves (no bloc).
+/// platform, the drivers and the restaurants earned of it, and the finance
+/// report of the orders settled under the rules of 2026-12-16), each
+/// driver's and each restaurant's. They ask the server themselves (no bloc).
 void main() {
   final en = lookupAppLocalizations(const Locale('en'));
   final fr = lookupAppLocalizations(const Locale('fr'));
   const revenuePath = '/manager/analytics/revenue';
+  const financePath = '/manager/finance/report';
   const driversPath = '/manager/drivers';
   const restaurantsPath = '/manager/restaurants';
   late FakeBackend backend;
@@ -33,6 +35,7 @@ void main() {
   setUp(() {
     backend = FakeBackend()
       ..reply('GET', revenuePath, body: revenueSummaryJson())
+      ..reply('GET', financePath, body: financeReportJson())
       ..reply(
         'GET',
         driversPath,
@@ -79,6 +82,66 @@ void main() {
         'start_date': '2026-09-27',
         'end_date': '2026-09-30',
       });
+      expect(backend.last('GET', financePath).query, {
+        'date_from': '2026-09-27',
+        'date_to': '2026-09-30',
+      });
+    });
+
+    testWidgets('the finance report: the rounding and what it paid for, the '
+        'commission earned and collected, the discounts by who paid them', (
+      tester,
+    ) async {
+      await pump(tester, const StatisticsMoneyOverviewScreen());
+
+      for (final (label, amount) in [
+        (en.financeRoundingIncome, '7.50'),
+        (en.financeRoundingToDrivers, '1.25'),
+        (en.financeRoundingToRestaurants, '4'),
+        (en.financeRoundingHeld, '2.25'),
+        (en.financeCommissionAccrued, '126'),
+        (en.financeCommissionFromRestaurants, '84'),
+        (en.financeCommissionFromDrivers, '42'),
+        (en.moneyCommissionCollected, '84'),
+        (en.moneyCommissionAbsorbed, '42'),
+        (en.financeDiscountsPlatform, '252'),
+        (en.financeDiscountsRestaurants, '70'),
+        (en.financePlatformResult, '-118.50'),
+      ]) {
+        await tester.scrollUntilVisible(
+          find.text(label),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+        expect(
+          find.descendant(
+            of: find.ancestor(of: find.text(label), matching: find.byType(Row)),
+            matching: find.text('$amount ${en.currency}'),
+          ),
+          findsOneWidget,
+          reason: label,
+        );
+      }
+      expect(find.text(en.financeReportNote(3)), findsOneWidget);
+      expect(
+        find.text(en.financeDiscountsDrivers),
+        findsNothing,
+        reason: 'no driver makes coupons',
+      );
+    });
+
+    testWidgets('the rounding income explains what it is', (tester) async {
+      await pump(tester, const StatisticsMoneyOverviewScreen());
+
+      await tester.scrollUntilVisible(
+        find.text(en.financeRoundingIncome),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text(en.financeRoundingIncome));
+      await tester.pumpAndSettle();
+
+      expect(find.text(en.financeRoundingIncomeDesc), findsOneWidget);
     });
 
     testWidgets('the money of those days, and who earned it', (tester) async {
@@ -121,6 +184,7 @@ void main() {
 
       await choose(tester, en.all);
       expect(backend.last('GET', revenuePath).query, isEmpty);
+      expect(backend.last('GET', financePath).query, isEmpty);
     });
 
     testWidgets('not read: says so, and asks again', (tester) async {

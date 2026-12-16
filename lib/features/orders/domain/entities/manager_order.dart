@@ -30,10 +30,10 @@ class OrderOperator extends Equatable {
   List<Object?> get props => [name, refused];
 }
 
-/// A coupon taken off an order, in dinars.
+/// A coupon taken off an order, in dinars, with its centimes.
 class OrderCoupon extends Equatable {
   final String code;
-  final int amount;
+  final num amount;
 
   /// What it was taken off: `subtotal` (the dishes), `delivery_fee` or
   /// `final_total` (the whole order).
@@ -55,12 +55,16 @@ class OrderCoupon extends Equatable {
 }
 
 /// What the customer pays, in dinars: the dishes, each coupon, the birthday
-/// gift, the delivery fee and the total.
+/// gift, the delivery fee, the rounding and the total.
 class OrderPrice extends Equatable {
   final int dishes;
   final List<OrderCoupon> coupons;
-  final int birthdayGift;
+  final num birthdayGift;
   final int deliveryFee;
+
+  /// What rounding the payment up to the next 5 DZD added (orders placed
+  /// since 2026-12-16; 0 before).
+  final num rounding;
   final int total;
 
   const OrderPrice({
@@ -68,11 +72,19 @@ class OrderPrice extends Equatable {
     this.coupons = const [],
     this.birthdayGift = 0,
     required this.deliveryFee,
+    this.rounding = 0,
     required this.total,
   });
 
   @override
-  List<Object?> get props => [dishes, coupons, birthdayGift, deliveryFee, total];
+  List<Object?> get props => [
+    dishes,
+    coupons,
+    birthdayGift,
+    deliveryFee,
+    rounding,
+    total,
+  ];
 }
 
 /// An order as the manager's list shows it.
@@ -211,6 +223,35 @@ class OrderCommission extends Equatable {
   ];
 }
 
+/// How an order placed since 2026-12-16 shares its money (the owner's spec),
+/// as the server keeps it: each figure in dinars under the server's own name
+/// (`restaurant_commission`, `system_result`...), the two rates in percent. A
+/// delivery's driver figures are null until a driver takes it.
+class OrderMoney extends Equatable {
+  /// Who collects the customer's cash: `driver`, or `restaurant` (takeout,
+  /// dine-in).
+  final String collector;
+  final Map<String, num?> amounts;
+  final DateTime? settledAt;
+  final DateTime? reversedAt;
+
+  const OrderMoney({
+    required this.collector,
+    this.amounts = const {},
+    this.settledAt,
+    this.reversedAt,
+  });
+
+  /// A figure, 0 when there is none.
+  num operator [](String name) => amounts[name] ?? 0;
+
+  /// Whether the cash is shared out yet: a delivery waits for its driver.
+  bool get isShared => amounts['driver_keeps'] != null;
+
+  @override
+  List<Object?> get props => [collector, amounts, settledAt, reversedAt];
+}
+
 /// A step of the order's life, as the server tells it: [type] names it
 /// (`placed`, `operator_confirmed`, `driver_gave_back`...), [byRole] and
 /// [byName] who took it (none: the system), [driver] the driver it was given
@@ -260,6 +301,9 @@ class OrderDetails extends Equatable {
   final String? instructions;
   final List<OrderDish> dishes;
   final OrderCommission commission;
+
+  /// Null for an order placed before 2026-12-16.
+  final OrderMoney? money;
   final List<OrderStep> timeline;
 
   const OrderDetails({
@@ -269,6 +313,7 @@ class OrderDetails extends Equatable {
     this.instructions,
     this.dishes = const [],
     this.commission = const OrderCommission(),
+    this.money,
     this.timeline = const [],
   });
 
@@ -280,6 +325,7 @@ class OrderDetails extends Equatable {
     instructions,
     dishes,
     commission,
+    money,
     timeline,
   ];
 }

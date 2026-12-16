@@ -2026,11 +2026,11 @@
   "@settingAmountRoundingStepName": {
     "description": "The platform setting amount_rounding_step: its name"
   },
-  "settingAmountRoundingStepRole": "Rounding of delivery fees and coupon discounts",
+  "settingAmountRoundingStepRole": "Rounding of delivery fees",
   "@settingAmountRoundingStepRole": {
     "description": "The platform setting amount_rounding_step: its what it is for, in a line"
   },
-  "settingAmountRoundingStepHelp": "Delivery fees are rounded up, and coupon discounts down, to a multiple of this amount. With 5, a fee of 162 DZD becomes 165 and a discount of 312 DZD becomes 310. Set 1 to stop rounding.",
+  "settingAmountRoundingStepHelp": "Delivery fees are rounded up to a multiple of this amount. With 5, a fee of 162 DZD becomes 165. Set 1 to stop rounding them. Coupon discounts are never rounded: only what the customer pays is rounded up to the next 5 DZD, whatever this setting says.",
   "@settingAmountRoundingStepHelp": {
     "description": "The platform setting amount_rounding_step: its how it works"
   },
@@ -2947,6 +2947,228 @@
         "type": "String"
       }
     }
+  },
+  "roundedUpTo5": "Rounded up to the next 5 DZD",
+  "@roundedUpTo5": {
+    "description": "Order card and page, the price step by step: what rounding the customer's payment up to the next 5 DZD added (orders placed since 2026-12-16)"
+  },
+  "orderSettlement": "Settlement",
+  "@orderSettlement": {
+    "description": "Order page: the title of the platform's account of the order (orders placed since 2026-12-16)"
+  },
+  "moneyRestaurantCommission": "Restaurant commission ({percent}%)",
+  "@moneyRestaurantCommission": {
+    "description": "Order page, settlement: the commission on the dishes, at the rate fixed on the order",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyDriverCommission": "Driver commission ({percent}%)",
+  "@moneyDriverCommission": {
+    "description": "Order page, settlement: the commission on the delivery fee, at the driver's rate fixed on the order",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyCommissionCollected": "Commission collected in cash",
+  "@moneyCommissionCollected": {
+    "description": "Order page and finance report: the part of the commission the customer's cash brought in"
+  },
+  "moneyCommissionAbsorbed": "Commission absorbed by the coupons",
+  "@moneyCommissionAbsorbed": {
+    "description": "Order page and finance report: the commission the coupons left no cash for (never owed to the platform)"
+  },
+  "moneyPlatformCoupons": "Platform's coupons",
+  "@moneyPlatformCoupons": {
+    "description": "Order page, settlement: the discounts the platform pays for (its coupons, loyalty points, the birthday gift)"
+  },
+  "moneyRoundingIncome": "Customer payment rounding",
+  "@moneyRoundingIncome": {
+    "description": "Order page, settlement: what rounding the customer's payment up to 5 DZD brought the platform"
+  },
+  "moneyWaitsForDriver": "The cash is shared out once a driver takes the order.",
+  "@moneyWaitsForDriver": {
+    "description": "Order page, settlement: a delivery no driver has taken yet"
+  },
+  "moneyOrderResult": "Order result",
+  "@moneyOrderResult": {
+    "description": "Order page, settlement: what the order brings the platform, or costs it"
+  },
+  "moneyCollected": "Cash collected from the customer",
+  "@moneyCollected": {
+    "description": "Order page, settlement: what the customer paid in cash"
+  },
+  "moneyDriverKeeps": "Kept by the driver",
+  "@moneyDriverKeeps": {
+    "description": "Order page, settlement: the driver's share, kept out of the cash"
+  },
+  "moneyDriverToRestaurant": "Paid by the driver to the restaurant",
+  "@moneyDriverToRestaurant": {
+    "description": "Order page, settlement: the cash the driver hands the restaurant"
+  },
+  "moneyHeldForPlatform": "Held for the platform",
+  "@moneyHeldForPlatform": {
+    "description": "Order page, settlement: the cash kept for the platform, owed to it"
+  },
+  "moneyRestaurantKeeps": "Kept by the restaurant",
+  "@moneyRestaurantKeeps": {
+    "description": "Order page, settlement: a takeout's cash the restaurant keeps as its share"
+  },
+  "moneyPayableToRestaurantBefore": "Payable to the restaurant before the rounding",
+  "@moneyPayableToRestaurantBefore": {
+    "description": "Order page, settlement: what the platform owed the restaurant before the rounding was taken off"
+  },
+  "moneyPayableToRestaurant": "Payable to the restaurant",
+  "@moneyPayableToRestaurant": {
+    "description": "Order page, settlement: what the platform owes the restaurant for the order"
+  },
+  "moneyPayableToDriverBefore": "Payable to the driver before the rounding",
+  "@moneyPayableToDriverBefore": {
+    "description": "Order page, settlement: what the platform owed the driver before the rounding was taken off"
+  },
+  "moneyPayableToDriver": "Payable to the driver",
+  "@moneyPayableToDriver": {
+    "description": "Order page, settlement: what the platform owes the driver for the order"
+  },
+  "moneyRoundingApplied": "Rounding taken off",
+  "@moneyRoundingApplied": {
+    "description": "Order page, settlement: the rounding taken off what the platform owes"
+  },
+  "moneyOwedByDriver": "Owed by the driver",
+  "@moneyOwedByDriver": {
+    "description": "Order page, settlement: what the driver owes the platform for the order"
+  },
+  "moneyRoundingHeld": "Of which rounding held by the driver",
+  "@moneyRoundingHeld": {
+    "description": "Order page, settlement: the part of the driver's debt that is rounding they keep for the platform"
+  },
+  "moneyOwedByRestaurant": "Owed by the restaurant",
+  "@moneyOwedByRestaurant": {
+    "description": "Order page, settlement: what the restaurant owes the platform for the order"
+  },
+  "moneySettledAt": "Settled on {time}",
+  "@moneySettledAt": {
+    "description": "Order page, settlement: when the order's money was settled (at delivery)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyReversedAt": "Settlement reversed on {time}",
+  "@moneyReversedAt": {
+    "description": "Order page, settlement: the manager took a delivered order back",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyNotSettled": "Not settled yet",
+  "@moneyNotSettled": {
+    "description": "Order page, settlement: the order is not delivered yet"
+  },
+  "wholeDinarsOnly": "Cash is paid in whole dinars.",
+  "@wholeDinarsOnly": {
+    "description": "Bank payment forms: an amount with centimes was typed"
+  },
+  "centimesKept": "{amount} stay owed for a later payment: cash is paid in whole dinars.",
+  "@centimesKept": {
+    "description": "Bank payment forms: the centimes of the amount due, left on the balance",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonOrderShare": "Share the cash did not cover",
+  "@reasonOrderShare": {
+    "description": "Bank details: what the platform owes for an order whose cash did not cover a share"
+  },
+  "financeReport": "Finance report",
+  "@financeReport": {
+    "description": "Money overview: the title of the finance report"
+  },
+  "financeReportNote": "{count, plural, =0{No order settled under the rules of 16 December 2026 on these days.} =1{1 order settled under the rules of 16 December 2026, by the day it was delivered.} other{{count} orders settled under the rules of 16 December 2026, by the day they were delivered.}}",
+  "@financeReportNote": {
+    "description": "Money overview, finance report: the orders it counts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeRoundingIncome": "Rounding income",
+  "@financeRoundingIncome": {
+    "description": "Finance report: what rounding the customers' payments up to 5 DZD brought in"
+  },
+  "financeRoundingIncomeDesc": "What customers paid above their order's amount, up to the next 5 DZD. Recorded once per order.",
+  "@financeRoundingIncomeDesc": {
+    "description": "Finance report: what the rounding income is"
+  },
+  "financeRoundingToDrivers": "Rounding taken off what the platform owes drivers",
+  "@financeRoundingToDrivers": {
+    "description": "Finance report: the rounding that paid part of the platform's debts to drivers"
+  },
+  "financeRoundingToRestaurants": "Rounding taken off what the platform owes restaurants",
+  "@financeRoundingToRestaurants": {
+    "description": "Finance report: the rounding that paid part of the platform's debts to restaurants"
+  },
+  "financeRoundingHeld": "Rounding held by drivers",
+  "@financeRoundingHeld": {
+    "description": "Finance report: the rounding drivers keep for the platform"
+  },
+  "financeRoundingHeldDesc": "Rounding the drivers keep for the platform, until they pay what they owe it.",
+  "@financeRoundingHeldDesc": {
+    "description": "Finance report: what the rounding held by drivers is"
+  },
+  "financeCommissionAccrued": "Commission earned",
+  "@financeCommissionAccrued": {
+    "description": "Finance report: the commission of the orders settled"
+  },
+  "financeCommissionAccruedDesc": "The commission on the restaurants' dishes and the drivers' delivery fees, at each order's own rates.",
+  "@financeCommissionAccruedDesc": {
+    "description": "Finance report: what the commission earned is"
+  },
+  "financeCommissionFromRestaurants": "From restaurants",
+  "@financeCommissionFromRestaurants": {
+    "description": "Finance report: the commission on the dishes"
+  },
+  "financeCommissionFromDrivers": "From drivers",
+  "@financeCommissionFromDrivers": {
+    "description": "Finance report: the commission on the delivery fees"
+  },
+  "financeCommissionCollectedDesc": "The part of the commission the customers' cash brought in.",
+  "@financeCommissionCollectedDesc": {
+    "description": "Finance report: what the commission collected is"
+  },
+  "financeCommissionAbsorbedDesc": "The commission the coupons left no cash for. It is never owed to the platform.",
+  "@financeCommissionAbsorbedDesc": {
+    "description": "Finance report: what the commission absorbed by the coupons is"
+  },
+  "financeDiscountsPlatform": "Discounts paid by the platform",
+  "@financeDiscountsPlatform": {
+    "description": "Finance report: the discounts the platform funded"
+  },
+  "financeDiscountsRestaurants": "Discounts paid by restaurants",
+  "@financeDiscountsRestaurants": {
+    "description": "Finance report: the discounts the restaurants funded"
+  },
+  "financeDiscountsDrivers": "Discounts paid by drivers",
+  "@financeDiscountsDrivers": {
+    "description": "Finance report: the discounts the drivers funded"
+  },
+  "financePlatformResult": "Platform's result",
+  "@financePlatformResult": {
+    "description": "Finance report: what the orders settled brought the platform, or cost it"
+  },
+  "financePlatformResultDesc": "The commission earned, less the platform's coupons, plus the rounding.",
+  "@financePlatformResultDesc": {
+    "description": "Finance report: what the platform's result is"
   },
   "dishOptionNo": "No {name}",
   "@dishOptionNo": {

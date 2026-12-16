@@ -185,11 +185,15 @@ class AmountCalculated extends BankState {
   final bool hasExistingTransaction;
   final String? existingTransactionStatus;
 
+  /// The centimes of [amount]: cash is paid in whole dinars, they stay owed.
+  final double carriedForward;
+
   const AmountCalculated({
     required this.amount,
     required this.formattedAmount,
     this.hasExistingTransaction = false,
     this.existingTransactionStatus,
+    this.carriedForward = 0,
   });
 
   @override
@@ -198,6 +202,7 @@ class AmountCalculated extends BankState {
     formattedAmount,
     hasExistingTransaction,
     existingTransactionStatus,
+    carriedForward,
   ];
 }
 
@@ -221,11 +226,15 @@ class SystemAmountCalculated extends BankState {
   final bool hasExistingTransaction;
   final String? existingTransactionStatus;
 
+  /// The centimes of [amount]: cash is paid in whole dinars, they stay owed.
+  final double carriedForward;
+
   const SystemAmountCalculated({
     required this.amount,
     required this.formattedAmount,
     this.hasExistingTransaction = false,
     this.existingTransactionStatus,
+    this.carriedForward = 0,
   });
 
   @override
@@ -234,6 +243,7 @@ class SystemAmountCalculated extends BankState {
     formattedAmount,
     hasExistingTransaction,
     existingTransactionStatus,
+    carriedForward,
   ];
 }
 

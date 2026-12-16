@@ -101,6 +101,7 @@ class ApiConstance {
 
   // Manager analytics endpoints
   static const String managerAnalyticsRevenuePath = "/manager/analytics/revenue";
+  static const String managerFinanceReportPath = "/manager/finance/report";
   static const String managerDeliveryAnalyticsPath =
       "/manager/deliveries/analytics";
   static const String managerRatingStatisticsPath =

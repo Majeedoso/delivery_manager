@@ -33,10 +33,12 @@ void main() {
     Map<String, dynamic>? order,
     List<Map<String, dynamic>>? timeline,
     Map<String, dynamic>? commission,
+    Map<String, dynamic>? money,
   }) => OrderDetailsModel.fromJson(
     orderDetailsJson(
       order: order,
       timeline: timeline,
+      money: money,
       commission:
           commission ??
           const {
@@ -82,6 +84,23 @@ void main() {
       themeMode: themeMode,
       settle: settle,
       blocs: [BlocProvider<OrdersBloc>.value(value: orders)],
+    );
+  }
+
+  /// The line [label] of the page says [amount].
+  Future<void> expectLine(
+    WidgetTester tester,
+    String label,
+    String amount,
+  ) async {
+    await scrollTo(tester, find.text(label));
+    expect(
+      find.descendant(
+        of: find.ancestor(of: find.text(label), matching: find.byType(Row)),
+        matching: find.text(amount),
+      ),
+      findsOneWidget,
+      reason: label,
     );
   }
 
@@ -442,6 +461,160 @@ void main() {
       expect(find.text('40 DZD'), findsOneWidget);
     });
 
+    testWidgets('a discount\'s centimes and what rounding the payment up to '
+        '5 DZD added', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            order: managerOrderJson(
+              coupons: [
+                {'code': 'SIXTY', 'amount': 233.75, 'target': 'subtotal'},
+              ],
+              rounding: 3.75,
+            ),
+          ),
+        ),
+      );
+
+      await expectLine(tester, en.orderDishesDiscount, '−233.75 DZD');
+      await expectLine(tester, en.orderTotalAfterDishesDiscount, '1366.25 DZD');
+      await expectLine(tester, en.roundedUpTo5, '+3.75 DZD');
+      await expectLine(tester, en.orderNetTotal, '1570 DZD');
+    });
+
+    testWidgets('placed since 2026-12-16: its settlement, as the platform '
+        'reads it (the spec\'s example 9.1)', (tester) async {
+      await pump(tester, state: shown(detailsOf(money: orderMoneyJson())));
+
+      for (final (label, amount) in [
+        (en.moneyRestaurantCommission('8'), '+28 DZD'),
+        (en.moneyDriverCommission('20'), '+14 DZD'),
+        (en.moneyCommissionCollected, '0 DZD'),
+        (en.moneyCommissionAbsorbed, '42 DZD'),
+        (en.moneyPlatformCoupons, '−252 DZD'),
+        (en.moneyRoundingIncome, '+2 DZD'),
+        (en.moneyOrderResult, '−208 DZD'),
+        (en.moneyCollected, '170 DZD'),
+        (en.moneyDriverKeeps, '56 DZD'),
+        (en.moneyDriverToRestaurant, '114 DZD'),
+        (en.moneyHeldForPlatform, '0 DZD'),
+        (en.moneyPayableToRestaurantBefore, '210 DZD'),
+        (en.moneyRoundingApplied, '−2 DZD'),
+        (en.moneyPayableToRestaurant, '208 DZD'),
+        (en.moneyPayableToDriver, '0 DZD'),
+        (en.moneyOwedByDriver, '0 DZD'),
+      ]) {
+        await expectLine(tester, label, amount);
+      }
+      expect(
+        find.text(en.moneySettledAt(at('2026-12-16T11:28:00+00:00'))),
+        findsOneWidget,
+      );
+      expect(
+        find.text(en.platformShareOfDishes('10')),
+        findsNothing,
+        reason: 'the settlement says the commissions',
+      );
+      expect(find.text(en.moneyPayableToDriverBefore), findsNothing);
+      expect(find.text(en.moneyOwedByRestaurant), findsNothing);
+    });
+
+    testWidgets('a delivery no driver took yet: the cash waits for one', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            money: orderMoneyJson(
+              overrides: {
+                for (final name in driverFiguresOfMoney) name: null,
+                'settled_at': null,
+              },
+            ),
+          ),
+        ),
+      );
+
+      await expectLine(tester, en.moneyRestaurantCommission('8'), '+28 DZD');
+      await expectLine(tester, en.moneyPlatformCoupons, '−252 DZD');
+      await expectLine(tester, en.moneyRoundingIncome, '+2 DZD');
+      expect(find.text(en.moneyWaitsForDriver), findsOneWidget);
+      expect(find.text(en.moneyOrderResult), findsNothing);
+      expect(find.textContaining('20%'), findsNothing);
+    });
+
+    testWidgets('a takeout: the restaurant keeps its share and holds the '
+        'commission for the platform', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            order: managerOrderJson(type: 'takeout', driver: null),
+            money: orderMoneyJson(
+              overrides: {
+                'collector': 'restaurant',
+                'delivery_fee': 0,
+                'order_total': 350,
+                'system_funded_discount': 0,
+                'coupon_discount': 0,
+                'amount_before_rounding': 350,
+                'customer_payment': 350,
+                'customer_rounding': 0,
+                'driver_rate': 0,
+                'driver_commission': 0,
+                'system_commission': 28,
+                'commission_collected': 28,
+                'rounding_to_restaurant': 0,
+                'driver_keeps': 0,
+                'driver_to_restaurant': 0,
+                'restaurant_keeps': 322,
+                'restaurant_holds_for_system': 28,
+                'restaurant_owes_system': 28,
+                'system_owes_restaurant': 0,
+                'system_result': 28,
+              },
+            ),
+          ),
+        ),
+      );
+
+      await expectLine(tester, en.moneyCommissionCollected, '28 DZD');
+      await expectLine(tester, en.moneyOrderResult, '+28 DZD');
+      await expectLine(tester, en.moneyRestaurantKeeps, '322 DZD');
+      await expectLine(tester, en.moneyHeldForPlatform, '28 DZD');
+      await expectLine(tester, en.moneyPayableToRestaurant, '0 DZD');
+      await expectLine(tester, en.moneyOwedByRestaurant, '28 DZD');
+      for (final driverLine in [
+        en.moneyDriverCommission('0'),
+        en.moneyDriverKeeps,
+        en.moneyPayableToDriver,
+        en.moneyOwedByDriver,
+        en.moneyCommissionAbsorbed,
+      ]) {
+        expect(find.text(driverLine), findsNothing, reason: driverLine);
+      }
+    });
+
+    testWidgets('a settlement the manager reversed says so', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            money: orderMoneyJson(
+              overrides: {'reversed_at': '2026-12-17T09:00:00+00:00'},
+            ),
+          ),
+        ),
+      );
+
+      await scrollTo(
+        tester,
+        find.text(en.moneyReversedAt(at('2026-12-17T09:00:00+00:00'))),
+      );
+    });
+
     testWidgets('not delivered yet: the rates fixed, not the amounts', (
       tester,
     ) async {
@@ -541,10 +714,20 @@ void main() {
           'issuer': 'loyalty',
         },
         {'code': 'LIVRAISONOFFERTE', 'amount': 100, 'target': 'delivery_fee'},
-        {'code': 'GRANDEFETE2026', 'amount': 135, 'target': 'final_total'},
+        {'code': 'GRANDEFETE2026', 'amount': 133.25, 'target': 'final_total'},
       ],
       birthdayGift: 115,
+      rounding: 1.25,
       reason: 'The restaurant was closed for the holiday',
+    ),
+    money: orderMoneyJson(
+      overrides: {
+        'customer_rounding': 3.75,
+        'rounding_to_driver': 1.25,
+        'rounding_to_restaurant': 2.5,
+        'system_owes_driver': 10,
+        'reversed_at': '2026-12-17T09:00:00+00:00',
+      },
     ),
     timeline: [
       ...deliveredTimelineJson(),

@@ -1763,10 +1763,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingAmountRoundingStepName => 'Pas d\'arrondi (DZD)';
 
   @override
-  String get settingAmountRoundingStepRole => 'Arrondi des frais de livraison et des remises';
+  String get settingAmountRoundingStepRole => 'Arrondi des frais de livraison';
 
   @override
-  String get settingAmountRoundingStepHelp => 'Les frais de livraison sont arrondis au-dessus, et les remises des coupons au-dessous, à un multiple de ce montant. Avec 5, des frais de 162 DZD deviennent 165 et une remise de 312 DZD devient 310. Mettez 1 pour ne plus arrondir.';
+  String get settingAmountRoundingStepHelp => 'Les frais de livraison sont arrondis au-dessus, à un multiple de ce montant. Avec 5, des frais de 162 DZD deviennent 165. Mettez 1 pour ne plus les arrondir. Les remises des coupons ne sont jamais arrondies : seul le montant payé par le client est arrondi aux 5 DZD supérieurs, quel que soit ce réglage.';
 
   @override
   String get settingLoyaltyCouponValidityDaysName => 'Validité des coupons de fidélité (jours)';
@@ -2431,6 +2431,169 @@ class AppLocalizationsFr extends AppLocalizations {
   String platformShareOfDelivery(String percent) {
     return 'Part de la plateforme sur la livraison ($percent %)';
   }
+
+  @override
+  String get roundedUpTo5 => 'Arrondi aux 5 DZD supérieurs';
+
+  @override
+  String get orderSettlement => 'Règlement';
+
+  @override
+  String moneyRestaurantCommission(String percent) {
+    return 'Commission du restaurant ($percent %)';
+  }
+
+  @override
+  String moneyDriverCommission(String percent) {
+    return 'Commission du livreur ($percent %)';
+  }
+
+  @override
+  String get moneyCommissionCollected => 'Commission encaissée en espèces';
+
+  @override
+  String get moneyCommissionAbsorbed => 'Commission absorbée par les coupons';
+
+  @override
+  String get moneyPlatformCoupons => 'Coupons de la plateforme';
+
+  @override
+  String get moneyRoundingIncome => 'Arrondi du paiement client';
+
+  @override
+  String get moneyWaitsForDriver => 'Les espèces sont réparties dès qu\'un livreur prend la commande.';
+
+  @override
+  String get moneyOrderResult => 'Résultat de la commande';
+
+  @override
+  String get moneyCollected => 'Espèces encaissées auprès du client';
+
+  @override
+  String get moneyDriverKeeps => 'Gardé par le livreur';
+
+  @override
+  String get moneyDriverToRestaurant => 'Remis par le livreur au restaurant';
+
+  @override
+  String get moneyHeldForPlatform => 'Gardé pour la plateforme';
+
+  @override
+  String get moneyRestaurantKeeps => 'Gardé par le restaurant';
+
+  @override
+  String get moneyPayableToRestaurantBefore => 'À payer au restaurant avant l\'arrondi';
+
+  @override
+  String get moneyPayableToRestaurant => 'À payer au restaurant';
+
+  @override
+  String get moneyPayableToDriverBefore => 'À payer au livreur avant l\'arrondi';
+
+  @override
+  String get moneyPayableToDriver => 'À payer au livreur';
+
+  @override
+  String get moneyRoundingApplied => 'Arrondi déduit';
+
+  @override
+  String get moneyOwedByDriver => 'Dû par le livreur';
+
+  @override
+  String get moneyRoundingHeld => 'Dont arrondi gardé par le livreur';
+
+  @override
+  String get moneyOwedByRestaurant => 'Dû par le restaurant';
+
+  @override
+  String moneySettledAt(String time) {
+    return 'Réglée le $time';
+  }
+
+  @override
+  String moneyReversedAt(String time) {
+    return 'Règlement annulé le $time';
+  }
+
+  @override
+  String get moneyNotSettled => 'Pas encore réglée';
+
+  @override
+  String get wholeDinarsOnly => 'Les espèces se paient en dinars entiers.';
+
+  @override
+  String centimesKept(String amount) {
+    return '$amount restent dus pour un prochain paiement : les espèces se paient en dinars entiers.';
+  }
+
+  @override
+  String get reasonOrderShare => 'Part non couverte par les espèces';
+
+  @override
+  String get financeReport => 'Rapport financier';
+
+  @override
+  String financeReportNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes réglées selon les règles du 16 décembre 2026, au jour de leur livraison.',
+      one: '1 commande réglée selon les règles du 16 décembre 2026, au jour de sa livraison.',
+      zero: 'Aucune commande réglée selon les règles du 16 décembre 2026 ces jours-là.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get financeRoundingIncome => 'Recette d\'arrondi';
+
+  @override
+  String get financeRoundingIncomeDesc => 'Ce que les clients ont payé au-delà du montant de leur commande, jusqu\'aux 5 DZD supérieurs. Compté une fois par commande.';
+
+  @override
+  String get financeRoundingToDrivers => 'Arrondi déduit de ce que la plateforme doit aux livreurs';
+
+  @override
+  String get financeRoundingToRestaurants => 'Arrondi déduit de ce que la plateforme doit aux restaurants';
+
+  @override
+  String get financeRoundingHeld => 'Arrondi gardé par les livreurs';
+
+  @override
+  String get financeRoundingHeldDesc => 'L\'arrondi que les livreurs gardent pour la plateforme, jusqu\'à ce qu\'ils lui paient ce qu\'ils lui doivent.';
+
+  @override
+  String get financeCommissionAccrued => 'Commission acquise';
+
+  @override
+  String get financeCommissionAccruedDesc => 'La commission sur les plats des restaurants et sur les frais de livraison des livreurs, aux taux propres à chaque commande.';
+
+  @override
+  String get financeCommissionFromRestaurants => 'Des restaurants';
+
+  @override
+  String get financeCommissionFromDrivers => 'Des livreurs';
+
+  @override
+  String get financeCommissionCollectedDesc => 'La part de la commission que l\'argent des clients a apportée.';
+
+  @override
+  String get financeCommissionAbsorbedDesc => 'La commission pour laquelle les coupons n\'ont laissé aucune espèce. Elle n\'est jamais due à la plateforme.';
+
+  @override
+  String get financeDiscountsPlatform => 'Remises payées par la plateforme';
+
+  @override
+  String get financeDiscountsRestaurants => 'Remises payées par les restaurants';
+
+  @override
+  String get financeDiscountsDrivers => 'Remises payées par les livreurs';
+
+  @override
+  String get financePlatformResult => 'Résultat de la plateforme';
+
+  @override
+  String get financePlatformResultDesc => 'La commission acquise, moins les coupons de la plateforme, plus l\'arrondi.';
 
   @override
   String dishOptionNo(String name) {

@@ -370,10 +370,15 @@ void main() {
 
       expect(backend.last('POST', restaurantPaymentsPath).json, {
         'restaurant_id': 4,
-        'amount': 500.0,
+        'amount': 500,
         'selected_period': 'all',
         'notes': 'Cash',
       });
+      // Cash in whole dinars: the server refuses 500.0 as no integer
+      expect(
+        backend.last('POST', restaurantPaymentsPath).json['amount'],
+        isA<int>(),
+      );
       expect(recorded.status, 'confirmed');
     });
 
@@ -390,9 +395,10 @@ void main() {
       await source.recordSystemPayment(driverId: 25, amount: 200);
 
       expect(backend.last('POST', paymentsPath).json, {
-        'amount': 200.0,
+        'amount': 200,
         'driver_id': 25,
       });
+      expect(backend.last('POST', paymentsPath).json['amount'], isA<int>());
     });
 
     // Decision 6 of manager_suite_report.md: no payment from the platform
@@ -430,8 +436,12 @@ void main() {
       await source.recordPlatformPayment(driverId: 25, amount: 80);
       expect(backend.last('POST', platformPaymentsPath).json, {
         'driver_id': 25,
-        'amount': 80.0,
+        'amount': 80,
       });
+      expect(
+        backend.last('POST', platformPaymentsPath).json['amount'],
+        isA<int>(),
+      );
     });
 
     // The owner's ask, 2026-11-14: some days, a kind, and what they moved

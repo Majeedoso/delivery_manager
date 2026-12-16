@@ -453,6 +453,8 @@ class BankBloc extends Bloc<BankEvent, BankState> {
             formattedAmount: formattedAmount,
             hasExistingTransaction: hasExisting,
             existingTransactionStatus: existingStatus,
+            carriedForward:
+                (data['carried_forward'] as num?)?.toDouble() ?? 0,
           ),
         );
       },
@@ -504,6 +506,8 @@ class BankBloc extends Bloc<BankEvent, BankState> {
             formattedAmount: formattedAmount,
             hasExistingTransaction: hasExisting,
             existingTransactionStatus: existingStatus,
+            carriedForward:
+                (data['carried_forward'] as num?)?.toDouble() ?? 0,
           ),
         );
       },

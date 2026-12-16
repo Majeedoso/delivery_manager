@@ -550,24 +550,47 @@ void main() {
       );
     });
 
-    // M33: "12,5" was refused as an invalid amount, Arabic digits too
-    testWidgets('an amount typed with a comma, or in Arabic digits', (
-      tester,
-    ) async {
+    // M33: "12,5" was refused as an invalid amount, Arabic digits too. Cash
+    // is paid in whole dinars (the owner's spec, 2026-12-16): centimes are
+    // refused for what they are
+    testWidgets('an amount in Arabic digits; one with centimes, typed with a '
+        'comma, is refused', (tester) async {
       await pump(tester, const NewTransactionScreen());
       await emit(tester, BalanceLoaded(balance: owed));
       await choose(tester, 'Pizzeria Le Phare');
 
       await fillIn(tester, amount: '1250,5');
       await tapOn(tester, submit());
+      expect(find.text(en.wholeDinarsOnly), findsOneWidget);
+      expect(find.text(en.invalidAmount), findsNothing);
+
       await fillIn(tester, amount: '٥٠٠');
       await tapOn(tester, submit());
 
-      expect(find.text(en.invalidAmount), findsNothing);
       expect(
         sent().whereType<RecordRestaurantPaymentEvent>().map((e) => e.amount),
-        [1250.5, 500],
+        [500],
       );
+    });
+
+    testWidgets('what is due with centimes: they stay owed, said under the '
+        'amount', (tester) async {
+      await pump(tester, const NewTransactionScreen());
+      await emit(tester, BalanceLoaded(balance: owed));
+      await choose(tester, 'Pizzeria Le Phare');
+      expect(find.text(en.centimesKept('0.40 ${en.currency}')), findsNothing);
+
+      await emit(
+        tester,
+        const AmountCalculated(
+          amount: 208.4,
+          formattedAmount: '208.40 DZD',
+          carriedForward: 0.4,
+        ),
+      );
+
+      expect(find.text('208.40 DZD'), findsOneWidget);
+      expect(find.text(en.centimesKept('0.40 ${en.currency}')), findsOneWidget);
     });
 
     testWidgets('no amount, or none above 0: nothing is sent', (tester) async {
@@ -688,6 +711,7 @@ void main() {
             amount: 0,
             formattedAmount: '0.00 DZD',
             hasExistingTransaction: true,
+            carriedForward: 0.4,
           ),
         );
 
@@ -1267,6 +1291,24 @@ void main() {
       expect(find.text(en.receivedPayment), findsNothing);
     });
 
+    testWidgets('what the cash of an order did not cover says so', (
+      tester,
+    ) async {
+      final share = balanceOf(
+        debts: [
+          balanceEntryJson(
+            balance: 208,
+            details: [
+              balanceDetailJson(id: 33, amount: 208, reason: 'order_share'),
+            ],
+          ),
+        ],
+      );
+      await open(tester, share.restaurantDebts.single, balance: share);
+
+      expect(find.text(en.reasonOrderShare), findsOneWidget);
+    });
+
     // M35: a restaurant both owing the platform and owed by it showed its
     // credit on its debt's page, and the debt read "Credit Details"
     testWidgets('what the platform owes a restaurant that also owes it: its '
@@ -1462,7 +1504,7 @@ void main() {
         find.text(en.platformPaymentTitle('Pizzeria Le Phare')),
         findsOneWidget,
       );
-      expect(find.widgetWithText(TextField, '150.00'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '150'), findsOneWidget);
       await tester.tap(find.text(en.confirm));
       await tester.pumpAndSettle();
 
@@ -1472,16 +1514,41 @@ void main() {
       );
     });
 
-    testWidgets('a driver: by their user id, typed the French way', (
-      tester,
-    ) async {
+    testWidgets('a driver: by their user id, in whole dinars', (tester) async {
       await openOwed(tester, toDriver);
       await pay(tester, '75,5');
 
+      expect(find.text(en.wholeDinarsOnly), findsOneWidget);
+      expect(sent().whereType<RecordPlatformPaymentEvent>(), isEmpty);
+
+      await tester.enterText(
+        find
+            .descendant(
+              of: find.byType(AlertDialog),
+              matching: find.byType(TextField),
+            )
+            .first,
+        '75',
+      );
+      await tester.tap(find.text(en.confirm));
+      await tester.pumpAndSettle();
+
       expect(
         sent().last,
-        const RecordPlatformPaymentEvent(driverId: 25, amount: 75.5),
+        const RecordPlatformPaymentEvent(driverId: 25, amount: 75),
       );
+    });
+
+    testWidgets('owed with centimes: the whole dinars, the centimes owed for '
+        'later', (tester) async {
+      await openOwed(
+        tester,
+        balanceOf(debts: [balanceEntryJson(balance: 150.4)]),
+      );
+      await tapOn(tester, find.text(en.payFromPlatform));
+
+      expect(find.widgetWithText(TextField, '150'), findsOneWidget);
+      expect(find.text(en.centimesKept('0.40 ${en.currency}')), findsOneWidget);
     });
 
     // Anyone may pay more than they owe, the difference owed back (the owner's
@@ -1851,7 +1918,7 @@ void main() {
 
       expect(find.text('-5000.00 DZD'), findsNWidgets(2));
       await tapOn(tester, find.text(en.payFromPlatform));
-      expect(find.widgetWithText(TextField, '2000.00'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '2000'), findsOneWidget);
       await tester.tap(find.text(en.confirm));
       await tester.pumpAndSettle();
 

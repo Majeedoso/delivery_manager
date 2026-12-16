@@ -823,6 +823,9 @@ Map<String, dynamic> paymentAmountJson({
 }) => ok({
   'amount': amount,
   'formatted_amount': '${phpMoney(amount)} DZD',
+  // Cash changes hands in whole dinars: the centimes stay owed
+  'payable_now': amount.truncate(),
+  'carried_forward': ((amount * 100).round() % 100) / 100,
   'has_existing_transaction': waiting,
   'existing_transaction_status': waiting ? 'pending' : null,
 }, message: 'Amount calculated successfully');
@@ -859,7 +862,8 @@ Map<String, dynamic> managerOrderJson({
     'decision': 'confirmed',
   },
   List<Map<String, dynamic>> coupons = const [],
-  int birthdayGift = 0,
+  num birthdayGift = 0,
+  num rounding = 0,
   String? reason,
 }) => {
   'id': id,
@@ -881,10 +885,18 @@ Map<String, dynamic> managerOrderJson({
     'coupons': coupons,
     'birthday_gift': birthdayGift,
     'delivery_fee': type == 'delivery' ? 200 : 0,
+    'rounding': rounding,
+    // In centimes: a coupon may take 233.75 off, the rounding add 3.75
     'total':
-        (type == 'delivery' ? 1800 : 1600) -
-        coupons.fold<int>(0, (sum, coupon) => sum + (coupon['amount'] as int)) -
-        birthdayGift,
+        ((type == 'delivery' ? 1800 : 1600) * 100 -
+            coupons.fold<int>(
+              0,
+              (sum, coupon) =>
+                  sum + ((coupon['amount'] as num) * 100).round(),
+            ) -
+            (birthdayGift * 100).round() +
+            (rounding * 100).round()) ~/
+        100,
   },
   'rejection_reason': reason,
 };
@@ -998,6 +1010,7 @@ List<Map<String, dynamic>> deliveredTimelineJson() => [
 Map<String, dynamic> orderDetailsJson({
   Map<String, dynamic>? order,
   List<Map<String, dynamic>>? timeline,
+  Map<String, dynamic>? money,
   Map<String, dynamic> commission = const {
     'order_percentage': '10.00',
     'order_amount': '160.00',
@@ -1038,9 +1051,100 @@ Map<String, dynamic> orderDetailsJson({
     },
   ],
   'commission': commission,
+  'money': money,
   'timeline': timeline ?? deliveredTimelineJson(),
   'delivery_tracking': {'step_positions': {}},
 }, message: 'Order details retrieved successfully');
+
+/// An order's `money` (Order::moneyStatement), the spec's example 9.1 (the
+/// owner's, 2026-12-16): 350 of dishes and 70 of delivery at 8 % and 20 %, a
+/// platform coupon of 60 %; the customer pays 168 rounded up to 170, and the
+/// 2 of rounding come off the 210 the platform owed the restaurant. Settled
+/// at delivery; [overrides] changes figures.
+Map<String, dynamic> orderMoneyJson({
+  Map<String, dynamic> overrides = const {},
+}) => {
+  'collector': 'driver',
+  'food_subtotal': 350,
+  'delivery_fee': 70,
+  'order_total': 420,
+  'system_funded_discount': 252,
+  'restaurant_funded_discount': 0,
+  'driver_funded_discount': 0,
+  'coupon_discount': 252,
+  'amount_before_rounding': 168,
+  'customer_payment': 170,
+  'customer_rounding': 2,
+  'restaurant_rate': 8,
+  'restaurant_commission_base': 350,
+  'restaurant_commission': 28,
+  'restaurant_net': 322,
+  'driver_rate': 20,
+  'driver_commission_base': 70,
+  'driver_commission': 14,
+  'driver_net': 56,
+  'system_commission': 42,
+  'restaurant_target': 322,
+  'restaurant_funding_debt': 0,
+  'driver_target': 56,
+  'driver_funding_debt': 0,
+  'driver_allocation': 56,
+  'restaurant_allocation': 112,
+  'commission_collected': 0,
+  'rounding_to_driver': 0,
+  'rounding_to_restaurant': 2,
+  'rounding_held': 0,
+  'driver_keeps': 56,
+  'driver_to_restaurant': 114,
+  'centimes_moved': 0,
+  'driver_holds_for_system': 0,
+  'restaurant_keeps': 0,
+  'restaurant_holds_for_system': 0,
+  'driver_owes_system': 0,
+  'restaurant_owes_system': 0,
+  'system_owes_driver': 0,
+  'system_owes_restaurant': 208,
+  'system_result': -208,
+  'settled_at': '2026-12-16T11:28:00+00:00',
+  'reversed_at': null,
+  ...overrides,
+};
+
+/// What a driver's share leaves unknown until one takes the order.
+const driverFiguresOfMoney = [
+  'driver_rate', 'driver_commission_base', 'driver_commission', 'driver_net',
+  'system_commission', 'restaurant_target', 'restaurant_funding_debt',
+  'driver_target', 'driver_funding_debt', 'driver_allocation',
+  'restaurant_allocation', 'commission_collected', 'rounding_to_driver',
+  'rounding_to_restaurant', 'rounding_held', 'driver_keeps',
+  'driver_to_restaurant', 'centimes_moved', 'driver_holds_for_system',
+  'restaurant_keeps', 'restaurant_holds_for_system', 'driver_owes_system',
+  'restaurant_owes_system', 'system_owes_driver', 'system_owes_restaurant',
+  'system_result',
+];
+
+/// GET /manager/finance/report: the orders settled on the days asked.
+Map<String, dynamic> financeReportJson({
+  int orders = 3,
+  num rounding = 7.5,
+}) => ok({
+  'orders': orders,
+  'rounding': {
+    'total': rounding,
+    'to_drivers': 1.25,
+    'to_restaurants': 4,
+    'held_for_platform': 2.25,
+  },
+  'commission': {
+    'accrued': 126,
+    'from_restaurants': 84,
+    'from_drivers': 42,
+    'collected': 84,
+    'not_collected': 42,
+  },
+  'discounts': {'platform': 252, 'restaurants': 70, 'drivers': 0},
+  'platform_result': -118.5,
+}, message: 'Finance report retrieved successfully');
 
 // ----------------------------------------------------------- Statistics
 

@@ -162,32 +162,35 @@ String dishOptionChanges(AppLocalizations l10n, OrderDish dish) => [
 /// What the customer pays, step by step, as the checkout counts it (the
 /// owner's ask, 2026-12-12): the dishes, their coupons, the loyalty points (a
 /// coupon on the dishes), the delivery fee, its coupons, the coupons on the
-/// whole order, then the birthday gift. Each discount names its codes and is
-/// followed by the total it leaves; the last total is the net total, what the
-/// customer was charged. A line: its label, its amount, whether it is a total,
-/// and a discount's codes.
+/// whole order, then the birthday gift, and what rounding the payment up to
+/// 5 DZD added. Each discount names its codes and is followed by the total it
+/// leaves; the last total is the net total, what the customer was charged. A
+/// line: its label, its amount, whether it is a total, and a discount's codes.
 List<(String, String, bool, String?)> orderPriceSteps(
   AppLocalizations l10n,
   ManagerOrder order,
 ) {
   final price = order.price;
-  var total = price.dishes;
+  // Counted in centimes, so that the discounts' centimes add up exactly
+  int centimes(num dinars) => (dinars * 100).round();
+  String money(int centimes) => orderMoney(l10n, centimes / 100);
+  var total = centimes(price.dishes);
   final steps = <(String, String, bool, String?)>[
-    (l10n.orderDishesTotal, orderMoney(l10n, total), false, null),
+    (l10n.orderDishesTotal, money(total), false, null),
   ];
   void takeOff(String label, String totalAfter, bool Function(OrderCoupon) on) {
     final coupons = price.coupons.where(on).toList();
     if (coupons.isEmpty) return;
-    final amount = coupons.fold(0, (sum, coupon) => sum + coupon.amount);
+    final amount = coupons.fold(0, (sum, coupon) => sum + centimes(coupon.amount));
     total -= amount;
     steps
       ..add((
         label,
-        '−${orderMoney(l10n, amount)}',
+        '−${money(amount)}',
         false,
         coupons.map((coupon) => coupon.code).join(', '),
       ))
-      ..add((totalAfter, orderMoney(l10n, total), true, null));
+      ..add((totalAfter, money(total), true, null));
   }
 
   takeOff(
@@ -201,7 +204,7 @@ List<(String, String, bool, String?)> orderPriceSteps(
     (coupon) => coupon.target == 'subtotal' && coupon.issuer == 'loyalty',
   );
   if (order.type == 'delivery') {
-    total += price.deliveryFee;
+    total += centimes(price.deliveryFee);
     steps.add((
       l10n.deliveryFee,
       orderMoney(l10n, price.deliveryFee),
@@ -223,6 +226,14 @@ List<(String, String, bool, String?)> orderPriceSteps(
     steps.add((
       l10n.orderBirthdayGift,
       '−${orderMoney(l10n, price.birthdayGift)}',
+      false,
+      null,
+    ));
+  }
+  if (price.rounding > 0) {
+    steps.add((
+      l10n.roundedUpTo5,
+      '+${orderMoney(l10n, price.rounding)}',
       false,
       null,
     ));

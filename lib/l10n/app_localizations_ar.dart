@@ -1773,10 +1773,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingAmountRoundingStepName => 'وحدة التقريب (دج)';
 
   @override
-  String get settingAmountRoundingStepRole => 'تقريب رسوم التوصيل وخصومات القسائم';
+  String get settingAmountRoundingStepRole => 'تقريب رسوم التوصيل';
 
   @override
-  String get settingAmountRoundingStepHelp => 'تُقرَّب رسوم التوصيل إلى الأعلى، وخصومات القسائم إلى الأسفل، إلى أحد مضاعفات هذا المبلغ. فمع القيمة 5، تصبح رسوم 162 دج 165 دج، ويصبح خصم 312 دج 310 دج. ضع 1 لإيقاف التقريب.';
+  String get settingAmountRoundingStepHelp => 'تُقرَّب رسوم التوصيل إلى الأعلى إلى أحد مضاعفات هذا المبلغ. فمع القيمة 5، تصبح رسوم 162 دج 165 دج. ضع 1 لإيقاف تقريبها. أما خصومات القسائم فلا تُقرَّب أبدًا: وحده المبلغ الذي يدفعه العميل يُقرَّب إلى مضاعف 5 دج التالي، أيًّا كانت قيمة هذا الإعداد.';
 
   @override
   String get settingLoyaltyCouponValidityDaysName => 'مدة صلاحية قسيمة الولاء (بالأيام)';
@@ -2444,6 +2444,172 @@ class AppLocalizationsAr extends AppLocalizations {
   String platformShareOfDelivery(String percent) {
     return 'حصة المنصة من رسوم التوصيل ($percent%)';
   }
+
+  @override
+  String get roundedUpTo5 => 'التقريب إلى مضاعف 5 دج التالي';
+
+  @override
+  String get orderSettlement => 'التسوية';
+
+  @override
+  String moneyRestaurantCommission(String percent) {
+    return 'عمولة المطعم ($percent%)';
+  }
+
+  @override
+  String moneyDriverCommission(String percent) {
+    return 'عمولة السائق ($percent%)';
+  }
+
+  @override
+  String get moneyCommissionCollected => 'العمولة المحصّلة نقدًا';
+
+  @override
+  String get moneyCommissionAbsorbed => 'العمولة التي استهلكتها القسائم';
+
+  @override
+  String get moneyPlatformCoupons => 'قسائم المنصة';
+
+  @override
+  String get moneyRoundingIncome => 'تقريب دفعة العميل';
+
+  @override
+  String get moneyWaitsForDriver => 'يُوزَّع النقد بعد أن يقبل سائقٌ الطلب.';
+
+  @override
+  String get moneyOrderResult => 'نتيجة الطلب';
+
+  @override
+  String get moneyCollected => 'النقد المحصَّل من العميل';
+
+  @override
+  String get moneyDriverKeeps => 'يحتفظ به السائق';
+
+  @override
+  String get moneyDriverToRestaurant => 'يدفعه السائق للمطعم';
+
+  @override
+  String get moneyHeldForPlatform => 'محفوظ للمنصة';
+
+  @override
+  String get moneyRestaurantKeeps => 'يحتفظ به المطعم';
+
+  @override
+  String get moneyPayableToRestaurantBefore => 'مستحق للمطعم قبل التقريب';
+
+  @override
+  String get moneyPayableToRestaurant => 'مستحق للمطعم';
+
+  @override
+  String get moneyPayableToDriverBefore => 'مستحق للسائق قبل التقريب';
+
+  @override
+  String get moneyPayableToDriver => 'مستحق للسائق';
+
+  @override
+  String get moneyRoundingApplied => 'التقريب المخصوم';
+
+  @override
+  String get moneyOwedByDriver => 'مستحق على السائق';
+
+  @override
+  String get moneyRoundingHeld => 'منه تقريب يحتفظ به السائق';
+
+  @override
+  String get moneyOwedByRestaurant => 'مستحق على المطعم';
+
+  @override
+  String moneySettledAt(String time) {
+    return 'سُوّيت في $time';
+  }
+
+  @override
+  String moneyReversedAt(String time) {
+    return 'أُلغيت التسوية في $time';
+  }
+
+  @override
+  String get moneyNotSettled => 'لم تُسوَّ بعد';
+
+  @override
+  String get wholeDinarsOnly => 'يُدفع النقد بالدينار الكامل.';
+
+  @override
+  String centimesKept(String amount) {
+    return 'يبقى $amount مستحقًا لدفعة لاحقة: يُدفع النقد بالدينار الكامل.';
+  }
+
+  @override
+  String get reasonOrderShare => 'حصة لم يغطها النقد';
+
+  @override
+  String get financeReport => 'التقرير المالي';
+
+  @override
+  String financeReportNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلب سُوّي وفق قواعد 16 ديسمبر 2026، حسب يوم توصيله.',
+      many: '$count طلبًا سُوّي وفق قواعد 16 ديسمبر 2026، حسب يوم توصيله.',
+      few: '$count طلبات سُوّيت وفق قواعد 16 ديسمبر 2026، حسب يوم توصيلها.',
+      two: 'طلبان سُوّيا وفق قواعد 16 ديسمبر 2026، حسب يوم توصيلهما.',
+      one: 'طلب واحد سُوّي وفق قواعد 16 ديسمبر 2026، حسب يوم توصيله.',
+      zero: 'لا طلب سُوّي وفق قواعد 16 ديسمبر 2026 في هذه الأيام.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get financeRoundingIncome => 'دخل التقريب';
+
+  @override
+  String get financeRoundingIncomeDesc => 'ما دفعه العملاء زيادةً على مبلغ طلبهم حتى مضاعف 5 دج التالي. يُسجَّل مرة واحدة لكل طلب.';
+
+  @override
+  String get financeRoundingToDrivers => 'تقريب خُصم مما تدين به المنصة للسائقين';
+
+  @override
+  String get financeRoundingToRestaurants => 'تقريب خُصم مما تدين به المنصة للمطاعم';
+
+  @override
+  String get financeRoundingHeld => 'تقريب يحتفظ به السائقون';
+
+  @override
+  String get financeRoundingHeldDesc => 'التقريب الذي يحتفظ به السائقون للمنصة حتى يدفعوا لها ما عليهم.';
+
+  @override
+  String get financeCommissionAccrued => 'العمولة المكتسبة';
+
+  @override
+  String get financeCommissionAccruedDesc => 'العمولة على أطباق المطاعم ورسوم توصيل السائقين، بنسب كل طلب.';
+
+  @override
+  String get financeCommissionFromRestaurants => 'من المطاعم';
+
+  @override
+  String get financeCommissionFromDrivers => 'من السائقين';
+
+  @override
+  String get financeCommissionCollectedDesc => 'الجزء من العمولة الذي جاء به نقد العملاء.';
+
+  @override
+  String get financeCommissionAbsorbedDesc => 'العمولة التي لم تترك لها القسائم نقدًا. لا تُستحق للمنصة أبدًا.';
+
+  @override
+  String get financeDiscountsPlatform => 'خصومات دفعتها المنصة';
+
+  @override
+  String get financeDiscountsRestaurants => 'خصومات دفعتها المطاعم';
+
+  @override
+  String get financeDiscountsDrivers => 'خصومات دفعها السائقون';
+
+  @override
+  String get financePlatformResult => 'نتيجة المنصة';
+
+  @override
+  String get financePlatformResultDesc => 'العمولة المكتسبة، ناقص قسائم المنصة، زائد التقريب.';
 
   @override
   String dishOptionNo(String name) {

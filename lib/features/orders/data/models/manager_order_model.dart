@@ -8,6 +8,27 @@ double? _number(Object? value) =>
 
 int _amount(Object? value) => _number(value)?.round() ?? 0;
 
+/// An amount with its centimes: a whole one as an int, so 250.0 reads "250".
+num _exact(Object? value) {
+  final number = _number(value) ?? 0;
+  return number == number.roundToDouble() ? number.round() : number;
+}
+
+/// The order's money as `money` sends it: null for an order placed before
+/// 2026-12-16.
+OrderMoney? _money(Object? json) => json is Map<String, dynamic>
+    ? OrderMoney(
+        collector: json['collector'] as String? ?? 'driver',
+        amounts: {
+          for (final MapEntry(:key, :value) in json.entries)
+            if (!const {'collector', 'settled_at', 'reversed_at'}.contains(key))
+              key: value == null ? null : _exact(value),
+        },
+        settledAt: tryParseServerTime(json['settled_at']),
+        reversedAt: tryParseServerTime(json['reversed_at']),
+      )
+    : null;
+
 /// A text the server may leave empty.
 String? _text(Object? value) =>
     value is String && value.trim().isNotEmpty ? value.trim() : null;
@@ -71,13 +92,14 @@ class ManagerOrderModel extends ManagerOrder {
             if (coupon is Map)
               OrderCoupon(
                 code: '${coupon['code'] ?? ''}',
-                amount: _amount(coupon['amount']),
+                amount: _exact(coupon['amount']),
                 target: '${coupon['target'] ?? 'subtotal'}',
                 issuer: _text(coupon['issuer']),
               ),
         ],
-        birthdayGift: _amount(price['birthday_gift']),
+        birthdayGift: _exact(price['birthday_gift']),
         deliveryFee: _amount(price['delivery_fee']),
+        rounding: _exact(price['rounding']),
         total: _amount(price['total']),
       ),
       reason: _text(json['rejection_reason']),
@@ -94,6 +116,7 @@ class OrderDetailsModel extends OrderDetails {
     super.instructions,
     super.dishes,
     super.commission,
+    super.money,
     super.timeline,
   });
 
@@ -134,6 +157,7 @@ class OrderDetailsModel extends OrderDetails {
         deliveryPercentage: _number(commission['delivery_percentage']),
         deliveryAmount: _number(commission['delivery_amount']),
       ),
+      money: _money(json['money']),
       timeline: [
         for (final step in json['timeline'] as List? ?? const [])
           if (step is Map<String, dynamic>)

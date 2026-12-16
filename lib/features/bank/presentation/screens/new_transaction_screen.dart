@@ -44,6 +44,10 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
   double? _calculatedDriverAmount;
   bool _isCalculatingDriver = false;
 
+  // The centimes of the amount due: cash is paid in whole dinars, they stay
+  // owed for a later payment
+  double _carriedForward = 0;
+
   // The restaurant or driver chosen sent a payment from its app that waits
   // for the manager's answer: the amount reads 0, and another is refused
   bool _paymentWaiting = false;
@@ -235,6 +239,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
               setState(() {
                 _isCalculating = false;
                 _calculatedAmount = state.amount;
+                _carriedForward = state.carriedForward;
                 _paymentWaiting = state.hasExistingTransaction;
               });
             } else if (state is AmountCalculationError) {
@@ -251,6 +256,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
               setState(() {
                 _isCalculatingDriver = false;
                 _calculatedDriverAmount = state.amount;
+                _carriedForward = state.carriedForward;
                 _paymentWaiting = state.hasExistingTransaction;
               });
             } else if (state is SystemAmountCalculationError) {
@@ -773,15 +779,23 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                     // Amount Input
                     TextFormField(
                       controller: _amountController,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
+                      keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.amount,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
                         suffixText: AppLocalizations.of(context)!.currency,
+                        helperText:
+                            _carriedForward > 0 &&
+                                (_selectedPaymentType == 'restaurant'
+                                        ? _calculatedAmount
+                                        : _calculatedDriverAmount) !=
+                                    null
+                            ? AppLocalizations.of(context)!.centimesKept(
+                                '${_carriedForward.toStringAsFixed(2)} ${AppLocalizations.of(context)!.currency}',
+                              )
+                            : null,
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
@@ -790,6 +804,9 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                         final amount = parseTypedAmount(value);
                         if (amount == null || amount <= 0) {
                           return AppLocalizations.of(context)!.invalidAmount;
+                        }
+                        if (amount != amount.roundToDouble()) {
+                          return AppLocalizations.of(context)!.wholeDinarsOnly;
                         }
                         return null;
                       },

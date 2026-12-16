@@ -171,6 +171,67 @@ void main() {
       );
     });
 
+    test('placed since 2026-12-16: a discount\'s centimes, the rounding and '
+        'its money, as the server keeps it', () {
+      final details = OrderDetailsModel.fromJson(
+        orderDetailsJson(
+          order: managerOrderJson(
+            coupons: [
+              {'code': 'SIXTY', 'amount': 233.75, 'target': 'subtotal'},
+            ],
+            birthdayGift: 12.5,
+            // 1800 − 233.75 − 12.5 = 1553.75, rounded up to 1555
+            rounding: 1.25,
+          ),
+          money: orderMoneyJson(),
+        )['data'] as Map<String, dynamic>,
+      );
+
+      expect(details.order.price.coupons.single.amount, 233.75);
+      expect(details.order.price.birthdayGift, 12.5);
+      expect(details.order.price.rounding, 1.25);
+      expect(details.order.price.total, 1555);
+      final money = details.money!;
+      expect(money.collector, 'driver');
+      expect(money.isShared, isTrue);
+      expect(money['restaurant_rate'], 8);
+      expect(money['system_result'], -208);
+      expect(money['system_owes_restaurant'], 208);
+      expect(money['system_owes_restaurant'], isA<int>(), reason: '208.0 reads "208"');
+      expect(money.settledAt, DateTime.utc(2026, 12, 16, 11, 28).toLocal());
+      expect(money.reversedAt, isNull);
+    });
+
+    test('placed earlier: no money, whole amounts, no rounding', () {
+      final details = OrderDetailsModel.fromJson(
+        orderDetailsJson(
+          order: managerOrderJson(
+            coupons: [
+              {'code': 'WELCOME', 'amount': 150.0},
+            ],
+          ),
+        )['data'] as Map<String, dynamic>,
+      );
+
+      expect(details.money, isNull);
+      expect(details.order.price.rounding, 0);
+      expect(details.order.price.coupons.single.amount, isA<int>());
+    });
+
+    test('a delivery no driver took has no share of the cash yet', () {
+      final details = OrderDetailsModel.fromJson(
+        orderDetailsJson(
+          money: orderMoneyJson(
+            overrides: {for (final name in driverFiguresOfMoney) name: null},
+          ),
+        )['data'] as Map<String, dynamic>,
+      );
+
+      expect(details.money!.isShared, isFalse);
+      expect(details.money!.amounts['driver_keeps'], isNull);
+      expect(details.money!['driver_keeps'], 0);
+    });
+
     test('an order not delivered yet has its rates, not its amounts', () {
       final details = OrderDetailsModel.fromJson(
         orderDetailsJson(

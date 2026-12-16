@@ -8,6 +8,7 @@ import 'package:delivery_manager/features/orders/presentation/controller/orders_
 import 'package:delivery_manager/features/orders/presentation/screens/orders_screen.dart';
 import 'package:delivery_manager/features/orders/presentation/widgets/order_card.dart';
 import 'package:delivery_manager/features/orders/presentation/widgets/order_labels.dart';
+import 'package:delivery_manager/features/orders/presentation/widgets/order_settlement.dart';
 import 'package:delivery_manager/features/orders/presentation/widgets/order_timeline.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -189,23 +190,35 @@ class _Details extends StatelessWidget {
           title: l10n.orderPrice,
           children: [
             OrderPriceSteps(order: order),
-            // The rates fixed on the order; the amounts once it is delivered
-            if (commission.dishesPercentage case final rate?)
+            // The rates fixed on the order; the amounts once it is delivered.
+            // An order placed since 2026-12-16 says them in its settlement
+            if (details.money == null &&
+                commission.dishesPercentage != null)
               OrderAmount(
-                l10n.platformShareOfDishes(percentText(rate)),
+                l10n.platformShareOfDishes(
+                  percentText(commission.dishesPercentage!),
+                ),
                 commission.dishesAmount == null
                     ? '—'
                     : orderMoney(l10n, commission.dishesAmount!),
               ),
-            if (commission.deliveryPercentage case final rate?)
+            if (details.money == null &&
+                commission.deliveryPercentage != null)
               OrderAmount(
-                l10n.platformShareOfDelivery(percentText(rate)),
+                l10n.platformShareOfDelivery(
+                  percentText(commission.deliveryPercentage!),
+                ),
                 commission.deliveryAmount == null
                     ? '—'
                     : orderMoney(l10n, commission.deliveryAmount!),
               ),
           ],
         ),
+        if (details.money case final money?)
+          _Section(
+            title: l10n.orderSettlement,
+            children: [OrderSettlementLines(money: money)],
+          ),
         _Section(
           title: l10n.orderPayment,
           children: [

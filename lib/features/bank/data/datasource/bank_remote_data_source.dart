@@ -309,7 +309,8 @@ class BankRemoteDataSourceImpl implements BankRemoteDataSource {
     try {
       final data = <String, dynamic>{
         'restaurant_id': restaurantId,
-        'amount': amount,
+        // Cash changes hands in whole dinars (the server refuses centimes)
+        'amount': amount.round(),
       };
 
       if (selectedPeriod != null && selectedPeriod.isNotEmpty) {
@@ -376,7 +377,7 @@ class BankRemoteDataSourceImpl implements BankRemoteDataSource {
         data: {
           'restaurant_id': ?restaurantId,
           'driver_id': ?driverId,
-          'amount': amount,
+          'amount': amount.round(),
           if (notes != null && notes.isNotEmpty) 'notes': notes,
         },
       );
@@ -399,7 +400,10 @@ class BankRemoteDataSourceImpl implements BankRemoteDataSource {
     );
 
     try {
-      final data = <String, dynamic>{'amount': amount, 'driver_id': driverId};
+      final data = <String, dynamic>{
+        'amount': amount.round(),
+        'driver_id': driverId,
+      };
 
       if (notes != null && notes.isNotEmpty) {
         data['notes'] = notes;
