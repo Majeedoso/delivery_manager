@@ -94,7 +94,8 @@ void main() {
     expect(find.text('The Grande Poste'), findsOneWidget);
     expect(find.text(en.deliveryAreaOn), findsOneWidget);
     expect(find.text(en.deliveryAreaOff), findsOneWidget);
-    expect(find.text('36.7538, 3.0588 · 5.0 km'), findsNWidgets(2));
+    expect(find.text('5.0 km'), findsNWidgets(2));
+    expect(find.textContaining('36.7538'), findsNothing, reason: 'no coordinates');
   });
 
   testWidgets('a zone is switched off or on with its switch', (tester) async {

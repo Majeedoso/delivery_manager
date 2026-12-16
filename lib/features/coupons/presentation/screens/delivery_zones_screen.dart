@@ -292,7 +292,8 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                   ),
                 ),
               ],
-              if (zone.hasLocation) ...[
+              // No coordinates in plain text (the owner's rule, 2026-12-16)
+              if (zone.hasLocation && zone.radiusKm != null) ...[
                 SizedBox(height: 1.5.h),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 1.h),
@@ -303,22 +304,7 @@ class _DeliveryZonesScreenState extends State<DeliveryZonesScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        Icons.gps_fixed,
-                        size: 14.sp,
-                        color: Colors.grey.shade600,
-                      ),
-                      SizedBox(width: 2.w),
-                      Text(
-                        '${zone.latitude!.toStringAsFixed(4)}, ${zone.longitude!.toStringAsFixed(4)}',
-                        style: TextStyle(
-                          fontSize: 11.sp,
-                          color: Colors.grey.shade700,
-                          fontFamily: 'monospace',
-                        ),
-                      ),
                       if (zone.radiusKm != null) ...[
-                        SizedBox(width: 3.w),
                         Container(
                           padding: EdgeInsets.symmetric(
                             horizontal: 2.w,

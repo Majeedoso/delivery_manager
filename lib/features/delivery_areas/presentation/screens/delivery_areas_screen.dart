@@ -335,8 +335,6 @@ class _AreaCard extends StatelessWidget {
                     ],
                     const SizedBox(height: 4),
                     Text(
-                      '${area.latitude.toStringAsFixed(4)}, '
-                      '${area.longitude.toStringAsFixed(4)} · '
                       '${area.radiusKm.toStringAsFixed(1)} ${l10n.km}',
                       textDirection: TextDirection.ltr,
                       style: Theme.of(

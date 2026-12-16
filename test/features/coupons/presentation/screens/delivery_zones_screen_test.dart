@@ -92,14 +92,13 @@ void main() {
     expect(added(), [const LoadDeliveryZonesEvent()]);
   });
 
-  testWidgets('each zone: its name, what it is, where and how wide', (
-    tester,
-  ) async {
+  testWidgets('each zone: its name, what it is and how wide, never its '
+      'coordinates', (tester) async {
     await pump(tester);
 
     expect(find.text('Bab Ezzouar'), findsOneWidget);
     expect(find.text('Around the university'), findsOneWidget);
-    expect(find.text('36.7167, 3.1833'), findsOneWidget);
+    expect(find.textContaining('36.7167'), findsNothing);
     expect(find.text('2.5 km'), findsOneWidget);
     expect(find.text('Hydra'), findsOneWidget);
   });
