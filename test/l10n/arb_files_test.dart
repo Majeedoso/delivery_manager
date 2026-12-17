@@ -104,14 +104,18 @@ void main() {
       test('is translated: no English text left', () {
         final translated = messages(language);
         // Letters only: "Notify you..." is the English of "• Notify you..."
-        // (three notification lines were left so, their bullet removed)
+        // (three notification lines were left so, their bullet removed).
+        // A placeholder's name is no word: "زيادة {amount} {currency}" is
+        // the Arabic of "+{amount} {currency}"
+        String words(Object? text) =>
+            '$text'.replaceAll(RegExp(r'\{\w+\}'), '');
         String letters(Object? text) =>
-            '$text'.toLowerCase().replaceAll(RegExp('[^a-z]'), '');
+            words(text).toLowerCase().replaceAll(RegExp('[^a-z]'), '');
         final english = [
           for (final key in template.keys)
             if (translated.containsKey(key) &&
                 letters(translated[key]) == letters(template[key]) &&
-                RegExp('[A-Za-z]{3,}').hasMatch('${template[key]}') &&
+                RegExp('[A-Za-z]{3,}').hasMatch(words(template[key])) &&
                 key != 'appName' && // the brand: the same in every language
                 !(language == 'fr' && _sameInFrench.contains(key)))
               key,

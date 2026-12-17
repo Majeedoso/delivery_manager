@@ -60,6 +60,10 @@ import 'package:delivery_manager/features/delivery_fee_sessions/presentation/con
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_event.dart';
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_state.dart';
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/screens/delivery_fee_sessions_screen.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_bloc.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_event.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_state.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/screens/rain_fee_screen.dart';
 import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
@@ -158,6 +162,7 @@ void main() {
   late MockBankBloc bank;
   late MockDeliveryAreasBloc deliveryAreas;
   late MockDeliveryFeeSessionsBloc deliveryFeeSessions;
+  late MockRainFeeBloc rainFee;
   late MockCommissionsBloc commissions;
   late MockOrdersBloc orders;
   late MockCampaignsBloc campaigns;
@@ -238,6 +243,12 @@ void main() {
             MockDeliveryFeeSessionsBloc(),
             const DeliveryFeeSessionsState(),
           ),
+    );
+    registerBloc<RainFeeBloc>(
+      rainFee = stub<MockRainFeeBloc, RainFeeState>(
+        MockRainFeeBloc(),
+        const RainFeeState(),
+      ),
     );
     registerBloc<CommissionsBloc>(
       commissions = stub<MockCommissionsBloc, CommissionsState>(
@@ -460,6 +471,7 @@ void main() {
     AppRoutes.campaignPicker: (null, CampaignsScreen),
     AppRoutes.deliveryAreas: (null, DeliveryAreasScreen),
     AppRoutes.deliveryFeeSessions: (null, DeliveryFeeSessionsScreen),
+    AppRoutes.rainFee: (null, RainFeeScreen),
     AppRoutes.restaurantCommissions: (null, CommissionsScreen),
     AppRoutes.driverCommissions: (null, CommissionsScreen),
     AppRoutes.orders: (null, OrdersScreen),
@@ -622,6 +634,15 @@ void main() {
         AppRoutes.deliveryFeeSessions,
         deliveryFeeSessions,
         const LoadDeliveryFeeSessionsEvent(),
+      );
+    });
+
+    testWidgets('the delivery fee in the rain', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.rainFee,
+        rainFee,
+        const LoadRainFeeEvent(),
       );
     });
 

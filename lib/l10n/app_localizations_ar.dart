@@ -2998,4 +2998,156 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deliveryFeeSessionsSaved => 'تم حفظ رسوم التوصيل حسب الساعة';
+
+  @override
+  String get rainFee => 'رسوم التوصيل عند المطر';
+
+  @override
+  String get rainFeeEntryHint => 'زيادة ثابتة عند توقّع المطر';
+
+  @override
+  String get rainFeeOff => 'أسعار المطر متوقفة: تُدفع رسوم التوصيل المعتادة. شغّلها من إعدادات التوصيل.';
+
+  @override
+  String get rainFeeNow => 'الآن';
+
+  @override
+  String get rainFeeNowHelp => 'ما يدفعه التوصيل مقابل المطر في هذه الساعة، في كل منطقة';
+
+  @override
+  String get rainFeeNowHelpOff => 'ما سيدفعه التوصيل مقابل المطر في هذه الساعة، في كل منطقة، بعد تشغيل أسعار المطر';
+
+  @override
+  String get rainFeeNoZones => 'لا توجد منطقة توصيل مفعّلة.';
+
+  @override
+  String rainZoneMm(String mm) {
+    return '$mm ملم من المطر في هذه الساعة';
+  }
+
+  @override
+  String get rainZoneDry => 'لا مطر في هذه الساعة';
+
+  @override
+  String get rainZoneUnknown => 'لا توقعات حاليًا';
+
+  @override
+  String rainExtra(String amount, String currency) {
+    return 'زيادة $amount $currency';
+  }
+
+  @override
+  String get rainNoExtra => 'بلا زيادة';
+
+  @override
+  String get rainOverrideTitle => 'تم تجاوز توقعات الطقس';
+
+  @override
+  String rainOverrideRain(String mm, String time) {
+    return 'مطر من $mm ملم في الساعة، حتى $time';
+  }
+
+  @override
+  String rainOverrideNoRain(String time) {
+    return 'بلا مطر، حتى $time';
+  }
+
+  @override
+  String rainOverrideBy(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String get rainOverrideStop => 'إيقاف';
+
+  @override
+  String get rainOverrideButton => 'تجاوز التوقعات';
+
+  @override
+  String get rainOverrideHelp => 'حين تخطئ التوقعات: يسري ما تختاره في كل المناطق حتى نهاية المدة، ثم تعود التوقعات لتحدّد الرسوم.';
+
+  @override
+  String get rainOverrideNone => 'بلا مطر';
+
+  @override
+  String get rainOverrideFor => 'المدة';
+
+  @override
+  String rainHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ساعة',
+      many: '$hours ساعة',
+      few: '$hours ساعات',
+      two: 'ساعتان',
+      one: 'ساعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rainOverrideApply => 'تطبيق';
+
+  @override
+  String get rainLevels => 'مستويات المطر';
+
+  @override
+  String get rainLevelsHelp => 'يحدّد المطرُ المتوقَّع في الساعة، في مركز منطقة توصيل العميل، المستوى: يضيف أعلى مستوى يبلغه المطر مبلغَه إلى رسوم التوصيل، ولا يُضاف شيء دون المستوى الأول. ويدفع الطلب المجدول ما يقابل المطر المتوقَّع في ساعته.';
+
+  @override
+  String rainLevelTitle(String mm) {
+    return 'من $mm ملم من المطر في الساعة';
+  }
+
+  @override
+  String get noRainLevels => 'لا مستويات: لا يضيف المطر شيئًا';
+
+  @override
+  String get addRainLevel => 'إضافة مستوى';
+
+  @override
+  String get newRainLevel => 'مستوى جديد';
+
+  @override
+  String get rainLevelEdit => 'مستوى المطر';
+
+  @override
+  String get deleteRainLevel => 'حذف المستوى';
+
+  @override
+  String get rainLevelMm => 'ابتداءً من (ملم من المطر في الساعة)';
+
+  @override
+  String get rainLevelMmHelp => 'تُخفّف التوقعات الزخات: يندر فيها أكثر من 5 ملم في الساعة.';
+
+  @override
+  String get rainLevelExtra => 'الزيادة على رسوم التوصيل';
+
+  @override
+  String get rainLevelMmOutOfRange => 'كمية المطر من 0.1 إلى 100 ملم';
+
+  @override
+  String get rainLevelExtraOutOfRange => 'الزيادة عدد صحيح من 0 إلى 9999';
+
+  @override
+  String get rainLevelTaken => 'يبدأ مستوى آخر عند كمية المطر هذه';
+
+  @override
+  String get rainFeeSaved => 'تم حفظ مستويات المطر';
+
+  @override
+  String get rainOverrideStopped => 'عادت توقعات الطقس تحدّد الرسوم';
+
+  @override
+  String get rainDataCredit => 'بيانات الطقس: MET Norway';
+
+  @override
+  String get settingRainFeeEnabledName => 'أسعار المطر';
+
+  @override
+  String get settingRainFeeEnabledRole => 'عند توقّع المطر، تُضاف إلى التوصيل زيادة ثابتة';
+
+  @override
+  String get settingRainFeeEnabledHelp => 'تحدّد توقعات MET Norway، في مركز منطقة توصيل العميل، مستوى المطر لكل ساعة، وتُضاف زيادة المستوى إلى رسوم التوصيل مع العمولة المعتادة. اضبط المستويات، وتجاوز التوقعات حين تخطئ، من صفحة رسوم التوصيل عند المطر. وحين يكون الإعداد متوقفًا لا يضيف المطر شيئًا، سواء تم تجاوز التوقعات أم لا.';
 }

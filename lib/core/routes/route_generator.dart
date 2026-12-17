@@ -65,6 +65,9 @@ import 'package:delivery_manager/features/delivery_areas/presentation/screens/de
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_event.dart';
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/screens/delivery_fee_sessions_screen.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_bloc.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_event.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/screens/rain_fee_screen.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
 import 'package:delivery_manager/features/commissions/presentation/screens/commissions_screen.dart';
@@ -410,6 +413,11 @@ class RouteGenerator {
             sl<DeliveryFeeSessionsBloc>()
               ..add(const LoadDeliveryFeeSessionsEvent()),
         child: const DeliveryFeeSessionsScreen(),
+      ),
+      // A delivery costs more while it rains
+      AppRoutes.rainFee: (context) => BlocProvider(
+        create: (context) => sl<RainFeeBloc>()..add(const LoadRainFeeEvent()),
+        child: const RainFeeScreen(),
       ),
       // Each restaurant's and each driver's own commission
       AppRoutes.restaurantCommissions: (context) => BlocProvider(

@@ -105,6 +105,11 @@ import '../../features/delivery_fee_sessions/data/repository/delivery_fee_sessio
 import '../../features/delivery_fee_sessions/domain/repository/base_delivery_fee_sessions_repository.dart';
 import '../../features/delivery_fee_sessions/domain/usecases/delivery_fee_sessions_usecases.dart';
 import '../../features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
+import '../../features/rain_fee/data/datasource/rain_fee_remote_data_source.dart';
+import '../../features/rain_fee/data/repository/rain_fee_repository_impl.dart';
+import '../../features/rain_fee/domain/repository/base_rain_fee_repository.dart';
+import '../../features/rain_fee/domain/usecases/rain_fee_usecases.dart';
+import '../../features/rain_fee/presentation/controller/rain_fee_bloc.dart';
 import '../../features/commissions/data/datasource/commissions_remote_data_source.dart';
 import '../../features/commissions/data/repository/commissions_repository_impl.dart';
 import '../../features/commissions/domain/repository/base_commissions_repository.dart';
@@ -567,6 +572,26 @@ class ServicesLocator {
     sl.registerLazySingleton(() => SaveDeliveryFeeSessionsUseCase(sl()));
     sl.registerFactory(
       () => DeliveryFeeSessionsBloc(getSessions: sl(), saveSessions: sl()),
+    );
+
+    // The delivery fee in the rain: the levels and the manager's override
+    sl.registerLazySingleton<BaseRainFeeRemoteDataSource>(
+      () => RainFeeRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseRainFeeRepository>(
+      () => RainFeeRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetRainFeeUseCase(sl()));
+    sl.registerLazySingleton(() => SaveRainFeeLevelsUseCase(sl()));
+    sl.registerLazySingleton(() => ForceRainUseCase(sl()));
+    sl.registerLazySingleton(() => StopRainUseCase(sl()));
+    sl.registerFactory(
+      () => RainFeeBloc(
+        getRainFee: sl(),
+        saveLevels: sl(),
+        forceRain: sl(),
+        stopRain: sl(),
+      ),
     );
 
     // Each restaurant's own commission

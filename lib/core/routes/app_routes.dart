@@ -82,6 +82,9 @@ class AppRoutes {
   // The price per metre by hour (Settings → Delivery)
   static const String deliveryFeeSessions = '/delivery-fee-sessions';
 
+  // The extra of each amount of rain (Settings → Delivery)
+  static const String rainFee = '/rain-fee';
+
   // Each restaurant's and each driver's own commission (Settings → Financials)
   static const String restaurantCommissions = '/restaurant-commissions';
   static const String driverCommissions = '/driver-commissions';

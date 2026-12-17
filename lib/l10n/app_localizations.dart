@@ -5766,6 +5766,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delivery fee by hour saved'**
   String get deliveryFeeSessionsSaved;
+
+  /// The delivery fee in rain page and its card in the Delivery settings: a fixed extra while rain is forecast
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery fee in rain'**
+  String get rainFee;
+
+  /// The Delivery settings: under the card that opens the delivery fee in rain page
+  ///
+  /// In en, this message translates to:
+  /// **'A fixed extra while rain is forecast'**
+  String get rainFeeEntryHint;
+
+  /// The delivery fee in rain page: the banner while the rain_fee_enabled setting is off
+  ///
+  /// In en, this message translates to:
+  /// **'Rain prices are switched off: deliveries cost the usual fee. Switch them on in the Delivery settings.'**
+  String get rainFeeOff;
+
+  /// The delivery fee in rain page: the section of each zone at this hour
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get rainFeeNow;
+
+  /// The delivery fee in rain page: under the Now section title
+  ///
+  /// In en, this message translates to:
+  /// **'What a delivery in each zone pays for the rain at this hour'**
+  String get rainFeeNowHelp;
+
+  /// The delivery fee in rain page: under the Now section title while rain prices are switched off (the zones' extras are a preview)
+  ///
+  /// In en, this message translates to:
+  /// **'What a delivery in each zone would pay for the rain at this hour, once rain prices are on'**
+  String get rainFeeNowHelpOff;
+
+  /// The delivery fee in rain page: no zone to show
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery zone is switched on.'**
+  String get rainFeeNoZones;
+
+  /// A zone's line: the forecast's rain at its centre this hour
+  ///
+  /// In en, this message translates to:
+  /// **'{mm} mm of rain this hour'**
+  String rainZoneMm(String mm);
+
+  /// A zone's line: the forecast gives no rain this hour
+  ///
+  /// In en, this message translates to:
+  /// **'No rain this hour'**
+  String get rainZoneDry;
+
+  /// A zone's line: met.no could not be read; no extra is added
+  ///
+  /// In en, this message translates to:
+  /// **'No forecast at the moment'**
+  String get rainZoneUnknown;
+
+  /// A rain extra on the delivery fee (Arabic says it in words: a leading + sign moves in right-to-left text)
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} {currency}'**
+  String rainExtra(String amount, String currency);
+
+  /// A zone or a level that adds nothing to the delivery fee
+  ///
+  /// In en, this message translates to:
+  /// **'No extra'**
+  String get rainNoExtra;
+
+  /// The override's card, and the confirmation once it is applied
+  ///
+  /// In en, this message translates to:
+  /// **'The forecast is overridden'**
+  String get rainOverrideTitle;
+
+  /// The override's card: the rain forced and the time it ends
+  ///
+  /// In en, this message translates to:
+  /// **'Rain from {mm} mm in the hour, until {time}'**
+  String rainOverrideRain(String mm, String time);
+
+  /// The override's card: no rain forced, and the time it ends
+  ///
+  /// In en, this message translates to:
+  /// **'No rain, until {time}'**
+  String rainOverrideNoRain(String time);
+
+  /// The override's card: the manager who set it
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String rainOverrideBy(String name);
+
+  /// The override's card: ends it now
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get rainOverrideStop;
+
+  /// Opens the choice of a rain level, or no rain, for a few hours
+  ///
+  /// In en, this message translates to:
+  /// **'Override the forecast'**
+  String get rainOverrideButton;
+
+  /// The override dialog: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'For when the forecast is wrong: what you choose applies in every zone until it ends, then the forecast decides again.'**
+  String get rainOverrideHelp;
+
+  /// The override dialog: the choice that forces no rain
+  ///
+  /// In en, this message translates to:
+  /// **'No rain'**
+  String get rainOverrideNone;
+
+  /// The override dialog: the label of the hours to choose
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get rainOverrideFor;
+
+  /// The override dialog: how long it lasts
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String rainHours(int hours);
+
+  /// The override dialog: forces the rain chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get rainOverrideApply;
+
+  /// The delivery fee in rain page: the section of the levels
+  ///
+  /// In en, this message translates to:
+  /// **'Rain levels'**
+  String get rainLevels;
+
+  /// The delivery fee in rain page: how the levels work
+  ///
+  /// In en, this message translates to:
+  /// **'The forecast\'s rain in the hour, at the centre of the customer\'s delivery zone, chooses the level: the highest one it reaches adds its amount to the delivery fee. Below the first level nothing is added. A scheduled order pays the rain forecast for its hour.'**
+  String get rainLevelsHelp;
+
+  /// A level's line, and its choice in the override dialog
+  ///
+  /// In en, this message translates to:
+  /// **'From {mm} mm of rain in the hour'**
+  String rainLevelTitle(String mm);
+
+  /// The delivery fee in rain page: no level
+  ///
+  /// In en, this message translates to:
+  /// **'No level: rain adds nothing'**
+  String get noRainLevels;
+
+  /// The delivery fee in rain page: adds a level
+  ///
+  /// In en, this message translates to:
+  /// **'Add a level'**
+  String get addRainLevel;
+
+  /// The level form's title for a new level
+  ///
+  /// In en, this message translates to:
+  /// **'New level'**
+  String get newRainLevel;
+
+  /// The level form's title for a level changed
+  ///
+  /// In en, this message translates to:
+  /// **'Rain level'**
+  String get rainLevelEdit;
+
+  /// The level form: removes the level, which is saved with the page's Save
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the level'**
+  String get deleteRainLevel;
+
+  /// The level form: the rain the level starts at
+  ///
+  /// In en, this message translates to:
+  /// **'From (mm of rain in the hour)'**
+  String get rainLevelMm;
+
+  /// The level form: a hint for choosing the amounts of rain
+  ///
+  /// In en, this message translates to:
+  /// **'The forecast smooths showers out: more than 5 mm in an hour is rare in it.'**
+  String get rainLevelMmHelp;
+
+  /// The level form: the amount the level adds
+  ///
+  /// In en, this message translates to:
+  /// **'Extra on the delivery fee'**
+  String get rainLevelExtra;
+
+  /// The level form: an amount of rain the server would refuse
+  ///
+  /// In en, this message translates to:
+  /// **'The rain goes from 0.1 to 100 mm'**
+  String get rainLevelMmOutOfRange;
+
+  /// The level form: an extra the server would refuse
+  ///
+  /// In en, this message translates to:
+  /// **'The extra is a whole number from 0 to 9999'**
+  String get rainLevelExtraOutOfRange;
+
+  /// The level form: two levels cannot start at the same amount
+  ///
+  /// In en, this message translates to:
+  /// **'Another level starts at this amount of rain'**
+  String get rainLevelTaken;
+
+  /// The delivery fee in rain page: the levels were saved
+  ///
+  /// In en, this message translates to:
+  /// **'Rain levels saved'**
+  String get rainFeeSaved;
+
+  /// The delivery fee in rain page: the override was stopped
+  ///
+  /// In en, this message translates to:
+  /// **'The forecast decides again'**
+  String get rainOverrideStopped;
+
+  /// The delivery fee in rain page: the forecast's credit, which its licence (CC BY 4.0) asks for
+  ///
+  /// In en, this message translates to:
+  /// **'Weather data: MET Norway'**
+  String get rainDataCredit;
+
+  /// The platform setting rain_fee_enabled: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Rain prices'**
+  String get settingRainFeeEnabledName;
+
+  /// The platform setting rain_fee_enabled: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'While rain is forecast, a delivery costs a fixed extra'**
+  String get settingRainFeeEnabledRole;
+
+  /// The platform setting rain_fee_enabled: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'The forecast of MET Norway, at the centre of the customer\'s delivery zone, gives each hour a rain level, whose extra is added to the delivery fee with the usual commission. Set the levels, and override the forecast when it is wrong, on the Delivery fee in rain page. Switched off, rain adds nothing, overridden or not.'**
+  String get settingRainFeeEnabledHelp;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

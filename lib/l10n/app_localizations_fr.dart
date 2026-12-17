@@ -2976,4 +2976,153 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deliveryFeeSessionsSaved => 'Frais de livraison selon l\'heure enregistrés';
+
+  @override
+  String get rainFee => 'Frais de livraison sous la pluie';
+
+  @override
+  String get rainFeeEntryHint => 'Un supplément fixe quand de la pluie est prévue';
+
+  @override
+  String get rainFeeOff => 'Les prix de pluie sont désactivés : les livraisons coûtent le prix habituel. Activez-les dans les réglages Livraison.';
+
+  @override
+  String get rainFeeNow => 'Maintenant';
+
+  @override
+  String get rainFeeNowHelp => 'Ce qu\'une livraison paie pour la pluie à cette heure, dans chaque zone';
+
+  @override
+  String get rainFeeNowHelpOff => 'Ce qu\'une livraison paierait pour la pluie à cette heure, dans chaque zone, une fois les prix de pluie activés';
+
+  @override
+  String get rainFeeNoZones => 'Aucune zone de livraison n\'est activée.';
+
+  @override
+  String rainZoneMm(String mm) {
+    return '$mm mm de pluie cette heure-ci';
+  }
+
+  @override
+  String get rainZoneDry => 'Pas de pluie cette heure-ci';
+
+  @override
+  String get rainZoneUnknown => 'Pas de prévision pour l\'instant';
+
+  @override
+  String rainExtra(String amount, String currency) {
+    return '+$amount $currency';
+  }
+
+  @override
+  String get rainNoExtra => 'Aucun supplément';
+
+  @override
+  String get rainOverrideTitle => 'La prévision est remplacée';
+
+  @override
+  String rainOverrideRain(String mm, String time) {
+    return 'Pluie dès $mm mm par heure, jusqu\'à $time';
+  }
+
+  @override
+  String rainOverrideNoRain(String time) {
+    return 'Pas de pluie, jusqu\'à $time';
+  }
+
+  @override
+  String rainOverrideBy(String name) {
+    return 'Par $name';
+  }
+
+  @override
+  String get rainOverrideStop => 'Arrêter';
+
+  @override
+  String get rainOverrideButton => 'Remplacer la prévision';
+
+  @override
+  String get rainOverrideHelp => 'Pour quand la prévision se trompe : votre choix s\'applique dans toutes les zones jusqu\'à la fin, puis la prévision reprend la main.';
+
+  @override
+  String get rainOverrideNone => 'Pas de pluie';
+
+  @override
+  String get rainOverrideFor => 'Pendant';
+
+  @override
+  String rainHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours heures',
+      one: '1 heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rainOverrideApply => 'Appliquer';
+
+  @override
+  String get rainLevels => 'Niveaux de pluie';
+
+  @override
+  String get rainLevelsHelp => 'La pluie prévue dans l\'heure, au centre de la zone de livraison du client, choisit le niveau : le plus haut qu\'elle atteint ajoute son montant aux frais de livraison. Sous le premier niveau, rien n\'est ajouté. Une commande programmée paie la pluie prévue à son heure.';
+
+  @override
+  String rainLevelTitle(String mm) {
+    return 'Dès $mm mm de pluie par heure';
+  }
+
+  @override
+  String get noRainLevels => 'Aucun niveau : la pluie n\'ajoute rien';
+
+  @override
+  String get addRainLevel => 'Ajouter un niveau';
+
+  @override
+  String get newRainLevel => 'Nouveau niveau';
+
+  @override
+  String get rainLevelEdit => 'Niveau de pluie';
+
+  @override
+  String get deleteRainLevel => 'Supprimer le niveau';
+
+  @override
+  String get rainLevelMm => 'Dès (mm de pluie par heure)';
+
+  @override
+  String get rainLevelMmHelp => 'La prévision lisse les averses : plus de 5 mm en une heure y est rare.';
+
+  @override
+  String get rainLevelExtra => 'Supplément sur les frais de livraison';
+
+  @override
+  String get rainLevelMmOutOfRange => 'La pluie va de 0,1 à 100 mm';
+
+  @override
+  String get rainLevelExtraOutOfRange => 'Le supplément est un nombre entier de 0 à 9999';
+
+  @override
+  String get rainLevelTaken => 'Un autre niveau commence à cette quantité de pluie';
+
+  @override
+  String get rainFeeSaved => 'Niveaux de pluie enregistrés';
+
+  @override
+  String get rainOverrideStopped => 'La prévision reprend la main';
+
+  @override
+  String get rainDataCredit => 'Données météo : MET Norway';
+
+  @override
+  String get settingRainFeeEnabledName => 'Prix de pluie';
+
+  @override
+  String get settingRainFeeEnabledRole => 'Quand de la pluie est prévue, une livraison coûte un supplément fixe';
+
+  @override
+  String get settingRainFeeEnabledHelp => 'La prévision de MET Norway, au centre de la zone de livraison du client, donne à chaque heure un niveau de pluie, dont le supplément s\'ajoute aux frais de livraison avec la commission habituelle. Réglez les niveaux, et remplacez la prévision quand elle se trompe, sur la page Frais de livraison sous la pluie. Désactivé, la pluie n\'ajoute rien, prévision remplacée ou non.';
 }

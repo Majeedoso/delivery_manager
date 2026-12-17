@@ -338,6 +338,37 @@ void main() {
       );
 
       expect(find.text(en.deliveryFeeSessions), findsNothing);
+      expect(find.text(en.rainFee), findsNothing);
+    });
+
+    // The owner's ask (2026-12-17): a fixed extra while rain is forecast
+    testWidgets('the Delivery page leads to the delivery fee in rain, and '
+        'switches it on a card named apart', (tester) async {
+      final rainSwitch = setting(
+        settingJson(
+          id: 8,
+          key: 'rain_fee_enabled',
+          value: '0',
+          typedValue: false,
+          type: 'boolean',
+          description: 'While rain is forecast, a delivery costs the extra '
+              'of its rain level (Delivery fee in rain)',
+        ),
+      );
+      await pump(
+        tester,
+        delivery,
+        state: loaded([fee, pricePerMeter, rainSwitch]),
+      );
+
+      // Two cards of one name would not say which opens the page
+      expect(find.text(en.settingRainFeeEnabledName), findsOneWidget);
+      expect(find.text(en.rainFee), findsOneWidget);
+      expect(find.text(en.rainFeeEntryHint), findsOneWidget);
+      await tester.tap(find.text(en.rainFee));
+      await tester.pumpAndSettle();
+
+      expect(routes.names.last, AppRoutes.rainFee);
     });
 
     testWidgets('the price per metre\'s help says the sessions come first', (
@@ -674,6 +705,7 @@ void main() {
       'otp_validity_minutes',
       'price_per_meter',
       'privacy_policy_url',
+      'rain_fee_enabled',
       'route_cache_minutes',
       'system_manager_delivery_fee_percentage',
       'system_manager_order_percentage',

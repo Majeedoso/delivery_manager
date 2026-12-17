@@ -85,6 +85,11 @@ class ApiConstance {
   // The delivery fee by hour: the week of slots, read and saved whole
   static const String managerDeliveryFeeSessionsPath =
       "/manager/delivery-fee-sessions";
+  // The delivery fee in the rain: the page, its levels saved whole, the
+  // override of the forecast (POST to force, DELETE to stop)
+  static const String managerRainFeePath = "/manager/rain-fee";
+  static const String managerRainFeeLevelsPath = "/manager/rain-fee-levels";
+  static const String managerRainOverridePath = "/manager/rain-override";
   static const String managerCouponsPath = "/manager/coupons";
   static String managerCouponByIdPath(int id) => "/manager/coupons/$id";
   static const String managerCampaignsPath = "/manager/campaigns";

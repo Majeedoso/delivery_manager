@@ -505,6 +505,46 @@ Map<String, dynamic> deliveryFeeSessionsJson(
   },
 }, message: 'Delivery fee sessions retrieved successfully');
 
+/// A level of the delivery fee in the rain as `/manager/rain-fee` sends it
+/// (RainFeeController::level): from so much rain in the hour (PHP's float, 2
+/// for a whole one), so many DZD more.
+Map<String, dynamic> rainFeeLevelJson({
+  int id = 1,
+  num minMmPerHour = 2,
+  int extraFee = 60,
+}) => {'id': id, 'min_mm_per_hour': minMmPerHour, 'extra_fee': extraFee};
+
+/// A delivery zone switched on, as the rain page reads it now
+/// (RainFeeController::zonesNow): the forecast's rain this hour (null when
+/// met.no gave none) and what a delivery there pays for the rain now.
+Map<String, dynamic> rainZoneJson({
+  int zoneId = 4,
+  String zoneName = 'Algiers',
+  num? mm = 1.4,
+  int extra = 30,
+}) => {'zone_id': zoneId, 'zone_name': zoneName, 'mm': mm, 'extra': extra};
+
+/// The rain page, as every answer of `/manager/rain-fee`,
+/// `/manager/rain-fee-levels` and `/manager/rain-override` carries it
+/// (RainFeeController::page).
+Map<String, dynamic> rainFeeJson({
+  bool enabled = true,
+  List<Map<String, dynamic>> levels = const [],
+  Map<String, dynamic>? override,
+  List<Map<String, dynamic>> now = const [],
+}) => ok({
+  'enabled': enabled,
+  'levels': levels,
+  'pagination': {
+    'current_page': 1,
+    'last_page': 1,
+    'per_page': 100,
+    'total': levels.length,
+  },
+  'override': override,
+  'now': now,
+}, message: 'Delivery fee in rain retrieved successfully');
+
 Map<String, dynamic> couponZoneJson({
   int id = 3,
   String name = 'Bab Ezzouar',

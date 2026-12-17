@@ -91,6 +91,11 @@ import 'package:delivery_manager/features/delivery_fee_sessions/domain/usecases/
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_event.dart';
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_state.dart';
+import 'package:delivery_manager/features/rain_fee/domain/entities/rain_fee.dart';
+import 'package:delivery_manager/features/rain_fee/domain/usecases/rain_fee_usecases.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_bloc.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_event.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_state.dart';
 import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
 import 'package:delivery_manager/features/commissions/domain/usecases/commissions_usecases.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
@@ -295,6 +300,18 @@ class MockGetDeliveryFeeSessionsUseCase extends Mock
 class MockSaveDeliveryFeeSessionsUseCase extends Mock
     implements SaveDeliveryFeeSessionsUseCase {}
 
+class MockRainFeeBloc extends MockBloc<RainFeeEvent, RainFeeState>
+    implements RainFeeBloc {}
+
+class MockGetRainFeeUseCase extends Mock implements GetRainFeeUseCase {}
+
+class MockSaveRainFeeLevelsUseCase extends Mock
+    implements SaveRainFeeLevelsUseCase {}
+
+class MockForceRainUseCase extends Mock implements ForceRainUseCase {}
+
+class MockStopRainUseCase extends Mock implements StopRainUseCase {}
+
 class MockApproveUserUseCase extends Mock implements ApproveUserUseCase {}
 
 class MockRejectUserUseCase extends Mock implements RejectUserUseCase {}
@@ -360,6 +377,8 @@ class _AnyDeliveryAreasEvent extends Fake implements DeliveryAreasEvent {}
 class _AnyDeliveryFeeSessionsEvent extends Fake
     implements DeliveryFeeSessionsEvent {}
 
+class _AnyRainFeeEvent extends Fake implements RainFeeEvent {}
+
 class _AnyCommissionsEvent extends Fake
     implements CommissionsEvent {}
 
@@ -418,6 +437,9 @@ void registerFallbacks() {
   );
   registerFallbackValue(_AnyDeliveryFeeSessionsEvent());
   registerFallbackValue(<DeliveryFeeSession>[]);
+  registerFallbackValue(_AnyRainFeeEvent());
+  registerFallbackValue(<RainFeeLevel>[]);
+  registerFallbackValue(const ForceRainParameters(mmPerHour: 0, hours: 1));
   registerFallbackValue(_AnyCommissionsEvent());
   registerFallbackValue(
     const CommissionsQuery(party: CommissionParty.restaurants),

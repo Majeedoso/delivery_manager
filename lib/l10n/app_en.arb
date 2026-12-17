@@ -3696,5 +3696,200 @@
   "deliveryFeeSessionsSaved": "Delivery fee by hour saved",
   "@deliveryFeeSessionsSaved": {
     "description": "The delivery fee by hour page: the week was saved"
+  },
+  "rainFee": "Delivery fee in rain",
+  "@rainFee": {
+    "description": "The delivery fee in rain page and its card in the Delivery settings: a fixed extra while rain is forecast"
+  },
+  "rainFeeEntryHint": "A fixed extra while rain is forecast",
+  "@rainFeeEntryHint": {
+    "description": "The Delivery settings: under the card that opens the delivery fee in rain page"
+  },
+  "rainFeeOff": "Rain prices are switched off: deliveries cost the usual fee. Switch them on in the Delivery settings.",
+  "@rainFeeOff": {
+    "description": "The delivery fee in rain page: the banner while the rain_fee_enabled setting is off"
+  },
+  "rainFeeNow": "Now",
+  "@rainFeeNow": {
+    "description": "The delivery fee in rain page: the section of each zone at this hour"
+  },
+  "rainFeeNowHelp": "What a delivery in each zone pays for the rain at this hour",
+  "@rainFeeNowHelp": {
+    "description": "The delivery fee in rain page: under the Now section title"
+  },
+  "rainFeeNowHelpOff": "What a delivery in each zone would pay for the rain at this hour, once rain prices are on",
+  "@rainFeeNowHelpOff": {
+    "description": "The delivery fee in rain page: under the Now section title while rain prices are switched off (the zones' extras are a preview)"
+  },
+  "rainFeeNoZones": "No delivery zone is switched on.",
+  "@rainFeeNoZones": {
+    "description": "The delivery fee in rain page: no zone to show"
+  },
+  "rainZoneMm": "{mm} mm of rain this hour",
+  "@rainZoneMm": {
+    "description": "A zone's line: the forecast's rain at its centre this hour",
+    "placeholders": {
+      "mm": {"type": "String"}
+    }
+  },
+  "rainZoneDry": "No rain this hour",
+  "@rainZoneDry": {
+    "description": "A zone's line: the forecast gives no rain this hour"
+  },
+  "rainZoneUnknown": "No forecast at the moment",
+  "@rainZoneUnknown": {
+    "description": "A zone's line: met.no could not be read; no extra is added"
+  },
+  "rainExtra": "+{amount} {currency}",
+  "@rainExtra": {
+    "description": "A rain extra on the delivery fee (Arabic says it in words: a leading + sign moves in right-to-left text)",
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  },
+  "rainNoExtra": "No extra",
+  "@rainNoExtra": {
+    "description": "A zone or a level that adds nothing to the delivery fee"
+  },
+  "rainOverrideTitle": "The forecast is overridden",
+  "@rainOverrideTitle": {
+    "description": "The override's card, and the confirmation once it is applied"
+  },
+  "rainOverrideRain": "Rain from {mm} mm in the hour, until {time}",
+  "@rainOverrideRain": {
+    "description": "The override's card: the rain forced and the time it ends",
+    "placeholders": {
+      "mm": {"type": "String"},
+      "time": {"type": "String"}
+    }
+  },
+  "rainOverrideNoRain": "No rain, until {time}",
+  "@rainOverrideNoRain": {
+    "description": "The override's card: no rain forced, and the time it ends",
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "rainOverrideBy": "By {name}",
+  "@rainOverrideBy": {
+    "description": "The override's card: the manager who set it",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "rainOverrideStop": "Stop",
+  "@rainOverrideStop": {
+    "description": "The override's card: ends it now"
+  },
+  "rainOverrideButton": "Override the forecast",
+  "@rainOverrideButton": {
+    "description": "Opens the choice of a rain level, or no rain, for a few hours"
+  },
+  "rainOverrideHelp": "For when the forecast is wrong: what you choose applies in every zone until it ends, then the forecast decides again.",
+  "@rainOverrideHelp": {
+    "description": "The override dialog: what it does"
+  },
+  "rainOverrideNone": "No rain",
+  "@rainOverrideNone": {
+    "description": "The override dialog: the choice that forces no rain"
+  },
+  "rainOverrideFor": "For",
+  "@rainOverrideFor": {
+    "description": "The override dialog: the label of the hours to choose"
+  },
+  "rainHours": "{hours, plural, =1{1 hour} other{{hours} hours}}",
+  "@rainHours": {
+    "description": "The override dialog: how long it lasts",
+    "placeholders": {
+      "hours": {"type": "int"}
+    }
+  },
+  "rainOverrideApply": "Apply",
+  "@rainOverrideApply": {
+    "description": "The override dialog: forces the rain chosen"
+  },
+  "rainLevels": "Rain levels",
+  "@rainLevels": {
+    "description": "The delivery fee in rain page: the section of the levels"
+  },
+  "rainLevelsHelp": "The forecast's rain in the hour, at the centre of the customer's delivery zone, chooses the level: the highest one it reaches adds its amount to the delivery fee. Below the first level nothing is added. A scheduled order pays the rain forecast for its hour.",
+  "@rainLevelsHelp": {
+    "description": "The delivery fee in rain page: how the levels work"
+  },
+  "rainLevelTitle": "From {mm} mm of rain in the hour",
+  "@rainLevelTitle": {
+    "description": "A level's line, and its choice in the override dialog",
+    "placeholders": {
+      "mm": {"type": "String"}
+    }
+  },
+  "noRainLevels": "No level: rain adds nothing",
+  "@noRainLevels": {
+    "description": "The delivery fee in rain page: no level"
+  },
+  "addRainLevel": "Add a level",
+  "@addRainLevel": {
+    "description": "The delivery fee in rain page: adds a level"
+  },
+  "newRainLevel": "New level",
+  "@newRainLevel": {
+    "description": "The level form's title for a new level"
+  },
+  "rainLevelEdit": "Rain level",
+  "@rainLevelEdit": {
+    "description": "The level form's title for a level changed"
+  },
+  "deleteRainLevel": "Delete the level",
+  "@deleteRainLevel": {
+    "description": "The level form: removes the level, which is saved with the page's Save"
+  },
+  "rainLevelMm": "From (mm of rain in the hour)",
+  "@rainLevelMm": {
+    "description": "The level form: the rain the level starts at"
+  },
+  "rainLevelMmHelp": "The forecast smooths showers out: more than 5 mm in an hour is rare in it.",
+  "@rainLevelMmHelp": {
+    "description": "The level form: a hint for choosing the amounts of rain"
+  },
+  "rainLevelExtra": "Extra on the delivery fee",
+  "@rainLevelExtra": {
+    "description": "The level form: the amount the level adds"
+  },
+  "rainLevelMmOutOfRange": "The rain goes from 0.1 to 100 mm",
+  "@rainLevelMmOutOfRange": {
+    "description": "The level form: an amount of rain the server would refuse"
+  },
+  "rainLevelExtraOutOfRange": "The extra is a whole number from 0 to 9999",
+  "@rainLevelExtraOutOfRange": {
+    "description": "The level form: an extra the server would refuse"
+  },
+  "rainLevelTaken": "Another level starts at this amount of rain",
+  "@rainLevelTaken": {
+    "description": "The level form: two levels cannot start at the same amount"
+  },
+  "rainFeeSaved": "Rain levels saved",
+  "@rainFeeSaved": {
+    "description": "The delivery fee in rain page: the levels were saved"
+  },
+  "rainOverrideStopped": "The forecast decides again",
+  "@rainOverrideStopped": {
+    "description": "The delivery fee in rain page: the override was stopped"
+  },
+  "rainDataCredit": "Weather data: MET Norway",
+  "@rainDataCredit": {
+    "description": "The delivery fee in rain page: the forecast's credit, which its licence (CC BY 4.0) asks for"
+  },
+  "settingRainFeeEnabledName": "Rain prices",
+  "@settingRainFeeEnabledName": {
+    "description": "The platform setting rain_fee_enabled: its name"
+  },
+  "settingRainFeeEnabledRole": "While rain is forecast, a delivery costs a fixed extra",
+  "@settingRainFeeEnabledRole": {
+    "description": "The platform setting rain_fee_enabled: its what it is for, in a line"
+  },
+  "settingRainFeeEnabledHelp": "The forecast of MET Norway, at the centre of the customer's delivery zone, gives each hour a rain level, whose extra is added to the delivery fee with the usual commission. Set the levels, and override the forecast when it is wrong, on the Delivery fee in rain page. Switched off, rain adds nothing, overridden or not.",
+  "@settingRainFeeEnabledHelp": {
+    "description": "The platform setting rain_fee_enabled: its how it works"
   }
 }

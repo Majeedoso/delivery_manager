@@ -2976,4 +2976,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deliveryFeeSessionsSaved => 'Delivery fee by hour saved';
+
+  @override
+  String get rainFee => 'Delivery fee in rain';
+
+  @override
+  String get rainFeeEntryHint => 'A fixed extra while rain is forecast';
+
+  @override
+  String get rainFeeOff => 'Rain prices are switched off: deliveries cost the usual fee. Switch them on in the Delivery settings.';
+
+  @override
+  String get rainFeeNow => 'Now';
+
+  @override
+  String get rainFeeNowHelp => 'What a delivery in each zone pays for the rain at this hour';
+
+  @override
+  String get rainFeeNowHelpOff => 'What a delivery in each zone would pay for the rain at this hour, once rain prices are on';
+
+  @override
+  String get rainFeeNoZones => 'No delivery zone is switched on.';
+
+  @override
+  String rainZoneMm(String mm) {
+    return '$mm mm of rain this hour';
+  }
+
+  @override
+  String get rainZoneDry => 'No rain this hour';
+
+  @override
+  String get rainZoneUnknown => 'No forecast at the moment';
+
+  @override
+  String rainExtra(String amount, String currency) {
+    return '+$amount $currency';
+  }
+
+  @override
+  String get rainNoExtra => 'No extra';
+
+  @override
+  String get rainOverrideTitle => 'The forecast is overridden';
+
+  @override
+  String rainOverrideRain(String mm, String time) {
+    return 'Rain from $mm mm in the hour, until $time';
+  }
+
+  @override
+  String rainOverrideNoRain(String time) {
+    return 'No rain, until $time';
+  }
+
+  @override
+  String rainOverrideBy(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String get rainOverrideStop => 'Stop';
+
+  @override
+  String get rainOverrideButton => 'Override the forecast';
+
+  @override
+  String get rainOverrideHelp => 'For when the forecast is wrong: what you choose applies in every zone until it ends, then the forecast decides again.';
+
+  @override
+  String get rainOverrideNone => 'No rain';
+
+  @override
+  String get rainOverrideFor => 'For';
+
+  @override
+  String rainHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rainOverrideApply => 'Apply';
+
+  @override
+  String get rainLevels => 'Rain levels';
+
+  @override
+  String get rainLevelsHelp => 'The forecast\'s rain in the hour, at the centre of the customer\'s delivery zone, chooses the level: the highest one it reaches adds its amount to the delivery fee. Below the first level nothing is added. A scheduled order pays the rain forecast for its hour.';
+
+  @override
+  String rainLevelTitle(String mm) {
+    return 'From $mm mm of rain in the hour';
+  }
+
+  @override
+  String get noRainLevels => 'No level: rain adds nothing';
+
+  @override
+  String get addRainLevel => 'Add a level';
+
+  @override
+  String get newRainLevel => 'New level';
+
+  @override
+  String get rainLevelEdit => 'Rain level';
+
+  @override
+  String get deleteRainLevel => 'Delete the level';
+
+  @override
+  String get rainLevelMm => 'From (mm of rain in the hour)';
+
+  @override
+  String get rainLevelMmHelp => 'The forecast smooths showers out: more than 5 mm in an hour is rare in it.';
+
+  @override
+  String get rainLevelExtra => 'Extra on the delivery fee';
+
+  @override
+  String get rainLevelMmOutOfRange => 'The rain goes from 0.1 to 100 mm';
+
+  @override
+  String get rainLevelExtraOutOfRange => 'The extra is a whole number from 0 to 9999';
+
+  @override
+  String get rainLevelTaken => 'Another level starts at this amount of rain';
+
+  @override
+  String get rainFeeSaved => 'Rain levels saved';
+
+  @override
+  String get rainOverrideStopped => 'The forecast decides again';
+
+  @override
+  String get rainDataCredit => 'Weather data: MET Norway';
+
+  @override
+  String get settingRainFeeEnabledName => 'Rain prices';
+
+  @override
+  String get settingRainFeeEnabledRole => 'While rain is forecast, a delivery costs a fixed extra';
+
+  @override
+  String get settingRainFeeEnabledHelp => 'The forecast of MET Norway, at the centre of the customer\'s delivery zone, gives each hour a rain level, whose extra is added to the delivery fee with the usual commission. Set the levels, and override the forecast when it is wrong, on the Delivery fee in rain page. Switched off, rain adds nothing, overridden or not.';
 }

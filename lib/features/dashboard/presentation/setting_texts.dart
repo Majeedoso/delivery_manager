@@ -228,6 +228,11 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingDriverBonusMaxPerDayRole,
     help: l10n.settingDriverBonusMaxPerDayHelp,
   ),
+  'rain_fee_enabled' => SettingTexts(
+    name: l10n.settingRainFeeEnabledName,
+    role: l10n.settingRainFeeEnabledRole,
+    help: l10n.settingRainFeeEnabledHelp,
+  ),
   'map_default_latitude' => SettingTexts(
     name: l10n.settingMapDefaultLatitudeName,
     role: l10n.settingMapDefaultLatitudeRole,

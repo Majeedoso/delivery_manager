@@ -8,6 +8,10 @@ import 'package:delivery_manager/features/delivery_fee_sessions/data/datasource/
 import 'package:delivery_manager/features/delivery_fee_sessions/domain/repository/base_delivery_fee_sessions_repository.dart';
 import 'package:delivery_manager/features/delivery_fee_sessions/domain/usecases/delivery_fee_sessions_usecases.dart';
 import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
+import 'package:delivery_manager/features/rain_fee/data/datasource/rain_fee_remote_data_source.dart';
+import 'package:delivery_manager/features/rain_fee/domain/repository/base_rain_fee_repository.dart';
+import 'package:delivery_manager/features/rain_fee/domain/usecases/rain_fee_usecases.dart';
+import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_fee_bloc.dart';
 import 'package:delivery_manager/features/commissions/data/datasource/commissions_remote_data_source.dart';
 import 'package:delivery_manager/features/commissions/domain/repository/base_commissions_repository.dart';
 import 'package:delivery_manager/features/commissions/domain/usecases/commissions_usecases.dart';
@@ -318,6 +322,13 @@ final registrations = Map.fromEntries([
   _entry<GetDeliveryFeeSessionsUseCase>(),
   _entry<SaveDeliveryFeeSessionsUseCase>(),
   _entry<DeliveryFeeSessionsBloc>(),
+  _entry<BaseRainFeeRemoteDataSource>(),
+  _entry<BaseRainFeeRepository>(),
+  _entry<GetRainFeeUseCase>(),
+  _entry<SaveRainFeeLevelsUseCase>(),
+  _entry<ForceRainUseCase>(),
+  _entry<StopRainUseCase>(),
+  _entry<RainFeeBloc>(),
   _entry<BaseCommissionsRemoteDataSource>(),
   _entry<BaseCommissionsRepository>(),
   _entry<GetCommissionsUseCase>(),

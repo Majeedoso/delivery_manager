@@ -79,6 +79,12 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
           l10n.deliveryFeeSessionsEntryHint,
           AppRoutes.deliveryFeeSessions,
         ),
+        (
+          Icons.water_drop_outlined,
+          l10n.rainFee,
+          l10n.rainFeeEntryHint,
+          AppRoutes.rainFee,
+        ),
       ],
       _ => const <(IconData, String, String, String)>[],
     };
