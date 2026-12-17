@@ -533,6 +533,29 @@ void main() {
       );
     });
 
+    test('under the delivery fee, where it came from: the hour slot\'s price '
+        'and the rain, each only when there is one', () {
+      Map<String, dynamic> feeFrom({num? slotPrice, int rain = 0}) =>
+          managerOrderJson(deliveryFeeRain: rain, slotPricePerMeter: slotPrice);
+
+      final hour = en.orderFeeHourPrice(
+        en.feeSessionPriceText('0.05', en.currency),
+      );
+      final rain = en.orderFeeRain(en.rainExtra('60', en.currency));
+      expect(stepsOf(feeFrom(slotPrice: 0.05, rain: 60))[1], (
+        en.deliveryFee,
+        '200 DZD',
+        false,
+        '$hour · $rain',
+      ));
+      expect(stepsOf(feeFrom(rain: 60))[1].$4, rain);
+      expect(
+        stepsOf(feeFrom(slotPrice: 2))[1].$4,
+        en.orderFeeHourPrice(en.feeSessionPriceText('2', en.currency)),
+      );
+      expect(stepsOf(feeFrom())[1].$4, isNull);
+    });
+
     test('the total the last discount leaves is the net total, said once', () {
       expect(
         stepsOf(

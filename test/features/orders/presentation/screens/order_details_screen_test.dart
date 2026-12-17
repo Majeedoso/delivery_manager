@@ -838,6 +838,8 @@ void main() {
       ],
       birthdayGift: 115,
       rounding: 1.25,
+      deliveryFeeRain: 35,
+      slotPricePerMeter: 0.0125,
       reason: 'The restaurant was closed for the holiday',
     ),
     money: orderMoneyJson(

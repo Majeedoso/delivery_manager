@@ -3068,7 +3068,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rainLevels => 'Rain levels';
 
   @override
-  String get rainLevelsHelp => 'The forecast\'s rain in the hour, at the centre of the customer\'s delivery zone, chooses the level: the highest one it reaches adds its amount to the delivery fee. Below the first level nothing is added. A scheduled order pays the rain forecast for its hour.';
+  String get rainLevelsHelp => 'The forecast\'s rain in the hour, at the centre of the customer\'s delivery zone, chooses the level: the highest one it reaches adds its amount to the delivery fee, rounded up like the rest of the fee. Below the first level nothing is added. A scheduled order pays the rain forecast for its hour.';
 
   @override
   String rainLevelTitle(String mm) {
@@ -3125,4 +3125,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingRainFeeEnabledHelp => 'The forecast of MET Norway, at the centre of the customer\'s delivery zone, gives each hour a rain level, whose extra is added to the delivery fee with the usual commission. Set the levels, and override the forecast when it is wrong, on the Delivery fee in rain page. Switched off, rain adds nothing, overridden or not.';
+
+  @override
+  String get rainLevelOutOfOrder => 'A heavier rain cannot cost less than a lighter one';
+
+  @override
+  String orderFeeHourPrice(String price) {
+    return 'Hour price: $price';
+  }
+
+  @override
+  String orderFeeRain(String extra) {
+    return 'Rain: $extra';
+  }
 }

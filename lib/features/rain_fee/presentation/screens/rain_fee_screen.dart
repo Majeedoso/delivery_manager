@@ -43,7 +43,19 @@ class _RainFeeScreenState extends State<RainFeeScreen> {
 
   void _save() {
     final levels = _levels;
-    if (levels != null) _bloc.add(SaveRainFeeLevelsEvent(levels));
+    if (levels == null) return;
+    // Kept by rain: a heavier rain never costs less (the server refuses it
+    // too). Checked here, so the levels can be changed in any order
+    for (var i = 1; i < levels.length; i++) {
+      if (levels[i].extraFee < levels[i - 1].extraFee) {
+        ErrorSnackBar.show(
+          context,
+          AppLocalizations.of(context)!.rainLevelOutOfOrder,
+        );
+        return;
+      }
+    }
+    _bloc.add(SaveRainFeeLevelsEvent(levels));
   }
 
   /// Whether the page may be left: changes not saved are asked about (Save

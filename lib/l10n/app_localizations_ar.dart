@@ -3093,7 +3093,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rainLevels => 'مستويات المطر';
 
   @override
-  String get rainLevelsHelp => 'يحدّد المطرُ المتوقَّع في الساعة، في مركز منطقة توصيل العميل، المستوى: يضيف أعلى مستوى يبلغه المطر مبلغَه إلى رسوم التوصيل، ولا يُضاف شيء دون المستوى الأول. ويدفع الطلب المجدول ما يقابل المطر المتوقَّع في ساعته.';
+  String get rainLevelsHelp => 'يحدّد المطرُ المتوقَّع في الساعة، في مركز منطقة توصيل العميل، المستوى: يضيف أعلى مستوى يبلغه المطر مبلغَه إلى رسوم التوصيل، مقرَّبًا إلى الأعلى كبقية الرسوم، ولا يُضاف شيء دون المستوى الأول. ويدفع الطلب المجدول ما يقابل المطر المتوقَّع في ساعته.';
 
   @override
   String rainLevelTitle(String mm) {
@@ -3150,4 +3150,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingRainFeeEnabledHelp => 'تحدّد توقعات MET Norway، في مركز منطقة توصيل العميل، مستوى المطر لكل ساعة، وتُضاف زيادة المستوى إلى رسوم التوصيل مع العمولة المعتادة. اضبط المستويات، وتجاوز التوقعات حين تخطئ، من صفحة رسوم التوصيل عند المطر. وحين يكون الإعداد متوقفًا لا يضيف المطر شيئًا، سواء تم تجاوز التوقعات أم لا.';
+
+  @override
+  String get rainLevelOutOfOrder => 'لا يمكن أن يكلّف مطرٌ أغزر أقلَّ من مطرٍ أخف';
+
+  @override
+  String orderFeeHourPrice(String price) {
+    return 'سعر الساعة: $price';
+  }
+
+  @override
+  String orderFeeRain(String extra) {
+    return 'المطر: $extra';
+  }
 }

@@ -62,6 +62,14 @@ class OrderPrice extends Equatable {
   final num birthdayGift;
   final int deliveryFee;
 
+  /// What the rain added to [deliveryFee] (orders placed since 2026-12-17;
+  /// 0 without rain, and before).
+  final int deliveryFeeRain;
+
+  /// The price per metre of the hour slot the delivery fell in: null outside
+  /// the slots (the usual price per metre), and before 2026-12-17.
+  final double? slotPricePerMeter;
+
   /// What rounding the payment up to the next 5 DZD added (orders placed
   /// since 2026-12-16; 0 before).
   final num rounding;
@@ -72,6 +80,8 @@ class OrderPrice extends Equatable {
     this.coupons = const [],
     this.birthdayGift = 0,
     required this.deliveryFee,
+    this.deliveryFeeRain = 0,
+    this.slotPricePerMeter,
     this.rounding = 0,
     required this.total,
   });
@@ -82,6 +92,8 @@ class OrderPrice extends Equatable {
     coupons,
     birthdayGift,
     deliveryFee,
+    deliveryFeeRain,
+    slotPricePerMeter,
     rounding,
     total,
   ];

@@ -165,7 +165,8 @@ String dishOptionChanges(AppLocalizations l10n, OrderDish dish) => [
 /// whole order, then the birthday gift, and what rounding the payment up to
 /// 5 DZD added. Each discount names its codes and is followed by the total it
 /// leaves; the last total is the net total, what the customer was charged. A
-/// line: its label, its amount, whether it is a total, and a discount's codes.
+/// line: its label, its amount, whether it is a total, and a discount's codes
+/// (under the delivery fee, where it came from: the hour slot, the rain).
 List<(String, String, bool, String?)> orderPriceSteps(
   AppLocalizations l10n,
   ManagerOrder order,
@@ -205,11 +206,27 @@ List<(String, String, bool, String?)> orderPriceSteps(
   );
   if (order.type == 'delivery') {
     total += centimes(price.deliveryFee);
+    final slotPrice = price.slotPricePerMeter;
+    final origins = [
+      if (slotPrice != null)
+        l10n.orderFeeHourPrice(
+          l10n.feeSessionPriceText(
+            slotPrice == slotPrice.truncate()
+                ? '${slotPrice.truncate()}'
+                : '$slotPrice',
+            l10n.currency,
+          ),
+        ),
+      if (price.deliveryFeeRain > 0)
+        l10n.orderFeeRain(
+          l10n.rainExtra('${price.deliveryFeeRain}', l10n.currency),
+        ),
+    ];
     steps.add((
       l10n.deliveryFee,
       orderMoney(l10n, price.deliveryFee),
       false,
-      null,
+      origins.isEmpty ? null : origins.join(' · '),
     ));
   }
   takeOff(

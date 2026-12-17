@@ -994,7 +994,7 @@
   "rainHours": "{hours, plural, =1{1 heure} other{{hours} heures}}",
   "rainOverrideApply": "Appliquer",
   "rainLevels": "Niveaux de pluie",
-  "rainLevelsHelp": "La pluie prévue dans l'heure, au centre de la zone de livraison du client, choisit le niveau : le plus haut qu'elle atteint ajoute son montant aux frais de livraison. Sous le premier niveau, rien n'est ajouté. Une commande programmée paie la pluie prévue à son heure.",
+  "rainLevelsHelp": "La pluie prévue dans l'heure, au centre de la zone de livraison du client, choisit le niveau : le plus haut qu'elle atteint ajoute son montant aux frais de livraison, arrondi au-dessus comme le reste des frais. Sous le premier niveau, rien n'est ajouté. Une commande programmée paie la pluie prévue à son heure.",
   "rainLevelTitle": "Dès {mm} mm de pluie par heure",
   "noRainLevels": "Aucun niveau : la pluie n'ajoute rien",
   "addRainLevel": "Ajouter un niveau",
@@ -1012,7 +1012,10 @@
   "rainDataCredit": "Données météo : MET Norway",
   "settingRainFeeEnabledName": "Prix de pluie",
   "settingRainFeeEnabledRole": "Quand de la pluie est prévue, une livraison coûte un supplément fixe",
-  "settingRainFeeEnabledHelp": "La prévision de MET Norway, au centre de la zone de livraison du client, donne à chaque heure un niveau de pluie, dont le supplément s'ajoute aux frais de livraison avec la commission habituelle. Réglez les niveaux, et remplacez la prévision quand elle se trompe, sur la page Frais de livraison sous la pluie. Désactivé, la pluie n'ajoute rien, prévision remplacée ou non."
+  "settingRainFeeEnabledHelp": "La prévision de MET Norway, au centre de la zone de livraison du client, donne à chaque heure un niveau de pluie, dont le supplément s'ajoute aux frais de livraison avec la commission habituelle. Réglez les niveaux, et remplacez la prévision quand elle se trompe, sur la page Frais de livraison sous la pluie. Désactivé, la pluie n'ajoute rien, prévision remplacée ou non.",
+  "rainLevelOutOfOrder": "Une pluie plus forte ne peut pas coûter moins qu'une pluie plus faible",
+  "orderFeeHourPrice": "Prix de l'heure : {price}",
+  "orderFeeRain": "Pluie : {extra}"
 }
 
 

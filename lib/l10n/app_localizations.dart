@@ -5914,7 +5914,7 @@ abstract class AppLocalizations {
   /// The delivery fee in rain page: how the levels work
   ///
   /// In en, this message translates to:
-  /// **'The forecast\'s rain in the hour, at the centre of the customer\'s delivery zone, chooses the level: the highest one it reaches adds its amount to the delivery fee. Below the first level nothing is added. A scheduled order pays the rain forecast for its hour.'**
+  /// **'The forecast\'s rain in the hour, at the centre of the customer\'s delivery zone, chooses the level: the highest one it reaches adds its amount to the delivery fee, rounded up like the rest of the fee. Below the first level nothing is added. A scheduled order pays the rain forecast for its hour.'**
   String get rainLevelsHelp;
 
   /// A level's line, and its choice in the override dialog
@@ -6024,6 +6024,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The forecast of MET Norway, at the centre of the customer\'s delivery zone, gives each hour a rain level, whose extra is added to the delivery fee with the usual commission. Set the levels, and override the forecast when it is wrong, on the Delivery fee in rain page. Switched off, rain adds nothing, overridden or not.'**
   String get settingRainFeeEnabledHelp;
+
+  /// The level form: a level whose extra is below a lighter rain's, or above a heavier rain's (the server refuses it too)
+  ///
+  /// In en, this message translates to:
+  /// **'A heavier rain cannot cost less than a lighter one'**
+  String get rainLevelOutOfOrder;
+
+  /// Under an order's delivery fee: the price per metre of the hour slot it was delivered in ({price}: feeSessionPriceText)
+  ///
+  /// In en, this message translates to:
+  /// **'Hour price: {price}'**
+  String orderFeeHourPrice(String price);
+
+  /// Under an order's delivery fee: what the rain added to it ({extra}: rainExtra)
+  ///
+  /// In en, this message translates to:
+  /// **'Rain: {extra}'**
+  String orderFeeRain(String extra);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

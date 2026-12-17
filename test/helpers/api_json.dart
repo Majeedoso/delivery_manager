@@ -937,6 +937,8 @@ Map<String, dynamic> managerOrderJson({
   List<Map<String, dynamic>> coupons = const [],
   num birthdayGift = 0,
   num rounding = 0,
+  int deliveryFeeRain = 0,
+  num? slotPricePerMeter,
   String? reason,
 }) => {
   'id': id,
@@ -958,6 +960,9 @@ Map<String, dynamic> managerOrderJson({
     'coupons': coupons,
     'birthday_gift': birthdayGift,
     'delivery_fee': type == 'delivery' ? 200 : 0,
+    // Where the fee came from: the rain's part, the hour slot's price
+    'delivery_fee_rain': deliveryFeeRain,
+    'delivery_slot_price_per_meter': slotPricePerMeter,
     'rounding': rounding,
     // In centimes: a coupon may take 233.75 off, the rounding add 3.75
     'total':

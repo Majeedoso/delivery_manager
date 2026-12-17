@@ -93,6 +93,18 @@ void main() {
       );
     });
 
+    test('where the delivery fee came from: the rain, the hour slot', () {
+      final price = ManagerOrderModel.fromJson(
+        managerOrderJson(deliveryFeeRain: 60, slotPricePerMeter: 0.05),
+      ).price;
+
+      expect(price.deliveryFeeRain, 60);
+      expect(price.slotPricePerMeter, 0.05);
+      // An order placed before 2026-12-17 says neither
+      final before = ManagerOrderModel.fromJson(managerOrderJson()).price;
+      expect((before.deliveryFeeRain, before.slotPricePerMeter), (0, null));
+    });
+
     test('an operator\'s refusal, with its reason', () {
       final order = ManagerOrderModel.fromJson(
         managerOrderJson(

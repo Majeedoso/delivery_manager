@@ -99,6 +99,8 @@ class ManagerOrderModel extends ManagerOrder {
         ],
         birthdayGift: _exact(price['birthday_gift']),
         deliveryFee: _amount(price['delivery_fee']),
+        deliveryFeeRain: _amount(price['delivery_fee_rain']),
+        slotPricePerMeter: _number(price['delivery_slot_price_per_meter']),
         rounding: _exact(price['rounding']),
         total: _amount(price['total']),
       ),

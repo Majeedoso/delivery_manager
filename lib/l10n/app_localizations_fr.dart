@@ -3068,7 +3068,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rainLevels => 'Niveaux de pluie';
 
   @override
-  String get rainLevelsHelp => 'La pluie prévue dans l\'heure, au centre de la zone de livraison du client, choisit le niveau : le plus haut qu\'elle atteint ajoute son montant aux frais de livraison. Sous le premier niveau, rien n\'est ajouté. Une commande programmée paie la pluie prévue à son heure.';
+  String get rainLevelsHelp => 'La pluie prévue dans l\'heure, au centre de la zone de livraison du client, choisit le niveau : le plus haut qu\'elle atteint ajoute son montant aux frais de livraison, arrondi au-dessus comme le reste des frais. Sous le premier niveau, rien n\'est ajouté. Une commande programmée paie la pluie prévue à son heure.';
 
   @override
   String rainLevelTitle(String mm) {
@@ -3125,4 +3125,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingRainFeeEnabledHelp => 'La prévision de MET Norway, au centre de la zone de livraison du client, donne à chaque heure un niveau de pluie, dont le supplément s\'ajoute aux frais de livraison avec la commission habituelle. Réglez les niveaux, et remplacez la prévision quand elle se trompe, sur la page Frais de livraison sous la pluie. Désactivé, la pluie n\'ajoute rien, prévision remplacée ou non.';
+
+  @override
+  String get rainLevelOutOfOrder => 'Une pluie plus forte ne peut pas coûter moins qu\'une pluie plus faible';
+
+  @override
+  String orderFeeHourPrice(String price) {
+    return 'Prix de l\'heure : $price';
+  }
+
+  @override
+  String orderFeeRain(String extra) {
+    return 'Pluie : $extra';
+  }
 }

@@ -28,7 +28,7 @@ void main() {
 
   const light = RainFeeLevel(minMmPerHour: 0.5, extraFee: 30);
   const steady = RainFeeLevel(minMmPerHour: 2, extraFee: 60);
-  const storm = RainFeeLevel(minMmPerHour: 5, extraFee: 0);
+  const storm = RainFeeLevel(minMmPerHour: 5, extraFee: 100);
   const zones = [
     RainZoneNow(zoneId: 1, zoneName: 'Alger Centre', mm: 1.4, extra: 30),
     RainZoneNow(zoneId: 2, zoneName: 'Bab Ezzouar', mm: 0, extra: 0),
@@ -412,6 +412,39 @@ void main() {
         expect(levelLines(), hasLength(3));
       });
     }
+
+    testWidgets('a heavier rain for less: taken by the form, refused by Save, '
+        'which says why and sends nothing until it is put right', (
+      tester,
+    ) async {
+      await pump(tester);
+
+      // Changed in any order: the steady level's +60 above the storm's first
+      await tapShown(tester, find.text(en.rainLevelTitle('2')));
+      await fillLevel(tester, '2', '120');
+      expect(find.byType(AlertDialog), findsNothing);
+      await tester.tap(find.widgetWithText(ElevatedButton, en.save));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text(en.rainLevelOutOfOrder), findsOneWidget);
+      verifyNever(
+        () => bloc.add(any(that: isA<SaveRainFeeLevelsEvent>())),
+      );
+
+      await tapShown(tester, find.text(en.rainLevelTitle('5')));
+      await fillLevel(tester, '5', '120');
+      await tester.tap(find.widgetWithText(ElevatedButton, en.save));
+      await tester.pump();
+
+      expect(added().whereType<SaveRainFeeLevelsEvent>(), [
+        const SaveRainFeeLevelsEvent([
+          light,
+          RainFeeLevel(minMmPerHour: 2, extraFee: 120),
+          RainFeeLevel(minMmPerHour: 5, extraFee: 120),
+        ]),
+      ]);
+    });
 
     testWidgets('its own rain kept: not taken for another level\'s', (
       tester,
