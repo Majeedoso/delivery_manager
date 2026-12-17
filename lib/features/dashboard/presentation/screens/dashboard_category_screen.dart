@@ -55,6 +55,33 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // The pages a group leads to, above its settings: each restaurant's and
+    // each driver's own commission, the price per metre by hour
+    final pages = switch (widget.category) {
+      'financials' => [
+        (
+          Icons.storefront_outlined,
+          l10n.restaurantCommissions,
+          l10n.restaurantCommissionsEntryHint,
+          AppRoutes.restaurantCommissions,
+        ),
+        (
+          Icons.delivery_dining_outlined,
+          l10n.driverCommissions,
+          l10n.driverCommissionsEntryHint,
+          AppRoutes.driverCommissions,
+        ),
+      ],
+      'delivery' => [
+        (
+          Icons.schedule,
+          l10n.deliveryFeeSessions,
+          l10n.deliveryFeeSessionsEntryHint,
+          AppRoutes.deliveryFeeSessions,
+        ),
+      ],
+      _ => const <(IconData, String, String, String)>[],
+    };
     return Scaffold(
       appBar: AppBar(title: Text(settingCategoryName(l10n, widget.category))),
       body: BlocConsumer<DashboardBloc, DashboardState>(
@@ -132,32 +159,23 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
             },
             child: ListView.builder(
               padding: EdgeInsets.symmetric(vertical: 1.h, horizontal: 2.w),
-              itemCount: state.settings.length + (_hasCommissions ? 2 : 0),
+              itemCount: state.settings.length + pages.length,
               itemBuilder: (context, index) {
-                // The global commissions' page leads to each restaurant's and
-                // each driver's own
-                if (_hasCommissions) {
-                  if (index == 0) {
-                    return _buildCommissionsCard(
-                      context,
-                      icon: Icons.storefront_outlined,
-                      title: l10n.restaurantCommissions,
-                      hint: l10n.restaurantCommissionsEntryHint,
-                      route: AppRoutes.restaurantCommissions,
-                    );
-                  }
-                  if (index == 1) {
-                    return _buildCommissionsCard(
-                      context,
-                      icon: Icons.delivery_dining_outlined,
-                      title: l10n.driverCommissions,
-                      hint: l10n.driverCommissionsEntryHint,
-                      route: AppRoutes.driverCommissions,
-                    );
-                  }
-                  index -= 2;
+                if (index < pages.length) {
+                  final (icon, title, hint, route) = pages[index];
+                  return _buildPageCard(
+                    context,
+                    icon: icon,
+                    title: title,
+                    hint: hint,
+                    route: route,
+                  );
                 }
-                return _buildSettingCard(context, state.settings[index], state);
+                return _buildSettingCard(
+                  context,
+                  state.settings[index - pages.length],
+                  state,
+                );
               },
             ),
           );
@@ -166,9 +184,7 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
     );
   }
 
-  bool get _hasCommissions => widget.category == 'financials';
-
-  Widget _buildCommissionsCard(
+  Widget _buildPageCard(
     BuildContext context, {
     required IconData icon,
     required String title,

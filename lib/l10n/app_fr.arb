@@ -542,7 +542,7 @@
   "settingFixedDeliveryFeeHelp": "Un montant fixe compris dans chaque frais de livraison, quelle que soit la distance : frais = frais fixes + (prix par mètre × distance en mètres), puis arrondis et gardés entre le minimum et le maximum. L'augmenter augmente ce que chaque client paie pour la livraison.",
   "settingPricePerMeterName": "Prix par mètre",
   "settingPricePerMeterRole": "La part de la distance dans les frais de livraison",
-  "settingPricePerMeterHelp": "Ce que chaque mètre de route entre le restaurant et l'adresse de livraison ajoute aux frais. Par exemple, 0,02 DZD par mètre signifie qu'un trajet de 5 km ajoute 100 DZD aux frais fixes. La distance par la route vient de Mapbox ou d'OpenRouteService.",
+  "settingPricePerMeterHelp": "Ce que chaque mètre de route entre le restaurant et l'adresse de livraison ajoute aux frais. Par exemple, 0,02 DZD par mètre signifie qu'un trajet de 5 km ajoute 100 DZD aux frais fixes. La distance par la route vient de Mapbox ou d'OpenRouteService. Aux heures d'un créneau activé (Frais de livraison selon l'heure), c'est le prix du créneau qui s'applique.",
   "settingMaxDeliveryDistanceKmName": "Distance de livraison maximale (km)",
   "settingMaxDeliveryDistanceKmRole": "Jusqu'où une livraison peut aller",
   "settingMaxDeliveryDistanceKmHelp": "Une commande dont l'adresse de livraison est à plus de ce nombre de kilomètres du restaurant est refusée au moment où elle est passée. Cela évite aux livreurs des trajets trop longs et garde des délais prévisibles. Augmentez-le ou baissez-le pour élargir ou réduire votre zone de service.",
@@ -950,7 +950,26 @@
   "platformBalance": "Bilan de la plateforme",
   "platformBalanceInfo": "Sa part de ces commandes et des suivantes, moins la remise qu'elle a payée. Un client est nouveau sans commande terminée avant, sur le même compte.",
   "costPerNewCustomer": "Coût par nouveau client",
-  "byDay": "Par jour"
+  "byDay": "Par jour",
+  "deliveryFeeSessions": "Frais de livraison selon l'heure",
+  "deliveryFeeSessionsEntryHint": "Un autre prix par mètre aux heures que vous choisissez",
+  "deliveryFeeSessionsHelp": "Aux heures d'un créneau activé, chaque mètre de route coûte le prix du créneau ; aux autres heures, le prix par mètre des paramètres de livraison. Une commande programmée paie le prix de l'heure où elle est livrée. Désactivez un créneau pour le garder pour plus tard.",
+  "noFeeSlots": "Aucun créneau : le prix par mètre habituel",
+  "addFeeSlot": "Ajouter un créneau",
+  "newFeeSlotOn": "Nouveau créneau · {day}",
+  "feeSlotOn": "Créneau · {day}",
+  "deleteFeeSlot": "Supprimer le créneau",
+  "feeSessionStartsAt": "Début",
+  "feeSessionEndsAt": "Fin",
+  "feeSessionHoursHelp": "Une fin avant le début déborde sur le lendemain ; la même heure pour les deux couvre toute la journée.",
+  "feeSessionPrice": "Prix par mètre",
+  "feeSessionPriceText": "{price} {currency} par mètre",
+  "feeSessionAllDay": "Toute la journée",
+  "feeSessionHoursNextDay": "{start} – {end} (le lendemain)",
+  "feeSessionChooseHours": "Choisissez l'heure de début et l'heure de fin",
+  "feeSessionPriceOutOfRange": "Le prix par mètre va de 0 à 9999",
+  "feeSlotOverlaps": "Ces horaires chevauchent le créneau de {day} {hours}, qui est activé : modifiez-les, ou désactivez d'abord ce créneau.",
+  "deliveryFeeSessionsSaved": "Frais de livraison selon l'heure enregistrés"
 }
 
 

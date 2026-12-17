@@ -1790,7 +1790,7 @@
   "@settingPricePerMeterRole": {
     "description": "The platform setting price_per_meter: its what it is for, in a line"
   },
-  "settingPricePerMeterHelp": "What each metre of road between the restaurant and the delivery address adds to the fee. For example, 0.02 DZD per metre means a 5 km route adds 100 DZD to the fixed fee. The road distance comes from Mapbox or OpenRouteService.",
+  "settingPricePerMeterHelp": "What each metre of road between the restaurant and the delivery address adds to the fee. For example, 0.02 DZD per metre means a 5 km route adds 100 DZD to the fixed fee. The road distance comes from Mapbox or OpenRouteService. At the hours of a slot switched on (Delivery fee by hour), the slot's own price applies instead.",
   "@settingPricePerMeterHelp": {
     "description": "The platform setting price_per_meter: its how it works"
   },
@@ -3602,5 +3602,99 @@
   "byDay": "By day",
   "@byDay": {
     "description": "Results: orders day by day"
+  },
+  "deliveryFeeSessions": "Delivery fee by hour",
+  "@deliveryFeeSessions": {
+    "description": "The delivery fee by hour page and its card in the Delivery settings: hour sessions with their own price per metre"
+  },
+  "deliveryFeeSessionsEntryHint": "A different price per metre at the hours you choose",
+  "@deliveryFeeSessionsEntryHint": {
+    "description": "The Delivery settings: under the card that opens the delivery fee by hour page"
+  },
+  "deliveryFeeSessionsHelp": "At the hours of a slot switched on, each metre of road costs the slot's price; at other hours, the price per metre of the Delivery settings. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.",
+  "@deliveryFeeSessionsHelp": {
+    "description": "The delivery fee by hour page: what the slots do"
+  },
+  "noFeeSlots": "No slot: the usual price per metre",
+  "@noFeeSlots": {
+    "description": "The delivery fee by hour page: a day without any slot"
+  },
+  "addFeeSlot": "Add a slot",
+  "@addFeeSlot": {
+    "description": "The delivery fee by hour page: the button of each day that adds a slot to it"
+  },
+  "newFeeSlotOn": "New slot · {day}",
+  "@newFeeSlotOn": {
+    "description": "The slot form's title for a new slot on that day",
+    "placeholders": {
+      "day": {"type": "String"}
+    }
+  },
+  "feeSlotOn": "Slot · {day}",
+  "@feeSlotOn": {
+    "description": "The slot form's title for a slot of that day changed",
+    "placeholders": {
+      "day": {"type": "String"}
+    }
+  },
+  "deleteFeeSlot": "Delete the slot",
+  "@deleteFeeSlot": {
+    "description": "The slot form: removes the slot from the week, which is saved with the page's Save"
+  },
+  "feeSessionStartsAt": "Starts at",
+  "@feeSessionStartsAt": {
+    "description": "The slot form: the hour the slot starts"
+  },
+  "feeSessionEndsAt": "Ends at",
+  "@feeSessionEndsAt": {
+    "description": "The slot form: the hour the slot ends"
+  },
+  "feeSessionHoursHelp": "An end before the start runs into the next day; the same hour for both covers the whole day.",
+  "@feeSessionHoursHelp": {
+    "description": "The slot form: how the two hours are read"
+  },
+  "feeSessionPrice": "Price per metre",
+  "@feeSessionPrice": {
+    "description": "The slot form: the slot's own price per metre of road"
+  },
+  "feeSessionPriceText": "{price} {currency} per metre",
+  "@feeSessionPriceText": {
+    "description": "The delivery fee by hour page: a slot's price",
+    "placeholders": {
+      "price": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  },
+  "feeSessionAllDay": "All day",
+  "@feeSessionAllDay": {
+    "description": "The delivery fee by hour page: a slot whose start and end are the same hour"
+  },
+  "feeSessionHoursNextDay": "{start} – {end} (next day)",
+  "@feeSessionHoursNextDay": {
+    "description": "The delivery fee by hour page: a slot that ends after midnight",
+    "placeholders": {
+      "start": {"type": "String"},
+      "end": {"type": "String"}
+    }
+  },
+  "feeSessionChooseHours": "Choose when it starts and when it ends",
+  "@feeSessionChooseHours": {
+    "description": "The slot form: an hour was not chosen"
+  },
+  "feeSessionPriceOutOfRange": "The price per metre goes from 0 to 9999",
+  "@feeSessionPriceOutOfRange": {
+    "description": "The slot form: a price the server would refuse"
+  },
+  "feeSlotOverlaps": "These hours overlap {day}'s slot {hours}, which is switched on: change them, or switch that slot off first.",
+  "@feeSlotOverlaps": {
+    "description": "The slot form, and a slot's switch: two slots switched on cannot cover the same moment",
+    "placeholders": {
+      "day": {"type": "String"},
+      "hours": {"type": "String"}
+    }
+  },
+  "deliveryFeeSessionsSaved": "Delivery fee by hour saved",
+  "@deliveryFeeSessionsSaved": {
+    "description": "The delivery fee by hour page: the week was saved"
   }
 }

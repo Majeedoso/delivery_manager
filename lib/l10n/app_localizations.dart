@@ -3202,7 +3202,7 @@ abstract class AppLocalizations {
   /// The platform setting price_per_meter: its how it works
   ///
   /// In en, this message translates to:
-  /// **'What each metre of road between the restaurant and the delivery address adds to the fee. For example, 0.02 DZD per metre means a 5 km route adds 100 DZD to the fixed fee. The road distance comes from Mapbox or OpenRouteService.'**
+  /// **'What each metre of road between the restaurant and the delivery address adds to the fee. For example, 0.02 DZD per metre means a 5 km route adds 100 DZD to the fixed fee. The road distance comes from Mapbox or OpenRouteService. At the hours of a slot switched on (Delivery fee by hour), the slot\'s own price applies instead.'**
   String get settingPricePerMeterHelp;
 
   /// The platform setting max_delivery_distance_km: its name
@@ -5652,6 +5652,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By day'**
   String get byDay;
+
+  /// The delivery fee by hour page and its card in the Delivery settings: hour sessions with their own price per metre
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery fee by hour'**
+  String get deliveryFeeSessions;
+
+  /// The Delivery settings: under the card that opens the delivery fee by hour page
+  ///
+  /// In en, this message translates to:
+  /// **'A different price per metre at the hours you choose'**
+  String get deliveryFeeSessionsEntryHint;
+
+  /// The delivery fee by hour page: what the slots do
+  ///
+  /// In en, this message translates to:
+  /// **'At the hours of a slot switched on, each metre of road costs the slot\'s price; at other hours, the price per metre of the Delivery settings. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.'**
+  String get deliveryFeeSessionsHelp;
+
+  /// The delivery fee by hour page: a day without any slot
+  ///
+  /// In en, this message translates to:
+  /// **'No slot: the usual price per metre'**
+  String get noFeeSlots;
+
+  /// The delivery fee by hour page: the button of each day that adds a slot to it
+  ///
+  /// In en, this message translates to:
+  /// **'Add a slot'**
+  String get addFeeSlot;
+
+  /// The slot form's title for a new slot on that day
+  ///
+  /// In en, this message translates to:
+  /// **'New slot · {day}'**
+  String newFeeSlotOn(String day);
+
+  /// The slot form's title for a slot of that day changed
+  ///
+  /// In en, this message translates to:
+  /// **'Slot · {day}'**
+  String feeSlotOn(String day);
+
+  /// The slot form: removes the slot from the week, which is saved with the page's Save
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the slot'**
+  String get deleteFeeSlot;
+
+  /// The slot form: the hour the slot starts
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at'**
+  String get feeSessionStartsAt;
+
+  /// The slot form: the hour the slot ends
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at'**
+  String get feeSessionEndsAt;
+
+  /// The slot form: how the two hours are read
+  ///
+  /// In en, this message translates to:
+  /// **'An end before the start runs into the next day; the same hour for both covers the whole day.'**
+  String get feeSessionHoursHelp;
+
+  /// The slot form: the slot's own price per metre of road
+  ///
+  /// In en, this message translates to:
+  /// **'Price per metre'**
+  String get feeSessionPrice;
+
+  /// The delivery fee by hour page: a slot's price
+  ///
+  /// In en, this message translates to:
+  /// **'{price} {currency} per metre'**
+  String feeSessionPriceText(String price, String currency);
+
+  /// The delivery fee by hour page: a slot whose start and end are the same hour
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get feeSessionAllDay;
+
+  /// The delivery fee by hour page: a slot that ends after midnight
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end} (next day)'**
+  String feeSessionHoursNextDay(String start, String end);
+
+  /// The slot form: an hour was not chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose when it starts and when it ends'**
+  String get feeSessionChooseHours;
+
+  /// The slot form: a price the server would refuse
+  ///
+  /// In en, this message translates to:
+  /// **'The price per metre goes from 0 to 9999'**
+  String get feeSessionPriceOutOfRange;
+
+  /// The slot form, and a slot's switch: two slots switched on cannot cover the same moment
+  ///
+  /// In en, this message translates to:
+  /// **'These hours overlap {day}\'s slot {hours}, which is switched on: change them, or switch that slot off first.'**
+  String feeSlotOverlaps(String day, String hours);
+
+  /// The delivery fee by hour page: the week was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery fee by hour saved'**
+  String get deliveryFeeSessionsSaved;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -79,6 +79,9 @@ class AppRoutes {
   // the coupons')
   static const String deliveryAreas = '/delivery-areas';
 
+  // The price per metre by hour (Settings → Delivery)
+  static const String deliveryFeeSessions = '/delivery-fee-sessions';
+
   // Each restaurant's and each driver's own commission (Settings → Financials)
   static const String restaurantCommissions = '/restaurant-commissions';
   static const String driverCommissions = '/driver-commissions';

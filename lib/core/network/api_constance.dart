@@ -82,6 +82,9 @@ class ApiConstance {
       "/manager/delivery-zones/$id";
   static String managerDeliveryZoneSwitchPath(int id) =>
       "/manager/delivery-zones/$id/toggle-active";
+  // The delivery fee by hour: the week of slots, read and saved whole
+  static const String managerDeliveryFeeSessionsPath =
+      "/manager/delivery-fee-sessions";
   static const String managerCouponsPath = "/manager/coupons";
   static String managerCouponByIdPath(int id) => "/manager/coupons/$id";
   static const String managerCampaignsPath = "/manager/campaigns";

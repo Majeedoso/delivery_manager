@@ -62,6 +62,9 @@ import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_event.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/screens/delivery_areas_screen.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_event.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/screens/delivery_fee_sessions_screen.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
 import 'package:delivery_manager/features/commissions/presentation/screens/commissions_screen.dart';
@@ -400,6 +403,13 @@ class RouteGenerator {
         create: (context) =>
             sl<DeliveryAreasBloc>()..add(const LoadDeliveryAreasEvent()),
         child: const DeliveryAreasScreen(),
+      ),
+      // A price per metre at chosen hours
+      AppRoutes.deliveryFeeSessions: (context) => BlocProvider(
+        create: (context) =>
+            sl<DeliveryFeeSessionsBloc>()
+              ..add(const LoadDeliveryFeeSessionsEvent()),
+        child: const DeliveryFeeSessionsScreen(),
       ),
       // Each restaurant's and each driver's own commission
       AppRoutes.restaurantCommissions: (context) => BlocProvider(

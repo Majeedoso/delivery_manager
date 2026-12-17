@@ -100,6 +100,11 @@ import '../../features/delivery_areas/data/repository/delivery_areas_repository_
 import '../../features/delivery_areas/domain/repository/base_delivery_areas_repository.dart';
 import '../../features/delivery_areas/domain/usecases/delivery_areas_usecases.dart';
 import '../../features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
+import '../../features/delivery_fee_sessions/data/datasource/delivery_fee_sessions_remote_data_source.dart';
+import '../../features/delivery_fee_sessions/data/repository/delivery_fee_sessions_repository_impl.dart';
+import '../../features/delivery_fee_sessions/domain/repository/base_delivery_fee_sessions_repository.dart';
+import '../../features/delivery_fee_sessions/domain/usecases/delivery_fee_sessions_usecases.dart';
+import '../../features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
 import '../../features/commissions/data/datasource/commissions_remote_data_source.dart';
 import '../../features/commissions/data/repository/commissions_repository_impl.dart';
 import '../../features/commissions/domain/repository/base_commissions_repository.dart';
@@ -549,6 +554,19 @@ class ServicesLocator {
         switchArea: sl(),
         deleteArea: sl(),
       ),
+    );
+
+    // The delivery fee by hour: each session's own price per metre
+    sl.registerLazySingleton<BaseDeliveryFeeSessionsRemoteDataSource>(
+      () => DeliveryFeeSessionsRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseDeliveryFeeSessionsRepository>(
+      () => DeliveryFeeSessionsRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetDeliveryFeeSessionsUseCase(sl()));
+    sl.registerLazySingleton(() => SaveDeliveryFeeSessionsUseCase(sl()));
+    sl.registerFactory(
+      () => DeliveryFeeSessionsBloc(getSessions: sl(), saveSessions: sl()),
     );
 
     // Each restaurant's own commission

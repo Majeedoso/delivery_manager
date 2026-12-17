@@ -1586,7 +1586,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingPricePerMeterRole => 'The distance part of the delivery fee';
 
   @override
-  String get settingPricePerMeterHelp => 'What each metre of road between the restaurant and the delivery address adds to the fee. For example, 0.02 DZD per metre means a 5 km route adds 100 DZD to the fixed fee. The road distance comes from Mapbox or OpenRouteService.';
+  String get settingPricePerMeterHelp => 'What each metre of road between the restaurant and the delivery address adds to the fee. For example, 0.02 DZD per metre means a 5 km route adds 100 DZD to the fixed fee. The road distance comes from Mapbox or OpenRouteService. At the hours of a slot switched on (Delivery fee by hour), the slot\'s own price applies instead.';
 
   @override
   String get settingMaxDeliveryDistanceKmName => 'Maximum delivery distance (km)';
@@ -2909,4 +2909,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get byDay => 'By day';
+
+  @override
+  String get deliveryFeeSessions => 'Delivery fee by hour';
+
+  @override
+  String get deliveryFeeSessionsEntryHint => 'A different price per metre at the hours you choose';
+
+  @override
+  String get deliveryFeeSessionsHelp => 'At the hours of a slot switched on, each metre of road costs the slot\'s price; at other hours, the price per metre of the Delivery settings. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.';
+
+  @override
+  String get noFeeSlots => 'No slot: the usual price per metre';
+
+  @override
+  String get addFeeSlot => 'Add a slot';
+
+  @override
+  String newFeeSlotOn(String day) {
+    return 'New slot · $day';
+  }
+
+  @override
+  String feeSlotOn(String day) {
+    return 'Slot · $day';
+  }
+
+  @override
+  String get deleteFeeSlot => 'Delete the slot';
+
+  @override
+  String get feeSessionStartsAt => 'Starts at';
+
+  @override
+  String get feeSessionEndsAt => 'Ends at';
+
+  @override
+  String get feeSessionHoursHelp => 'An end before the start runs into the next day; the same hour for both covers the whole day.';
+
+  @override
+  String get feeSessionPrice => 'Price per metre';
+
+  @override
+  String feeSessionPriceText(String price, String currency) {
+    return '$price $currency per metre';
+  }
+
+  @override
+  String get feeSessionAllDay => 'All day';
+
+  @override
+  String feeSessionHoursNextDay(String start, String end) {
+    return '$start – $end (next day)';
+  }
+
+  @override
+  String get feeSessionChooseHours => 'Choose when it starts and when it ends';
+
+  @override
+  String get feeSessionPriceOutOfRange => 'The price per metre goes from 0 to 9999';
+
+  @override
+  String feeSlotOverlaps(String day, String hours) {
+    return 'These hours overlap $day\'s slot $hours, which is switched on: change them, or switch that slot off first.';
+  }
+
+  @override
+  String get deliveryFeeSessionsSaved => 'Delivery fee by hour saved';
 }

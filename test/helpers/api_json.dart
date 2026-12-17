@@ -472,6 +472,39 @@ Map<String, dynamic> deliveryAreaJson({
 Map<String, dynamic> deliveryAreasJson(List<Map<String, dynamic>> zones) =>
     ok({'zones': zones, 'total': zones.length});
 
+/// A slot of the delivery fee by hour as `/manager/delivery-fee-sessions`
+/// sends it (DeliveryFeeSessionController::row): its day, its hours on the
+/// local clock, its own price per metre (PHP's float) and its switch.
+Map<String, dynamic> deliveryFeeSessionJson({
+  int id = 1,
+  String day = 'friday',
+  String startTime = '22:00',
+  String endTime = '06:00',
+  num pricePerMeter = 0.05,
+  bool isActive = true,
+}) => {
+  'id': id,
+  'day': day,
+  'start_time': startTime,
+  'end_time': endTime,
+  'price_per_meter': pricePerMeter,
+  'is_active': isActive,
+};
+
+/// GET /manager/delivery-fee-sessions: the week's slots, by day from Sunday,
+/// then by the hour they start.
+Map<String, dynamic> deliveryFeeSessionsJson(
+  List<Map<String, dynamic>> sessions,
+) => ok({
+  'sessions': sessions,
+  'pagination': {
+    'current_page': 1,
+    'last_page': 1,
+    'per_page': 100,
+    'total': sessions.length,
+  },
+}, message: 'Delivery fee sessions retrieved successfully');
+
 Map<String, dynamic> couponZoneJson({
   int id = 3,
   String name = 'Bab Ezzouar',

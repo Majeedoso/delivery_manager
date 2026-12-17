@@ -1586,7 +1586,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingPricePerMeterRole => 'La part de la distance dans les frais de livraison';
 
   @override
-  String get settingPricePerMeterHelp => 'Ce que chaque mètre de route entre le restaurant et l\'adresse de livraison ajoute aux frais. Par exemple, 0,02 DZD par mètre signifie qu\'un trajet de 5 km ajoute 100 DZD aux frais fixes. La distance par la route vient de Mapbox ou d\'OpenRouteService.';
+  String get settingPricePerMeterHelp => 'Ce que chaque mètre de route entre le restaurant et l\'adresse de livraison ajoute aux frais. Par exemple, 0,02 DZD par mètre signifie qu\'un trajet de 5 km ajoute 100 DZD aux frais fixes. La distance par la route vient de Mapbox ou d\'OpenRouteService. Aux heures d\'un créneau activé (Frais de livraison selon l\'heure), c\'est le prix du créneau qui s\'applique.';
 
   @override
   String get settingMaxDeliveryDistanceKmName => 'Distance de livraison maximale (km)';
@@ -2909,4 +2909,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get byDay => 'Par jour';
+
+  @override
+  String get deliveryFeeSessions => 'Frais de livraison selon l\'heure';
+
+  @override
+  String get deliveryFeeSessionsEntryHint => 'Un autre prix par mètre aux heures que vous choisissez';
+
+  @override
+  String get deliveryFeeSessionsHelp => 'Aux heures d\'un créneau activé, chaque mètre de route coûte le prix du créneau ; aux autres heures, le prix par mètre des paramètres de livraison. Une commande programmée paie le prix de l\'heure où elle est livrée. Désactivez un créneau pour le garder pour plus tard.';
+
+  @override
+  String get noFeeSlots => 'Aucun créneau : le prix par mètre habituel';
+
+  @override
+  String get addFeeSlot => 'Ajouter un créneau';
+
+  @override
+  String newFeeSlotOn(String day) {
+    return 'Nouveau créneau · $day';
+  }
+
+  @override
+  String feeSlotOn(String day) {
+    return 'Créneau · $day';
+  }
+
+  @override
+  String get deleteFeeSlot => 'Supprimer le créneau';
+
+  @override
+  String get feeSessionStartsAt => 'Début';
+
+  @override
+  String get feeSessionEndsAt => 'Fin';
+
+  @override
+  String get feeSessionHoursHelp => 'Une fin avant le début déborde sur le lendemain ; la même heure pour les deux couvre toute la journée.';
+
+  @override
+  String get feeSessionPrice => 'Prix par mètre';
+
+  @override
+  String feeSessionPriceText(String price, String currency) {
+    return '$price $currency par mètre';
+  }
+
+  @override
+  String get feeSessionAllDay => 'Toute la journée';
+
+  @override
+  String feeSessionHoursNextDay(String start, String end) {
+    return '$start – $end (le lendemain)';
+  }
+
+  @override
+  String get feeSessionChooseHours => 'Choisissez l\'heure de début et l\'heure de fin';
+
+  @override
+  String get feeSessionPriceOutOfRange => 'Le prix par mètre va de 0 à 9999';
+
+  @override
+  String feeSlotOverlaps(String day, String hours) {
+    return 'Ces horaires chevauchent le créneau de $day $hours, qui est activé : modifiez-les, ou désactivez d\'abord ce créneau.';
+  }
+
+  @override
+  String get deliveryFeeSessionsSaved => 'Frais de livraison selon l\'heure enregistrés';
 }

@@ -56,6 +56,10 @@ import 'package:delivery_manager/features/delivery_areas/presentation/controller
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_event.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_state.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/screens/delivery_areas_screen.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_event.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_state.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/screens/delivery_fee_sessions_screen.dart';
 import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_event.dart';
@@ -153,6 +157,7 @@ void main() {
   late MockDashboardBloc dashboard;
   late MockBankBloc bank;
   late MockDeliveryAreasBloc deliveryAreas;
+  late MockDeliveryFeeSessionsBloc deliveryFeeSessions;
   late MockCommissionsBloc commissions;
   late MockOrdersBloc orders;
   late MockCampaignsBloc campaigns;
@@ -226,6 +231,13 @@ void main() {
         MockDeliveryAreasBloc(),
         const DeliveryAreasState(),
       ),
+    );
+    registerBloc<DeliveryFeeSessionsBloc>(
+      deliveryFeeSessions =
+          stub<MockDeliveryFeeSessionsBloc, DeliveryFeeSessionsState>(
+            MockDeliveryFeeSessionsBloc(),
+            const DeliveryFeeSessionsState(),
+          ),
     );
     registerBloc<CommissionsBloc>(
       commissions = stub<MockCommissionsBloc, CommissionsState>(
@@ -447,6 +459,7 @@ void main() {
     AppRoutes.customerPicker: (null, CustomerPickerScreen),
     AppRoutes.campaignPicker: (null, CampaignsScreen),
     AppRoutes.deliveryAreas: (null, DeliveryAreasScreen),
+    AppRoutes.deliveryFeeSessions: (null, DeliveryFeeSessionsScreen),
     AppRoutes.restaurantCommissions: (null, CommissionsScreen),
     AppRoutes.driverCommissions: (null, CommissionsScreen),
     AppRoutes.orders: (null, OrdersScreen),
@@ -600,6 +613,15 @@ void main() {
         AppRoutes.deliveryAreas,
         deliveryAreas,
         const LoadDeliveryAreasEvent(),
+      );
+    });
+
+    testWidgets('the delivery fee by hour', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.deliveryFeeSessions,
+        deliveryFeeSessions,
+        const LoadDeliveryFeeSessionsEvent(),
       );
     });
 

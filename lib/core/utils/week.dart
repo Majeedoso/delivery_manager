@@ -6,6 +6,18 @@
 /// (`WeekMaterialLocalizations`).
 const int firstDayOfWeek = DateTime.sunday;
 
+/// The days of a week as the server names them, Sunday first: the days of a
+/// delivery fee's hour session.
+final List<String> weekDayNames = List.unmodifiable([
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+]);
+
 /// The first day of [day]'s week, at midnight.
 DateTime startOfWeek(DateTime day) => DateTime(
   day.year,

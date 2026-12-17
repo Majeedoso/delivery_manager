@@ -317,6 +317,44 @@ void main() {
       expect(find.text(en.driverCommissions), findsNothing);
     });
 
+    // The owner's ask (2026-12-16): a price per metre at chosen hours
+    testWidgets('the Delivery page leads to the delivery fee by hour', (
+      tester,
+    ) async {
+      await pump(tester, delivery, state: loaded([fee, pricePerMeter]));
+
+      expect(find.text(en.deliveryFeeSessionsEntryHint), findsOneWidget);
+      await tester.tap(find.text(en.deliveryFeeSessions));
+      await tester.pumpAndSettle();
+
+      expect(routes.names.last, AppRoutes.deliveryFeeSessions);
+    });
+
+    testWidgets('no other group\'s page leads to it', (tester) async {
+      await pump(
+        tester,
+        const DashboardCategoryScreen(category: 'financials'),
+        state: loaded([commission]),
+      );
+
+      expect(find.text(en.deliveryFeeSessions), findsNothing);
+    });
+
+    testWidgets('the price per metre\'s help says the sessions come first', (
+      tester,
+    ) async {
+      await pump(tester, delivery, state: loaded([fee, pricePerMeter]));
+
+      await tester.tap(find.text(en.settingPricePerMeterName));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(en.settingPricePerMeterHelp),
+        findsOneWidget,
+      );
+      expect(en.settingPricePerMeterHelp, contains(en.deliveryFeeSessions));
+    });
+
     testWidgets('a setting the app has no help for: its key, readable, and '
         'its value', (tester) async {
       await pump(

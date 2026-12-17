@@ -86,6 +86,11 @@ import 'package:delivery_manager/features/delivery_areas/domain/usecases/deliver
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_bloc.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_event.dart';
 import 'package:delivery_manager/features/delivery_areas/presentation/controller/delivery_areas_state.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/domain/entities/delivery_fee_session.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/domain/usecases/delivery_fee_sessions_usecases.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_event.dart';
+import 'package:delivery_manager/features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_state.dart';
 import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
 import 'package:delivery_manager/features/commissions/domain/usecases/commissions_usecases.dart';
 import 'package:delivery_manager/features/commissions/presentation/controller/commissions_bloc.dart';
@@ -280,6 +285,16 @@ class MockSwitchDeliveryAreaUseCase extends Mock
 class MockDeleteDeliveryAreaUseCase extends Mock
     implements DeleteDeliveryAreaUseCase {}
 
+class MockDeliveryFeeSessionsBloc
+    extends MockBloc<DeliveryFeeSessionsEvent, DeliveryFeeSessionsState>
+    implements DeliveryFeeSessionsBloc {}
+
+class MockGetDeliveryFeeSessionsUseCase extends Mock
+    implements GetDeliveryFeeSessionsUseCase {}
+
+class MockSaveDeliveryFeeSessionsUseCase extends Mock
+    implements SaveDeliveryFeeSessionsUseCase {}
+
 class MockApproveUserUseCase extends Mock implements ApproveUserUseCase {}
 
 class MockRejectUserUseCase extends Mock implements RejectUserUseCase {}
@@ -342,6 +357,9 @@ class _AnyUsersEvent extends Fake implements UsersEvent {}
 
 class _AnyDeliveryAreasEvent extends Fake implements DeliveryAreasEvent {}
 
+class _AnyDeliveryFeeSessionsEvent extends Fake
+    implements DeliveryFeeSessionsEvent {}
+
 class _AnyCommissionsEvent extends Fake
     implements CommissionsEvent {}
 
@@ -398,6 +416,8 @@ void registerFallbacks() {
   registerFallbackValue(
     const DeliveryAreaDraft(name: '', latitude: 0, longitude: 0, radiusKm: 1),
   );
+  registerFallbackValue(_AnyDeliveryFeeSessionsEvent());
+  registerFallbackValue(<DeliveryFeeSession>[]);
   registerFallbackValue(_AnyCommissionsEvent());
   registerFallbackValue(
     const CommissionsQuery(party: CommissionParty.restaurants),

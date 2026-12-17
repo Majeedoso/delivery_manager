@@ -1596,7 +1596,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingPricePerMeterRole => 'الجزء المرتبط بالمسافة من رسوم التوصيل';
 
   @override
-  String get settingPricePerMeterHelp => 'ما يضيفه كل متر من الطريق بين المطعم وعنوان التوصيل إلى الرسوم. فقيمة 0.02 دج لكل متر مثلًا تعني أن طريقًا طوله 5 كم يضيف 100 دج إلى الرسوم الثابتة. تُستمد مسافة الطريق من Mapbox أو OpenRouteService.';
+  String get settingPricePerMeterHelp => 'ما يضيفه كل متر من الطريق بين المطعم وعنوان التوصيل إلى الرسوم. فقيمة 0.02 دج لكل متر مثلًا تعني أن طريقًا طوله 5 كم يضيف 100 دج إلى الرسوم الثابتة. تُستمد مسافة الطريق من Mapbox أو OpenRouteService. وفي ساعات أي فترة مفعّلة (رسوم التوصيل حسب الساعة) يُطبَّق سعر تلك الفترة بدلًا منه.';
 
   @override
   String get settingMaxDeliveryDistanceKmName => 'أقصى مسافة للتوصيل (كم)';
@@ -2931,4 +2931,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get byDay => 'حسب اليوم';
+
+  @override
+  String get deliveryFeeSessions => 'رسوم التوصيل حسب الساعة';
+
+  @override
+  String get deliveryFeeSessionsEntryHint => 'سعر مختلف للمتر في الساعات التي تختارها';
+
+  @override
+  String get deliveryFeeSessionsHelp => 'في ساعات أي فترة مفعّلة يُحسب كل متر من الطريق بسعرها، وفي سائر الساعات بسعر المتر المحدد في إعدادات التوصيل. ويُحسب الطلب المجدول بسعر الساعة التي يُسلَّم فيها. عطّل الفترة لتحتفظ بها لوقت لاحق.';
+
+  @override
+  String get noFeeSlots => 'لا فترات: سعر المتر المعتاد';
+
+  @override
+  String get addFeeSlot => 'إضافة فترة';
+
+  @override
+  String newFeeSlotOn(String day) {
+    return 'فترة جديدة · $day';
+  }
+
+  @override
+  String feeSlotOn(String day) {
+    return 'فترة · $day';
+  }
+
+  @override
+  String get deleteFeeSlot => 'حذف الفترة';
+
+  @override
+  String get feeSessionStartsAt => 'البداية';
+
+  @override
+  String get feeSessionEndsAt => 'النهاية';
+
+  @override
+  String get feeSessionHoursHelp => 'إذا جاءت النهاية قبل البداية امتدت الفترة إلى اليوم التالي، وإذا تساوتا شملت اليوم كله.';
+
+  @override
+  String get feeSessionPrice => 'السعر لكل متر';
+
+  @override
+  String feeSessionPriceText(String price, String currency) {
+    return '$price $currency لكل متر';
+  }
+
+  @override
+  String get feeSessionAllDay => 'طوال اليوم';
+
+  @override
+  String feeSessionHoursNextDay(String start, String end) {
+    return '$start – $end (اليوم التالي)';
+  }
+
+  @override
+  String get feeSessionChooseHours => 'اختر وقت البداية ووقت النهاية';
+
+  @override
+  String get feeSessionPriceOutOfRange => 'سعر المتر من 0 إلى 9999';
+
+  @override
+  String feeSlotOverlaps(String day, String hours) {
+    return 'تتداخل هذه الساعات مع فترة $day $hours المفعّلة: غيّرها، أو عطّل تلك الفترة أولًا.';
+  }
+
+  @override
+  String get deliveryFeeSessionsSaved => 'تم حفظ رسوم التوصيل حسب الساعة';
 }
