@@ -2485,7 +2485,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get moneyCommissionCollected => 'Commission collected in cash';
+  String get moneyCommissionCollected => 'Commission owed to the platform';
 
   @override
   String get moneyCommissionAbsorbed => 'Commission absorbed by the coupons';
@@ -2582,9 +2582,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count orders settled under the rules of 16 December 2026, by the day they were delivered.',
-      one: '1 order settled under the rules of 16 December 2026, by the day it was delivered.',
-      zero: 'No order settled under the rules of 16 December 2026 on these days.',
+      other: '$count orders settled under the rules in force since 16 December 2026, by the day they were delivered.',
+      one: '1 order settled under the rules in force since 16 December 2026, by the day it was delivered.',
+      zero: 'No order settled under the rules in force since 16 December 2026 on these days.',
     );
     return '$_temp0';
   }
@@ -2620,7 +2620,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeCommissionFromDrivers => 'From drivers';
 
   @override
-  String get financeCommissionCollectedDesc => 'The part of the commission the customers\' cash brought in.';
+  String get financeCommissionCollectedDesc => 'The part of the commission drivers and restaurants owe the platform, whether they have paid it yet or not.';
 
   @override
   String get financeCommissionAbsorbedDesc => 'The commission the coupons left no cash for. It is never owed to the platform.';

@@ -4909,10 +4909,10 @@ abstract class AppLocalizations {
   /// **'Driver commission ({percent}%)'**
   String moneyDriverCommission(String percent);
 
-  /// Order page and finance report: the part of the commission the customer's cash brought in
+  /// Order page and finance report: the part of the commission the driver and the restaurant owe the platform (the coupons or a bonus absorbed the rest)
   ///
   /// In en, this message translates to:
-  /// **'Commission collected in cash'**
+  /// **'Commission owed to the platform'**
   String get moneyCommissionCollected;
 
   /// Order page and finance report: the commission the coupons left no cash for (never owed to the platform)
@@ -5086,7 +5086,7 @@ abstract class AppLocalizations {
   /// Money overview, finance report: the orders it counts
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No order settled under the rules of 16 December 2026 on these days.} =1{1 order settled under the rules of 16 December 2026, by the day it was delivered.} other{{count} orders settled under the rules of 16 December 2026, by the day they were delivered.}}'**
+  /// **'{count, plural, =0{No order settled under the rules in force since 16 December 2026 on these days.} =1{1 order settled under the rules in force since 16 December 2026, by the day it was delivered.} other{{count} orders settled under the rules in force since 16 December 2026, by the day they were delivered.}}'**
   String financeReportNote(int count);
 
   /// Finance report: what rounding the customers' payments up to 5 DZD brought in
@@ -5149,10 +5149,10 @@ abstract class AppLocalizations {
   /// **'From drivers'**
   String get financeCommissionFromDrivers;
 
-  /// Finance report: what the commission collected is
+  /// Finance report: what the commission owed to the platform is
   ///
   /// In en, this message translates to:
-  /// **'The part of the commission the customers\' cash brought in.'**
+  /// **'The part of the commission drivers and restaurants owe the platform, whether they have paid it yet or not.'**
   String get financeCommissionCollectedDesc;
 
   /// Finance report: what the commission absorbed by the coupons is

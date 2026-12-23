@@ -640,6 +640,55 @@ void main() {
       }
     });
 
+    // The calculator's figures since 2026-12-23: 60 % off 1,200 of dishes and
+    // a fee of 70, the restaurant owing its own commission
+    testWidgets('a commission the restaurant owes itself: owed to the platform, '
+        'not cash the driver holds', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            money: orderMoneyJson(
+              overrides: {
+                'food_subtotal': 1200,
+                'order_total': 1270,
+                'system_funded_discount': 762,
+                'coupon_discount': 762,
+                'amount_before_rounding': 508,
+                'customer_payment': 510,
+                'restaurant_rate': 10,
+                'restaurant_commission_base': 1200,
+                'restaurant_commission': 120,
+                'restaurant_net': 1080,
+                'system_commission': 134,
+                'restaurant_target': 1200,
+                'restaurant_allocation': 438,
+                'commission_collected': 134,
+                'driver_to_restaurant': 440,
+                'driver_holds_for_system': 14,
+                'driver_owes_system': 14,
+                'restaurant_owes_system': 120,
+                'system_owes_restaurant': 760,
+                'system_result': -626,
+              },
+            ),
+          ),
+        ),
+      );
+
+      for (final (label, amount) in [
+        ('Commission owed to the platform', '134 DZD'),
+        (en.moneyOrderResult, '−626 DZD'),
+        (en.moneyHeldForPlatform, '14 DZD'),
+        (en.moneyPayableToRestaurant, '760 DZD'),
+        (en.moneyOwedByDriver, '14 DZD'),
+        (en.moneyOwedByRestaurant, '120 DZD'),
+      ]) {
+        await expectLine(tester, label, amount);
+      }
+      expect(find.text(en.moneyCommissionAbsorbed), findsNothing);
+    });
+
     testWidgets('a delivery no driver took yet: the cash waits for one', (
       tester,
     ) async {

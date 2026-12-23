@@ -2498,7 +2498,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get moneyCommissionCollected => 'العمولة المحصّلة نقدًا';
+  String get moneyCommissionCollected => 'العمولة المستحقة للمنصة';
 
   @override
   String get moneyCommissionAbsorbed => 'العمولة التي استهلكتها القسائم';
@@ -2595,12 +2595,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count طلب سُوّي وفق قواعد 16 ديسمبر 2026، حسب يوم توصيله.',
-      many: '$count طلبًا سُوّي وفق قواعد 16 ديسمبر 2026، حسب يوم توصيله.',
-      few: '$count طلبات سُوّيت وفق قواعد 16 ديسمبر 2026، حسب يوم توصيلها.',
-      two: 'طلبان سُوّيا وفق قواعد 16 ديسمبر 2026، حسب يوم توصيلهما.',
-      one: 'طلب واحد سُوّي وفق قواعد 16 ديسمبر 2026، حسب يوم توصيله.',
-      zero: 'لا طلب سُوّي وفق قواعد 16 ديسمبر 2026 في هذه الأيام.',
+      other: '$count طلب سُوّي وفق القواعد المعمول بها منذ 16 ديسمبر 2026، حسب يوم توصيله.',
+      many: '$count طلبًا سُوّي وفق القواعد المعمول بها منذ 16 ديسمبر 2026، حسب يوم توصيله.',
+      few: '$count طلبات سُوّيت وفق القواعد المعمول بها منذ 16 ديسمبر 2026، حسب يوم توصيلها.',
+      two: 'طلبان سُوّيا وفق القواعد المعمول بها منذ 16 ديسمبر 2026، حسب يوم توصيلهما.',
+      one: 'طلب واحد سُوّي وفق القواعد المعمول بها منذ 16 ديسمبر 2026، حسب يوم توصيله.',
+      zero: 'لا طلب سُوّي وفق القواعد المعمول بها منذ 16 ديسمبر 2026 في هذه الأيام.',
     );
     return '$_temp0';
   }
@@ -2636,7 +2636,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get financeCommissionFromDrivers => 'من السائقين';
 
   @override
-  String get financeCommissionCollectedDesc => 'الجزء من العمولة الذي جاء به نقد العملاء.';
+  String get financeCommissionCollectedDesc => 'الجزء من العمولة المستحق للمنصة على السائقين والمطاعم، سواء دُفع أم لم يُدفع بعد.';
 
   @override
   String get financeCommissionAbsorbedDesc => 'العمولة التي لم تترك لها القسائم نقدًا. لا تُستحق للمنصة أبدًا.';

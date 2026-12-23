@@ -3022,9 +3022,9 @@
       }
     }
   },
-  "moneyCommissionCollected": "Commission collected in cash",
+  "moneyCommissionCollected": "Commission owed to the platform",
   "@moneyCommissionCollected": {
-    "description": "Order page and finance report: the part of the commission the customer's cash brought in"
+    "description": "Order page and finance report: the part of the commission the driver and the restaurant owe the platform (the coupons or a bonus absorbed the rest)"
   },
   "moneyCommissionAbsorbed": "Commission absorbed by the coupons",
   "@moneyCommissionAbsorbed": {
@@ -3153,7 +3153,7 @@
   "@financeReport": {
     "description": "Money overview: the title of the finance report"
   },
-  "financeReportNote": "{count, plural, =0{No order settled under the rules of 16 December 2026 on these days.} =1{1 order settled under the rules of 16 December 2026, by the day it was delivered.} other{{count} orders settled under the rules of 16 December 2026, by the day they were delivered.}}",
+  "financeReportNote": "{count, plural, =0{No order settled under the rules in force since 16 December 2026 on these days.} =1{1 order settled under the rules in force since 16 December 2026, by the day it was delivered.} other{{count} orders settled under the rules in force since 16 December 2026, by the day they were delivered.}}",
   "@financeReportNote": {
     "description": "Money overview, finance report: the orders it counts",
     "placeholders": {
@@ -3202,9 +3202,9 @@
   "@financeCommissionFromDrivers": {
     "description": "Finance report: the commission on the delivery fees"
   },
-  "financeCommissionCollectedDesc": "The part of the commission the customers' cash brought in.",
+  "financeCommissionCollectedDesc": "The part of the commission drivers and restaurants owe the platform, whether they have paid it yet or not.",
   "@financeCommissionCollectedDesc": {
-    "description": "Finance report: what the commission collected is"
+    "description": "Finance report: what the commission owed to the platform is"
   },
   "financeCommissionAbsorbedDesc": "The commission the coupons left no cash for. It is never owed to the platform.",
   "@financeCommissionAbsorbedDesc": {

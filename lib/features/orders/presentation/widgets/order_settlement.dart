@@ -6,10 +6,10 @@ import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// The platform's account of an order placed since 2026-12-16 (the owner's
-/// spec, its "System Bank"): the commissions earned and the part the cash
-/// brought in, its coupons, the rounding and the order's result; how the cash
-/// was shared; then what each side owes, the rounding taken off the
-/// platform's debts first.
+/// spec, its "System Bank"): the commissions earned and the part owed to it,
+/// its coupons, the rounding and the order's result; how the cash was shared;
+/// then what each side owes, the rounding taken off the platform's debts
+/// first.
 class OrderSettlementLines extends StatelessWidget {
   final OrderMoney money;
 

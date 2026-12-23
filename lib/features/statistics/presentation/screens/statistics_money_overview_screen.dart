@@ -325,7 +325,7 @@ class _MoneyStats {
 }
 
 /// The finance report (the owner's spec, 2026-12-16): the orders settled
-/// under the rules of that day, by the day they were delivered.
+/// under the rules in force since that day, by the day they were delivered.
 class _Finance {
   final Map<String, dynamic> json;
 
@@ -339,7 +339,7 @@ class _Finance {
 }
 
 /// The finance report's cards: the rounding the customers paid and what it
-/// paid for, the commission earned and collected, the discounts by who paid
+/// paid for, the commission earned and owed to it, the discounts by who paid
 /// them, and the platform's result.
 class _FinanceReport extends StatelessWidget {
   final _Finance finance;

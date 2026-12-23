@@ -2485,7 +2485,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get moneyCommissionCollected => 'Commission encaissée en espèces';
+  String get moneyCommissionCollected => 'Commission due à la plateforme';
 
   @override
   String get moneyCommissionAbsorbed => 'Commission absorbée par les coupons';
@@ -2582,9 +2582,9 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count commandes réglées selon les règles du 16 décembre 2026, au jour de leur livraison.',
-      one: '1 commande réglée selon les règles du 16 décembre 2026, au jour de sa livraison.',
-      zero: 'Aucune commande réglée selon les règles du 16 décembre 2026 ces jours-là.',
+      other: '$count commandes réglées selon les règles en vigueur depuis le 16 décembre 2026, au jour de leur livraison.',
+      one: '1 commande réglée selon les règles en vigueur depuis le 16 décembre 2026, au jour de sa livraison.',
+      zero: 'Aucune commande réglée selon les règles en vigueur depuis le 16 décembre 2026 ces jours-là.',
     );
     return '$_temp0';
   }
@@ -2620,7 +2620,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financeCommissionFromDrivers => 'Des livreurs';
 
   @override
-  String get financeCommissionCollectedDesc => 'La part de la commission que l\'argent des clients a apportée.';
+  String get financeCommissionCollectedDesc => 'La part de la commission que les livreurs et les restaurants doivent à la plateforme, déjà payée ou non.';
 
   @override
   String get financeCommissionAbsorbedDesc => 'La commission pour laquelle les coupons n\'ont laissé aucune espèce. Elle n\'est jamais due à la plateforme.';
