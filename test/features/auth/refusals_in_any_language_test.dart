@@ -344,7 +344,7 @@ void main() {
 
         expect(
           find.text(
-            '© ${DateTime.now().year} Jabaxi Manager.\nTous droits réservés.',
+            '© ${DateTime.now().year} Hanya Manager.\nTous droits réservés.',
           ),
           findsOneWidget,
         );

@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Jabaxi Manager';
+  String get appName => 'Hanya Manager';
 
   @override
   String get login => 'Login';
@@ -118,7 +118,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String copyright(String year) {
-    return '© $year Jabaxi Manager. All rights reserved.';
+    return '© $year Hanya Manager. All rights reserved.';
   }
 
   @override

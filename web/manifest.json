@@ -1,6 +1,6 @@
 {
-    "name": "delivery_manager",
-    "short_name": "delivery_manager",
+    "name": "Hanya Manager",
+    "short_name": "Hanya Manager",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

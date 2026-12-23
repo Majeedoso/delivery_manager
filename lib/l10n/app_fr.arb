@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "appName": "Jabaxi Manager",
+  "appName": "Hanya Manager",
   "login": "Connexion",
   "email": "E-mail",
   "password": "Mot de passe",
@@ -36,7 +36,7 @@
   "googleSignIn": "Coupons",
   "googleSignInDescription": "Créer des coupons, fixer leurs limites et les zones où ils s’appliquent",
   "contactUs": "Nous contacter",
-  "copyright": "© {year} Jabaxi Manager. Tous droits réservés.",
+  "copyright": "© {year} Hanya Manager. Tous droits réservés.",
   "website": "Site web",
   "editProfile": "Modifier le profil",
   "changePassword": "Changer le mot de passe",

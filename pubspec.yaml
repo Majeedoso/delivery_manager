@@ -101,7 +101,7 @@ flutter:
     - assets/images/
 
 # Native splash screen configuration
-# Android 12+ plays res/drawable/lihlih_splash_orange.xml instead (test/app/native_splash_test.dart): after :create, put it back in values-v31 and values-night-v31
+# Android 12+ shows the still picture :create writes (test/app/native_splash_test.dart)
 flutter_native_splash:
   # Android and iOS only: dart run flutter_native_splash:create
   web: false

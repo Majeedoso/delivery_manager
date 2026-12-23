@@ -190,7 +190,7 @@ class AuthCopyright extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 2.h),
       child: Text(
-        // "© 2026 Jabaxi Manager." over "All rights reserved." (the same split in ar, fr)
+        // "© 2026 Hanya Manager." over "All rights reserved." (the same split in ar, fr)
         AppLocalizations.of(context)!
             .copyright('${clock.now().year}')
             .replaceFirst('. ', '.\n'),
