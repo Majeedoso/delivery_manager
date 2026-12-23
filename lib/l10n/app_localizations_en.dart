@@ -3138,4 +3138,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderFeeRain(String extra) {
     return 'Rain: $extra';
   }
+
+  @override
+  String get catalog => 'Catalog';
+
+  @override
+  String get searchCatalog => 'Search by name or barcode';
+
+  @override
+  String get catalogEmpty => 'The catalog is empty';
+
+  @override
+  String get catalogEmptyHint => 'Shops choose their products here, and each shop sets its own price. Tap + to add one.';
+
+  @override
+  String get noProductsFound => 'No product found';
+
+  @override
+  String get addProduct => 'Add a product';
+
+  @override
+  String get editProduct => 'Edit the product';
+
+  @override
+  String get productName => 'Product name';
+
+  @override
+  String get productNameRequired => 'Write the product\'s name';
+
+  @override
+  String get howItIsSold => 'How it is sold';
+
+  @override
+  String get soldByPiece => 'By the piece';
+
+  @override
+  String get soldByWeight => 'By weight';
+
+  @override
+  String get barcodeOptional => 'Barcode (optional)';
+
+  @override
+  String get barcodeHint => 'The digits under the bars';
+
+  @override
+  String barcodeIs(String barcode) {
+    return 'Barcode: $barcode';
+  }
+
+  @override
+  String get productSaved => 'Product saved';
+
+  @override
+  String get selectImage => 'Select Image';
+
+  @override
+  String get takePhoto => 'Take Photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from Gallery';
+
+  @override
+  String get cropPhoto => 'Crop photo';
+
+  @override
+  String get photoNotPicked => 'The photo could not be used. Check that the app may use the camera and your photos, then try again.';
 }

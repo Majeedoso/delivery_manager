@@ -3163,4 +3163,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String orderFeeRain(String extra) {
     return 'المطر: $extra';
   }
+
+  @override
+  String get catalog => 'الكتالوج';
+
+  @override
+  String get searchCatalog => 'ابحث بالاسم أو الباركود';
+
+  @override
+  String get catalogEmpty => 'الكتالوج فارغ';
+
+  @override
+  String get catalogEmptyHint => 'تختار المتاجر منتجاتها من هنا، ويحدد كل متجر سعره. اضغط + لإضافة منتج.';
+
+  @override
+  String get noProductsFound => 'لم يُعثر على أي منتج';
+
+  @override
+  String get addProduct => 'إضافة منتج';
+
+  @override
+  String get editProduct => 'تعديل المنتج';
+
+  @override
+  String get productName => 'اسم المنتج';
+
+  @override
+  String get productNameRequired => 'اكتب اسم المنتج';
+
+  @override
+  String get howItIsSold => 'طريقة البيع';
+
+  @override
+  String get soldByPiece => 'بالقطعة';
+
+  @override
+  String get soldByWeight => 'بالوزن';
+
+  @override
+  String get barcodeOptional => 'الباركود (اختياري)';
+
+  @override
+  String get barcodeHint => 'الأرقام المكتوبة تحت الخطوط';
+
+  @override
+  String barcodeIs(String barcode) {
+    return 'الباركود: $barcode';
+  }
+
+  @override
+  String get productSaved => 'تم حفظ المنتج';
+
+  @override
+  String get selectImage => 'اختر صورة';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get chooseFromGallery => 'اختر من المعرض';
+
+  @override
+  String get cropPhoto => 'اقتصاص الصورة';
+
+  @override
+  String get photoNotPicked => 'تعذّر استخدام الصورة. تأكد من السماح للتطبيق باستخدام الكاميرا والصور، ثم حاول مرة أخرى.';
 }

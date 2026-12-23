@@ -120,6 +120,11 @@ import '../../features/campaigns/data/repository/campaigns_repository_impl.dart'
 import '../../features/campaigns/domain/repository/base_campaigns_repository.dart';
 import '../../features/campaigns/domain/usecases/campaigns_usecases.dart';
 import '../../features/campaigns/presentation/controller/campaigns_bloc.dart';
+import '../../features/catalog/data/datasource/catalog_remote_data_source.dart';
+import '../../features/catalog/data/repository/catalog_repository_impl.dart';
+import '../../features/catalog/domain/repository/base_catalog_repository.dart';
+import '../../features/catalog/domain/usecases/catalog_usecases.dart';
+import '../../features/catalog/presentation/controller/catalog_bloc.dart';
 import '../../features/orders/data/datasource/orders_remote_data_source.dart';
 import '../../features/orders/data/repository/orders_repository_impl.dart';
 import '../../features/orders/domain/repository/base_orders_repository.dart';
@@ -638,6 +643,19 @@ class ServicesLocator {
         getCampaign: sl(),
         getCouponResults: sl(),
       ),
+    );
+
+    // The catalog the shops choose their products from
+    sl.registerLazySingleton<BaseCatalogRemoteDataSource>(
+      () => CatalogRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseCatalogRepository>(
+      () => CatalogRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetCatalogUseCase(sl()));
+    sl.registerLazySingleton(() => SaveCatalogProductUseCase(sl()));
+    sl.registerFactory(
+      () => CatalogBloc(getCatalog: sl(), saveProduct: sl()),
     );
 
     // Dashboard Remote Data Source

@@ -3913,5 +3913,94 @@
         "type": "String"
       }
     }
+  },
+  "catalog": "Catalog",
+  "@catalog": {
+    "description": "The products the shops choose from: the home's tile and the page's title"
+  },
+  "searchCatalog": "Search by name or barcode",
+  "@searchCatalog": {
+    "description": "The catalog's search box"
+  },
+  "catalogEmpty": "The catalog is empty",
+  "@catalogEmpty": {
+    "description": "No product in the catalog yet"
+  },
+  "catalogEmptyHint": "Shops choose their products here, and each shop sets its own price. Tap + to add one.",
+  "@catalogEmptyHint": {
+    "description": "Under the empty catalog"
+  },
+  "noProductsFound": "No product found",
+  "@noProductsFound": {
+    "description": "No product of the catalog has the words searched"
+  },
+  "addProduct": "Add a product",
+  "@addProduct": {
+    "description": "The + button and the title of a new product's form"
+  },
+  "editProduct": "Edit the product",
+  "@editProduct": {
+    "description": "The title of the form of a product of the catalog"
+  },
+  "productName": "Product name",
+  "@productName": {
+    "description": "The name's field in the product's form"
+  },
+  "productNameRequired": "Write the product's name",
+  "@productNameRequired": {
+    "description": "Under the name's field, left empty"
+  },
+  "howItIsSold": "How it is sold",
+  "@howItIsSold": {
+    "description": "Over the choice: by the piece or by weight"
+  },
+  "soldByPiece": "By the piece",
+  "@soldByPiece": {
+    "description": "A product sold one by one"
+  },
+  "soldByWeight": "By weight",
+  "@soldByWeight": {
+    "description": "A product sold by weight"
+  },
+  "barcodeOptional": "Barcode (optional)",
+  "@barcodeOptional": {
+    "description": "The barcode's field in the product's form"
+  },
+  "barcodeHint": "The digits under the bars",
+  "@barcodeHint": {
+    "description": "Under the barcode's field"
+  },
+  "barcodeIs": "Barcode: {barcode}",
+  "@barcodeIs": {
+    "description": "A product's barcode on its card",
+    "placeholders": {
+      "barcode": {
+        "type": "String"
+      }
+    }
+  },
+  "productSaved": "Product saved",
+  "@productSaved": {
+    "description": "After a product of the catalog is added or edited"
+  },
+  "selectImage": "Select Image",
+  "@selectImage": {
+    "description": "Where a product's photo comes from"
+  },
+  "takePhoto": "Take Photo",
+  "@takePhoto": {
+    "description": "Takes the photo with the phone's camera"
+  },
+  "chooseFromGallery": "Choose from Gallery",
+  "@chooseFromGallery": {
+    "description": "Takes a photo the phone already has"
+  },
+  "cropPhoto": "Crop photo",
+  "@cropPhoto": {
+    "description": "The title of the page that frames the photo"
+  },
+  "photoNotPicked": "The photo could not be used. Check that the app may use the camera and your photos, then try again.",
+  "@photoNotPicked": {
+    "description": "The camera or the gallery failed"
   }
 }

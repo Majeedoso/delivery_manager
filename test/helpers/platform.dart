@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:delivery_manager/core/services/connectivity_service.dart';
@@ -8,6 +9,8 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image_cropper_platform_interface/image_cropper_platform_interface.dart';
+import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler_platform_interface/permission_handler_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -35,6 +38,12 @@ void loadTestEnv({String? env}) {
 late FakePermissions permissions;
 late FakeUrlLauncher urlLauncher;
 late FakeClipboard clipboard;
+late FakeImagePicker imagePicker;
+late FakeImageCropper imageCropper;
+
+/// Where the photos picked during the current test are written; deleted after
+/// it.
+late Directory testTempFolder;
 
 /// Hosts the fake DNS saw, in order.
 final dnsLookups = <String>[];
@@ -54,6 +63,18 @@ Future<void> installPlatformFakes() async {
   PermissionHandlerPlatform.instance = permissions = FakePermissions();
   UrlLauncherPlatform.instance = urlLauncher = FakeUrlLauncher();
   clipboard = FakeClipboard()..install();
+  ImagePickerPlatform.instance = imagePicker = FakeImagePicker();
+  ImageCropperPlatform.instance = imageCropper = FakeImageCropper();
+  final folder = testTempFolder = Directory.systemTemp.createTempSync(
+    'manager_test_',
+  );
+  addTearDown(() {
+    try {
+      folder.deleteSync(recursive: true);
+    } on FileSystemException {
+      // A file still open (Windows): the system cleans its temp folder
+    }
+  });
 
   dnsLookups.clear();
   ConnectivityService.lookup = online;
@@ -196,6 +217,69 @@ class FakeClipboard {
           }
           return null;
         });
+  }
+}
+
+/// The bytes of a real (one-pixel) picture, padded to [size]: the app draws
+/// the files it is given, so they must decode.
+List<int> pictureBytes(int size) {
+  final png = base64Decode(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB'
+    '0C8AAAAASUVORK5CYII=',
+  );
+  return [...png, ...List.filled(size > png.length ? size - png.length : 0, 0)];
+}
+
+/// The phone's camera and gallery. A pick gives a photo in [testTempFolder];
+/// set [givesPhoto] to false for a manager who backs out, or [error] for a
+/// refusal (e.g. the camera permission).
+class FakeImagePicker extends ImagePickerPlatform
+    with MockPlatformInterfaceMixin {
+  bool givesPhoto = true;
+  Object? error;
+
+  /// Where each pick was asked from, in order.
+  final sources = <ImageSource>[];
+
+  @override
+  Future<XFile?> getImageFromSource({
+    required ImageSource source,
+    ImagePickerOptions options = const ImagePickerOptions(),
+  }) async {
+    sources.add(source);
+    if (error != null) throw error!;
+    if (!givesPhoto) return null;
+    final photo = File('${testTempFolder.path}/picked_${sources.length}.jpg')
+      ..writeAsBytesSync(pictureBytes(1024));
+    return XFile(photo.path);
+  }
+}
+
+/// image_cropper: the manager frames the picked photo and keeps it as it is
+/// (the same file comes back); [cancels] plays one who leaves the cropper.
+/// Remembers each photo given to it, the ratio it was held to and the largest
+/// side it may have.
+class FakeImageCropper extends ImageCropperPlatform
+    with MockPlatformInterfaceMixin {
+  bool cancels = false;
+  final cropped = <String>[];
+  CropAspectRatio? aspectRatio;
+  (int?, int?)? maxSize;
+
+  @override
+  Future<CroppedFile?> cropImage({
+    required String sourcePath,
+    int? maxWidth,
+    int? maxHeight,
+    CropAspectRatio? aspectRatio,
+    ImageCompressFormat compressFormat = ImageCompressFormat.jpg,
+    int compressQuality = 90,
+    List<PlatformUiSettings>? uiSettings,
+  }) async {
+    cropped.add(sourcePath);
+    this.aspectRatio = aspectRatio;
+    maxSize = (maxWidth, maxHeight);
+    return cancels ? null : CroppedFile(sourcePath);
   }
 }
 

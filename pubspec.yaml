@@ -48,6 +48,10 @@ dependencies:
   flutter_map: ^7.0.2
   latlong2: ^0.9.1
 
+  # A photo of the catalog's product: the camera or the gallery, then framed (the restaurant app's versions)
+  image_picker: ^1.0.7
+  image_cropper: ^13.0.0
+
   # Package info for app version
   package_info_plus: ^9.0.0
 
@@ -83,6 +87,8 @@ dev_dependencies:
   permission_handler_platform_interface: ^4.3.0
   url_launcher_platform_interface: ^2.3.2
   flutter_secure_storage_platform_interface: ^1.1.2
+  image_picker_platform_interface: ^2.11.1
+  image_cropper_platform_interface: ^9.0.0
 
 flutter:
   generate: true

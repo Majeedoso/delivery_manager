@@ -92,6 +92,11 @@ class ApiConstance {
   static const String managerRainOverridePath = "/manager/rain-override";
   static const String managerCouponsPath = "/manager/coupons";
   static String managerCouponByIdPath(int id) => "/manager/coupons/$id";
+  // The catalog the shops choose their products from: names, photos, units
+  // and barcodes, never a price
+  static const String managerCatalogPath = "/manager/catalog-products";
+  static String managerCatalogProductPath(int id) =>
+      "/manager/catalog-products/$id";
   static const String managerCampaignsPath = "/manager/campaigns";
   static String managerCampaignPath(int id) => "/manager/campaigns/$id";
 

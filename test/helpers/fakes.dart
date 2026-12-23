@@ -51,6 +51,11 @@ import 'package:delivery_manager/features/campaigns/domain/usecases/campaigns_us
 import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_bloc.dart';
 import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_event.dart';
 import 'package:delivery_manager/features/campaigns/presentation/controller/campaigns_state.dart';
+import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
+import 'package:delivery_manager/features/catalog/domain/usecases/catalog_usecases.dart';
+import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
+import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
+import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/coupons/data/datasource/coupons_remote_data_source.dart';
 import 'package:delivery_manager/features/coupons/domain/repository/base_coupons_repository.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
@@ -261,6 +266,14 @@ class MockGetOrdersUseCase extends Mock implements GetOrdersUseCase {}
 class MockGetOrderDetailsUseCase extends Mock
     implements GetOrderDetailsUseCase {}
 
+class MockCatalogBloc extends MockBloc<CatalogEvent, CatalogState>
+    implements CatalogBloc {}
+
+class MockGetCatalogUseCase extends Mock implements GetCatalogUseCase {}
+
+class MockSaveCatalogProductUseCase extends Mock
+    implements SaveCatalogProductUseCase {}
+
 class MockCampaignsBloc extends MockBloc<CampaignsEvent, CampaignsState>
     implements CampaignsBloc {}
 
@@ -384,6 +397,8 @@ class _AnyCommissionsEvent extends Fake
 
 class _AnyOrdersEvent extends Fake implements OrdersEvent {}
 
+class _AnyCatalogEvent extends Fake implements CatalogEvent {}
+
 class _AnyCampaignsEvent extends Fake implements CampaignsEvent {}
 
 class _AnyCouponsEvent extends Fake implements CouponsEvent {}
@@ -449,6 +464,9 @@ void registerFallbacks() {
   );
   registerFallbackValue(_AnyOrdersEvent());
   registerFallbackValue(const OrdersQuery());
+  registerFallbackValue(_AnyCatalogEvent());
+  registerFallbackValue(const CatalogQuery());
+  registerFallbackValue(const CatalogDraft(name: '', unit: SaleUnit.piece));
   registerFallbackValue(_AnyCampaignsEvent());
   registerFallbackValue(const CampaignsQuery());
   registerFallbackValue(const CampaignDraft(name: ''));

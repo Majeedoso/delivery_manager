@@ -74,6 +74,8 @@ void main() {
       (en.coupons, AppRoutes.coupons),
       // Advertising campaigns (the owner's ask, 2026-12-09)
       (en.campaigns, AppRoutes.campaigns),
+      // The products the shops choose from (the owner's ask, 2026-12-23)
+      (en.catalog, AppRoutes.catalog),
       (en.userManagement, AppRoutes.users),
       (en.dashboard, AppRoutes.dashboard),
       // Decision 4 of manager_suite_report.md: no page for them
@@ -103,6 +105,7 @@ void main() {
         l10n.orders,
         l10n.coupons,
         l10n.campaigns,
+        l10n.catalog,
         l10n.userManagement,
         l10n.dashboard,
         l10n.deliveryAreas,
@@ -113,6 +116,7 @@ void main() {
         'Orders',
         'Coupons',
         'Campaigns',
+        'Catalog',
         'User Management',
         'Dashboard',
         'Delivery Zones',

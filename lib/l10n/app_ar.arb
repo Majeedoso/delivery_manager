@@ -1015,7 +1015,26 @@
   "settingRainFeeEnabledHelp": "تحدّد توقعات MET Norway، في مركز منطقة توصيل العميل، مستوى المطر لكل ساعة، وتُضاف زيادة المستوى إلى رسوم التوصيل مع العمولة المعتادة. اضبط المستويات، وتجاوز التوقعات حين تخطئ، من صفحة رسوم التوصيل عند المطر. وحين يكون الإعداد متوقفًا لا يضيف المطر شيئًا، سواء تم تجاوز التوقعات أم لا.",
   "rainLevelOutOfOrder": "لا يمكن أن يكلّف مطرٌ أغزر أقلَّ من مطرٍ أخف",
   "orderFeeHourPrice": "سعر الساعة: {price}",
-  "orderFeeRain": "المطر: {extra}"
+  "orderFeeRain": "المطر: {extra}",
+  "catalog": "الكتالوج",
+  "searchCatalog": "ابحث بالاسم أو الباركود",
+  "catalogEmpty": "الكتالوج فارغ",
+  "catalogEmptyHint": "تختار المتاجر منتجاتها من هنا، ويحدد كل متجر سعره. اضغط + لإضافة منتج.",
+  "noProductsFound": "لم يُعثر على أي منتج",
+  "addProduct": "إضافة منتج",
+  "editProduct": "تعديل المنتج",
+  "productName": "اسم المنتج",
+  "productNameRequired": "اكتب اسم المنتج",
+  "howItIsSold": "طريقة البيع",
+  "soldByPiece": "بالقطعة",
+  "soldByWeight": "بالوزن",
+  "barcodeOptional": "الباركود (اختياري)",
+  "barcodeHint": "الأرقام المكتوبة تحت الخطوط",
+  "barcodeIs": "الباركود: {barcode}",
+  "productSaved": "تم حفظ المنتج",
+  "selectImage": "اختر صورة",
+  "takePhoto": "التقاط صورة",
+  "chooseFromGallery": "اختر من المعرض",
+  "cropPhoto": "اقتصاص الصورة",
+  "photoNotPicked": "تعذّر استخدام الصورة. تأكد من السماح للتطبيق باستخدام الكاميرا والصور، ثم حاول مرة أخرى."
 }
-
-

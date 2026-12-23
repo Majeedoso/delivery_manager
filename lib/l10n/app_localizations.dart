@@ -6042,6 +6042,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rain: {extra}'**
   String orderFeeRain(String extra);
+
+  /// The products the shops choose from: the home's tile and the page's title
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog'**
+  String get catalog;
+
+  /// The catalog's search box
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or barcode'**
+  String get searchCatalog;
+
+  /// No product in the catalog yet
+  ///
+  /// In en, this message translates to:
+  /// **'The catalog is empty'**
+  String get catalogEmpty;
+
+  /// Under the empty catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Shops choose their products here, and each shop sets its own price. Tap + to add one.'**
+  String get catalogEmptyHint;
+
+  /// No product of the catalog has the words searched
+  ///
+  /// In en, this message translates to:
+  /// **'No product found'**
+  String get noProductsFound;
+
+  /// The + button and the title of a new product's form
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product'**
+  String get addProduct;
+
+  /// The title of the form of a product of the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the product'**
+  String get editProduct;
+
+  /// The name's field in the product's form
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get productName;
+
+  /// Under the name's field, left empty
+  ///
+  /// In en, this message translates to:
+  /// **'Write the product\'s name'**
+  String get productNameRequired;
+
+  /// Over the choice: by the piece or by weight
+  ///
+  /// In en, this message translates to:
+  /// **'How it is sold'**
+  String get howItIsSold;
+
+  /// A product sold one by one
+  ///
+  /// In en, this message translates to:
+  /// **'By the piece'**
+  String get soldByPiece;
+
+  /// A product sold by weight
+  ///
+  /// In en, this message translates to:
+  /// **'By weight'**
+  String get soldByWeight;
+
+  /// The barcode's field in the product's form
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode (optional)'**
+  String get barcodeOptional;
+
+  /// Under the barcode's field
+  ///
+  /// In en, this message translates to:
+  /// **'The digits under the bars'**
+  String get barcodeHint;
+
+  /// A product's barcode on its card
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode: {barcode}'**
+  String barcodeIs(String barcode);
+
+  /// After a product of the catalog is added or edited
+  ///
+  /// In en, this message translates to:
+  /// **'Product saved'**
+  String get productSaved;
+
+  /// Where a product's photo comes from
+  ///
+  /// In en, this message translates to:
+  /// **'Select Image'**
+  String get selectImage;
+
+  /// Takes the photo with the phone's camera
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get takePhoto;
+
+  /// Takes a photo the phone already has
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chooseFromGallery;
+
+  /// The title of the page that frames the photo
+  ///
+  /// In en, this message translates to:
+  /// **'Crop photo'**
+  String get cropPhoto;
+
+  /// The camera or the gallery failed
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be used. Check that the app may use the camera and your photos, then try again.'**
+  String get photoNotPicked;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

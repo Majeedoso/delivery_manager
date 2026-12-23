@@ -1015,7 +1015,26 @@
   "settingRainFeeEnabledHelp": "La prévision de MET Norway, au centre de la zone de livraison du client, donne à chaque heure un niveau de pluie, dont le supplément s'ajoute aux frais de livraison avec la commission habituelle. Réglez les niveaux, et remplacez la prévision quand elle se trompe, sur la page Frais de livraison sous la pluie. Désactivé, la pluie n'ajoute rien, prévision remplacée ou non.",
   "rainLevelOutOfOrder": "Une pluie plus forte ne peut pas coûter moins qu'une pluie plus faible",
   "orderFeeHourPrice": "Prix de l'heure : {price}",
-  "orderFeeRain": "Pluie : {extra}"
+  "orderFeeRain": "Pluie : {extra}",
+  "catalog": "Catalogue",
+  "searchCatalog": "Chercher par nom ou code-barres",
+  "catalogEmpty": "Le catalogue est vide",
+  "catalogEmptyHint": "Les magasins y choisissent leurs produits, et chacun fixe son prix. Touchez + pour en ajouter un.",
+  "noProductsFound": "Aucun produit trouvé",
+  "addProduct": "Ajouter un produit",
+  "editProduct": "Modifier le produit",
+  "productName": "Nom du produit",
+  "productNameRequired": "Écrivez le nom du produit",
+  "howItIsSold": "Mode de vente",
+  "soldByPiece": "À la pièce",
+  "soldByWeight": "Au poids",
+  "barcodeOptional": "Code-barres (facultatif)",
+  "barcodeHint": "Les chiffres sous les barres",
+  "barcodeIs": "Code-barres : {barcode}",
+  "productSaved": "Produit enregistré",
+  "selectImage": "Sélectionner une image",
+  "takePhoto": "Prendre une photo",
+  "chooseFromGallery": "Choisir dans la galerie",
+  "cropPhoto": "Recadrer la photo",
+  "photoNotPicked": "La photo n'a pas pu être utilisée. Vérifiez que l'application peut accéder à l'appareil photo et à vos photos, puis réessayez."
 }
-
-

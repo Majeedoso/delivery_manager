@@ -3138,4 +3138,69 @@ class AppLocalizationsFr extends AppLocalizations {
   String orderFeeRain(String extra) {
     return 'Pluie : $extra';
   }
+
+  @override
+  String get catalog => 'Catalogue';
+
+  @override
+  String get searchCatalog => 'Chercher par nom ou code-barres';
+
+  @override
+  String get catalogEmpty => 'Le catalogue est vide';
+
+  @override
+  String get catalogEmptyHint => 'Les magasins y choisissent leurs produits, et chacun fixe son prix. Touchez + pour en ajouter un.';
+
+  @override
+  String get noProductsFound => 'Aucun produit trouvé';
+
+  @override
+  String get addProduct => 'Ajouter un produit';
+
+  @override
+  String get editProduct => 'Modifier le produit';
+
+  @override
+  String get productName => 'Nom du produit';
+
+  @override
+  String get productNameRequired => 'Écrivez le nom du produit';
+
+  @override
+  String get howItIsSold => 'Mode de vente';
+
+  @override
+  String get soldByPiece => 'À la pièce';
+
+  @override
+  String get soldByWeight => 'Au poids';
+
+  @override
+  String get barcodeOptional => 'Code-barres (facultatif)';
+
+  @override
+  String get barcodeHint => 'Les chiffres sous les barres';
+
+  @override
+  String barcodeIs(String barcode) {
+    return 'Code-barres : $barcode';
+  }
+
+  @override
+  String get productSaved => 'Produit enregistré';
+
+  @override
+  String get selectImage => 'Sélectionner une image';
+
+  @override
+  String get takePhoto => 'Prendre une photo';
+
+  @override
+  String get chooseFromGallery => 'Choisir dans la galerie';
+
+  @override
+  String get cropPhoto => 'Recadrer la photo';
+
+  @override
+  String get photoNotPicked => 'La photo n\'a pas pu être utilisée. Vérifiez que l\'application peut accéder à l\'appareil photo et à vos photos, puis réessayez.';
 }

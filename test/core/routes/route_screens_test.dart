@@ -44,6 +44,12 @@ import 'package:delivery_manager/features/campaigns/presentation/controller/camp
 import 'package:delivery_manager/features/campaigns/presentation/screens/campaign_screen.dart';
 import 'package:delivery_manager/features/campaigns/presentation/screens/campaigns_screen.dart';
 import 'package:delivery_manager/features/campaigns/presentation/screens/coupon_results_screen.dart';
+import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
+import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
+import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
+import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
+import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
+import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_event.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_state.dart';
@@ -166,6 +172,7 @@ void main() {
   late MockCommissionsBloc commissions;
   late MockOrdersBloc orders;
   late MockCampaignsBloc campaigns;
+  late MockCatalogBloc catalog;
 
   setUp(() async {
     T stub<T extends BlocBase<S>, S>(T bloc, S state) {
@@ -266,6 +273,12 @@ void main() {
       campaigns = stub<MockCampaignsBloc, CampaignsState>(
         MockCampaignsBloc(),
         const CampaignsState(),
+      ),
+    );
+    registerBloc<CatalogBloc>(
+      catalog = stub<MockCatalogBloc, CatalogState>(
+        MockCatalogBloc(),
+        const CatalogState(),
       ),
     );
     registerBloc<CouponsBloc>(
@@ -479,6 +492,8 @@ void main() {
     AppRoutes.campaigns: (null, CampaignsScreen),
     AppRoutes.campaign: (<String, dynamic>{'id': 8}, CampaignScreen),
     AppRoutes.couponResults: (<String, dynamic>{'id': 31}, CouponResultsScreen),
+    AppRoutes.catalog: (null, CatalogScreen),
+    AppRoutes.catalogProduct: (null, CatalogProductScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
     AppRoutes.dashboardCategory: (
@@ -713,6 +728,30 @@ void main() {
         AppRoutes.campaigns,
         campaigns,
         const LoadCampaignsEvent(),
+      );
+    });
+
+    testWidgets('the shops\' catalog, and the product its form edits', (
+      tester,
+    ) async {
+      await asksOnce(
+        tester,
+        AppRoutes.catalog,
+        catalog,
+        const LoadCatalogEvent(),
+      );
+
+      const semolina = CatalogProduct(
+        id: 4,
+        name: 'Semoule fine',
+        unit: SaleUnit.kg,
+      );
+      await openRoute(tester, AppRoutes.catalogProduct, semolina);
+      expect(
+        tester
+            .widget<CatalogProductScreen>(find.byType(CatalogProductScreen))
+            .product,
+        semolina,
       );
     });
 

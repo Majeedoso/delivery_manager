@@ -76,6 +76,10 @@ import 'package:delivery_manager/features/campaigns/presentation/controller/camp
 import 'package:delivery_manager/features/campaigns/presentation/screens/campaign_screen.dart';
 import 'package:delivery_manager/features/campaigns/presentation/screens/campaigns_screen.dart';
 import 'package:delivery_manager/features/campaigns/presentation/screens/coupon_results_screen.dart';
+import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
+import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
+import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
+import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
 import 'package:delivery_manager/features/orders/presentation/controller/orders_bloc.dart';
 import 'package:delivery_manager/features/orders/presentation/controller/orders_event.dart';
 import 'package:delivery_manager/features/orders/presentation/screens/order_details_screen.dart';
@@ -509,6 +513,18 @@ class RouteGenerator {
           ),
         );
       },
+      // The catalog the shops choose their products from; a product's form
+      AppRoutes.catalog: (context) => BlocProvider(
+        create: (context) => sl<CatalogBloc>(),
+        child: const CatalogScreen(),
+      ),
+      AppRoutes.catalogProduct: (context) => BlocProvider(
+        create: (context) => sl<CatalogBloc>(),
+        child: CatalogProductScreen(
+          product:
+              ModalRoute.of(context)?.settings.arguments as CatalogProduct?,
+        ),
+      ),
       // User management routes
       AppRoutes.users: (context) => BlocProvider(
         create: (context) => sl<UsersBloc>()..add(const LoadUsersEvent()),

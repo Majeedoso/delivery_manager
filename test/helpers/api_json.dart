@@ -297,6 +297,39 @@ Map<String, dynamic> couponsPageJson(
   ),
 };
 
+// ---------------------------------------------------- The shops' catalog
+
+/// A product of the shops' catalog as CatalogController sends it.
+Map<String, dynamic> catalogProductJson({
+  int id = 4,
+  String name = 'Semoule fine',
+  String unit = 'kg',
+  String? barcode = '6130012345676',
+  String? imageUrl = 'http://test.local/storage/catalog/semoule.jpg',
+}) => {
+  'id': id,
+  'name': name,
+  'unit': unit,
+  'barcode': barcode,
+  'image_url': imageUrl,
+};
+
+/// GET /manager/catalog-products: a page of the catalog, by name.
+Map<String, dynamic> catalogPageJson(
+  List<Map<String, dynamic>> products, {
+  int currentPage = 1,
+  bool hasMore = false,
+}) => ok({
+  'products': products,
+  'pagination': {
+    'current_page': currentPage,
+    'last_page': hasMore ? currentPage + 1 : currentPage,
+    'per_page': 10,
+    'total': products.length,
+    'has_more_pages': hasMore,
+  },
+}, message: 'Catalog retrieved successfully');
+
 // ------------------------------------------------------------ Campaigns
 
 /// A campaign as ManagerCampaignsController sends it: its codes and their

@@ -103,6 +103,12 @@ class AppRoutes {
   static const String campaign = '/campaign';
   static const String couponResults = '/coupon-results';
 
+  // The catalog the shops choose their products from; a product's form
+  // (arguments: the CatalogProduct to edit, none for a new one), which pops
+  // the product saved
+  static const String catalog = '/catalog';
+  static const String catalogProduct = '/catalog-product';
+
   // User management routes
   static const String users = '/users';
 
