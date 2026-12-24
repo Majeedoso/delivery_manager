@@ -6,6 +6,7 @@ import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:dio/dio.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/api_json.dart';
@@ -170,7 +171,7 @@ void main() {
       // What the customer said of the driver, before what they said of all
       expect(find.text('Très poli'), findsOneWidget);
       expect(
-        find.text(' · ${shownDay(DateTime.utc(2026, 9, 29, 23, 30))}'),
+        find.text(shownDay(DateTime.utc(2026, 9, 29, 23, 30))),
         findsOneWidget,
       );
     });
@@ -185,6 +186,41 @@ void main() {
       await openYacine(tester);
 
       expect(find.text(en.storeNamed('Pizzeria Le Phare')), findsOneWidget);
+    });
+
+    // The day beside it left it three lines (seen on a phone, 2026-12-24)
+    testWidgets('a shop\'s name keeps to one line', (tester) async {
+      const french = Locale('fr');
+      backend.reply(
+        'GET',
+        yacineReviewsPath,
+        body: reviewsPageJson([
+          {
+            ...reviewJson(),
+            'restaurant': {
+              'id': 45,
+              'name': 'Superette Nour',
+              'store_type': 'store',
+            },
+          },
+        ]),
+      );
+      await pump(
+        tester,
+        const StatisticsRatingsDriversScreen(),
+        locale: french,
+      );
+      await openYacine(tester);
+
+      final name = tester.renderObject<RenderParagraph>(
+        find.text(
+          lookupAppLocalizations(french).storeNamed('Superette Nour'),
+        ),
+      );
+      expect(
+        name.getMaxIntrinsicWidth(double.infinity),
+        lessThanOrEqualTo(name.size.width),
+      );
     });
 
     testWidgets('a driver\'s next reviews, at the bottom', (tester) async {

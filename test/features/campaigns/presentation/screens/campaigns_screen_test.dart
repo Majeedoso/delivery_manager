@@ -11,6 +11,7 @@ import 'package:delivery_manager/features/campaigns/presentation/controller/camp
 import 'package:delivery_manager/features/campaigns/presentation/screens/campaigns_screen.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -375,6 +376,10 @@ void main() {
       final l10n = lookupAppLocalizations(locale);
       await tester.tap(find.byTooltip(l10n.newCampaign));
       await tester.pumpAndSettle();
+      for (final name in [l10n.campaignName, l10n.descriptionOptional]) {
+        final label = tester.renderObject<RenderParagraph>(find.text(name));
+        expect(label.didExceedMaxLines, isFalse, reason: name);
+      }
       await tester.tap(find.text(l10n.save));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

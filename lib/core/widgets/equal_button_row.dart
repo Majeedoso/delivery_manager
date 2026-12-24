@@ -26,13 +26,37 @@ class EqualButtonRow extends StatelessWidget {
           child,
     ];
     final theme = Theme.of(context);
+    // What the longest word ("Notifications") leaves of its half of a dialog:
+    // 1 on a 360-wide phone, 6 on a 411-wide one. The theme's 24 broke
+    // "Confirm" in two
+    final side = (MediaQuery.sizeOf(context).width / 10 - 35).clamp(1.0, 24.0);
+    final room = ButtonStyle(
+      padding: WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: side, vertical: 12),
+      ),
+      foregroundBuilder: (_, _, label) => DefaultTextStyle.merge(
+        textAlign: TextAlign.center,
+        child: label!,
+      ),
+    );
     final outlined = TextButton.styleFrom(
       minimumSize: const Size(0, 48),
       side: BorderSide(color: theme.colorScheme.outline),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ).merge(theme.textButtonTheme.style);
-    return TextButtonTheme(
-      data: TextButtonThemeData(style: outlined),
+    return Theme(
+      data: theme.copyWith(
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: room.merge(theme.elevatedButtonTheme.style),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: room.merge(theme.filledButtonTheme.style),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: room.merge(theme.outlinedButtonTheme.style),
+        ),
+        textButtonTheme: TextButtonThemeData(style: room.merge(outlined)),
+      ),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,

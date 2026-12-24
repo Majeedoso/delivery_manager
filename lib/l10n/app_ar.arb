@@ -1031,7 +1031,7 @@
   "newRainLevel": "مستوى جديد",
   "rainLevelEdit": "مستوى المطر",
   "deleteRainLevel": "حذف المستوى",
-  "rainLevelMm": "ابتداءً من (ملم من المطر في الساعة)",
+  "rainLevelMm": "ابتداءً من (ملم في الساعة)",
   "rainLevelMmHelp": "تُخفّف التوقعات الزخات: يندر فيها أكثر من 5 ملم في الساعة.",
   "rainLevelExtra": "الزيادة على رسوم التوصيل",
   "rainLevelMmOutOfRange": "كمية المطر من 0.1 إلى 100 ملم",

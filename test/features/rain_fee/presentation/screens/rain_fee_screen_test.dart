@@ -8,6 +8,7 @@ import 'package:delivery_manager/features/rain_fee/presentation/controller/rain_
 import 'package:delivery_manager/features/rain_fee/presentation/screens/rain_fee_screen.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -613,6 +614,26 @@ void main() {
     await tapShown(tester, find.text(en.rainLevelTitle('2')));
     expectReadable(tester);
   });
+
+  // An empty field's name stands in the field: it ended in "…" on a phone,
+  // as did the help under it
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets('a new level\'s form cuts none of its words in '
+        '${locale.languageCode}', (tester) async {
+      final l10n = lookupAppLocalizations(locale);
+      await pump(tester, locale: locale);
+      await tapShown(tester, find.text(l10n.addRainLevel));
+
+      for (final words in [
+        l10n.rainLevelMm,
+        l10n.rainLevelMmHelp,
+        l10n.rainLevelExtra,
+      ]) {
+        final text = tester.renderObject<RenderParagraph>(find.text(words));
+        expect(text.didExceedMaxLines, isFalse, reason: words);
+      }
+    });
+  }
 
   for (final locale in const [Locale('fr'), Locale('ar')]) {
     testWidgets('fits a phone in ${locale.languageCode}', (tester) async {

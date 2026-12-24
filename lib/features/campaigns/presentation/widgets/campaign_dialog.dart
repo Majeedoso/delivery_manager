@@ -88,7 +88,11 @@ class _CampaignDialogState extends State<CampaignDialog> {
               maxLength: 500,
               maxLines: 3,
               decoration: InputDecoration(
-                labelText: l10n.descriptionOptional,
+                // On one line, a little smaller if need be
+                label: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(l10n.descriptionOptional),
+                ),
                 border: const OutlineInputBorder(),
               ),
             ),

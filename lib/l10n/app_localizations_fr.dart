@@ -3185,13 +3185,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteRainLevel => 'Supprimer le niveau';
 
   @override
-  String get rainLevelMm => 'Dès (mm de pluie par heure)';
+  String get rainLevelMm => 'Dès (mm par heure)';
 
   @override
   String get rainLevelMmHelp => 'La prévision lisse les averses : plus de 5 mm en une heure y est rare.';
 
   @override
-  String get rainLevelExtra => 'Supplément sur les frais de livraison';
+  String get rainLevelExtra => 'Supplément livraison';
 
   @override
   String get rainLevelMmOutOfRange => 'La pluie va de 0,1 à 100 mm';

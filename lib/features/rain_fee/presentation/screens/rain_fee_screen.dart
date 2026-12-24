@@ -538,6 +538,7 @@ class _LevelFormState extends State<_LevelForm> {
               labelText: l10n.rainLevelMm,
               hintText: '0.5',
               helperText: l10n.rainLevelMmHelp,
+              helperMaxLines: 5,
               suffixText: 'mm',
               border: const OutlineInputBorder(),
             ),

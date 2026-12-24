@@ -3974,7 +3974,7 @@
   "@deleteRainLevel": {
     "description": "The level form: removes the level, which is saved with the page's Save"
   },
-  "rainLevelMm": "From (mm of rain in the hour)",
+  "rainLevelMm": "From (mm in the hour)",
   "@rainLevelMm": {
     "description": "The level form: the rain the level starts at"
   },
@@ -3982,7 +3982,7 @@
   "@rainLevelMmHelp": {
     "description": "The level form: a hint for choosing the amounts of rain"
   },
-  "rainLevelExtra": "Extra on the delivery fee",
+  "rainLevelExtra": "Extra on delivery fee",
   "@rainLevelExtra": {
     "description": "The level form: the amount the level adds"
   },

@@ -6136,7 +6136,7 @@ abstract class AppLocalizations {
   /// The level form: the rain the level starts at
   ///
   /// In en, this message translates to:
-  /// **'From (mm of rain in the hour)'**
+  /// **'From (mm in the hour)'**
   String get rainLevelMm;
 
   /// The level form: a hint for choosing the amounts of rain
@@ -6148,7 +6148,7 @@ abstract class AppLocalizations {
   /// The level form: the amount the level adds
   ///
   /// In en, this message translates to:
-  /// **'Extra on the delivery fee'**
+  /// **'Extra on delivery fee'**
   String get rainLevelExtra;
 
   /// The level form: an amount of rain the server would refuse

@@ -3210,7 +3210,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteRainLevel => 'حذف المستوى';
 
   @override
-  String get rainLevelMm => 'ابتداءً من (ملم من المطر في الساعة)';
+  String get rainLevelMm => 'ابتداءً من (ملم في الساعة)';
 
   @override
   String get rainLevelMmHelp => 'تُخفّف التوقعات الزخات: يندر فيها أكثر من 5 ملم في الساعة.';
