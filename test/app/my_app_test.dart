@@ -129,6 +129,30 @@ void main() {
     expect(find.byType(SplashScreen), findsNothing);
   });
 
+  // No saved theme is read yet: this page follows the phone, as the start
+  // screen before it does. It was Flutter's near white in dark mode
+  const startColors = {
+    Brightness.light: Color(0xFFFEF8F1),
+    Brightness.dark: Color(0xFF000000),
+  };
+  startColors.forEach((mode, color) {
+    testWidgets('the page before the splash has the start screen\'s colour in ${mode.name} mode', (
+      tester,
+    ) async {
+      tester.platformDispatcher.platformBrightnessTestValue = mode;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      language(const LocalizationState(firstRunCheckCompleted: false));
+
+      await pumpApp(tester);
+
+      final page = find.descendant(
+        of: find.byType(Scaffold),
+        matching: find.byType(Material),
+      );
+      expect(tester.widget<Material>(page.first).color, color);
+    });
+  });
+
   testWidgets('a first run starts on the language choice', (tester) async {
     language(firstRun);
 

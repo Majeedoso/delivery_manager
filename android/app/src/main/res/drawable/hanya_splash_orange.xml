@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hanya animated splash icon, orange logo, transparent background. 2000 ms (the kit file's 1000 ms, slowed down 2x). Android 12+ native splash screen (windowSplashScreenAnimatedIcon).
+     The word speeds in from the left, the stopwatch runs, its button is pressed and it stops. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+  <aapt:attr name="android:drawable">
+    <vector
+        android:width="288dp"
+        android:height="288dp"
+        android:viewportWidth="900"
+        android:viewportHeight="900">
+      <group android:name="fit" android:translateX="276" android:translateY="349.49" android:scaleX="0.9482" android:scaleY="0.9482">
+        <group android:name="word">
+          <path android:name="trail1"
+              android:pathData="M-194.58,78 L-46.58,78"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="12"
+              android:strokeLineCap="round"
+              android:trimPathStart="0.8108"/>
+          <path android:name="trail2"
+              android:pathData="M-233.81,112 L-53.81,112"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="12"
+              android:strokeLineCap="round"
+              android:trimPathStart="0.6667"/>
+          <path android:name="trail3"
+              android:pathData="M-223.03,146 L-61.03,146"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="12"
+              android:strokeLineCap="round"
+              android:trimPathStart="0.7407"/>
+          <path
+              android:pathData="M7.9,24 L-15.91,136"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M59.9,24 L36.09,136"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M-4,80 L48,80"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M154.89,104 C151.14,121.67 133.77,136 116.09,136 C98.42,136 87.14,121.67 90.89,104 C94.65,86.33 112.02,72 129.7,72 C147.37,72 158.65,86.33 154.89,104 Z"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M161.7,72 L148.09,136"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M309.7,72 L302.47,106 C298.64,124 306.09,136 322.09,136 C338.09,136 350.64,124 354.47,106"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M361.7,72 L342.99,160 C339.16,178 327.04,188 311.04,188 L299.04,188"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M209.7,72 L196.09,136"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M203.74,100 C207.57,82 219.7,72 235.7,72 C251.7,72 259.57,82 255.74,100 L248.09,136"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M466.89,104 C463.14,121.67 445.77,136 428.09,136 C410.42,136 399.14,121.67 402.89,104 C406.65,86.33 424.02,72 441.7,72 C459.37,72 470.65,86.33 466.89,104 Z"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M473.7,72 L460.09,136"
+              android:strokeColor="#FF8A33"
+              android:strokeWidth="26"
+              android:strokeLineCap="round"
+              android:strokeLineJoin="round"/>
+          <path
+              android:pathData="M-3.13,170 C-5.01,178.84 -13.7,186 -22.54,186 C-31.37,186 -37.01,178.84 -35.13,170 C-33.26,161.16 -24.57,154 -15.73,154 C-6.9,154 -1.26,161.16 -3.13,170 Z M-14.13,170 C-14.72,172.76 -17.44,175 -20.2,175 C-22.96,175 -24.72,172.76 -24.13,170 C-23.55,167.24 -20.83,165 -18.07,165 C-15.31,165 -13.55,167.24 -14.13,170 Z M42.87,170 C40.99,178.84 32.3,186 23.46,186 C14.63,186 8.99,178.84 10.87,170 C12.74,161.16 21.43,154 30.27,154 C39.1,154 44.74,161.16 42.87,170 Z M31.87,170 C31.28,172.76 28.56,175 25.8,175 C23.04,175 21.28,172.76 21.87,170 C22.45,167.24 25.17,165 27.93,165 C30.69,165 32.45,167.24 31.87,170 Z"
+              android:fillColor="#FF8A33"
+              android:fillType="evenOdd"/>
+          <path
+              android:pathData="M439.39,104 C438.87,106.49 436.42,108.5 433.94,108.5 C431.45,108.5 429.87,106.49 430.39,104 C430.92,101.51 433.37,99.5 435.85,99.5 C438.34,99.5 439.92,101.51 439.39,104 Z"
+              android:fillColor="#FF8A33"/>
+          <group android:name="hand" android:pivotX="434.89" android:pivotY="104">
+            <path
+                android:pathData="M434.89,104 L444.23,93"
+                android:strokeColor="#FF8A33"
+                android:strokeWidth="6"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+          </group>
+          <group android:name="crown">
+            <path
+                android:pathData="M441.77,34 L457.77,34 C459.43,34 460.49,35.34 460.14,37 L459.5,40 C459.15,41.66 457.52,43 455.86,43 L439.86,43 C438.2,43 437.15,41.66 437.5,40 L438.14,37 C438.49,35.34 440.12,34 441.77,34 Z"
+                android:fillColor="#FF8A33"/>
+            <path
+                android:pathData="M447.22,46 L444.67,58"
+                android:strokeColor="#FF8A33"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+          </group>
+        </group>
+      </group>
+    </vector>
+  </aapt:attr>
+  <target android:name="word">
+    <aapt:attr name="android:animation">
+        <objectAnimator android:duration="2000" android:interpolator="@android:interpolator/linear">
+          <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="-620"/>
+            <keyframe android:fraction="0.4" android:value="14" android:interpolator="@android:interpolator/decelerate_cubic"/>
+            <keyframe android:fraction="0.52" android:value="0" android:interpolator="@android:interpolator/accelerate_decelerate"/>
+            <keyframe android:fraction="1" android:value="0"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+    </aapt:attr>
+  </target>
+  <target android:name="trail1">
+    <aapt:attr name="android:animation">
+        <objectAnimator android:duration="2000" android:interpolator="@android:interpolator/linear">
+          <propertyValuesHolder android:propertyName="trimPathStart" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0.0000"/>
+            <keyframe android:fraction="0.3" android:value="0.0000"/>
+            <keyframe android:fraction="0.62" android:value="0.8108" android:interpolator="@android:interpolator/decelerate_cubic"/>
+            <keyframe android:fraction="1" android:value="0.8108"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+    </aapt:attr>
+  </target>
+  <target android:name="trail2">
+    <aapt:attr name="android:animation">
+        <objectAnimator android:duration="2000" android:interpolator="@android:interpolator/linear">
+          <propertyValuesHolder android:propertyName="trimPathStart" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0.0000"/>
+            <keyframe android:fraction="0.3" android:value="0.0000"/>
+            <keyframe android:fraction="0.62" android:value="0.6667" android:interpolator="@android:interpolator/decelerate_cubic"/>
+            <keyframe android:fraction="1" android:value="0.6667"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+    </aapt:attr>
+  </target>
+  <target android:name="trail3">
+    <aapt:attr name="android:animation">
+        <objectAnimator android:duration="2000" android:interpolator="@android:interpolator/linear">
+          <propertyValuesHolder android:propertyName="trimPathStart" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0.0000"/>
+            <keyframe android:fraction="0.3" android:value="0.0000"/>
+            <keyframe android:fraction="0.62" android:value="0.7407" android:interpolator="@android:interpolator/decelerate_cubic"/>
+            <keyframe android:fraction="1" android:value="0.7407"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+    </aapt:attr>
+  </target>
+  <target android:name="hand">
+    <aapt:attr name="android:animation">
+        <objectAnimator android:duration="2000" android:interpolator="@android:interpolator/linear">
+          <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="-720"/>
+            <keyframe android:fraction="0.76" android:value="0" android:interpolator="@android:interpolator/linear"/>
+            <keyframe android:fraction="1" android:value="0"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+    </aapt:attr>
+  </target>
+  <target android:name="crown">
+    <aapt:attr name="android:animation">
+        <set android:ordering="together">
+        <objectAnimator android:duration="2000" android:interpolator="@android:interpolator/linear">
+          <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0"/>
+            <keyframe android:fraction="0.66" android:value="0"/>
+            <keyframe android:fraction="0.76" android:value="-2.13" android:interpolator="@android:interpolator/decelerate_quad"/>
+            <keyframe android:fraction="0.82" android:value="-2.13"/>
+            <keyframe android:fraction="0.92" android:value="0" android:interpolator="@android:interpolator/decelerate_quad"/>
+            <keyframe android:fraction="1" android:value="0"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="2000" android:interpolator="@android:interpolator/linear">
+          <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0"/>
+            <keyframe android:fraction="0.66" android:value="0"/>
+            <keyframe android:fraction="0.76" android:value="10" android:interpolator="@android:interpolator/decelerate_quad"/>
+            <keyframe android:fraction="0.82" android:value="10"/>
+            <keyframe android:fraction="0.92" android:value="0" android:interpolator="@android:interpolator/decelerate_quad"/>
+            <keyframe android:fraction="1" android:value="0"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        </set>
+    </aapt:attr>
+  </target>
+</animated-vector>

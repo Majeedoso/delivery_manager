@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:delivery_manager/core/theme/theme.dart';
+import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -351,6 +352,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             // Show a simple loading screen while checking first run status
             return MaterialApp(
               debugShowCheckedModeBanner: false,
+              // The start screen's colours, as no saved theme is read yet:
+              // cream, black in dark mode
+              theme: ThemeData(colorScheme: ThemeColors.lightScheme()),
+              darkTheme: ThemeData(colorScheme: ThemeColors.darkScheme()),
               home: Scaffold(
                 body: Center(
                   child: CircularProgressIndicator(

@@ -252,11 +252,14 @@ class _SplashScreenState extends State<SplashScreen> {
         children: [
           SizedBox(
             width: 50.w,
-            height: 16.w, // the logo is 900x293
+            height: 18.w, // the animated logo is 900x324
+            // The kit's animated logo (Hanya-Brand-Kit, animated/), still when the phone asks for less motion
             child: Image.asset(
-              'assets/images/logo.png',
+              MediaQuery.disableAnimationsOf(context)
+                  ? 'assets/images/logo.png'
+                  : 'assets/images/logo_animated.webp',
               width: 50.w,
-              height: 16.w,
+              height: 18.w,
               fit: BoxFit.contain,
             ),
           ),

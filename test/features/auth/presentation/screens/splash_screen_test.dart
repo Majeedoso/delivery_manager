@@ -118,6 +118,19 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 
+  testWidgets('plays the animated logo, still when the phone asks for less motion', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(find.image(const AssetImage('assets/images/logo_animated.webp')), findsOneWidget);
+
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pump();
+    expect(find.image(const AssetImage('assets/images/logo.png')), findsOneWidget);
+  });
+
   testWidgets('says which step it is on', (tester) async {
     await pump(tester, state: checkingSignIn);
 
