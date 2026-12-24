@@ -69,6 +69,25 @@ void main() {
       expect(coupon.customerId, isNull);
     });
 
+    test('of a shop, which an older server does not tell from a '
+        'restaurant', () {
+      Coupon of(String? storeType) => CouponModel.fromJson(
+        couponJson()
+          ..['restaurants'] = [
+            {'id': 9, 'name': 'Superette Nour', 'store_type': ?storeType},
+          ],
+      );
+
+      expect(of('store').isStore, isTrue);
+      expect(of('restaurant').isStore, isFalse);
+      expect(of(null).isStore, isFalse);
+      expect(
+        CouponModel.fromJson(couponJson(restaurant: null)).isStore,
+        isFalse,
+      );
+      expect(of('store'), isNot(of('restaurant')));
+    });
+
     test('reads its rules, its campaign and the customer it is for', () {
       final coupon = CouponModel.fromJson(
         couponJson(

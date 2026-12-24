@@ -12,13 +12,26 @@ class OrderTimeline extends StatelessWidget {
   /// The order's type: a takeout is handed over, not delivered.
   final String type;
 
-  const OrderTimeline({super.key, required this.steps, required this.type});
+  /// Whether a shop sold it: its steps name the store.
+  final bool isStore;
+
+  const OrderTimeline({
+    super.key,
+    required this.steps,
+    required this.type,
+    this.isStore = false,
+  });
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
       for (var i = 0; i < steps.length; i++)
-        _Step(step: steps[i], type: type, last: i == steps.length - 1),
+        _Step(
+          step: steps[i],
+          type: type,
+          isStore: isStore,
+          last: i == steps.length - 1,
+        ),
     ],
   );
 }
@@ -26,9 +39,15 @@ class OrderTimeline extends StatelessWidget {
 class _Step extends StatelessWidget {
   final OrderStep step;
   final String type;
+  final bool isStore;
   final bool last;
 
-  const _Step({required this.step, required this.type, required this.last});
+  const _Step({
+    required this.step,
+    required this.type,
+    required this.isStore,
+    required this.last,
+  });
 
   /// Red the order ended there, amber something went wrong on the way,
   /// green delivered.
@@ -50,7 +69,7 @@ class _Step extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final actor = orderStepActor(l10n, step);
+    final actor = orderStepActor(l10n, step, isStore: isStore);
     final faint = theme.textTheme.bodyMedium?.copyWith(
       color: cs.onSurfaceVariant,
     );
@@ -87,7 +106,7 @@ class _Step extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    orderStepLabel(l10n, step, type),
+                    orderStepLabel(l10n, step, type, isStore: isStore),
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),

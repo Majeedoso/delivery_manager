@@ -168,6 +168,16 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingMaxQuantityPerItemRole,
     help: l10n.settingMaxQuantityPerItemHelp,
   ),
+  'max_items_per_shop_order' => SettingTexts(
+    name: l10n.settingMaxItemsPerShopOrderName,
+    role: l10n.settingMaxItemsPerShopOrderRole,
+    help: l10n.settingMaxItemsPerShopOrderHelp,
+  ),
+  'max_quantity_per_shop_item' => SettingTexts(
+    name: l10n.settingMaxQuantityPerShopItemName,
+    role: l10n.settingMaxQuantityPerShopItemRole,
+    help: l10n.settingMaxQuantityPerShopItemHelp,
+  ),
   'amount_rounding_step' => SettingTexts(
     name: l10n.settingAmountRoundingStepName,
     role: l10n.settingAmountRoundingStepRole,

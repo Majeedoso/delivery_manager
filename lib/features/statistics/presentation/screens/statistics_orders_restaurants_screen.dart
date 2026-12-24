@@ -6,6 +6,7 @@ import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
 import 'package:delivery_manager/core/network/api_constance.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class StatisticsOrdersRestaurantsScreen extends StatefulWidget {
@@ -52,6 +53,7 @@ class _StatisticsOrdersRestaurantsScreenState
               return _RestaurantItem(
                 id: (e['id'] as num?)?.toInt() ?? 0,
                 name: e['name']?.toString() ?? '',
+                isStore: e['store_type'] == 'store',
                 isOpen: e['is_open'] as bool? ?? false,
               );
             })
@@ -150,7 +152,14 @@ class _StatisticsOrdersRestaurantsScreenState
               restaurant: r,
               onTap: () => Navigator.of(context).pushNamed(
                 AppRoutes.statisticsPerformanceRestaurantDetail,
-                arguments: {'id': r.id, 'name': r.name},
+                arguments: {
+                  'id': r.id,
+                  'name': restaurantLabel(
+                    AppLocalizations.of(context)!,
+                    r.name,
+                    r.isStore,
+                  ),
+                },
               ),
             );
           }
@@ -182,11 +191,15 @@ class _StatisticsOrdersRestaurantsScreenState
 class _RestaurantItem {
   final int id;
   final String name;
+
+  /// Whether the restaurant is a shop.
+  final bool isStore;
   final bool isOpen;
 
   const _RestaurantItem({
     required this.id,
     required this.name,
+    required this.isStore,
     required this.isOpen,
   });
 }
@@ -241,7 +254,11 @@ class _RestaurantOrderCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            restaurant.name,
+                            restaurantLabel(
+                              l,
+                              restaurant.name,
+                              restaurant.isStore,
+                            ),
                             style: Theme.of(context).textTheme.titleSmall
                                 ?.copyWith(
                                   color: Theme.of(

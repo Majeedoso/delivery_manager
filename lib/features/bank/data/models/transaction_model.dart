@@ -17,6 +17,7 @@ class TransactionModel extends Transaction {
     super.toUserName,
     super.restaurantId,
     super.restaurantName,
+    super.isStore,
     required super.createdAt,
     super.confirmedAt,
     super.confirmedBy,
@@ -91,6 +92,7 @@ class TransactionModel extends Transaction {
           ? _parseInt(json['restaurant_id'])
           : null,
       restaurantName: json['restaurant_name'] as String?,
+      isStore: json['store_type'] == 'store',
       // The server's times are UTC: shown on the phone's clock
       createdAt: parseServerTime(json['created_at'] as String),
       confirmedAt: tryParseServerTime(json['confirmed_at']),

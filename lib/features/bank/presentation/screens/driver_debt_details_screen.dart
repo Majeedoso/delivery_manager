@@ -15,6 +15,7 @@ import 'package:delivery_manager/core/widgets/period_date_selector.dart';
 import 'package:delivery_manager/core/utils/period_calculator.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:delivery_manager/core/utils/server_time.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/core/utils/amounts.dart';
 
 class DriverDebtDetailsScreen extends StatefulWidget {
@@ -336,7 +337,12 @@ class _DriverDebtDetailsScreenState extends State<DriverDebtDetailsScreen> {
       child: Column(
         children: [
           Text(
-            widget.debtItem.restaurantName, // Always show original name
+            // Always show original name
+            restaurantLabel(
+              AppLocalizations.of(context)!,
+              widget.debtItem.restaurantName,
+              widget.debtItem.isStore,
+            ),
             style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 0.5.h),

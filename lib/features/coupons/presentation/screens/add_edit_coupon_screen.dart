@@ -8,6 +8,7 @@ import 'package:sizer/sizer.dart';
 import 'package:intl/intl.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/features/coupons/domain/entities/coupon.dart';
 import 'package:delivery_manager/features/coupons/domain/entities/delivery_zone.dart';
@@ -1102,8 +1103,15 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                   ? idRaw
                   : int.tryParse(idRaw?.toString() ?? '');
               if (id == null) return null;
-              final name = restaurant['name']?.toString() ?? '#$id';
-              return DropdownMenuItem<int?>(value: id, child: Text(name));
+              final name = restaurantLabel(
+                localizations,
+                restaurant['name']?.toString() ?? '#$id',
+                restaurant['store_type'] == 'store',
+              );
+              return DropdownMenuItem<int?>(
+                value: id,
+                child: Text(name, overflow: TextOverflow.ellipsis),
+              );
             })
             .whereType<DropdownMenuItem<int?>>()
             .toList();
@@ -1118,8 +1126,13 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
             DropdownMenuItem<int?>(
               value: selectedId,
               child: Text(
-                widget.coupon?.restaurantName ??
-                    localizations.selectedRestaurant,
+                restaurantLabel(
+                  localizations,
+                  widget.coupon?.restaurantName ??
+                      localizations.selectedRestaurant,
+                  widget.coupon?.isStore ?? false,
+                ),
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           );
@@ -1127,6 +1140,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
 
         return DropdownButtonFormField<int?>(
           value: _selectedRestaurantId,
+          isExpanded: true,
           decoration: _inputDecoration(
             hint: localizations.allRestaurantsGlobal,
             prefixIcon: Icons.restaurant,

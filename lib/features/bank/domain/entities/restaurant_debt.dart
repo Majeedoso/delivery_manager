@@ -3,6 +3,9 @@ import 'package:delivery_manager/features/bank/domain/entities/driver_credit_deb
 class RestaurantDebt {
   final int restaurantId;
   final String restaurantName;
+
+  /// Whether the restaurant is a shop.
+  final bool isStore;
   final double amount;
   final String formattedAmount;
   final bool isCredit;
@@ -30,6 +33,7 @@ class RestaurantDebt {
   const RestaurantDebt({
     required this.restaurantId,
     required this.restaurantName,
+    this.isStore = false,
     required this.amount,
     required this.formattedAmount,
     this.isCredit = false,
@@ -48,6 +52,7 @@ class RestaurantDebt {
       RestaurantDebt(
         restaurantId: restaurantId,
         restaurantName: restaurantName,
+        isStore: isStore,
         amount: amount,
         formattedAmount: formattedAmount,
         isCredit: isCredit,

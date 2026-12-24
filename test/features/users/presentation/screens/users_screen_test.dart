@@ -34,6 +34,7 @@ void main() {
     int id,
     String name, {
     required String role,
+    String? storeType,
     required String status,
     String? phone = '0661234567',
     String? reason,
@@ -45,6 +46,7 @@ void main() {
       email: '${name.split(' ').first.toLowerCase()}@example.dz',
       phone: phone,
       role: role,
+      storeType: storeType,
       status: status,
       rejectionReason: reason,
       emailVerifiedAt: verified ? '2026-09-29T08:00:00.000000Z' : null,
@@ -71,6 +73,13 @@ void main() {
     role: 'operator',
     status: 'suspended',
     reason: 'Orders refused without calling the customers',
+  );
+  final nour = account(
+    16,
+    'Superette Nour',
+    role: 'restaurant',
+    storeType: 'store',
+    status: 'pending_approval',
   );
   final amina = account(
     15,
@@ -186,6 +195,38 @@ void main() {
     expect(find.text('Several orders never collected'), findsOneWidget);
   });
 
+  testWidgets('each card says what the account is: a shop is no restaurant', (
+    tester,
+  ) async {
+    for (final (language, words) in [
+      ('en', ['Store', 'Restaurant', 'Driver']),
+      ('fr', ['Magasin', 'Restaurant', 'Livreur']),
+      ('ar', ['متجر', 'مطعم', 'سائق']),
+    ]) {
+      await pump(
+        tester,
+        state: loaded([nour, phare, yacine]),
+        locale: Locale(language),
+      );
+
+      for (final (index, user) in [nour, phare, yacine].indexed) {
+        await scrollList(tester, find.text(user.name));
+        expect(
+          find.descendant(
+            of: find.ancestor(
+              of: find.text(user.name),
+              matching: find.byType(Card),
+            ),
+            matching: find.text(words[index]),
+          ),
+          findsOneWidget,
+          reason: '${user.name}, $language',
+        );
+      }
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('each menu shows where the account stands', (tester) async {
     await pump(tester);
 
@@ -213,7 +254,13 @@ void main() {
       await tester.tap(find.text(fr.allRoles));
       await tester.pumpAndSettle();
 
-      for (final role in ['Client', 'Livreur', 'Restaurant', 'Opérateur']) {
+      for (final role in [
+        'Client',
+        'Livreur',
+        'Restaurant',
+        'Magasin',
+        'Opérateur',
+      ]) {
         expect(find.text(role), findsWidgets, reason: role);
       }
       for (final english in ['Customer', 'Driver', 'Operator']) {
@@ -283,6 +330,17 @@ void main() {
         (filter.role, filter.status),
         (UserRole.driver, UserStatus.pendingApproval),
       );
+    });
+
+    testWidgets('the shops alone are asked for', (tester) async {
+      await pump(tester, state: loaded([yacine]));
+
+      await tester.tap(find.text('All Roles'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Store').last);
+      await tester.pumpAndSettle();
+
+      expect((added().single as FilterUsersEvent).role, UserRole.store);
     });
 
     testWidgets('a status is asked for, keeping the role', (tester) async {

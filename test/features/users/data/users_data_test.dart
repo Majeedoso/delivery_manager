@@ -64,6 +64,20 @@ void main() {
       }
     });
 
+    test('a shop is told from a restaurant; an older server tells none', () {
+      UserRole roleOf(Map<String, dynamic> sent) =>
+          UserManagementModel.fromJson(sent).role;
+
+      expect(
+        roleOf(managedUserJson(role: 'restaurant', storeType: 'store')),
+        UserRole.store,
+      );
+      expect(
+        roleOf(managedUserJson(role: 'restaurant')..remove('store_type')),
+        UserRole.restaurant,
+      );
+    });
+
     test('an account without a phone (Google), its email not verified', () {
       final user = UserManagementModel.fromJson(
         managedUserJson(phone: null, emailVerifiedAt: null),
@@ -166,11 +180,32 @@ void main() {
           'page': 1,
           'per_page': 10,
           'role': 'restaurant',
+          'store_type': 'restaurant',
           'status': 'suspended',
           'search': 'phare',
         });
       },
     );
+
+    test('the shops alone: restaurants to the server, of their own type',
+        () async {
+      backend.reply('GET', listPath, body: usersPageJson([]));
+
+      await source.getUsers(role: UserRole.store);
+      expect(backend.last('GET', listPath).query, {
+        'page': 1,
+        'per_page': 10,
+        'role': 'restaurant',
+        'store_type': 'store',
+      });
+
+      await source.getUsers(role: UserRole.driver);
+      expect(backend.last('GET', listPath).query, {
+        'page': 1,
+        'per_page': 10,
+        'role': 'driver',
+      });
+    });
 
     test('an empty search is not sent', () async {
       backend.reply('GET', listPath, body: usersPageJson([]));

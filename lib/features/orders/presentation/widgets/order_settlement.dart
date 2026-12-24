@@ -13,7 +13,14 @@ import 'package:flutter/material.dart';
 class OrderSettlementLines extends StatelessWidget {
   final OrderMoney money;
 
-  const OrderSettlementLines({super.key, required this.money});
+  /// Whether a shop sold it: the lines name the store.
+  final bool isStore;
+
+  const OrderSettlementLines({
+    super.key,
+    required this.money,
+    this.isStore = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +51,9 @@ class OrderSettlementLines extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         OrderAmount(
-          l10n.moneyRestaurantCommission(rate('restaurant_rate')),
+          isStore
+              ? l10n.moneyStoreCommission(rate('restaurant_rate'))
+              : l10n.moneyRestaurantCommission(rate('restaurant_rate')),
           '+${dzd(m['restaurant_commission'])}',
         ),
         if (byDriver && m.isShared)
@@ -101,7 +110,7 @@ class OrderSettlementLines extends StatelessWidget {
           if (byDriver) ...[
             OrderAmount(l10n.moneyDriverKeeps, dzd(m['driver_keeps'])),
             OrderAmount(
-              l10n.moneyDriverToRestaurant,
+              isStore ? l10n.moneyDriverToStore : l10n.moneyDriverToRestaurant,
               dzd(m['driver_to_restaurant']),
             ),
             OrderAmount(
@@ -109,7 +118,10 @@ class OrderSettlementLines extends StatelessWidget {
               dzd(m['driver_holds_for_system']),
             ),
           ] else ...[
-            OrderAmount(l10n.moneyRestaurantKeeps, dzd(m['restaurant_keeps'])),
+            OrderAmount(
+              isStore ? l10n.moneyStoreKeeps : l10n.moneyRestaurantKeeps,
+              dzd(m['restaurant_keeps']),
+            ),
             OrderAmount(
               l10n.moneyHeldForPlatform,
               dzd(m['restaurant_holds_for_system']),
@@ -117,8 +129,10 @@ class OrderSettlementLines extends StatelessWidget {
           ],
           const Divider(height: 20),
           ...payable(
-            l10n.moneyPayableToRestaurantBefore,
-            l10n.moneyPayableToRestaurant,
+            isStore
+                ? l10n.moneyPayableToStoreBefore
+                : l10n.moneyPayableToRestaurantBefore,
+            isStore ? l10n.moneyPayableToStore : l10n.moneyPayableToRestaurant,
             m['system_owes_restaurant'],
             m['rounding_to_restaurant'],
           ),
@@ -139,7 +153,7 @@ class OrderSettlementLines extends StatelessWidget {
           ],
           if (!byDriver || m['restaurant_owes_system'] > 0)
             OrderAmount(
-              l10n.moneyOwedByRestaurant,
+              isStore ? l10n.moneyOwedByStore : l10n.moneyOwedByRestaurant,
               dzd(m['restaurant_owes_system']),
               bold: true,
             ),

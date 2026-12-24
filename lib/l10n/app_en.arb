@@ -676,6 +676,19 @@
   "@restaurant": {
     "description": "Role name for restaurant"
   },
+  "store": "Store",
+  "@store": {
+    "description": "Role name for a shop, whose owner uses the Store app"
+  },
+  "storeNamed": "Store · {name}",
+  "@storeNamed": {
+    "description": "A shop's name, among the restaurants: it says that it is a shop",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "description": "Description",
   "@description": {
     "description": "Description field label"
@@ -2010,6 +2023,18 @@
   "@settingMaxItemsPerOrderHelp": {
     "description": "The platform setting max_items_per_order: its how it works"
   },
+  "settingMaxItemsPerShopOrderName": "Products per store order",
+  "@settingMaxItemsPerShopOrderName": {
+    "description": "The platform setting max_items_per_shop_order: its name"
+  },
+  "settingMaxItemsPerShopOrderRole": "Different products in one order from a store",
+  "@settingMaxItemsPerShopOrderRole": {
+    "description": "The platform setting max_items_per_shop_order: its what it is for, in a line"
+  },
+  "settingMaxItemsPerShopOrderHelp": "An order from a store with more different products than this is refused. Stores have their own limit because shopping has more lines than a meal.",
+  "@settingMaxItemsPerShopOrderHelp": {
+    "description": "The platform setting max_items_per_shop_order: its how it works"
+  },
   "settingMaxQuantityPerItemName": "Portions per dish",
   "@settingMaxQuantityPerItemName": {
     "description": "The platform setting max_quantity_per_item: its name"
@@ -2021,6 +2046,18 @@
   "settingMaxQuantityPerItemHelp": "The largest quantity of one dish a customer can order. A larger quantity is refused with a message.",
   "@settingMaxQuantityPerItemHelp": {
     "description": "The platform setting max_quantity_per_item: its how it works"
+  },
+  "settingMaxQuantityPerShopItemName": "Quantity per store product",
+  "@settingMaxQuantityPerShopItemName": {
+    "description": "The platform setting max_quantity_per_shop_item: its name"
+  },
+  "settingMaxQuantityPerShopItemRole": "Quantity of one product in one order from a store",
+  "@settingMaxQuantityPerShopItemRole": {
+    "description": "The platform setting max_quantity_per_shop_item: its what it is for, in a line"
+  },
+  "settingMaxQuantityPerShopItemHelp": "The largest quantity of one product a customer can order from a store. For a product sold by weight it counts portions: 50 × 500 g is 25 kg. A larger quantity is refused with a message.",
+  "@settingMaxQuantityPerShopItemHelp": {
+    "description": "The platform setting max_quantity_per_shop_item: its how it works"
   },
   "settingAmountRoundingStepName": "Rounding step (DZD)",
   "@settingAmountRoundingStepName": {
@@ -2774,6 +2811,10 @@
   "@orderStatusWaitingForRestaurant": {
     "description": "An order's status: let through, the restaurant has to accept it"
   },
+  "orderStatusWaitingForStore": "Waiting for the store",
+  "@orderStatusWaitingForStore": {
+    "description": "A shop's order: let through, the shop has to answer it"
+  },
   "orderStatusRefusedByOperator": "Refused by the operator",
   "@orderStatusRefusedByOperator": {
     "description": "An order's status"
@@ -2782,13 +2823,25 @@
   "@orderStatusAcceptedByRestaurant": {
     "description": "An order's status, and a step of its timeline"
   },
+  "orderStatusAcceptedByStore": "Accepted by the store",
+  "@orderStatusAcceptedByStore": {
+    "description": "A shop's order: its status, and a step of its timeline"
+  },
   "orderStatusRefusedByRestaurant": "Refused by the restaurant",
   "@orderStatusRefusedByRestaurant": {
     "description": "An order's status, and a step of its timeline"
   },
+  "orderStatusRefusedByStore": "Refused by the store",
+  "@orderStatusRefusedByStore": {
+    "description": "A shop's order: its status, and a step of its timeline"
+  },
   "orderStatusCancelledByRestaurant": "Cancelled by the restaurant",
   "@orderStatusCancelledByRestaurant": {
     "description": "A step of an order's timeline: the restaurant cancelled it while preparing it"
+  },
+  "orderStatusCancelledByStore": "Cancelled by the store",
+  "@orderStatusCancelledByStore": {
+    "description": "A step of a shop's order's timeline: the shop cancelled it after accepting it"
   },
   "orderStatusPreparing": "Preparing",
   "@orderStatusPreparing": {
@@ -2849,6 +2902,10 @@
   "orderTypeTakeout": "Takeout",
   "@orderTypeTakeout": {
     "description": "How the customer gets the order"
+  },
+  "storePickup": "Pickup",
+  "@storePickup": {
+    "description": "How the customer gets a shop's order: they come for it"
   },
   "orderTypeDineIn": "Dine-in",
   "@orderTypeDineIn": {
@@ -2918,6 +2975,14 @@
   "@orderDishes": {
     "description": "Order page: the dishes ordered, and their price"
   },
+  "orderProducts": "Products",
+  "@orderProducts": {
+    "description": "Order page, a shop's order: the products ordered, and their price"
+  },
+  "itemNotAvailable": "Not available",
+  "@itemNotAvailable": {
+    "description": "Order page, a shop's order: beside a product the shop did not have, no longer in the order"
+  },
   "orderPrice": "Price",
   "@orderPrice": {
     "description": "Order page: what the customer pays and the platform's shares"
@@ -2942,13 +3007,25 @@
   "@orderDishesTotal": {
     "description": "Order card and page, the price step by step: what the dishes cost"
   },
+  "orderProductsTotal": "Products total",
+  "@orderProductsTotal": {
+    "description": "A shop's order, the price step by step: what the products cost"
+  },
   "orderDishesDiscount": "Discount on the dishes",
   "@orderDishesDiscount": {
     "description": "Order card and page, the price step by step: the coupons taken off the dishes (their codes follow)"
   },
+  "orderProductsDiscount": "Discount on the products",
+  "@orderProductsDiscount": {
+    "description": "A shop's order, the price step by step: the coupons taken off the products (their codes follow)"
+  },
   "orderTotalAfterDishesDiscount": "Total after the dishes discount",
   "@orderTotalAfterDishesDiscount": {
     "description": "Order card and page, the price step by step: what is left once the dishes' coupons are taken off"
+  },
+  "orderTotalAfterProductsDiscount": "Total after the products discount",
+  "@orderTotalAfterProductsDiscount": {
+    "description": "A shop's order, the price step by step: what is left once the products' coupons are taken off"
   },
   "orderLoyaltyDiscount": "Loyalty points discount",
   "@orderLoyaltyDiscount": {
@@ -2977,6 +3054,10 @@
   "orderNetTotal": "Net total",
   "@orderNetTotal": {
     "description": "Order card and page, the price step by step: what the customer pays, after every discount"
+  },
+  "totalWhenOrdered": "Total when ordered",
+  "@totalWhenOrdered": {
+    "description": "Order page, a shop's order: what the total was before the products the shop did not have were removed"
   },
   "platformShareOfDishes": "Platform's share of the dishes ({percent}%)",
   "@platformShareOfDishes": {
@@ -3007,6 +3088,15 @@
   "moneyRestaurantCommission": "Restaurant commission ({percent}%)",
   "@moneyRestaurantCommission": {
     "description": "Order page, settlement: the commission on the dishes, at the rate fixed on the order",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyStoreCommission": "Store commission ({percent}%)",
+  "@moneyStoreCommission": {
+    "description": "A shop's order, settlement: the commission on the products, at the rate fixed on the order",
     "placeholders": {
       "percent": {
         "type": "String"
@@ -3070,6 +3160,10 @@
   "@moneyDriverToRestaurant": {
     "description": "Order page, settlement: the cash the driver hands the restaurant"
   },
+  "moneyDriverToStore": "Paid by the driver to the store",
+  "@moneyDriverToStore": {
+    "description": "A shop's order, settlement: the cash the driver hands the shop"
+  },
   "moneyHeldForPlatform": "Held for the platform",
   "@moneyHeldForPlatform": {
     "description": "Order page, settlement: the cash kept for the platform, owed to it"
@@ -3078,13 +3172,25 @@
   "@moneyRestaurantKeeps": {
     "description": "Order page, settlement: a takeout's cash the restaurant keeps as its share"
   },
+  "moneyStoreKeeps": "Kept by the store",
+  "@moneyStoreKeeps": {
+    "description": "A shop's order, settlement: a pickup's cash the shop keeps as its share"
+  },
   "moneyPayableToRestaurantBefore": "Payable to the restaurant before the rounding",
   "@moneyPayableToRestaurantBefore": {
     "description": "Order page, settlement: what the platform owed the restaurant before the rounding was taken off"
   },
+  "moneyPayableToStoreBefore": "Payable to the store before the rounding",
+  "@moneyPayableToStoreBefore": {
+    "description": "A shop's order, settlement: what the platform owed the shop before the rounding was taken off"
+  },
   "moneyPayableToRestaurant": "Payable to the restaurant",
   "@moneyPayableToRestaurant": {
     "description": "Order page, settlement: what the platform owes the restaurant for the order"
+  },
+  "moneyPayableToStore": "Payable to the store",
+  "@moneyPayableToStore": {
+    "description": "A shop's order, settlement: what the platform owes the shop for the order"
   },
   "moneyPayableToDriverBefore": "Payable to the driver before the rounding",
   "@moneyPayableToDriverBefore": {
@@ -3109,6 +3215,10 @@
   "moneyOwedByRestaurant": "Owed by the restaurant",
   "@moneyOwedByRestaurant": {
     "description": "Order page, settlement: what the restaurant owes the platform for the order"
+  },
+  "moneyOwedByStore": "Owed by the store",
+  "@moneyOwedByStore": {
+    "description": "A shop's order, settlement: what the shop owes the platform for the order"
   },
   "moneySettledAt": "Settled on {time}",
   "@moneySettledAt": {
@@ -3298,9 +3408,17 @@
   "@stepReceivedByRestaurant": {
     "description": "Timeline: the order reached the restaurant"
   },
+  "stepReceivedByStore": "Received by the store",
+  "@stepReceivedByStore": {
+    "description": "Timeline of a shop's order: it reached the shop"
+  },
   "stepPrepareAgain": "Sent back to the restaurant to prepare again",
   "@stepPrepareAgain": {
     "description": "Timeline: an operator had an order given back after its pickup prepared again"
+  },
+  "stepStorePrepareAgain": "Sent back to the store to prepare again",
+  "@stepStorePrepareAgain": {
+    "description": "Timeline of a shop's order: an operator had it, given back after its pickup, prepared again"
   },
   "stepPreparing": "Preparation started",
   "@stepPreparing": {

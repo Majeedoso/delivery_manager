@@ -173,6 +173,33 @@ void main() {
       expect(find.text('Tacos Hydra'), findsOneWidget);
     });
 
+    testWidgets('a shop among the restaurants says Store', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            campaignDetailsJson(
+              results: campaignResultsJson(
+                restaurants: [
+                  {
+                    'id': 9,
+                    'name': 'Superette Nour',
+                    'store_type': 'store',
+                    'orders': 4,
+                  },
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.scrollUntilVisible(
+        find.text(en.storeNamed('Superette Nour')),
+        300,
+      );
+    });
+
     // In a fixed 72-px column "Dec 10" took two lines on a phone
     for (final locale in const [Locale('fr'), Locale('ar')]) {
       testWidgets('a day\'s date takes one line, as its count does, in '
@@ -537,7 +564,8 @@ void main() {
         restaurants: const [
           {
             'id': 3,
-            'name': 'Pizzeria Le Phare du Port d\'Alger et de la Pêcherie',
+            'name': 'Supérette Le Phare du Port d\'Alger et de la Pêcherie',
+            'store_type': 'store',
             'orders': 4321,
           },
         ],

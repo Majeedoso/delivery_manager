@@ -6,6 +6,7 @@ import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
 import 'package:delivery_manager/core/network/api_constance.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class StatisticsMoneyRestaurantsScreen extends StatefulWidget {
@@ -52,6 +53,7 @@ class _StatisticsMoneyRestaurantsScreenState
               (e) => _RestaurantItem(
                 id: (e['id'] as num?)?.toInt() ?? 0,
                 name: e['name']?.toString() ?? '',
+                isStore: e['store_type'] == 'store',
               ),
             )
             .toList();
@@ -152,7 +154,14 @@ class _StatisticsMoneyRestaurantsScreenState
               restaurant: r,
               onTap: () => Navigator.of(context).pushNamed(
                 AppRoutes.statisticsMoneyRestaurantDetail,
-                arguments: {'id': r.id, 'name': r.name},
+                arguments: {
+                  'id': r.id,
+                  'name': restaurantLabel(
+                    AppLocalizations.of(context)!,
+                    r.name,
+                    r.isStore,
+                  ),
+                },
               ),
             );
           }
@@ -185,7 +194,14 @@ class _RestaurantItem {
   final int id;
   final String name;
 
-  const _RestaurantItem({required this.id, required this.name});
+  /// Whether the restaurant is a shop.
+  final bool isStore;
+
+  const _RestaurantItem({
+    required this.id,
+    required this.name,
+    required this.isStore,
+  });
 }
 
 // ─── Widgets ──────────────────────────────────────────────────────────────────
@@ -231,7 +247,11 @@ class _RestaurantCard extends StatelessWidget {
               SizedBox(width: 3.w),
               Expanded(
                 child: Text(
-                  restaurant.name,
+                  restaurantLabel(
+                    AppLocalizations.of(context)!,
+                    restaurant.name,
+                    restaurant.isStore,
+                  ),
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface,
                     fontWeight: FontWeight.w600,

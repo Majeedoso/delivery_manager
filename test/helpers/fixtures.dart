@@ -40,6 +40,13 @@ const backendOrderStatuses = [
   'refunded',
 ];
 
+/// A text about a restaurant or its food, in the app's three languages: none
+/// may stand on a shop's order (the owner's word, 2026-12-24).
+final aboutARestaurant = RegExp(
+  r'restaurant|dish|\bplats?\b|مطعم|طبق|أطباق',
+  caseSensitive: false,
+);
+
 /// The statuses after which nothing more happens to an order: the backend's
 /// `Order::FINAL_STATUSES`.
 const finalOrderStatuses = [

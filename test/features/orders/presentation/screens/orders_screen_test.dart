@@ -439,6 +439,38 @@ void main() {
       );
     });
 
+    testWidgets('a shop\'s order speaks of the store and its products', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: listOf([
+          order(
+            managerOrderJson(
+              status: 'restaurant_confirmed',
+              type: 'takeout',
+              storeType: 'store',
+              restaurant: {'id': 9, 'name': 'Superette Nour'},
+              driver: null,
+              coupons: [
+                {'code': 'WELCOME', 'amount': 150, 'target': 'subtotal'},
+                {'code': 'GOLD10', 'amount': 50, 'target': 'final_total'},
+              ],
+            ),
+          ),
+        ]),
+      );
+
+      expect(find.text('Superette Nour'), findsOneWidget);
+      expect(find.text(en.storePickup), findsOneWidget);
+      expect(find.text(en.orderProductsTotal), findsOneWidget);
+      expect(find.text(en.orderProductsDiscount), findsOneWidget);
+      expect(find.text(en.orderTotalAfterProductsDiscount), findsOneWidget);
+      expect(find.text(en.orderStatusAcceptedByStore), findsOneWidget);
+      expect(find.byIcon(Icons.storefront), findsOneWidget);
+      expect(find.textContaining(aboutARestaurant), findsNothing);
+    });
+
     testWidgets('a scheduled order says for when; each discount is said with '
         'its codes and the total it leaves, in the checkout\'s order', (
       tester,
@@ -496,6 +528,27 @@ void main() {
     test('every status the server knows is said', () {
       for (final status in backendOrderStatuses) {
         expect(orderStatusLabel(en, status), isNot(status), reason: status);
+      }
+    });
+
+    test('no status of a shop\'s order speaks of a restaurant', () {
+      expect(
+        orderStatusLabel(en, 'operator_confirmed', isStore: true),
+        en.orderStatusWaitingForStore,
+      );
+      expect(
+        orderStatusLabel(en, 'restaurant_rejected', isStore: true),
+        en.orderStatusRefusedByStore,
+      );
+      for (final language in ['en', 'fr', 'ar']) {
+        final l10n = lookupAppLocalizations(Locale(language));
+        for (final status in backendOrderStatuses) {
+          expect(
+            orderStatusLabel(l10n, status, type: 'takeout', isStore: true),
+            allOf(isNot(status), isNot(contains(aboutARestaurant))),
+            reason: '$language: $status',
+          );
+        }
       }
     });
   });

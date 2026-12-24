@@ -63,6 +63,20 @@ void main() {
       expect(driver.percentage, 15);
     });
 
+    test('a shop\'s, which an older server does not tell from a '
+        'restaurant\'s', () {
+      Commission of(Map<String, dynamic> json) =>
+          CommissionModel.fromJson(json, restaurants);
+
+      expect(of(commissionJson(storeType: 'store')).isStore, isTrue);
+      expect(of(commissionJson()).isStore, isFalse);
+      expect(of(commissionJson()..remove('store_type')).isStore, isFalse);
+      expect(
+        of(commissionJson(storeType: 'store')),
+        isNot(of(commissionJson())),
+      );
+    });
+
     test('none of their own: null, and they pay the global rate', () {
       final global = CommissionModel.fromJson(
         commissionJson(effective: 10),

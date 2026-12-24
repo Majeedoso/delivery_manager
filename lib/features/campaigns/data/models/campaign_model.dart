@@ -90,6 +90,7 @@ class CampaignResultsModel extends CampaignResults {
             id: _int((restaurant as Map<String, dynamic>)['id']),
             name: restaurant['name'] as String? ?? '',
             orders: _int(restaurant['orders']),
+            isStore: restaurant['store_type'] == 'store',
           ),
       ],
     );

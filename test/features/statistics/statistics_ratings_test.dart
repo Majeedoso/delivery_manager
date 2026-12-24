@@ -250,6 +250,26 @@ void main() {
       expect(find.text('20 ${en.reviews}'), findsOneWidget);
     });
 
+    // One list (the owner's word, 2026-12-24): the word tells a shop
+    testWidgets('a shop among them says Store, its reviews too', (
+      tester,
+    ) async {
+      backend.reply(
+        'GET',
+        restaurantsPath,
+        body: managerRestaurantsJson([
+          managerRestaurantJson(name: 'Superette Nour', storeType: 'store'),
+        ]),
+      );
+      await pump(tester, const StatisticsRatingsRestaurantsScreen());
+
+      final named = en.storeNamed('Superette Nour');
+      await tester.tap(find.text(named));
+      await tester.pumpAndSettle();
+
+      expect(find.widgetWithText(AppBar, named), findsOneWidget);
+    });
+
     // M41
     testWidgets('a restaurant\'s reviews, on the phone\'s day', (tester) async {
       await pump(tester, const StatisticsRatingsRestaurantsScreen());

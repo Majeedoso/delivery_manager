@@ -514,6 +514,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restaurant => 'Restaurant';
 
   @override
+  String get store => 'Store';
+
+  @override
+  String storeNamed(String name) {
+    return 'Store · $name';
+  }
+
+  @override
   String get description => 'Description';
 
   @override
@@ -1751,6 +1759,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxItemsPerOrderHelp => 'An order with more different dishes than this is refused. It keeps one order to what a kitchen and a driver can handle at once.';
 
   @override
+  String get settingMaxItemsPerShopOrderName => 'Products per store order';
+
+  @override
+  String get settingMaxItemsPerShopOrderRole => 'Different products in one order from a store';
+
+  @override
+  String get settingMaxItemsPerShopOrderHelp => 'An order from a store with more different products than this is refused. Stores have their own limit because shopping has more lines than a meal.';
+
+  @override
   String get settingMaxQuantityPerItemName => 'Portions per dish';
 
   @override
@@ -1758,6 +1775,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingMaxQuantityPerItemHelp => 'The largest quantity of one dish a customer can order. A larger quantity is refused with a message.';
+
+  @override
+  String get settingMaxQuantityPerShopItemName => 'Quantity per store product';
+
+  @override
+  String get settingMaxQuantityPerShopItemRole => 'Quantity of one product in one order from a store';
+
+  @override
+  String get settingMaxQuantityPerShopItemHelp => 'The largest quantity of one product a customer can order from a store. For a product sold by weight it counts portions: 50 × 500 g is 25 kg. A larger quantity is refused with a message.';
 
   @override
   String get settingAmountRoundingStepName => 'Rounding step (DZD)';
@@ -2313,16 +2339,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStatusWaitingForRestaurant => 'Waiting for the restaurant';
 
   @override
+  String get orderStatusWaitingForStore => 'Waiting for the store';
+
+  @override
   String get orderStatusRefusedByOperator => 'Refused by the operator';
 
   @override
   String get orderStatusAcceptedByRestaurant => 'Accepted by the restaurant';
 
   @override
+  String get orderStatusAcceptedByStore => 'Accepted by the store';
+
+  @override
   String get orderStatusRefusedByRestaurant => 'Refused by the restaurant';
 
   @override
+  String get orderStatusRefusedByStore => 'Refused by the store';
+
+  @override
   String get orderStatusCancelledByRestaurant => 'Cancelled by the restaurant';
+
+  @override
+  String get orderStatusCancelledByStore => 'Cancelled by the store';
 
   @override
   String get orderStatusPreparing => 'Preparing';
@@ -2370,6 +2408,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTypeTakeout => 'Takeout';
 
   @override
+  String get storePickup => 'Pickup';
+
+  @override
   String get orderTypeDineIn => 'Dine-in';
 
   @override
@@ -2414,6 +2455,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderDishes => 'Dishes';
 
   @override
+  String get orderProducts => 'Products';
+
+  @override
+  String get itemNotAvailable => 'Not available';
+
+  @override
   String get orderPrice => 'Price';
 
   @override
@@ -2432,10 +2479,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderDishesTotal => 'Dishes total';
 
   @override
+  String get orderProductsTotal => 'Products total';
+
+  @override
   String get orderDishesDiscount => 'Discount on the dishes';
 
   @override
+  String get orderProductsDiscount => 'Discount on the products';
+
+  @override
   String get orderTotalAfterDishesDiscount => 'Total after the dishes discount';
+
+  @override
+  String get orderTotalAfterProductsDiscount => 'Total after the products discount';
 
   @override
   String get orderLoyaltyDiscount => 'Loyalty points discount';
@@ -2459,6 +2515,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderNetTotal => 'Net total';
 
   @override
+  String get totalWhenOrdered => 'Total when ordered';
+
+  @override
   String platformShareOfDishes(String percent) {
     return 'Platform\'s share of the dishes ($percent%)';
   }
@@ -2477,6 +2536,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String moneyRestaurantCommission(String percent) {
     return 'Restaurant commission ($percent%)';
+  }
+
+  @override
+  String moneyStoreCommission(String percent) {
+    return 'Store commission ($percent%)';
   }
 
   @override
@@ -2521,16 +2585,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moneyDriverToRestaurant => 'Paid by the driver to the restaurant';
 
   @override
+  String get moneyDriverToStore => 'Paid by the driver to the store';
+
+  @override
   String get moneyHeldForPlatform => 'Held for the platform';
 
   @override
   String get moneyRestaurantKeeps => 'Kept by the restaurant';
 
   @override
+  String get moneyStoreKeeps => 'Kept by the store';
+
+  @override
   String get moneyPayableToRestaurantBefore => 'Payable to the restaurant before the rounding';
 
   @override
+  String get moneyPayableToStoreBefore => 'Payable to the store before the rounding';
+
+  @override
   String get moneyPayableToRestaurant => 'Payable to the restaurant';
+
+  @override
+  String get moneyPayableToStore => 'Payable to the store';
 
   @override
   String get moneyPayableToDriverBefore => 'Payable to the driver before the rounding';
@@ -2549,6 +2625,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moneyOwedByRestaurant => 'Owed by the restaurant';
+
+  @override
+  String get moneyOwedByStore => 'Owed by the store';
 
   @override
   String moneySettledAt(String time) {
@@ -2685,7 +2764,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepReceivedByRestaurant => 'Received by the restaurant';
 
   @override
+  String get stepReceivedByStore => 'Received by the store';
+
+  @override
   String get stepPrepareAgain => 'Sent back to the restaurant to prepare again';
+
+  @override
+  String get stepStorePrepareAgain => 'Sent back to the store to prepare again';
 
   @override
   String get stepPreparing => 'Preparation started';

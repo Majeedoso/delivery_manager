@@ -30,7 +30,10 @@ class UserManagementModel extends ManagedUser {
       name: json['name']?.toString() ?? '',
       email: json['email']?.toString() ?? '',
       phone: json['phone']?.toString() ?? '',
-      role: _parseRole(json['role']?.toString() ?? 'customer'),
+      // A shop's account has the role `restaurant`: its type tells it apart
+      role: json['store_type'] == 'store'
+          ? UserRole.store
+          : _parseRole(json['role']?.toString() ?? 'customer'),
       status: _parseStatus(json['status']?.toString() ?? 'pending_approval'),
       googleId: json['google_id']?.toString(),
       approvedBy: json['approved_by'] is int

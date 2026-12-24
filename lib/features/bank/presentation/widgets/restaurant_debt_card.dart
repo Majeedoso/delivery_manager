@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:delivery_manager/features/bank/domain/entities/restaurant_debt.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:delivery_manager/core/utils/currency.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 
 class RestaurantDebtCard extends StatelessWidget {
   final RestaurantDebt restaurantDebt;
@@ -41,7 +42,11 @@ class RestaurantDebtCard extends StatelessWidget {
                           // "System" was English in every language
                           restaurantDebt.counterpartyType == 'system'
                               ? AppLocalizations.of(context)!.systemAccount
-                              : restaurantDebt.restaurantName,
+                              : restaurantLabel(
+                                  AppLocalizations.of(context)!,
+                                  restaurantDebt.restaurantName,
+                                  restaurantDebt.isStore,
+                                ),
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),

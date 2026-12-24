@@ -417,7 +417,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
                   Expanded(
                     child: Text(
                       coupon.restaurantName != null
-                          ? '${localizations.restaurant} ${coupon.restaurantName}'
+                          ? '${coupon.isStore ? localizations.store : localizations.restaurant} ${coupon.restaurantName}'
                           : localizations.globalAllRestaurants,
                       style: TextStyle(
                         fontSize: 12.sp,

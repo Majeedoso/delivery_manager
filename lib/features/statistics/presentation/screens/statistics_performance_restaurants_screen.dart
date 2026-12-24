@@ -6,6 +6,7 @@ import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
 import 'package:delivery_manager/core/network/api_constance.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class StatisticsPerformanceRestaurantsScreen extends StatefulWidget {
@@ -54,6 +55,7 @@ class _StatisticsPerformanceRestaurantsScreenState
               return _RestaurantItem(
                 id: (e['id'] as num?)?.toInt() ?? 0,
                 name: e['name']?.toString() ?? '',
+                isStore: e['store_type'] == 'store',
                 isOpen: e['is_open'] as bool? ?? false,
                 rating: (e['rating'] as num?)?.toDouble() ?? 0.0,
                 totalOrders: (perf['total_orders'] as num?)?.toInt() ?? 0,
@@ -156,7 +158,14 @@ class _StatisticsPerformanceRestaurantsScreenState
               restaurant: r,
               onTap: () => Navigator.of(context).pushNamed(
                 AppRoutes.statisticsPerformanceRestaurantDetail,
-                arguments: {'id': r.id, 'name': r.name},
+                arguments: {
+                  'id': r.id,
+                  'name': restaurantLabel(
+                    AppLocalizations.of(context)!,
+                    r.name,
+                    r.isStore,
+                  ),
+                },
               ),
             );
           }
@@ -188,6 +197,9 @@ class _StatisticsPerformanceRestaurantsScreenState
 class _RestaurantItem {
   final int id;
   final String name;
+
+  /// Whether the restaurant is a shop.
+  final bool isStore;
   final bool isOpen;
   final double rating;
   final int totalOrders;
@@ -196,6 +208,7 @@ class _RestaurantItem {
   const _RestaurantItem({
     required this.id,
     required this.name,
+    required this.isStore,
     required this.isOpen,
     required this.rating,
     required this.totalOrders,
@@ -250,7 +263,7 @@ class _RestaurantCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      restaurant.name,
+                      restaurantLabel(l, restaurant.name, restaurant.isStore),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.w600,

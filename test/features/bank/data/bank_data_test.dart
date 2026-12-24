@@ -56,6 +56,19 @@ void main() {
       expect((driver.restaurantId, driver.counterpartyType), (25, 'driver'));
     });
 
+    test('a shop among the restaurants, which an older server does not '
+        'tell', () {
+      RestaurantDebtModel of(Map<String, dynamic> json) =>
+          RestaurantDebtModel.fromJson(json);
+
+      final shop = of(balanceEntryJson(storeType: 'store'));
+      expect(shop.isStore, isTrue);
+      expect(shop.withDetails(const []).isStore, isTrue);
+      expect(of(balanceEntryJson()).isStore, isFalse);
+      expect(of(balanceEntryJson()..remove('store_type')).isStore, isFalse);
+      expect(of(balanceEntryJson(type: 'driver')).isStore, isFalse);
+    });
+
     test('what the payments already paid of these orders', () {
       expect(
         RestaurantDebtModel.fromJson(
@@ -219,6 +232,17 @@ void main() {
 
       expect(payment.restaurantName, isNull);
       expect(payment.fromUserName, 'Yacine Bouzid');
+    });
+
+    test('a shop\'s, which an older server does not tell from a '
+        'restaurant\'s', () {
+      bool isStore(Map<String, dynamic> json) =>
+          TransactionModel.fromJson(json).isStore;
+
+      expect(isStore(systemPaymentJson(storeType: 'store')), isTrue);
+      expect(isStore(systemPaymentJson()), isFalse);
+      expect(isStore(systemPaymentJson()..remove('store_type')), isFalse);
+      expect(isStore(systemPaymentJson(type: 'driver_to_system_payment')), isFalse);
     });
 
     test('half of a set-off: no cash changed hands', () {

@@ -14,6 +14,9 @@ class Transaction {
   final String? toUserName;
   final int? restaurantId;
   final String? restaurantName;
+
+  /// Whether the restaurant is a shop.
+  final bool isStore;
   final DateTime createdAt;
   final DateTime? confirmedAt;
   final int? confirmedBy;
@@ -45,6 +48,7 @@ class Transaction {
     this.toUserName,
     this.restaurantId,
     this.restaurantName,
+    this.isStore = false,
     required this.createdAt,
     this.confirmedAt,
     this.confirmedBy,

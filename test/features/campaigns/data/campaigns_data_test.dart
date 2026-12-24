@@ -109,6 +109,38 @@ void main() {
       ]);
     });
 
+    test('a shop among them, which an older server does not tell', () {
+      final results = CampaignResultsModel.fromJson(
+        campaignResultsJson(
+          restaurants: [
+            for (final storeType in ['store', 'restaurant', null])
+              {
+                'id': 9,
+                'name': 'Superette Nour',
+                'store_type': ?storeType,
+                'orders': 4,
+              },
+          ],
+        ),
+      );
+      const restaurant = RestaurantCount(
+        id: 9,
+        name: 'Superette Nour',
+        orders: 4,
+      );
+
+      expect(results.restaurants, const [
+        RestaurantCount(
+          id: 9,
+          name: 'Superette Nour',
+          orders: 4,
+          isStore: true,
+        ),
+        restaurant,
+        restaurant,
+      ]);
+    });
+
     test('a code nobody used: zeros, and nothing to divide', () {
       final results = CampaignResultsModel.fromJson(
         campaignResultsJson(

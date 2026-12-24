@@ -66,7 +66,11 @@ class ManagerOrderCard extends StatelessWidget {
                     SizedBox(width: 2.w),
                     OrderPill(
                       icon: orderTypeIcon(order.type),
-                      label: orderTypeLabel(l10n, order.type),
+                      label: orderTypeLabel(
+                        l10n,
+                        order.type,
+                        isStore: order.isStore,
+                      ),
                     ),
                   ],
                 ),
@@ -164,11 +168,12 @@ class OrderPriceSteps extends StatelessWidget {
 }
 
 /// A line of money: what, then how much at the end; a [note] (a discount's
-/// codes) under it.
+/// codes) under it. [muted] for what no longer counts.
 class OrderAmount extends StatelessWidget {
   final String label;
   final String amount;
   final bool bold;
+  final bool muted;
   final String? note;
 
   const OrderAmount(
@@ -176,6 +181,7 @@ class OrderAmount extends StatelessWidget {
     this.amount, {
     super.key,
     this.bold = false,
+    this.muted = false,
     this.note,
   });
 
@@ -184,6 +190,7 @@ class OrderAmount extends StatelessWidget {
     final theme = Theme.of(context);
     final style = theme.textTheme.bodyLarge?.copyWith(
       fontWeight: bold ? FontWeight.bold : null,
+      color: muted ? theme.colorScheme.onSurfaceVariant : null,
     );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
@@ -298,7 +305,10 @@ class OrderStatusBadge extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(orderStatusIcon(order.status), color: readable),
+          Icon(
+            orderStatusIcon(order.status, isStore: order.isStore),
+            color: readable,
+          ),
           const SizedBox(width: 8),
           // "Cancelled by the operator" may take two lines on a phone
           Flexible(
@@ -307,6 +317,7 @@ class OrderStatusBadge extends StatelessWidget {
                 AppLocalizations.of(context)!,
                 order.status,
                 type: order.type,
+                isStore: order.isStore,
               ),
               textAlign: TextAlign.center,
               style: TextStyle(color: readable, fontWeight: FontWeight.bold),

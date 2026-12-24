@@ -21,6 +21,9 @@ class Coupon extends Equatable {
   final String? issuerName;
   final int? restaurantId;
   final String? restaurantName;
+
+  /// Whether that restaurant is a shop.
+  final bool isStore;
   final String discountTarget;
   final List<int> deliveryZoneIds;
 
@@ -67,6 +70,7 @@ class Coupon extends Equatable {
     this.issuerName,
     this.restaurantId,
     this.restaurantName,
+    this.isStore = false,
     this.discountTarget = 'subtotal',
     this.deliveryZoneIds = const [],
     this.isSingleDish = false,
@@ -110,6 +114,7 @@ class Coupon extends Equatable {
     issuerName,
     restaurantId,
     restaurantName,
+    isStore,
     discountTarget,
     deliveryZoneIds,
     isSingleDish,

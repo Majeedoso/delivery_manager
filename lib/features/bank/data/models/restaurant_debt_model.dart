@@ -7,6 +7,7 @@ class RestaurantDebtModel extends RestaurantDebt {
   const RestaurantDebtModel({
     required super.restaurantId,
     required super.restaurantName,
+    super.isStore,
     required super.amount,
     required super.formattedAmount,
     super.isCredit,
@@ -79,6 +80,7 @@ class RestaurantDebtModel extends RestaurantDebt {
     return RestaurantDebtModel(
       restaurantId: id is int ? id : int.tryParse(id.toString()) ?? 0,
       restaurantName: name.toString(),
+      isStore: json['store_type'] == 'store',
       amount: amount,
       formattedAmount:
           json['formatted_amount'] as String? ??

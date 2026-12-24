@@ -46,6 +46,23 @@ void main() {
       expect(order.reason, isNull);
     });
 
+    test('knows a shop\'s order from a restaurant\'s, which an older server '
+        'does not tell', () {
+      bool isStore(Map<String, dynamic> json) =>
+          ManagerOrderModel.fromJson(json).isStore;
+      final older = managerOrderJson();
+      (older['restaurant'] as Map<String, dynamic>).remove('store_type');
+
+      expect(isStore(managerOrderJson(storeType: 'store')), isTrue);
+      expect(isStore(managerOrderJson()), isFalse);
+      expect(isStore(older), isFalse);
+      expect(isStore(managerOrderJson(restaurant: null)), isFalse);
+      expect(
+        ManagerOrderModel.fromJson(managerOrderJson(storeType: 'store')),
+        isNot(ManagerOrderModel.fromJson(managerOrderJson())),
+      );
+    });
+
     test('its time is the server\'s UTC on the phone\'s clock', () {
       final order = ManagerOrderModel.fromJson(
         managerOrderJson(scheduledFor: '2026-10-01T18:30:00.000000Z'),
@@ -181,6 +198,39 @@ void main() {
         ),
         reason: 'MySQL\'s decimals come as strings',
       );
+    });
+
+    test('what a shop did not have, apart from the dishes, and the total '
+        'before', () {
+      OrderDetails read(Map<String, dynamic> json) =>
+          OrderDetailsModel.fromJson(json['data'] as Map<String, dynamic>);
+
+      final details = read(
+        orderDetailsJson(
+          missingItems: [
+            {'name': 'Yaourt nature', 'quantity': 2},
+          ],
+          originalTotalAmount: 1850,
+        ),
+      );
+      expect(details.dishes, hasLength(2));
+      expect(details.missingItems, const [
+        MissingItem(name: 'Yaourt nature', quantity: 2),
+      ]);
+      expect((details.originalTotalAmount, details.order.price.total), (
+        1850,
+        1800,
+      ));
+
+      // A whole order, and an older server's answer
+      final older = orderDetailsJson();
+      (older['data'] as Map)
+        ..remove('missing_items')
+        ..remove('original_total_amount');
+      for (final whole in [read(orderDetailsJson()), read(older)]) {
+        expect(whole.missingItems, isEmpty);
+        expect(whole.originalTotalAmount, isNull);
+      }
     });
 
     test('placed since 2026-12-16: a discount\'s centimes, the rounding and '

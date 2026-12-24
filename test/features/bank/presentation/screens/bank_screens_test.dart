@@ -84,6 +84,19 @@ void main() {
     ],
   );
 
+  /// Superette Nour, a shop: it owes the platform 500, which owes it 150.
+  final shopOwed = balanceOf(
+    credits: [balanceEntryJson(name: 'Superette Nour', storeType: 'store')],
+    debts: [
+      balanceEntryJson(
+        name: 'Superette Nour',
+        storeType: 'store',
+        balance: 150,
+      ),
+    ],
+  );
+  final namedShop = en.storeNamed('Superette Nour');
+
   /// 'yyyy-MM-dd HH:mm' on this machine's clock for a moment the server wrote
   /// in UTC (tests pass in any time zone).
   String shown(DateTime utc) {
@@ -207,6 +220,23 @@ void main() {
       expect(find.text('Pizzeria Le Phare'), findsOneWidget);
       expect(find.text('500.00 DZD'), findsOneWidget);
       expect(find.text('+700,00'), findsOneWidget);
+    });
+
+    // One list (the owner's word, 2026-12-24): the word tells a shop
+    testWidgets('a shop among the restaurants says Store, both ways', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const ReceivablesPayablesScreen(),
+        initial: BalanceLoaded(balance: shopOwed),
+      );
+      expect(find.text(namedShop), findsOneWidget);
+
+      await openPayables(tester);
+      expect(find.text('Superette Nour'), findsOneWidget);
+      expect(find.text(en.store), findsOneWidget);
+      expect(find.text(en.restaurant), findsNothing);
     });
 
     // M36: each was badged "Overpay", the driver's word for a restaurant
@@ -430,6 +460,15 @@ void main() {
 
       expect(find.text('Pizzeria Le Phare'), findsWidgets);
       expect(find.text('Yacine Bouzid'), findsNothing);
+    });
+
+    testWidgets('a shop who owes says Store', (tester) async {
+      await pump(tester, const NewTransactionScreen());
+      await emit(tester, BalanceLoaded(balance: shopOwed));
+
+      await choose(tester, namedShop);
+
+      expect(find.text(namedShop), findsOneWidget);
     });
 
     // M33: "This Week" by default left the older debts out; M27: the
@@ -803,6 +842,29 @@ void main() {
       // The pizzeria's other payment, further down (the filters are above)
       await scrollTo(tester, find.text(shown(DateTime.utc(2026, 9, 28, 8))));
       expect(find.text('Pizzeria Le Phare'), findsWidgets);
+    });
+
+    testWidgets('a shop\'s payment says Store, one to it too', (tester) async {
+      await pump(
+        tester,
+        const BankArchiveScreen(),
+        initial: listOf([
+          for (final (id, type) in [
+            (70, 'restaurant_to_system_payment'),
+            (71, 'system_to_restaurant_payment'),
+          ])
+            TransactionModel.fromJson(
+              systemPaymentJson(id: id, type: type, storeType: 'store'),
+            ),
+        ]),
+      );
+
+      expect(find.text(en.store), findsOneWidget);
+      await scrollTo(
+        tester,
+        find.text('${en.paidByThePlatform} · ${en.store}'),
+      );
+      expect(find.text(en.restaurant), findsNothing);
     });
 
     // M34: the manager who answered was never read, and a refused payment
@@ -1236,6 +1298,16 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+
+    testWidgets('a shop\'s says Store', (tester) async {
+      await open(
+        tester,
+        shopOwed.restaurantCredits.single,
+        balance: shopOwed,
+      );
+
+      expect(find.text(namedShop), findsOneWidget);
     });
 
     testWidgets('each order and each payment, then the totals', (tester) async {

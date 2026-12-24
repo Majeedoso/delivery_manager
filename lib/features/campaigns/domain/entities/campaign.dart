@@ -85,14 +85,18 @@ class RestaurantCount extends Equatable {
   final String name;
   final int orders;
 
+  /// Whether the restaurant is a shop.
+  final bool isStore;
+
   const RestaurantCount({
     required this.id,
     required this.name,
     required this.orders,
+    this.isStore = false,
   });
 
   @override
-  List<Object?> get props => [id, name, orders];
+  List<Object?> get props => [id, name, orders, isStore];
 }
 
 /// What a set of codes brought, as the server works it out

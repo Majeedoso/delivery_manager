@@ -86,7 +86,11 @@ class UsersRemoteDataSourceImpl implements BaseUsersRemoteDataSource {
         'per_page': perPage,
       };
 
-      if (role != null) {
+      if (role == UserRole.restaurant || role == UserRole.store) {
+        // To the server both have the role `restaurant`, each of its own type
+        queryParams['role'] = 'restaurant';
+        queryParams['store_type'] = role!.roleName;
+      } else if (role != null) {
         queryParams['role'] = role.roleName;
       }
 

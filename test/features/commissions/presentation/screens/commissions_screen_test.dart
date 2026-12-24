@@ -102,6 +102,29 @@ void main() {
     expect(find.text(en.commissionOwnRate('12.5')), findsOneWidget);
   });
 
+  // One list (the owner's word, 2026-12-24): the word tells a shop
+  testWidgets('a shop among them says Store, its dialog too', (tester) async {
+    await pump(
+      tester,
+      state: CommissionsState(
+        status: CommissionsStatus.loaded,
+        items: [
+          phare,
+          CommissionModel.fromJson(
+            commissionJson(id: 9, name: 'Superette Nour', storeType: 'store'),
+            restaurants,
+          ),
+        ],
+        globalPercentage: 10,
+      ),
+    );
+    final named = en.storeNamed('Superette Nour');
+
+    await open(tester, named);
+
+    expect(inDialog(find.text(named)), findsOneWidget);
+  });
+
   group('the drivers\' page', () {
     final karim = CommissionModel.fromJson(
       commissionJson(driver: true, id: 12, name: 'Karim', own: 15, effective: 15),

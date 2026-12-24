@@ -7,6 +7,7 @@ import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
 import 'package:delivery_manager/core/network/api_constance.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
 import 'package:delivery_manager/core/utils/server_time.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -46,6 +47,7 @@ class _StatisticsRatingsRestaurantsScreenState
         return _RestaurantSummary(
           id: (e['id'] as num?)?.toInt() ?? 0,
           name: e['name']?.toString() ?? '',
+          isStore: e['store_type'] == 'store',
           rating: (e['rating'] as num?)?.toDouble() ?? 0.0,
           totalReviews: (e['total_reviews'] as num?)?.toInt() ?? 0,
         );
@@ -222,7 +224,15 @@ class _RestaurantDetailPageState extends State<_RestaurantDetailPage> {
     final distribution = _parseDistribution(rawDist);
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.restaurant.name)),
+      appBar: AppBar(
+        title: Text(
+          restaurantLabel(
+            l,
+            widget.restaurant.name,
+            widget.restaurant.isStore,
+          ),
+        ),
+      ),
       body: Container(
         width: double.infinity,
         height: double.infinity,
@@ -328,12 +338,16 @@ class _RestaurantDetailPageState extends State<_RestaurantDetailPage> {
 class _RestaurantSummary {
   final int id;
   final String name;
+
+  /// Whether the restaurant is a shop.
+  final bool isStore;
   final double rating;
   final int totalReviews;
 
   const _RestaurantSummary({
     required this.id,
     required this.name,
+    required this.isStore,
     required this.rating,
     required this.totalReviews,
   });
@@ -619,7 +633,7 @@ class _RestaurantCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      restaurant.name,
+                      restaurantLabel(l, restaurant.name, restaurant.isStore),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.w600,

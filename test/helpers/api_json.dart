@@ -142,6 +142,7 @@ Map<String, dynamic> managedUserJson({
   String email = 'yacine@example.dz',
   String? phone = '0661234567',
   String role = 'driver',
+  String? storeType,
   String status = 'pending_approval',
   String? emailVerifiedAt = '2026-09-29T08:00:00.000000Z',
   String? rejectionReason,
@@ -160,6 +161,8 @@ Map<String, dynamic> managedUserJson({
   'created_at': createdAt,
   'updated_at': createdAt,
   'role': role,
+  // A shop's account has the role `restaurant` too: this tells them apart
+  'store_type': storeType ?? (role == 'restaurant' ? 'restaurant' : null),
   'has_password': false,
   'customer': role == 'customer' ? {'user_id': id, 'trust_level': 'new'} : null,
   'roles': [
@@ -266,6 +269,7 @@ Map<String, dynamic> couponJson({
   'restaurants': [
     if (restaurant != null)
       {
+        'store_type': 'restaurant',
         ...restaurant,
         'pivot': {'coupon_id': id, 'restaurant_id': restaurant['id']},
       },
@@ -403,8 +407,13 @@ Map<String, dynamic> campaignResultsJson({
     {'date': '2026-03-04', 'orders': 3},
   ],
   List<Map<String, dynamic>>? restaurants = const [
-    {'id': 4, 'name': 'Pizzeria Le Phare', 'orders': 8},
-    {'id': 9, 'name': 'Tacos Hydra', 'orders': 4},
+    {
+      'id': 4,
+      'name': 'Pizzeria Le Phare',
+      'store_type': 'restaurant',
+      'orders': 8,
+    },
+    {'id': 9, 'name': 'Tacos Hydra', 'store_type': 'restaurant', 'orders': 4},
   ],
 }) => {
   'orders': orders,
@@ -598,15 +607,18 @@ Map<String, dynamic> couponZoneJson({
 };
 
 /// One restaurant of GET /manager/restaurants (ManagerController::
-/// getRestaurants): every restaurant, open or not.
+/// getRestaurants): every restaurant, open or not, and every shop
+/// ([storeType] `store`).
 Map<String, dynamic> managerRestaurantJson({
   int id = 4,
   String name = 'Pizzeria Le Phare',
+  String storeType = 'restaurant',
   bool isOpen = false,
   String status = 'active',
 }) => {
   'id': id,
   'name': name,
+  'store_type': storeType,
   'description': 'Pizzas au feu de bois',
   'phone': '0215550101',
   'email': null,
@@ -672,6 +684,7 @@ Map<String, dynamic> commissionJson({
   bool driver = false,
   int id = 4,
   String name = 'Pizzeria Le Phare',
+  String storeType = 'restaurant',
   num? own,
   num effective = 10,
 }) => {
@@ -681,6 +694,7 @@ Map<String, dynamic> commissionJson({
     'system_manager_delivery_fee_percentage': own,
     'effective_delivery_fee_percentage': effective,
   } else ...{
+    'store_type': storeType,
     'system_manager_order_percentage': own,
     'effective_order_percentage': effective,
   },
@@ -772,6 +786,7 @@ Map<String, dynamic> balanceEntryJson({
   String type = 'restaurant',
   int counterpartyId = 21,
   int restaurantId = 4,
+  String storeType = 'restaurant',
   String name = 'Pizzeria Le Phare',
   double balance = 500,
   double? paidTowardsOrders = 0,
@@ -782,6 +797,7 @@ Map<String, dynamic> balanceEntryJson({
   'counterparty_id': counterpartyId,
   'counterparty_name': name,
   'restaurant_id': type == 'restaurant' ? restaurantId : null,
+  'store_type': type == 'restaurant' ? storeType : null,
   'credits_raw': balance,
   'debts_raw': 0.0,
   'actual_outgoing': 0.0,
@@ -856,6 +872,7 @@ Map<String, dynamic> systemPaymentJson({
   bool isSetOff = false,
   String? startDate,
   String? endDate,
+  String storeType = 'restaurant',
 }) {
   final restaurant = type == 'restaurant_to_system_payment';
   // What the platform paid a restaurant or a driver (decision 6)
@@ -886,6 +903,7 @@ Map<String, dynamic> systemPaymentJson({
     'notes': notes,
     'response_notes': responseNotes,
     'restaurant_name': restaurant || toRestaurant ? 'Pizzeria Le Phare' : null,
+    'store_type': restaurant || toRestaurant ? storeType : null,
     if (confirmedBy != null)
       'confirmed_by': {'id': 1, 'name': confirmedBy, 'role': 'manager'},
     'confirmed_at': confirmedAt,
@@ -957,6 +975,7 @@ Map<String, dynamic> managerOrderJson({
     'phone': '+213555000111',
     'address': '12 rue Didouche Mourad, Alger',
   },
+  String storeType = 'restaurant',
   Map<String, dynamic>? driver = const {
     'id': 12,
     'name': 'Karim',
@@ -984,7 +1003,9 @@ Map<String, dynamic> managerOrderJson({
   'scheduled_for': scheduledFor,
   'customer_name': customerName,
   'customer_phone': customerPhone,
-  'restaurant': restaurant,
+  'restaurant': restaurant == null
+      ? null
+      : {'store_type': storeType, ...restaurant},
   'driver': driver,
   'previous_driver': previousDriver,
   'operator': operator,
@@ -1128,6 +1149,8 @@ Map<String, dynamic> orderDetailsJson({
     'delivery_percentage': '20.00',
     'delivery_amount': '40.00',
   },
+  List<Map<String, dynamic>> missingItems = const [],
+  int? originalTotalAmount,
 }) => ok({
   ...(order ?? managerOrderJson()),
   'customer': {
@@ -1161,6 +1184,9 @@ Map<String, dynamic> orderDetailsJson({
       'special_instructions': null,
     },
   ],
+  // What a shop did not have, and the total before (null: nothing removed)
+  'missing_items': missingItems,
+  'original_total_amount': originalTotalAmount,
   'commission': commission,
   'money': money,
   'timeline': timeline ?? deliveredTimelineJson(),

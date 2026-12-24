@@ -31,6 +31,7 @@ class CommissionModel extends Commission {
   const CommissionModel({
     required super.id,
     required super.name,
+    super.isStore,
     super.ownPercentage,
     required super.percentage,
   });
@@ -41,6 +42,7 @@ class CommissionModel extends Commission {
   ) => CommissionModel(
     id: json['id'] as int,
     name: json['name'] as String? ?? '',
+    isStore: json['store_type'] == 'store',
     ownPercentage: _rate(json[party.rateKey]),
     percentage: _rate(json[party.effectiveKey]) ?? 0,
   );

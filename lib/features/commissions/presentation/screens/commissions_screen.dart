@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/utils/amounts.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/core/widgets/equal_button_row.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
@@ -232,7 +233,7 @@ class _CommissionTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      item.name,
+                      restaurantLabel(l10n, item.name, item.isStore),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -337,7 +338,9 @@ class _CommissionDialogState extends State<_CommissionDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
-      title: Text(widget.item.name),
+      title: Text(
+        restaurantLabel(l10n, widget.item.name, widget.item.isStore),
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

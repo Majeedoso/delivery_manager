@@ -729,15 +729,17 @@ class _ReceivablesPayablesScreenState extends State<ReceivablesPayablesScreen>
     }
   }
 
-  String _counterpartyLabel(BuildContext context, String type) {
-    switch (type) {
+  String _counterpartyLabel(BuildContext context, RestaurantDebt debt) {
+    switch (debt.counterpartyType) {
       case 'driver':
         return AppLocalizations.of(context)!.driver;
       case 'system':
         return AppLocalizations.of(context)!.systemAccount;
       case 'restaurant':
       default:
-        return AppLocalizations.of(context)!.restaurant;
+        return debt.isStore
+            ? AppLocalizations.of(context)!.store
+            : AppLocalizations.of(context)!.restaurant;
     }
   }
 
@@ -798,10 +800,7 @@ class _ReceivablesPayablesScreenState extends State<ReceivablesPayablesScreen>
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
-                                    _counterpartyLabel(
-                                      context,
-                                      debt.counterpartyType,
-                                    ),
+                                    _counterpartyLabel(context, debt),
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium

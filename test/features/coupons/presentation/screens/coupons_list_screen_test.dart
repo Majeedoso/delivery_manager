@@ -129,6 +129,24 @@ void main() {
     ]);
   });
 
+  testWidgets('a shop\'s coupon names the store', (tester) async {
+    await pump(
+      tester,
+      state: CouponsState(
+        coupons: [
+          coupon(
+            couponJson(
+              restaurant: {'id': 9, 'name': 'Superette Nour', 'store_type': 'store'},
+            ),
+          ),
+        ],
+        total: 1,
+      ),
+    );
+
+    expect(find.text('Store Superette Nour'), findsOneWidget);
+  });
+
   testWidgets('each coupon: the code, the discount, for whom, when, how '
       'often', (tester) async {
     await pump(tester);

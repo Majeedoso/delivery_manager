@@ -4,15 +4,29 @@ import 'package:flutter/material.dart';
 
 /// An order's status in the manager's language, worded as the operator and
 /// restaurant apps word it: a takeout or dine-in order is handed over or
-/// served, not delivered. A status the app does not know keeps the server's
-/// name.
-String orderStatusLabel(AppLocalizations l10n, String status, {String? type}) =>
+/// served, not delivered; a shop's ([isStore]) names the store. A status the
+/// app does not know keeps the server's name.
+String orderStatusLabel(
+  AppLocalizations l10n,
+  String status, {
+  String? type,
+  bool isStore = false,
+}) =>
     switch (status) {
       'pending_verification' => l10n.orderStatusPendingVerification,
-      'operator_confirmed' => l10n.orderStatusWaitingForRestaurant,
+      'operator_confirmed' =>
+        isStore
+            ? l10n.orderStatusWaitingForStore
+            : l10n.orderStatusWaitingForRestaurant,
       'operator_rejected' => l10n.orderStatusRefusedByOperator,
-      'restaurant_confirmed' => l10n.orderStatusAcceptedByRestaurant,
-      'restaurant_rejected' => l10n.orderStatusRefusedByRestaurant,
+      'restaurant_confirmed' =>
+        isStore
+            ? l10n.orderStatusAcceptedByStore
+            : l10n.orderStatusAcceptedByRestaurant,
+      'restaurant_rejected' =>
+        isStore
+            ? l10n.orderStatusRefusedByStore
+            : l10n.orderStatusRefusedByRestaurant,
       'preparing' => l10n.orderStatusPreparing,
       'ready_for_pickup' => l10n.orderStatusReady,
       'driver_assigned' => l10n.orderStatusDriverAssigned,
@@ -47,11 +61,13 @@ MaterialColor orderStatusColor(String status) => switch (status) {
   _ => Colors.grey,
 };
 
-IconData orderStatusIcon(String status) => switch (status) {
+IconData orderStatusIcon(String status, {bool isStore = false}) =>
+    switch (status) {
   'delivered' => Icons.done_all,
   'ready_for_pickup' => Icons.check_circle,
   'picked_up' || 'on_delivery' || 'driver_arrived' => Icons.local_shipping,
-  'restaurant_confirmed' || 'preparing' => Icons.restaurant,
+  'restaurant_confirmed' ||
+  'preparing' => isStore ? Icons.storefront : Icons.restaurant,
   'operator_rejected' ||
   'restaurant_rejected' ||
   'cancelled_by_customer' ||
@@ -70,8 +86,12 @@ String orderGroupLabel(AppLocalizations l10n, OrderGroup group) =>
       OrderGroup.cancelled => l10n.orderGroupCancelled,
     };
 
-String orderTypeLabel(AppLocalizations l10n, String type) => switch (type) {
-  'takeout' => l10n.orderTypeTakeout,
+String orderTypeLabel(
+  AppLocalizations l10n,
+  String type, {
+  bool isStore = false,
+}) => switch (type) {
+  'takeout' => isStore ? l10n.storePickup : l10n.orderTypeTakeout,
   'dine_in' => l10n.orderTypeDineIn,
   _ => l10n.orderTypeDelivery,
 };
@@ -97,17 +117,33 @@ String orderPaymentLabel(AppLocalizations l10n, ManagerOrder order) {
 }
 
 /// A step of the order's timeline in the manager's language.
-String orderStepLabel(AppLocalizations l10n, OrderStep step, String type) =>
+String orderStepLabel(
+  AppLocalizations l10n,
+  OrderStep step,
+  String type, {
+  bool isStore = false,
+}) =>
     switch (step.type) {
       'placed' => l10n.stepPlaced,
       'auto_confirmed' => l10n.stepAutoConfirmed,
       'operator_confirmed' => l10n.stepOperatorConfirmed,
       'operator_rejected' => l10n.orderStatusRefusedByOperator,
-      'received_by_restaurant' => l10n.stepReceivedByRestaurant,
-      'restaurant_accepted' => l10n.orderStatusAcceptedByRestaurant,
-      'restaurant_rejected' => l10n.orderStatusRefusedByRestaurant,
-      'restaurant_cancelled' => l10n.orderStatusCancelledByRestaurant,
-      'prepare_again' => l10n.stepPrepareAgain,
+      'received_by_restaurant' =>
+        isStore ? l10n.stepReceivedByStore : l10n.stepReceivedByRestaurant,
+      'restaurant_accepted' =>
+        isStore
+            ? l10n.orderStatusAcceptedByStore
+            : l10n.orderStatusAcceptedByRestaurant,
+      'restaurant_rejected' =>
+        isStore
+            ? l10n.orderStatusRefusedByStore
+            : l10n.orderStatusRefusedByRestaurant,
+      'restaurant_cancelled' =>
+        isStore
+            ? l10n.orderStatusCancelledByStore
+            : l10n.orderStatusCancelledByRestaurant,
+      'prepare_again' =>
+        isStore ? l10n.stepStorePrepareAgain : l10n.stepPrepareAgain,
       'preparing' => l10n.stepPreparing,
       'ready' => l10n.orderStatusReady,
       'driver_assigned' => switch (step.driver) {
@@ -124,17 +160,31 @@ String orderStepLabel(AppLocalizations l10n, OrderStep step, String type) =>
       'driver_arrived' ||
       'delivered' ||
       'cancelled' ||
-      'refunded' => orderStatusLabel(l10n, step.status ?? step.type, type: type),
+      'refunded' => orderStatusLabel(
+        l10n,
+        step.status ?? step.type,
+        type: type,
+        isStore: isStore,
+      ),
       _ => l10n.stepStatusChanged(
-        orderStatusLabel(l10n, step.status ?? '', type: type),
+        orderStatusLabel(
+          l10n,
+          step.status ?? '',
+          type: type,
+          isStore: isStore,
+        ),
       ),
     };
 
 /// Who took a step: "Operator: Nadia", "Manager"; null for the system.
-String? orderStepActor(AppLocalizations l10n, OrderStep step) {
+String? orderStepActor(
+  AppLocalizations l10n,
+  OrderStep step, {
+  bool isStore = false,
+}) {
   final role = switch (step.byRole) {
     'customer' => l10n.customer,
-    'restaurant' => l10n.restaurant,
+    'restaurant' => isStore ? l10n.store : l10n.restaurant,
     'operator' => l10n.operator,
     'driver' => l10n.driver,
     'manager' => l10n.manager,
@@ -176,8 +226,14 @@ List<(String, String, bool, String?)> orderPriceSteps(
   int centimes(num dinars) => (dinars * 100).round();
   String money(int centimes) => orderMoney(l10n, centimes / 100);
   var total = centimes(price.dishes);
+  final isStore = order.isStore;
   final steps = <(String, String, bool, String?)>[
-    (l10n.orderDishesTotal, money(total), false, null),
+    (
+      isStore ? l10n.orderProductsTotal : l10n.orderDishesTotal,
+      money(total),
+      false,
+      null,
+    ),
   ];
   void takeOff(String label, String totalAfter, bool Function(OrderCoupon) on) {
     final coupons = price.coupons.where(on).toList();
@@ -195,8 +251,10 @@ List<(String, String, bool, String?)> orderPriceSteps(
   }
 
   takeOff(
-    l10n.orderDishesDiscount,
-    l10n.orderTotalAfterDishesDiscount,
+    isStore ? l10n.orderProductsDiscount : l10n.orderDishesDiscount,
+    isStore
+        ? l10n.orderTotalAfterProductsDiscount
+        : l10n.orderTotalAfterDishesDiscount,
     (coupon) => coupon.target == 'subtotal' && coupon.issuer != 'loyalty',
   );
   takeOff(

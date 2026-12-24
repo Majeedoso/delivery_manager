@@ -52,6 +52,7 @@ void main() {
       customer: {'id': 52, 'name': 'Amina Saidi', 'phone': '0555000111'},
     ),
   );
+  const longShop = 'Supérette Le Phare du Port d\'Alger et de la Pêcherie';
   final babEzzouar = DeliveryZoneModel.fromJson(couponZoneJson());
   final hydra = DeliveryZoneModel.fromJson(
     couponZoneJson(id: 5, name: 'Hydra', description: null),
@@ -715,6 +716,39 @@ void main() {
         find.text('No restaurants available. This coupon will be global.'),
       );
     });
+
+    // One list (the owner's word, 2026-12-24): the word tells a shop
+    for (final (which, listed) in [
+      (
+        'among the restaurants',
+        managerRestaurantJson(
+          id: 9,
+          name: longShop,
+          storeType: 'store',
+        ),
+      ),
+      ('that is not in the list', managerRestaurantJson()),
+    ]) {
+      testForm('a coupon\'s shop $which says Store, a long name fitting the '
+          'phone', (tester) async {
+        await open(
+          tester,
+          coupon: CouponModel.fromJson(
+            couponJson(
+              restaurant: {'id': 9, 'name': longShop, 'store_type': 'store'},
+            ),
+          ),
+          state: CouponsState(
+            deliveryZones: [babEzzouar],
+            restaurants: [listed],
+          ),
+          locale: const Locale('fr'),
+        );
+
+        await scrollTo(tester, find.text(fr.storeNamed(longShop)));
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testForm('a coupon\'s restaurant that is not in the list keeps its '
         'name', (tester) async {

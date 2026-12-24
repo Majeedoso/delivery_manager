@@ -522,6 +522,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restaurant => 'مطعم';
 
   @override
+  String get store => 'متجر';
+
+  @override
+  String storeNamed(String name) {
+    return 'متجر · $name';
+  }
+
+  @override
   String get description => 'الوصف';
 
   @override
@@ -1761,6 +1769,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxItemsPerOrderHelp => 'يُرفض الطلب الذي يضم أطباقًا مختلفة تتجاوز هذا العدد. وبذلك يبقى الطلب الواحد في حدود ما يستطيع المطبخ والسائق التعامل معه دفعة واحدة.';
 
   @override
+  String get settingMaxItemsPerShopOrderName => 'المنتجات في طلب المتجر';
+
+  @override
+  String get settingMaxItemsPerShopOrderRole => 'منتجات مختلفة في طلب واحد من متجر';
+
+  @override
+  String get settingMaxItemsPerShopOrderHelp => 'يُرفض الطلب من متجر إذا ضم منتجات مختلفة تتجاوز هذا العدد. وللمتاجر حد خاص بها لأن المشتريات تضم أصنافًا أكثر من الوجبة.';
+
+  @override
   String get settingMaxQuantityPerItemName => 'الحصص من الطبق الواحد';
 
   @override
@@ -1768,6 +1785,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingMaxQuantityPerItemHelp => 'أكبر كمية من طبق واحد يمكن للعميل طلبها، وتُرفض الكمية الأكبر مع رسالة توضيحية.';
+
+  @override
+  String get settingMaxQuantityPerShopItemName => 'الكمية من منتج المتجر';
+
+  @override
+  String get settingMaxQuantityPerShopItemRole => 'كمية المنتج الواحد في طلب واحد من متجر';
+
+  @override
+  String get settingMaxQuantityPerShopItemHelp => 'أكبر كمية من منتج واحد يمكن للعميل طلبها من متجر. وللمنتج المبيع بالوزن تُحسب بالحصص: 50 × 500 غ تساوي 25 كغ. وتُرفض الكمية الأكبر مع رسالة توضيحية.';
 
   @override
   String get settingAmountRoundingStepName => 'وحدة التقريب (دج)';
@@ -2326,16 +2352,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderStatusWaitingForRestaurant => 'في انتظار المطعم';
 
   @override
+  String get orderStatusWaitingForStore => 'في انتظار المتجر';
+
+  @override
   String get orderStatusRefusedByOperator => 'رفضه موظف التحقق';
 
   @override
   String get orderStatusAcceptedByRestaurant => 'قبله المطعم';
 
   @override
+  String get orderStatusAcceptedByStore => 'قبله المتجر';
+
+  @override
   String get orderStatusRefusedByRestaurant => 'رفضه المطعم';
 
   @override
+  String get orderStatusRefusedByStore => 'رفضه المتجر';
+
+  @override
   String get orderStatusCancelledByRestaurant => 'ألغاه المطعم';
+
+  @override
+  String get orderStatusCancelledByStore => 'ألغاه المتجر';
 
   @override
   String get orderStatusPreparing => 'قيد التحضير';
@@ -2383,6 +2421,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTypeTakeout => 'استلام من المطعم';
 
   @override
+  String get storePickup => 'استلام من المتجر';
+
+  @override
   String get orderTypeDineIn => 'تناول في المطعم';
 
   @override
@@ -2427,6 +2468,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderDishes => 'الأطباق';
 
   @override
+  String get orderProducts => 'المنتجات';
+
+  @override
+  String get itemNotAvailable => 'غير متوفر';
+
+  @override
   String get orderPrice => 'السعر';
 
   @override
@@ -2445,10 +2492,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderDishesTotal => 'مجموع الأطباق';
 
   @override
+  String get orderProductsTotal => 'مجموع المنتجات';
+
+  @override
   String get orderDishesDiscount => 'الخصم على الأطباق';
 
   @override
+  String get orderProductsDiscount => 'الخصم على المنتجات';
+
+  @override
   String get orderTotalAfterDishesDiscount => 'المجموع بعد الخصم على الأطباق';
+
+  @override
+  String get orderTotalAfterProductsDiscount => 'المجموع بعد الخصم على المنتجات';
 
   @override
   String get orderLoyaltyDiscount => 'خصم نقاط الولاء';
@@ -2472,6 +2528,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderNetTotal => 'المجموع الصافي';
 
   @override
+  String get totalWhenOrdered => 'المجموع عند تقديم الطلب';
+
+  @override
   String platformShareOfDishes(String percent) {
     return 'حصة المنصة من الأطباق ($percent%)';
   }
@@ -2490,6 +2549,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String moneyRestaurantCommission(String percent) {
     return 'عمولة المطعم ($percent%)';
+  }
+
+  @override
+  String moneyStoreCommission(String percent) {
+    return 'عمولة المتجر ($percent%)';
   }
 
   @override
@@ -2534,16 +2598,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moneyDriverToRestaurant => 'يدفعه السائق للمطعم';
 
   @override
+  String get moneyDriverToStore => 'يدفعه السائق للمتجر';
+
+  @override
   String get moneyHeldForPlatform => 'محفوظ للمنصة';
 
   @override
   String get moneyRestaurantKeeps => 'يحتفظ به المطعم';
 
   @override
+  String get moneyStoreKeeps => 'يحتفظ به المتجر';
+
+  @override
   String get moneyPayableToRestaurantBefore => 'مستحق للمطعم قبل التقريب';
 
   @override
+  String get moneyPayableToStoreBefore => 'مستحق للمتجر قبل التقريب';
+
+  @override
   String get moneyPayableToRestaurant => 'مستحق للمطعم';
+
+  @override
+  String get moneyPayableToStore => 'مستحق للمتجر';
 
   @override
   String get moneyPayableToDriverBefore => 'مستحق للسائق قبل التقريب';
@@ -2562,6 +2638,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moneyOwedByRestaurant => 'مستحق على المطعم';
+
+  @override
+  String get moneyOwedByStore => 'مستحق على المتجر';
 
   @override
   String moneySettledAt(String time) {
@@ -2701,7 +2780,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stepReceivedByRestaurant => 'وصل إلى المطعم';
 
   @override
+  String get stepReceivedByStore => 'وصل إلى المتجر';
+
+  @override
   String get stepPrepareAgain => 'أُعيد إلى المطعم ليُحضَّر من جديد';
+
+  @override
+  String get stepStorePrepareAgain => 'أُعيد إلى المتجر ليُحضَّر من جديد';
 
   @override
   String get stepPreparing => 'بدأ التحضير';

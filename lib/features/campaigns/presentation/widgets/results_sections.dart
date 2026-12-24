@@ -1,4 +1,5 @@
 import 'package:delivery_manager/core/theme/theme_colors.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/features/campaigns/domain/entities/campaign.dart';
 import 'package:delivery_manager/features/orders/presentation/widgets/order_labels.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
@@ -91,7 +92,10 @@ class ResultsSections extends StatelessWidget {
             title: l10n.restaurantsTab,
             children: [
               for (final restaurant in r.restaurants)
-                _Line(restaurant.name, '${restaurant.orders}'),
+                _Line(
+                  restaurantLabel(l10n, restaurant.name, restaurant.isStore),
+                  '${restaurant.orders}',
+                ),
             ],
           ),
       ],

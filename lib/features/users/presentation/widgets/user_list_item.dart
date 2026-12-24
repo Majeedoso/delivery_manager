@@ -33,6 +33,8 @@ class UserListItem extends StatelessWidget {
         return Colors.purple;
       case UserRole.restaurant:
         return Colors.green;
+      case UserRole.store:
+        return Colors.teal;
       case UserRole.operator:
         return Colors.orange;
       case UserRole.manager:
@@ -48,6 +50,8 @@ class UserListItem extends StatelessWidget {
         return Icons.delivery_dining;
       case UserRole.restaurant:
         return Icons.restaurant;
+      case UserRole.store:
+        return Icons.storefront;
       case UserRole.operator:
         return Icons.admin_panel_settings;
       case UserRole.manager:
@@ -229,6 +233,17 @@ class UserListItem extends StatelessWidget {
                                 ),
                               ),
                           ],
+                        ),
+                        Text(
+                          roleLabel(AppLocalizations.of(context)!, user.role),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: ThemeColors.readable(
+                                  context,
+                                  _getRoleColor(),
+                                ),
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
                         const SizedBox(height: 4),
                         Text(

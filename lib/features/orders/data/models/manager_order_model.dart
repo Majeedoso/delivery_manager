@@ -55,6 +55,7 @@ class ManagerOrderModel extends ManagerOrder {
     required super.customerName,
     required super.customerPhone,
     super.restaurant,
+    super.isStore,
     super.driver,
     super.previousDriver,
     super.operator,
@@ -64,6 +65,7 @@ class ManagerOrderModel extends ManagerOrder {
 
   factory ManagerOrderModel.fromJson(Map<String, dynamic> json) {
     final price = json['price_breakdown'] as Map<String, dynamic>? ?? const {};
+    final restaurant = json['restaurant'];
     final operator = json['operator'];
     return ManagerOrderModel(
       id: json['id'] as int,
@@ -76,7 +78,8 @@ class ManagerOrderModel extends ManagerOrder {
       scheduledFor: tryParseServerTime(json['scheduled_for']),
       customerName: json['customer_name'] as String? ?? '',
       customerPhone: json['customer_phone'] as String? ?? '',
-      restaurant: _contact(json['restaurant']),
+      restaurant: _contact(restaurant),
+      isStore: restaurant is Map && restaurant['store_type'] == 'store',
       driver: _contact(json['driver']),
       previousDriver: _contact(json['previous_driver']),
       operator: operator is Map<String, dynamic>
@@ -117,6 +120,8 @@ class OrderDetailsModel extends OrderDetails {
     required super.address,
     super.instructions,
     super.dishes,
+    super.missingItems,
+    super.originalTotalAmount,
     super.commission,
     super.money,
     super.timeline,
@@ -153,6 +158,17 @@ class OrderDetailsModel extends OrderDetails {
               instructions: _text(item['special_instructions']),
             ),
       ],
+      missingItems: [
+        for (final item in json['missing_items'] as List? ?? const [])
+          if (item is Map && item['name'] is String)
+            MissingItem(
+              name: item['name'] as String,
+              quantity: _amount(item['quantity']),
+            ),
+      ],
+      originalTotalAmount: json['original_total_amount'] == null
+          ? null
+          : _amount(json['original_total_amount']),
       commission: OrderCommission(
         dishesPercentage: _number(commission['order_percentage']),
         dishesAmount: _number(commission['order_amount']),

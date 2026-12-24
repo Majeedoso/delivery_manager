@@ -8,6 +8,7 @@ String roleLabel(AppLocalizations l10n, UserRole role) => switch (role) {
   UserRole.customer => l10n.customer,
   UserRole.driver => l10n.driver,
   UserRole.restaurant => l10n.restaurant,
+  UserRole.store => l10n.store,
   UserRole.operator => l10n.operator,
   UserRole.manager => l10n.manager,
 };

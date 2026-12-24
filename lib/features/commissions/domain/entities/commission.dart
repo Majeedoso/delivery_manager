@@ -14,6 +14,9 @@ class Commission extends Equatable {
   final int id;
   final String name;
 
+  /// Whether the restaurant is a shop.
+  final bool isStore;
+
   /// The rate agreed with them; null when they pay the global one.
   final double? ownPercentage;
 
@@ -23,12 +26,13 @@ class Commission extends Equatable {
   const Commission({
     required this.id,
     required this.name,
+    this.isStore = false,
     this.ownPercentage,
     required this.percentage,
   });
 
   @override
-  List<Object?> get props => [id, name, ownPercentage, percentage];
+  List<Object?> get props => [id, name, isStore, ownPercentage, percentage];
 }
 
 /// A page of the restaurants or drivers by name, with the global rate.

@@ -200,6 +200,29 @@ void main() {
   });
 
   group('the restaurants', () {
+    // One list (the owner's word, 2026-12-24): the word tells a shop
+    testWidgets('a shop among them says Store, its page too', (tester) async {
+      backend.reply(
+        'GET',
+        restaurantsPath,
+        body: managerRestaurantsJson([
+          managerRestaurantJson(
+            id: 9,
+            name: 'Superette Nour',
+            storeType: 'store',
+          ),
+        ]),
+      );
+      final routes = RouteLog();
+      await pump(tester, const StatisticsOrdersRestaurantsScreen(), routes: routes);
+
+      final named = en.storeNamed('Superette Nour');
+      await tester.tap(find.text(named));
+      await tester.pumpAndSettle();
+
+      expect(routes.lastArguments, {'id': 9, 'name': named});
+    });
+
     testWidgets('each, open or closed now, opens its performance', (
       tester,
     ) async {

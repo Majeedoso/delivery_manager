@@ -16,6 +16,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/api_json.dart';
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
 
@@ -34,11 +35,15 @@ void main() {
     List<Map<String, dynamic>>? timeline,
     Map<String, dynamic>? commission,
     Map<String, dynamic>? money,
+    List<Map<String, dynamic>> missingItems = const [],
+    int? originalTotalAmount,
   }) => OrderDetailsModel.fromJson(
     orderDetailsJson(
       order: order,
       timeline: timeline,
       money: money,
+      missingItems: missingItems,
+      originalTotalAmount: originalTotalAmount,
       commission:
           commission ??
           const {
@@ -371,6 +376,46 @@ void main() {
       expect(find.text(en.orderStatusCancelledByRestaurant), findsOneWidget);
     });
 
+    testWidgets('a shop\'s steps speak of the store', (tester) async {
+      const byShop = ('restaurant', 'Superette Nour');
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            order: managerOrderJson(storeType: 'store'),
+            timeline: [
+              for (final (type, status, by) in [
+                ('received_by_restaurant', null, null),
+                ('restaurant_accepted', 'restaurant_confirmed', byShop),
+                ('restaurant_rejected', 'restaurant_rejected', byShop),
+                ('restaurant_cancelled', 'restaurant_rejected', byShop),
+                ('prepare_again', 'restaurant_confirmed', ('operator', 'Nadia')),
+                ('status_changed', 'operator_confirmed', ('manager', 'Lina')),
+              ])
+                orderStepJson(
+                  type,
+                  '2026-09-30T10:45:00Z',
+                  status: status,
+                  role: by?.$1,
+                  name: by?.$2,
+                ),
+            ],
+          ),
+        ),
+      );
+
+      final shop = '${en.store}: Superette Nour';
+      await expectStep(tester, en.stepReceivedByStore);
+      await expectStep(tester, en.orderStatusAcceptedByStore, lines: [shop]);
+      await expectStep(tester, en.orderStatusRefusedByStore, lines: [shop]);
+      await expectStep(tester, en.orderStatusCancelledByStore, lines: [shop]);
+      await expectStep(tester, en.stepStorePrepareAgain);
+      await expectStep(
+        tester,
+        en.stepStatusChanged(en.orderStatusWaitingForStore),
+      );
+    });
+
     testWidgets('a manager\'s change of status says so', (tester) async {
       await pump(
         tester,
@@ -427,6 +472,75 @@ void main() {
       );
       expect(find.text('Well done'), findsOneWidget);
       await scrollTo(tester, find.text('1 × Lemonade'));
+    });
+
+    testWidgets('what a shop did not have, under its products, and the total '
+        'before', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            missingItems: [
+              {'name': 'Yaourt nature', 'quantity': 2},
+            ],
+            originalTotalAmount: 1850,
+          ),
+        ),
+      );
+
+      await expectLine(tester, '2 × Pizza Margherita', '1200 DZD');
+      await expectLine(tester, '2 × Yaourt nature', en.itemNotAvailable);
+      await expectLine(tester, en.orderNetTotal, '1800 DZD');
+      await expectLine(tester, en.totalWhenOrdered, '1850 DZD');
+    });
+
+    testWidgets('a shop that had nothing: what was missing shows with no '
+        'product left', (tester) async {
+      final sent = orderDetailsJson(
+        order: managerOrderJson(status: 'restaurant_rejected'),
+        missingItems: [
+          {'name': 'Yaourt nature', 'quantity': 5},
+        ],
+      )['data'] as Map<String, dynamic>;
+      await pump(
+        tester,
+        state: shown(OrderDetailsModel.fromJson({...sent, 'items': []})),
+      );
+
+      await expectLine(tester, '5 × Yaourt nature', en.itemNotAvailable);
+      expect(find.text(en.totalWhenOrdered), findsNothing);
+    });
+
+    testWidgets('a shop\'s order names the store and its products', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            order: managerOrderJson(
+              storeType: 'store',
+              restaurant: {'id': 9, 'name': 'Superette Nour'},
+            ),
+          ),
+        ),
+      );
+
+      await scrollTo(tester, find.text('Superette Nour'));
+      expect(find.text(en.store), findsOneWidget);
+      expect(find.text(en.restaurant), findsNothing);
+      await scrollTo(tester, find.text('2 × Pizza Margherita'));
+      expect(find.text(en.orderProducts), findsOneWidget);
+      expect(find.text(en.orderDishes), findsNothing);
+      await expectLine(tester, en.orderProductsTotal, '1600 DZD');
+    });
+
+    testWidgets('a whole order says neither', (tester) async {
+      await pump(tester);
+
+      await scrollTo(tester, find.text(en.orderNetTotal));
+      expect(find.text(en.itemNotAvailable), findsNothing);
+      expect(find.text(en.totalWhenOrdered), findsNothing);
     });
 
     testWidgets('its price step by step, the platform\'s shares and its '
@@ -766,6 +880,46 @@ void main() {
       }
     });
 
+    testWidgets('a shop\'s settlement names the store, whoever collected the '
+        'cash', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            order: managerOrderJson(storeType: 'store'),
+            money: orderMoneyJson(overrides: {'restaurant_owes_system': 28}),
+          ),
+        ),
+      );
+
+      for (final (label, amount) in [
+        (en.moneyStoreCommission('8'), '+28 DZD'),
+        (en.moneyDriverToStore, '114 DZD'),
+        (en.moneyPayableToStoreBefore, '210 DZD'),
+        (en.moneyPayableToStore, '208 DZD'),
+        (en.moneyOwedByStore, '28 DZD'),
+      ]) {
+        await expectLine(tester, label, amount);
+      }
+
+      states.add(
+        shown(
+          detailsOf(
+            order: managerOrderJson(
+              storeType: 'store',
+              type: 'takeout',
+              driver: null,
+            ),
+            money: orderMoneyJson(
+              overrides: {'collector': 'restaurant', 'restaurant_keeps': 322},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await expectLine(tester, en.moneyStoreKeeps, '322 DZD');
+    });
+
     testWidgets('a settlement the manager reversed says so', (tester) async {
       await pump(
         tester,
@@ -864,6 +1018,13 @@ void main() {
   });
 
   final busy = detailsOf(
+    missingItems: [
+      {
+        'name': 'Chocolat noir de couverture 70 % en pistoles (1 kg)',
+        'quantity': 12,
+      },
+    ],
+    originalTotalAmount: 118500,
     order: managerOrderJson(
       status: 'cancelled_by_operator',
       customerName: 'Abdelkader Benmohamed-Boumediene',
@@ -923,6 +1084,76 @@ void main() {
       ),
     ],
   );
+
+  // Everything a shop's order may show: every coupon, both sides owed, what
+  // was missing, each step a shop takes
+  final ofAShop = detailsOf(
+    missingItems: [
+      {
+        'name': 'Chocolat noir de couverture 70 % en pistoles (1 kg)',
+        'quantity': 12,
+      },
+    ],
+    originalTotalAmount: 118500,
+    order: managerOrderJson(
+      status: 'restaurant_rejected',
+      storeType: 'store',
+      restaurant: {
+        'id': 9,
+        'name': 'Supérette Le Phare du Port d\'Alger',
+        'phone': '+213555000111',
+        'address': '12 rue Didouche Mourad, Alger-Centre',
+      },
+      coupons: [
+        {'code': 'BIENVENUE2026', 'amount': 150, 'target': 'subtotal'},
+        {'code': 'GRANDEFETE2026', 'amount': 133.25, 'target': 'final_total'},
+      ],
+      reason: 'Closed for the holiday',
+    ),
+    money: orderMoneyJson(
+      overrides: {'restaurant_owes_system': 28, 'driver_bonus': 40},
+    ),
+    timeline: [
+      ...deliveredTimelineJson(),
+      for (final type in [
+        'restaurant_rejected',
+        'restaurant_cancelled',
+        'prepare_again',
+      ])
+        orderStepJson(
+          type,
+          '2026-09-30T11:30:00Z',
+          role: 'restaurant',
+          name: 'Supérette Le Phare du Port d\'Alger',
+        ),
+    ],
+  );
+
+  for (final language in ['en', 'fr', 'ar']) {
+    testWidgets('a shop\'s order speaks of no restaurant and no dish, and fits '
+        'a phone, in $language', (tester) async {
+      await pump(tester, state: shown(ofAShop), locale: Locale(language));
+
+      final texts = <String>{};
+      for (var i = 0; i < 14; i++) {
+        texts.addAll([
+          for (final text in tester.widgetList<Text>(find.byType(Text)))
+            ?text.data,
+        ]);
+        await tester.drag(find.byType(ListView), const Offset(0, -500));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
+
+      final l10n = lookupAppLocalizations(Locale(language));
+      expect(
+        texts,
+        containsAll([l10n.orderTimeline, l10n.orderPayment]),
+        reason: 'read from its top to its end',
+      );
+      expect(texts.where(aboutARestaurant.hasMatch), isEmpty);
+    });
+  }
 
   for (final locale in const [Locale('fr'), Locale('ar')]) {
     testWidgets('it fits a phone in ${locale.languageCode}', (tester) async {

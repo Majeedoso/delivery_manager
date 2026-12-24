@@ -89,7 +89,11 @@ class _Details extends StatelessWidget {
                 SizedBox(width: 2.w),
                 OrderPill(
                   icon: orderTypeIcon(order.type),
-                  label: orderTypeLabel(l10n, order.type),
+                  label: orderTypeLabel(
+                    l10n,
+                    order.type,
+                    isStore: order.isStore,
+                  ),
                 ),
               ],
             ),
@@ -121,7 +125,13 @@ class _Details extends StatelessWidget {
         ),
         _Section(
           title: l10n.orderTimeline,
-          children: [OrderTimeline(steps: details.timeline, type: order.type)],
+          children: [
+            OrderTimeline(
+              steps: details.timeline,
+              type: order.type,
+              isStore: order.isStore,
+            ),
+          ],
         ),
         _Section(
           title: l10n.customer,
@@ -145,7 +155,7 @@ class _Details extends StatelessWidget {
         ),
         if (order.restaurant case final restaurant?)
           _Section(
-            title: l10n.restaurant,
+            title: order.isStore ? l10n.store : l10n.restaurant,
             children: [
               OrderInfoRow(
                 icon: Icons.storefront_outlined,
@@ -181,15 +191,30 @@ class _Details extends StatelessWidget {
                 ),
             ],
           ),
-        if (details.dishes.isNotEmpty)
+        if (details.dishes.isNotEmpty || details.missingItems.isNotEmpty)
           _Section(
-            title: l10n.orderDishes,
-            children: [for (final dish in details.dishes) _DishLine(dish)],
+            title: order.isStore ? l10n.orderProducts : l10n.orderDishes,
+            children: [
+              for (final dish in details.dishes) _DishLine(dish),
+              // What a shop did not have: no longer in the order nor its price
+              for (final item in details.missingItems)
+                OrderAmount(
+                  '${item.quantity} × ${item.name}',
+                  l10n.itemNotAvailable,
+                  muted: true,
+                ),
+            ],
           ),
         _Section(
           title: l10n.orderPrice,
           children: [
             OrderPriceSteps(order: order),
+            if (details.originalTotalAmount case final total?)
+              OrderAmount(
+                l10n.totalWhenOrdered,
+                orderMoney(l10n, total),
+                muted: true,
+              ),
             // The rates fixed on the order; the amounts once it is delivered.
             // An order placed since 2026-12-16 says them in its settlement
             if (details.money == null &&
@@ -217,7 +242,9 @@ class _Details extends StatelessWidget {
         if (details.money case final money?)
           _Section(
             title: l10n.orderSettlement,
-            children: [OrderSettlementLines(money: money)],
+            children: [
+              OrderSettlementLines(money: money, isStore: order.isStore),
+            ],
           ),
         _Section(
           title: l10n.orderPayment,

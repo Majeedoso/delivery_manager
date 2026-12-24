@@ -1099,6 +1099,18 @@ abstract class AppLocalizations {
   /// **'Restaurant'**
   String get restaurant;
 
+  /// Role name for a shop, whose owner uses the Store app
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get store;
+
+  /// A shop's name, among the restaurants: it says that it is a shop
+  ///
+  /// In en, this message translates to:
+  /// **'Store · {name}'**
+  String storeNamed(String name);
+
   /// Description field label
   ///
   /// In en, this message translates to:
@@ -3529,6 +3541,24 @@ abstract class AppLocalizations {
   /// **'An order with more different dishes than this is refused. It keeps one order to what a kitchen and a driver can handle at once.'**
   String get settingMaxItemsPerOrderHelp;
 
+  /// The platform setting max_items_per_shop_order: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Products per store order'**
+  String get settingMaxItemsPerShopOrderName;
+
+  /// The platform setting max_items_per_shop_order: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'Different products in one order from a store'**
+  String get settingMaxItemsPerShopOrderRole;
+
+  /// The platform setting max_items_per_shop_order: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'An order from a store with more different products than this is refused. Stores have their own limit because shopping has more lines than a meal.'**
+  String get settingMaxItemsPerShopOrderHelp;
+
   /// The platform setting max_quantity_per_item: its name
   ///
   /// In en, this message translates to:
@@ -3546,6 +3576,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The largest quantity of one dish a customer can order. A larger quantity is refused with a message.'**
   String get settingMaxQuantityPerItemHelp;
+
+  /// The platform setting max_quantity_per_shop_item: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity per store product'**
+  String get settingMaxQuantityPerShopItemName;
+
+  /// The platform setting max_quantity_per_shop_item: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity of one product in one order from a store'**
+  String get settingMaxQuantityPerShopItemRole;
+
+  /// The platform setting max_quantity_per_shop_item: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'The largest quantity of one product a customer can order from a store. For a product sold by weight it counts portions: 50 × 500 g is 25 kg. A larger quantity is refused with a message.'**
+  String get settingMaxQuantityPerShopItemHelp;
 
   /// The platform setting amount_rounding_step: its name
   ///
@@ -4597,6 +4645,12 @@ abstract class AppLocalizations {
   /// **'Waiting for the restaurant'**
   String get orderStatusWaitingForRestaurant;
 
+  /// A shop's order: let through, the shop has to answer it
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the store'**
+  String get orderStatusWaitingForStore;
+
   /// An order's status
   ///
   /// In en, this message translates to:
@@ -4609,17 +4663,35 @@ abstract class AppLocalizations {
   /// **'Accepted by the restaurant'**
   String get orderStatusAcceptedByRestaurant;
 
+  /// A shop's order: its status, and a step of its timeline
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by the store'**
+  String get orderStatusAcceptedByStore;
+
   /// An order's status, and a step of its timeline
   ///
   /// In en, this message translates to:
   /// **'Refused by the restaurant'**
   String get orderStatusRefusedByRestaurant;
 
+  /// A shop's order: its status, and a step of its timeline
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the store'**
+  String get orderStatusRefusedByStore;
+
   /// A step of an order's timeline: the restaurant cancelled it while preparing it
   ///
   /// In en, this message translates to:
   /// **'Cancelled by the restaurant'**
   String get orderStatusCancelledByRestaurant;
+
+  /// A step of a shop's order's timeline: the shop cancelled it after accepting it
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by the store'**
+  String get orderStatusCancelledByStore;
 
   /// An order's status
   ///
@@ -4711,6 +4783,12 @@ abstract class AppLocalizations {
   /// **'Takeout'**
   String get orderTypeTakeout;
 
+  /// How the customer gets a shop's order: they come for it
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get storePickup;
+
   /// How the customer gets the order
   ///
   /// In en, this message translates to:
@@ -4783,6 +4861,18 @@ abstract class AppLocalizations {
   /// **'Dishes'**
   String get orderDishes;
 
+  /// Order page, a shop's order: the products ordered, and their price
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get orderProducts;
+
+  /// Order page, a shop's order: beside a product the shop did not have, no longer in the order
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get itemNotAvailable;
+
   /// Order page: what the customer pays and the platform's shares
   ///
   /// In en, this message translates to:
@@ -4819,17 +4909,35 @@ abstract class AppLocalizations {
   /// **'Dishes total'**
   String get orderDishesTotal;
 
+  /// A shop's order, the price step by step: what the products cost
+  ///
+  /// In en, this message translates to:
+  /// **'Products total'**
+  String get orderProductsTotal;
+
   /// Order card and page, the price step by step: the coupons taken off the dishes (their codes follow)
   ///
   /// In en, this message translates to:
   /// **'Discount on the dishes'**
   String get orderDishesDiscount;
 
+  /// A shop's order, the price step by step: the coupons taken off the products (their codes follow)
+  ///
+  /// In en, this message translates to:
+  /// **'Discount on the products'**
+  String get orderProductsDiscount;
+
   /// Order card and page, the price step by step: what is left once the dishes' coupons are taken off
   ///
   /// In en, this message translates to:
   /// **'Total after the dishes discount'**
   String get orderTotalAfterDishesDiscount;
+
+  /// A shop's order, the price step by step: what is left once the products' coupons are taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Total after the products discount'**
+  String get orderTotalAfterProductsDiscount;
 
   /// Order card and page, the price step by step: the coupon the customer got for their loyalty points (its code follows)
   ///
@@ -4873,6 +4981,12 @@ abstract class AppLocalizations {
   /// **'Net total'**
   String get orderNetTotal;
 
+  /// Order page, a shop's order: what the total was before the products the shop did not have were removed
+  ///
+  /// In en, this message translates to:
+  /// **'Total when ordered'**
+  String get totalWhenOrdered;
+
   /// Order page: the commission on the dishes, at the rate fixed on the order
   ///
   /// In en, this message translates to:
@@ -4902,6 +5016,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restaurant commission ({percent}%)'**
   String moneyRestaurantCommission(String percent);
+
+  /// A shop's order, settlement: the commission on the products, at the rate fixed on the order
+  ///
+  /// In en, this message translates to:
+  /// **'Store commission ({percent}%)'**
+  String moneyStoreCommission(String percent);
 
   /// Order page, settlement: the commission on the delivery fee, at the driver's rate fixed on the order
   ///
@@ -4981,6 +5101,12 @@ abstract class AppLocalizations {
   /// **'Paid by the driver to the restaurant'**
   String get moneyDriverToRestaurant;
 
+  /// A shop's order, settlement: the cash the driver hands the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by the driver to the store'**
+  String get moneyDriverToStore;
+
   /// Order page, settlement: the cash kept for the platform, owed to it
   ///
   /// In en, this message translates to:
@@ -4993,17 +5119,35 @@ abstract class AppLocalizations {
   /// **'Kept by the restaurant'**
   String get moneyRestaurantKeeps;
 
+  /// A shop's order, settlement: a pickup's cash the shop keeps as its share
+  ///
+  /// In en, this message translates to:
+  /// **'Kept by the store'**
+  String get moneyStoreKeeps;
+
   /// Order page, settlement: what the platform owed the restaurant before the rounding was taken off
   ///
   /// In en, this message translates to:
   /// **'Payable to the restaurant before the rounding'**
   String get moneyPayableToRestaurantBefore;
 
+  /// A shop's order, settlement: what the platform owed the shop before the rounding was taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Payable to the store before the rounding'**
+  String get moneyPayableToStoreBefore;
+
   /// Order page, settlement: what the platform owes the restaurant for the order
   ///
   /// In en, this message translates to:
   /// **'Payable to the restaurant'**
   String get moneyPayableToRestaurant;
+
+  /// A shop's order, settlement: what the platform owes the shop for the order
+  ///
+  /// In en, this message translates to:
+  /// **'Payable to the store'**
+  String get moneyPayableToStore;
 
   /// Order page, settlement: what the platform owed the driver before the rounding was taken off
   ///
@@ -5040,6 +5184,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owed by the restaurant'**
   String get moneyOwedByRestaurant;
+
+  /// A shop's order, settlement: what the shop owes the platform for the order
+  ///
+  /// In en, this message translates to:
+  /// **'Owed by the store'**
+  String get moneyOwedByStore;
 
   /// Order page, settlement: when the order's money was settled (at delivery)
   ///
@@ -5263,11 +5413,23 @@ abstract class AppLocalizations {
   /// **'Received by the restaurant'**
   String get stepReceivedByRestaurant;
 
+  /// Timeline of a shop's order: it reached the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Received by the store'**
+  String get stepReceivedByStore;
+
   /// Timeline: an operator had an order given back after its pickup prepared again
   ///
   /// In en, this message translates to:
   /// **'Sent back to the restaurant to prepare again'**
   String get stepPrepareAgain;
+
+  /// Timeline of a shop's order: an operator had it, given back after its pickup, prepared again
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back to the store to prepare again'**
+  String get stepStorePrepareAgain;
 
   /// Timeline: the restaurant started preparing it
   ///

@@ -7,6 +7,7 @@ import 'package:delivery_manager/core/utils/amounts.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/widgets/period_date_selector.dart';
 import 'package:delivery_manager/core/utils/period_calculator.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_bloc.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_event.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_state.dart';
@@ -214,7 +215,11 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                     .map(
                       (credit) => {
                         'id': credit.restaurantId,
-                        'name': credit.restaurantName,
+                        'name': restaurantLabel(
+                          AppLocalizations.of(context)!,
+                          credit.restaurantName,
+                          credit.isStore,
+                        ),
                         'amount': credit.amount,
                       },
                     )

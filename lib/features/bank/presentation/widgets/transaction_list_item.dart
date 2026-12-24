@@ -69,7 +69,7 @@ class TransactionListItem extends StatelessWidget {
           'restaurant_to_system_payment',
           'system_to_restaurant_payment',
         }.contains(transaction.transactionType)
-        ? l10n.restaurant
+        ? (transaction.isStore ? l10n.store : l10n.restaurant)
         : l10n.driver;
     // A set-off moved no cash (its other half is not listed)
     final payerKind = transaction.isSetOff

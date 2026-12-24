@@ -120,6 +120,10 @@ class ManagerOrder extends Equatable {
   final String customerName;
   final String customerPhone;
   final OrderContact? restaurant;
+
+  /// Whether [restaurant] is a shop: its order speaks of the store and its
+  /// products.
+  final bool isStore;
   final OrderContact? driver;
 
   /// The last driver who gave it back, while no other has it.
@@ -144,6 +148,7 @@ class ManagerOrder extends Equatable {
     required this.customerName,
     required this.customerPhone,
     this.restaurant,
+    this.isStore = false,
     this.driver,
     this.previousDriver,
     this.operator,
@@ -164,6 +169,7 @@ class ManagerOrder extends Equatable {
     customerName,
     customerPhone,
     restaurant,
+    isStore,
     driver,
     previousDriver,
     operator,
@@ -191,6 +197,17 @@ class OrderDish extends Equatable {
 
   @override
   List<Object?> get props => [name, quantity, total, options, instructions];
+}
+
+/// An item of an order the shop did not have, or how many of it.
+class MissingItem extends Equatable {
+  final String name;
+  final int quantity;
+
+  const MissingItem({required this.name, required this.quantity});
+
+  @override
+  List<Object?> get props => [name, quantity];
 }
 
 /// An option of a dish: `normal`, `extra` or `no`, and what it is without a
@@ -312,6 +329,10 @@ class OrderDetails extends Equatable {
   final String address;
   final String? instructions;
   final List<OrderDish> dishes;
+
+  /// What a shop did not have, and the total before (null: it never changed).
+  final List<MissingItem> missingItems;
+  final int? originalTotalAmount;
   final OrderCommission commission;
 
   /// Null for an order placed before 2026-12-16.
@@ -324,6 +345,8 @@ class OrderDetails extends Equatable {
     required this.address,
     this.instructions,
     this.dishes = const [],
+    this.missingItems = const [],
+    this.originalTotalAmount,
     this.commission = const OrderCommission(),
     this.money,
     this.timeline = const [],
@@ -336,6 +359,8 @@ class OrderDetails extends Equatable {
     address,
     instructions,
     dishes,
+    missingItems,
+    originalTotalAmount,
     commission,
     money,
     timeline,
