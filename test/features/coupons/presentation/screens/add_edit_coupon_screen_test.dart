@@ -175,7 +175,7 @@ void main() {
       await tester.enterText(field('Value'), '300');
       await pick(tester, 'Percentage', 'Fixed Amount');
       await pick(tester, 'Draft', 'Active');
-      await pick(tester, 'All Restaurants (Global)', 'Tacos Hydra');
+      await pick(tester, 'All Restaurants & Stores (Global)', 'Tacos Hydra');
       await scrollTo(tester, find.text('Hydra'));
       await tester.tap(find.text('Hydra'));
       await tester.pump();
@@ -713,7 +713,9 @@ void main() {
 
       await scrollTo(
         tester,
-        find.text('No restaurants available. This coupon will be global.'),
+        find.text(
+          'No restaurants or stores available. This coupon will be global.',
+        ),
       );
     });
 

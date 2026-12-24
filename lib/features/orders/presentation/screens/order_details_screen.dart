@@ -203,6 +203,22 @@ class _Details extends StatelessWidget {
                   l10n.itemNotAvailable,
                   muted: true,
                 ),
+              ...switch (details.ifItemMissing) {
+                IfItemMissing.remove => [
+                  OrderInfoRow(
+                    icon: Icons.info_outline,
+                    text: l10n.ifMissingRemoveIt,
+                  ),
+                ],
+                IfItemMissing.cancel => [
+                  OrderInfoRow(
+                    icon: Icons.warning_amber,
+                    text: l10n.ifMissingCancelOrder,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ],
+                null => const [],
+              },
             ],
           ),
         _Section(

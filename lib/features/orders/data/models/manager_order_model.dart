@@ -120,6 +120,7 @@ class OrderDetailsModel extends OrderDetails {
     required super.address,
     super.instructions,
     super.dishes,
+    super.ifItemMissing,
     super.missingItems,
     super.originalTotalAmount,
     super.commission,
@@ -158,6 +159,7 @@ class OrderDetailsModel extends OrderDetails {
               instructions: _text(item['special_instructions']),
             ),
       ],
+      ifItemMissing: IfItemMissing.named(json['if_item_missing']),
       missingItems: [
         for (final item in json['missing_items'] as List? ?? const [])
           if (item is Map && item['name'] is String)

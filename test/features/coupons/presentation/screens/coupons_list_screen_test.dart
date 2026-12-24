@@ -105,7 +105,7 @@ void main() {
       () => pumpPage(
         tester,
         CouponsListScreen(
-          title: 'Restaurant Coupons',
+          title: 'Restaurant & Store Coupons',
           discountTarget: discountTarget,
         ),
         locale: locale,
@@ -161,7 +161,7 @@ void main() {
 
     expect(find.text('NUIT20'), findsOneWidget);
     expect(find.text('300 DZD'), findsOneWidget);
-    expect(find.text('Global (all restaurants)'), findsOneWidget);
+    expect(find.text('Global (all restaurants and stores)'), findsOneWidget);
     expect(find.text('12 (unlimited)'), findsOneWidget);
     // Only NUIT20 is for an order of one dish
     expect(find.text('One dish only'), findsOneWidget);

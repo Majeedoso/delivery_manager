@@ -467,6 +467,11 @@ class BankRemoteDataSourceImpl implements BankRemoteDataSource {
       if (type != null && type.isNotEmpty) {
         queryParams['type'] = type;
       }
+      // To the server a store's payment is a restaurant's: its payer tells
+      if (type == 'store' || type == 'restaurant_to_system_payment') {
+        queryParams['type'] = 'restaurant_to_system_payment';
+        queryParams['store_type'] = type == 'store' ? 'store' : 'restaurant';
+      }
       // Some local days
       if (from != null) queryParams['start_date'] = from;
       if (to != null) queryParams['end_date'] = to;

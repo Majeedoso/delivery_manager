@@ -21,6 +21,7 @@ import 'package:delivery_manager/features/bank/presentation/screens/receivables_
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
@@ -462,14 +463,99 @@ void main() {
       expect(find.text('Yacine Bouzid'), findsNothing);
     });
 
-    testWidgets('a shop who owes says Store', (tester) async {
+    // The owner's ask, 2026-12-24: a button of their own
+    testWidgets('the stores that owe, apart from the restaurants', (
+      tester,
+    ) async {
+      await pump(tester, const NewTransactionScreen());
+      await emit(
+        tester,
+        BalanceLoaded(
+          balance: balanceOf(
+            credits: [
+              balanceEntryJson(),
+              balanceEntryJson(
+                restaurantId: 9,
+                name: 'Superette Nour',
+                storeType: 'store',
+              ),
+            ],
+          ),
+        ),
+      );
+
+      await tester.tap(find.byType(DropdownButton2<int>));
+      await tester.pumpAndSettle();
+      expect(find.text('Superette Nour'), findsNothing);
+      await tester.tap(find.text('Pizzeria Le Phare').last);
+      await tester.pumpAndSettle();
+
+      await tapOn(tester, find.text(en.store));
+      expect(find.text('Pizzeria Le Phare'), findsNothing);
+      expect(find.text(en.selectRestaurant), findsNothing);
+      expect(find.text(en.selectStore), findsNWidgets(2));
+      await choose(tester, 'Superette Nour');
+      expect(
+        sent().last,
+        const CalculateRestaurantPaymentAmountEvent(
+          restaurantId: 9,
+          selectedPeriod: 'all',
+        ),
+      );
+
+      // Another period: what the store owes for its days
+      await withClock(Clock.fixed(testNow), () async {
+        await tapOn(tester, find.text(en.all));
+        await tester.tap(find.text(en.thisWeek).last);
+        await tester.pumpAndSettle();
+      });
+      expect(
+        sent().last,
+        const CalculateRestaurantPaymentAmountEvent(
+          restaurantId: 9,
+          selectedPeriod: 'week',
+          startDate: '2026-09-27',
+          endDate: '2026-09-30',
+        ),
+      );
+
+      await fillIn(tester, amount: '500');
+      await tapOn(tester, submit());
+      expect(
+        sent().last,
+        isA<RecordRestaurantPaymentEvent>()
+            .having((e) => e.restaurantId, 'the store', 9)
+            .having((e) => e.amount, 'amount', 500),
+      );
+    });
+
+    testWidgets('no store chosen: asks for one', (tester) async {
       await pump(tester, const NewTransactionScreen());
       await emit(tester, BalanceLoaded(balance: shopOwed));
+      await tapOn(tester, find.text(en.store));
 
-      await choose(tester, namedShop);
+      await fillIn(tester, amount: '500');
+      await tapOn(tester, submit());
 
-      expect(find.text(namedShop), findsOneWidget);
+      expect(find.widgetWithText(SnackBar, en.selectStore), findsOneWidget);
     });
+
+    for (final locale in const [Locale('en'), Locale('fr'), Locale('ar')]) {
+      testWidgets('the three kinds on one line each in '
+          '${locale.languageCode}', (tester) async {
+        final l10n = lookupAppLocalizations(locale);
+        await pump(tester, const NewTransactionScreen(), locale: locale);
+
+        for (final label in [l10n.restaurant, l10n.store, l10n.driver]) {
+          final text = tester.renderObject<RenderParagraph>(find.text(label));
+          expect(
+            text.size.width,
+            greaterThanOrEqualTo(text.getMaxIntrinsicWidth(double.infinity)),
+            reason: label,
+          );
+        }
+      });
+    }
 
     // M33: "This Week" by default left the older debts out; M27: the
     // restaurant was asked for by its owner's user id
@@ -1828,6 +1914,8 @@ void main() {
 
       await choose(tester, 1, en.paidByThePlatform);
       expect((sent().last as GetTransactionsEvent).type, 'platform');
+      await choose(tester, 1, en.store);
+      expect((sent().last as GetTransactionsEvent).type, 'store');
       await choose(tester, 1, en.allKinds);
       expect((sent().last as GetTransactionsEvent).type, isNull);
     });

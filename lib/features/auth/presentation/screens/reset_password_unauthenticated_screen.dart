@@ -244,7 +244,10 @@ class _ResetPasswordUnauthenticatedScreenState extends State<ResetPasswordUnauth
       },
       child: Scaffold(
             appBar: AppBar(
-              title: Text(AppLocalizations.of(context)!.resetPassword),
+              title: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(AppLocalizations.of(context)!.resetPassword),
+              ),
             ),
             body: BlocBuilder<AuthBloc, AuthState>(
               builder: (context, authState) {

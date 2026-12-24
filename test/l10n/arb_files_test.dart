@@ -31,6 +31,52 @@ void main() {
 
   final template = messages('en');
 
+  // The owner's ask, 2026-12-24: the shops are listed with the restaurants,
+  // so the pages, the doors, the sections and the totals name both
+  test('what holds the restaurants and the stores names both', () {
+    for (final (language, both) in [
+      ('en', RegExp(r'restaurants?.*stores?', caseSensitive: false)),
+      ('fr', RegExp(r'restaurants?.*magasins?', caseSensitive: false)),
+      ('ar', RegExp(r'(مطاعم|مطعم).*(متاجر|متجر)')),
+    ]) {
+      final texts = messages(language);
+      for (final key in [
+        'restaurantsTab',
+        'restaurantsShort',
+        'restaurantDebts',
+        'restaurantCredits',
+        'restaurantCoupons',
+        'restaurantOptional',
+        'noRestaurantsAvailable',
+        'allRestaurantsGlobal',
+        'globalAllRestaurants',
+        'discountPaidByRestaurants',
+        'restaurantCommissions',
+        'restaurantCommissionsEntryHint',
+        'restaurantCommissionsHelp',
+        'searchRestaurantsByName',
+        'noRestaurantsFound',
+        'ordersAcceptedByRestaurant',
+        'ordersRejectedByRestaurant',
+        'platformRevenueDesc',
+        'restaurantsRevenueDesc',
+        'financeRoundingToRestaurants',
+        'financeCommissionAccruedDesc',
+        'financeCommissionFromRestaurants',
+        'financeCommissionCollectedDesc',
+        'financeDiscountsRestaurants',
+        'settingCustomerRestaurantRadiusKmName',
+        'settingCustomerRestaurantRadiusKmRole',
+        'settingCustomerRestaurantPrefilterRadiusKmRole',
+        'settingBestSellerCountName',
+        'settingLocalTimezoneRole',
+        'userAuthenticationDescription',
+      ]) {
+        expect(texts[key], matches(both), reason: '$language: $key');
+      }
+    }
+  });
+
   for (final language in languages) {
     group('app_$language.arb', () {
       test('declares its locale', () {

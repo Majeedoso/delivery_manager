@@ -93,7 +93,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get userAuthentication => 'إدارة المستخدمين';
 
   @override
-  String get userAuthenticationDescription => 'وافق على السائقين والمطاعم وموظفي التحقق، وأدِر إيقاف الحسابات';
+  String get userAuthenticationDescription => 'وافق على السائقين والمطاعم والمتاجر وموظفي التحقق، وأدِر إيقاف الحسابات';
 
   @override
   String get multiLanguageSupport => 'التحليلات والتقارير';
@@ -170,13 +170,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ordersAcceptedByOperator => 'قبلها موظف التحقق';
 
   @override
-  String get ordersAcceptedByRestaurant => 'قبلها المطعم';
+  String get ordersAcceptedByRestaurant => 'قبلها المطعم أو المتجر';
 
   @override
   String get ordersRejectedByOperator => 'رفضها موظف التحقق';
 
   @override
-  String get ordersRejectedByRestaurant => 'رفضها المطعم';
+  String get ordersRejectedByRestaurant => 'رفضها المطعم أو المتجر';
 
   @override
   String get ordersAcceptedByDriver => 'قبلها السائق';
@@ -766,10 +766,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get systemDebtDescription => 'المبلغ المستحق للمنصة من رسوم التوصيل';
 
   @override
-  String get restaurantDebts => 'ديون المطاعم';
+  String get restaurantDebts => 'ديون المطاعم والمتاجر';
 
   @override
-  String get restaurantCredits => 'المطاعم';
+  String get restaurantCredits => 'المطاعم والمتاجر';
 
   @override
   String get recordPayment => 'تسجيل دفعة';
@@ -794,6 +794,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectRestaurant => 'اختر مطعمًا';
+
+  @override
+  String get selectStore => 'اختر متجرًا';
 
   @override
   String get paymentDate => 'تاريخ الدفع';
@@ -944,7 +947,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get coupons => 'القسائم';
 
   @override
-  String get restaurantCoupons => 'قسائم المطاعم';
+  String get restaurantCoupons => 'قسائم المطاعم والمتاجر';
 
   @override
   String get deliveryCoupons => 'قسائم التوصيل';
@@ -995,7 +998,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expired => 'منتهية الصلاحية';
 
   @override
-  String get globalAllRestaurants => 'عامة (جميع المطاعم)';
+  String get globalAllRestaurants => 'عامة (جميع المطاعم والمتاجر)';
 
   @override
   String get issuer => 'الجهة المصدرة: ';
@@ -1061,7 +1064,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get endDate => 'تاريخ الانتهاء';
 
   @override
-  String get restaurantOptional => 'المطعم (اختياري)';
+  String get restaurantOptional => 'المطعم أو المتجر (اختياري)';
 
   @override
   String get couponZonesOptional => 'مناطق القسيمة (اختياري)';
@@ -1106,13 +1109,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get selectZonesInfo => 'اختر المناطق (تسري القسيمة في كل مكان إذا لم تحدد منطقة)';
 
   @override
-  String get noRestaurantsAvailable => 'لا توجد مطاعم متاحة. ستكون هذه القسيمة عامة.';
+  String get noRestaurantsAvailable => 'لا توجد مطاعم أو متاجر متاحة. ستكون هذه القسيمة عامة.';
 
   @override
   String get selectedRestaurant => 'المطعم المحدد';
 
   @override
-  String get allRestaurantsGlobal => 'جميع المطاعم (عامة)';
+  String get allRestaurantsGlobal => 'جميع المطاعم والمتاجر (عامة)';
 
   @override
   String get kmRadius => 'كم (نصف القطر)';
@@ -1186,7 +1189,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get totalRevenue => 'إجمالي الإيرادات';
 
   @override
-  String get subtotalRevenue => 'قيمة الطعام';
+  String get subtotalRevenue => 'الأطباق والمنتجات';
 
   @override
   String get deliveryFeesCollected => 'رسوم التوصيل';
@@ -1210,25 +1213,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restaurantEarnings => 'أرباح المطعم';
 
   @override
-  String get restaurantsShort => 'المطاعم';
+  String get restaurantsShort => 'المطاعم والمتاجر';
 
   @override
-  String get totalRevenueDesc => 'إجمالي المبالغ التي دفعها العملاء لجميع الطلبات المُسلَّمة، شاملةً تكلفة الطعام ورسوم التوصيل.';
+  String get totalRevenueDesc => 'إجمالي المبالغ التي دفعها العملاء لجميع الطلبات المُسلَّمة: الأطباق والمنتجات ورسوم التوصيل.';
 
   @override
-  String get subtotalRevenueDesc => 'إجمالي قيمة الطعام في جميع الطلبات المُسلَّمة، من دون رسوم التوصيل.';
+  String get subtotalRevenueDesc => 'إجمالي قيمة الأطباق والمنتجات في جميع الطلبات المُسلَّمة، من دون رسوم التوصيل.';
 
   @override
   String get deliveryFeesDesc => 'إجمالي رسوم التوصيل المحصَّلة من العملاء في جميع الطلبات المُسلَّمة.';
 
   @override
-  String get platformRevenueDesc => 'عمولة المنصة: نسبة تقتطعها من قيمة طلبات الطعام لدى المطاعم ومن رسوم التوصيل لدى السائقين.';
+  String get platformRevenueDesc => 'عمولة المنصة: نسبة تقتطعها من قيمة الطلبات لدى المطاعم والمتاجر ومن رسوم التوصيل لدى السائقين.';
 
   @override
   String get driversRevenueDesc => 'ما يبقى للسائقين فعليًا: رسوم التوصيل المحصَّلة مخصومًا منها عمولة المنصة.';
 
   @override
-  String get restaurantsRevenueDesc => 'ما يبقى للمطاعم فعليًا: إيرادات طلبات الطعام مخصومًا منها عمولة المنصة.';
+  String get restaurantsRevenueDesc => 'ما يبقى للمطاعم والمتاجر فعليًا: إيرادات طلباتها مخصومًا منها عمولة المنصة.';
 
   @override
   String get restaurantEarningsSection => 'الأرباح';
@@ -1243,7 +1246,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get driverNetEarnings => 'صافي الأرباح';
 
   @override
-  String get averageOrderValueDesc => 'متوسط المبلغ الإجمالي (طعام + توصيل) لكل طلب مُسلَّم في الفترة المحددة.';
+  String get averageOrderValueDesc => 'متوسط المبلغ الإجمالي (أطباق أو منتجات + توصيل) لكل طلب مُسلَّم في الفترة المحددة.';
 
   @override
   String get orderMetrics => 'مقاييس الطلبات';
@@ -1336,7 +1339,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get outOf5 => 'من 5';
 
   @override
-  String get restaurantsTab => 'المطاعم';
+  String get restaurantsTab => 'المطاعم والمتاجر';
 
   @override
   String get reviews => 'تقييمات';
@@ -1670,10 +1673,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingBirthdayGiftCapHelp => 'أقصى ما تغطيه هدية عيد الميلاد بعملة المنصة. فمع سقف 500 مثلًا، يُخفَّض طلب عيد ميلاد قيمته 700 دج بمقدار 500 دج. وبذلك تبقى الهدية معقولة في الطلبات الكبيرة.';
 
   @override
-  String get settingCustomerRestaurantRadiusKmName => 'نصف قطر البحث عن المطاعم (كم)';
+  String get settingCustomerRestaurantRadiusKmName => 'نصف قطر البحث عن المطاعم والمتاجر (كم)';
 
   @override
-  String get settingCustomerRestaurantRadiusKmRole => 'المطاعم التي يراها العميل';
+  String get settingCustomerRestaurantRadiusKmRole => 'المطاعم والمتاجر التي يراها العميل';
 
   @override
   String get settingCustomerRestaurantRadiusKmHelp => 'يرى العميل المطاعم الواقعة ضمن هذا العدد من الكيلومترات من مكانه. وكلما زاد نصف القطر زادت الخيارات، لكنه قد يُظهر مطاعم أبعد من أن تصل طلباتها في وقت مناسب.';
@@ -1682,7 +1685,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingCustomerRestaurantPrefilterRadiusKmName => 'نصف قطر التصفية الأولية للبحث (كم)';
 
   @override
-  String get settingCustomerRestaurantPrefilterRadiusKmRole => 'فرز أولي أسرع للمطاعم';
+  String get settingCustomerRestaurantPrefilterRadiusKmRole => 'فرز أولي أسرع للمطاعم والمتاجر';
 
   @override
   String get settingCustomerRestaurantPrefilterRadiusKmHelp => 'قبل الحساب الدقيق للمسافة، تحتفظ قاعدة البيانات بالمطاعم الواقعة ضمن هذا النطاق الأوسع فقط، وهو أسرع. يجب ألا يقل عن نصف قطر البحث عن المطاعم: إن كان أصغر استُبعدت مطاعم قريبة، وإن كان أكبر منه بكثير لم يفعل سوى إبطاء البحث.';
@@ -1934,13 +1937,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingLocalTimezoneName => 'المنطقة الزمنية';
 
   @override
-  String get settingLocalTimezoneRole => 'لساعات عمل المطاعم';
+  String get settingLocalTimezoneRole => 'لساعات عمل المطاعم والمتاجر';
 
   @override
   String get settingLocalTimezoneHelp => 'تُدخل المطاعم ساعات عملها بالتوقيت المحلي، من 11:00 إلى 23:00 مثلًا. وهذه هي المنطقة الزمنية التي تُقرأ بها تلك الساعات حين تقرر المنصة إن كان المطعم مفتوحًا. استعمل اسمًا معياريًا مثل «Africa/Algiers»، وما عداه يُرفض.';
 
   @override
-  String get settingBestSellerCountName => 'عدد الأطباق الأكثر مبيعًا لكل مطعم';
+  String get settingBestSellerCountName => 'عدد الأصناف الأكثر مبيعًا لكل مطعم أو متجر';
 
   @override
   String get settingBestSellerCountRole => 'عدد الأطباق التي تحصل على الشارة';
@@ -2266,19 +2269,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ordersCompleted => 'مكتملة';
 
   @override
-  String get restaurantCommissions => 'عمولات المطاعم';
+  String get restaurantCommissions => 'عمولات المطاعم والمتاجر';
 
   @override
-  String get restaurantCommissionsEntryHint => 'نسبة متفق عليها مع مطعم بعينه بدلًا من النسبة العامة';
+  String get restaurantCommissionsEntryHint => 'نسبة متفق عليها مع مطعم أو متجر بعينه بدلًا من النسبة العامة';
 
   @override
-  String get restaurantCommissionsHelp => 'يدفع المطعم الذي ليست له نسبة خاصة النسبةَ العامة، والقيمة 0 تعني عدم اقتطاع أي عمولة. ولا يسري التغيير إلا على الطلبات التي تُقدَّم بعده.';
+  String get restaurantCommissionsHelp => 'يدفع المطعم أو المتجر الذي ليست له نسبة خاصة النسبةَ العامة، والقيمة 0 تعني عدم اقتطاع أي عمولة. ولا يسري التغيير إلا على الطلبات التي تُقدَّم بعده.';
 
   @override
-  String get searchRestaurantsByName => 'ابحث عن مطعم باسمه';
+  String get searchRestaurantsByName => 'ابحث باسم المطعم أو المتجر';
 
   @override
-  String get noRestaurantsFound => 'لم يُعثر على أي مطعم';
+  String get noRestaurantsFound => 'لم يُعثر على أي مطعم أو متجر';
 
   @override
   String commissionGlobalRate(String rate) {
@@ -2472,6 +2475,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemNotAvailable => 'غير متوفر';
+
+  @override
+  String get ifMissingRemoveIt => 'إذا نقص منتج: يُحذف من الطلب';
+
+  @override
+  String get ifMissingCancelOrder => 'إذا نقص منتج: يُلغى الطلب';
 
   @override
   String get orderPrice => 'السعر';
@@ -2694,7 +2703,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get financeRoundingToDrivers => 'تقريب خُصم مما تدين به المنصة للسائقين';
 
   @override
-  String get financeRoundingToRestaurants => 'تقريب خُصم مما تدين به المنصة للمطاعم';
+  String get financeRoundingToRestaurants => 'تقريب خُصم مما تدين به المنصة للمطاعم والمتاجر';
 
   @override
   String get financeRoundingHeld => 'تقريب يحتفظ به السائقون';
@@ -2706,16 +2715,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get financeCommissionAccrued => 'العمولة المكتسبة';
 
   @override
-  String get financeCommissionAccruedDesc => 'العمولة على أطباق المطاعم ورسوم توصيل السائقين، بنسب كل طلب.';
+  String get financeCommissionAccruedDesc => 'العمولة على أطباق المطاعم ومنتجات المتاجر ورسوم توصيل السائقين، بنسب كل طلب.';
 
   @override
-  String get financeCommissionFromRestaurants => 'من المطاعم';
+  String get financeCommissionFromRestaurants => 'من المطاعم والمتاجر';
 
   @override
   String get financeCommissionFromDrivers => 'من السائقين';
 
   @override
-  String get financeCommissionCollectedDesc => 'الجزء من العمولة المستحق للمنصة على السائقين والمطاعم، سواء دُفع أم لم يُدفع بعد.';
+  String get financeCommissionCollectedDesc => 'الجزء من العمولة المستحق للمنصة على السائقين والمطاعم والمتاجر، سواء دُفع أم لم يُدفع بعد.';
 
   @override
   String get financeCommissionAbsorbedDesc => 'العمولة التي لم تترك لها القسائم نقدًا. لا تُستحق للمنصة أبدًا.';
@@ -2724,7 +2733,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get financeDiscountsPlatform => 'خصومات دفعتها المنصة';
 
   @override
-  String get financeDiscountsRestaurants => 'خصومات دفعتها المطاعم';
+  String get financeDiscountsRestaurants => 'خصومات دفعتها المطاعم والمتاجر';
 
   @override
   String get financeDiscountsDrivers => 'خصومات دفعها السائقون';
@@ -2988,7 +2997,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get discountPaidByPlatform => 'الخصم الذي دفعته المنصة';
 
   @override
-  String get discountPaidByRestaurants => 'الخصم الذي دفعته المطاعم';
+  String get discountPaidByRestaurants => 'الخصم الذي دفعته المطاعم والمتاجر';
 
   @override
   String get platformShare => 'حصة المنصة';

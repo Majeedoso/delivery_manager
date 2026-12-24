@@ -175,6 +175,18 @@ void main() {
       );
     });
 
+    testWidgets('a review of an order from a shop says Store', (tester) async {
+      backend.reply(
+        'GET',
+        yacineReviewsPath,
+        body: reviewsPageJson([reviewJson(storeType: 'store')]),
+      );
+      await pump(tester, const StatisticsRatingsDriversScreen());
+      await openYacine(tester);
+
+      expect(find.text(en.storeNamed('Pizzeria Le Phare')), findsOneWidget);
+    });
+
     testWidgets('a driver\'s next reviews, at the bottom', (tester) async {
       backend.replyInTurn('GET', yacineReviewsPath, [
         FakeReply(200, reviewsPageJson([reviewJson()], lastPage: 2)),

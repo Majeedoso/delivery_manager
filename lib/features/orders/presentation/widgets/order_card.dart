@@ -264,19 +264,27 @@ class OrderInfoRow extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const OrderInfoRow({super.key, required this.icon, required this.text});
+  /// Null: the card's grey.
+  final Color? color;
+
+  const OrderInfoRow({
+    super.key,
+    required this.icon,
+    required this.text,
+    this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final color = this.color ?? Theme.of(context).colorScheme.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: cs.onSurfaceVariant),
+          Icon(icon, size: 20, color: color),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(text, style: TextStyle(color: cs.onSurfaceVariant)),
+            child: Text(text, style: TextStyle(color: color)),
           ),
         ],
       ),

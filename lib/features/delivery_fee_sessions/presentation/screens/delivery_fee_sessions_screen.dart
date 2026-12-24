@@ -122,7 +122,10 @@ class _DeliveryFeeSessionsScreenState extends State<DeliveryFeeSessionsScreen> {
           },
           child: Scaffold(
             appBar: AppBar(
-              title: Text(l10n.deliveryFeeSessions),
+              title: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(l10n.deliveryFeeSessions),
+              ),
               backgroundColor: isDark
                   ? Colors.black
                   : DeliveryFeeSessionsScreen._orange,

@@ -128,8 +128,10 @@ import 'package:delivery_manager/features/users/presentation/controller/users_bl
 import 'package:delivery_manager/features/users/presentation/controller/users_event.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_state.dart';
 import 'package:delivery_manager/features/users/presentation/screens/users_screen.dart';
+import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -506,10 +508,12 @@ void main() {
     WidgetTester tester,
     String route, [
     Object? arguments,
+    Locale locale = const Locale('en'),
   ]) async {
     await pumpPage(
       tester,
       const SizedBox(),
+      locale: locale,
       blocs: appBlocs,
       onGenerateRoute: appRoute,
       settle: false,
@@ -548,6 +552,26 @@ void main() {
       // Some screens wait a moment before their first step
       await tester.pump(const Duration(seconds: 3));
     });
+
+    // The owner's rule, 2026-12-09: no word of the app is cut off
+    for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets('$route: whole on a phone in ${locale.languageCode}', (
+        tester,
+      ) async {
+        await openRoute(tester, route, arguments, locale);
+
+        for (final text in tester.renderObjectList<RenderParagraph>(
+          find.byType(RichText),
+        )) {
+          expect(
+            text.didExceedMaxLines,
+            isFalse,
+            reason: text.text.toPlainText(),
+          );
+        }
+        await tester.pump(const Duration(seconds: 3));
+      });
+    }
   });
 
   group('a page\'s own version check', () {

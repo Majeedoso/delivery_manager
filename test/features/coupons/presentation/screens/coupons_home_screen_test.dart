@@ -34,7 +34,7 @@ void main() {
     await pump(tester);
 
     for (final (title, route) in [
-      ('Restaurant Coupons', AppRoutes.restaurantCoupons),
+      ('Restaurants & Stores', AppRoutes.restaurantCoupons),
       ('Delivery Coupons', AppRoutes.deliveryCoupons),
       ('Global Coupons', AppRoutes.globalCoupons),
     ]) {

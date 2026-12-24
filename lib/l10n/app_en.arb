@@ -112,7 +112,7 @@
   "@userAuthentication": {
     "description": "User authentication feature"
   },
-  "userAuthenticationDescription": "Approve drivers, restaurants, and operators, and manage account suspensions",
+  "userAuthenticationDescription": "Approve drivers, restaurants, stores, and operators, and manage account suspensions",
   "@userAuthenticationDescription": {
     "description": "User authentication description"
   },
@@ -215,7 +215,7 @@
   "@ordersAcceptedByOperator": {
     "description": "Orders accepted by operator count label"
   },
-  "ordersAcceptedByRestaurant": "Accepted by Restaurant",
+  "ordersAcceptedByRestaurant": "Accepted by Restaurant or Store",
   "@ordersAcceptedByRestaurant": {
     "description": "Orders accepted by restaurant count label"
   },
@@ -223,7 +223,7 @@
   "@ordersRejectedByOperator": {
     "description": "Orders rejected by operator count label"
   },
-  "ordersRejectedByRestaurant": "Rejected by Restaurant",
+  "ordersRejectedByRestaurant": "Rejected by Restaurant or Store",
   "@ordersRejectedByRestaurant": {
     "description": "Orders rejected by restaurant count label"
   },
@@ -1006,11 +1006,11 @@
   "@systemDebtDescription": {
     "description": "System debt description"
   },
-  "restaurantDebts": "Restaurants",
+  "restaurantDebts": "Restaurants & Stores",
   "@restaurantDebts": {
     "description": "Restaurant debts section title"
   },
-  "restaurantCredits": "Restaurants",
+  "restaurantCredits": "Restaurants & Stores",
   "@restaurantCredits": {
     "description": "Restaurants section title"
   },
@@ -1045,6 +1045,10 @@
   "selectRestaurant": "Select Restaurant",
   "@selectRestaurant": {
     "description": "Restaurant selection hint"
+  },
+  "selectStore": "Select Store",
+  "@selectStore": {
+    "description": "New transaction: the store that pays, chosen among those that owe"
   },
   "paymentDate": "Payment Date",
   "@paymentDate": {
@@ -1245,7 +1249,7 @@
     "description": "Search users hint text"
   },
   "coupons": "Coupons",
-  "restaurantCoupons": "Restaurant Coupons",
+  "restaurantCoupons": "Restaurant & Store Coupons",
   "deliveryCoupons": "Delivery Coupons",
   "draft": "Draft",
   "disabled": "Disabled",
@@ -1262,7 +1266,7 @@
   "minOrder": "Min Order",
   "dzd": "DZD",
   "expired": "Expired",
-  "globalAllRestaurants": "Global (all restaurants)",
+  "globalAllRestaurants": "Global (all restaurants and stores)",
   "issuer": "Issuer: ",
   "discardChanges": "Discard Changes?",
   "editCoupon": "Edit Coupon",
@@ -1284,7 +1288,7 @@
   "validityPeriod": "Validity Period",
   "startDate": "Start Date",
   "endDate": "End Date",
-  "restaurantOptional": "Restaurant (Optional)",
+  "restaurantOptional": "Restaurant or Store (Optional)",
   "couponZonesOptional": "Coupon Zones (Optional)",
   "manageZones": "Manage Zones",
   "usageLimitsOptional": "Usage Limits (Optional)",
@@ -1299,9 +1303,9 @@
   "internalNoteHint": "Internal note about this coupon...",
   "noCouponZonesAvailable": "No coupon zones available. Create zones to restrict coupon availability.",
   "selectZonesInfo": "Select zones (applies to all if none selected)",
-  "noRestaurantsAvailable": "No restaurants available. This coupon will be global.",
+  "noRestaurantsAvailable": "No restaurants or stores available. This coupon will be global.",
   "selectedRestaurant": "Selected Restaurant",
-  "allRestaurantsGlobal": "All Restaurants (Global)",
+  "allRestaurantsGlobal": "All Restaurants & Stores (Global)",
   "kmRadius": "km radius",
   "couponZones": "Coupon Zones",
   "addZone": "Add Zone",
@@ -1334,7 +1338,7 @@
   "@totalRevenue": {
     "description": "Total revenue label"
   },
-  "subtotalRevenue": "Food Subtotal",
+  "subtotalRevenue": "Dishes & Products",
   "@subtotalRevenue": {
     "description": "Food subtotal label"
   },
@@ -1366,21 +1370,21 @@
   "@restaurantEarnings": {
     "description": "Restaurant earnings label"
   },
-  "restaurantsShort": "Restaurants",
+  "restaurantsShort": "Restaurants & Stores",
   "@restaurantsShort": {
     "description": "Short label for restaurants earnings card"
   },
-  "totalRevenueDesc": "Total amount paid by customers for all delivered orders, including food cost and delivery fees.",
-  "subtotalRevenueDesc": "The food cost total across all delivered orders, excluding delivery fees.",
+  "totalRevenueDesc": "Total amount paid by customers for all delivered orders: the dishes, the products and the delivery fees.",
+  "subtotalRevenueDesc": "The total of the dishes and products in all delivered orders, excluding delivery fees.",
   "deliveryFeesDesc": "Total delivery fees charged to customers across all delivered orders.",
-  "platformRevenueDesc": "The platform's commission: a percentage taken from restaurant food orders and from driver delivery fees.",
+  "platformRevenueDesc": "The platform's commission: a percentage taken from the orders of restaurants and stores and from driver delivery fees.",
   "driversRevenueDesc": "What drivers actually keep: delivery fees collected minus the platform's commission on deliveries.",
-  "restaurantsRevenueDesc": "What restaurants actually keep: food order revenue minus the platform's commission on food orders.",
+  "restaurantsRevenueDesc": "What restaurants and stores actually keep: the revenue of their orders minus the platform's commission.",
   "restaurantEarningsSection": "Earnings",
   "restaurantNetEarnings": "Net Earnings",
   "driverEarningsSection": "Earnings",
   "driverNetEarnings": "Net Earnings",
-  "averageOrderValueDesc": "The average total amount (food + delivery) per delivered order in the selected period.",
+  "averageOrderValueDesc": "The average total amount (dishes or products + delivery) per delivered order in the selected period.",
   "orderMetrics": "Order Metrics",
   "@orderMetrics": {
     "description": "Order metrics section header"
@@ -1501,7 +1505,7 @@
   "@outOf5": {
     "description": "Rating out of 5 suffix"
   },
-  "restaurantsTab": "Restaurants",
+  "restaurantsTab": "Restaurants & Stores",
   "@restaurantsTab": {
     "description": "Restaurants tab label in ratings screen"
   },
@@ -1891,11 +1895,11 @@
   "@settingBirthdayGiftCapHelp": {
     "description": "The platform setting birthday_gift_cap: its how it works"
   },
-  "settingCustomerRestaurantRadiusKmName": "Restaurant search radius (km)",
+  "settingCustomerRestaurantRadiusKmName": "Restaurant and store search radius (km)",
   "@settingCustomerRestaurantRadiusKmName": {
     "description": "The platform setting customer_restaurant_radius_km: its name"
   },
-  "settingCustomerRestaurantRadiusKmRole": "Which restaurants a customer sees",
+  "settingCustomerRestaurantRadiusKmRole": "Which restaurants and stores a customer sees",
   "@settingCustomerRestaurantRadiusKmRole": {
     "description": "The platform setting customer_restaurant_radius_km: its what it is for, in a line"
   },
@@ -1907,7 +1911,7 @@
   "@settingCustomerRestaurantPrefilterRadiusKmName": {
     "description": "The platform setting customer_restaurant_prefilter_radius_km: its name"
   },
-  "settingCustomerRestaurantPrefilterRadiusKmRole": "A first, quicker sorting of the restaurants",
+  "settingCustomerRestaurantPrefilterRadiusKmRole": "A first, quicker sorting of the restaurants and stores",
   "@settingCustomerRestaurantPrefilterRadiusKmRole": {
     "description": "The platform setting customer_restaurant_prefilter_radius_km: its what it is for, in a line"
   },
@@ -2243,7 +2247,7 @@
   "@settingLocalTimezoneName": {
     "description": "The platform setting local_timezone: its name"
   },
-  "settingLocalTimezoneRole": "Of the restaurants' opening hours",
+  "settingLocalTimezoneRole": "Of the opening hours of restaurants and stores",
   "@settingLocalTimezoneRole": {
     "description": "The platform setting local_timezone: its what it is for, in a line"
   },
@@ -2251,7 +2255,7 @@
   "@settingLocalTimezoneHelp": {
     "description": "The platform setting local_timezone: its how it works"
   },
-  "settingBestSellerCountName": "Best sellers per restaurant",
+  "settingBestSellerCountName": "Best sellers per restaurant or store",
   "@settingBestSellerCountName": {
     "description": "The platform setting best_seller_count: its name"
   },
@@ -2684,23 +2688,23 @@
   "@ordersCompleted": {
     "description": "Statistics: orders finished, delivered by a driver or handed over by the restaurant (takeout, dine-in)"
   },
-  "restaurantCommissions": "Restaurant commissions",
+  "restaurantCommissions": "Restaurant and store commissions",
   "@restaurantCommissions": {
     "description": "The manager's page of each restaurant's commission, and its entry on Settings → Financials"
   },
-  "restaurantCommissionsEntryHint": "A rate agreed with a restaurant, instead of the global one",
+  "restaurantCommissionsEntryHint": "A rate agreed with a restaurant or a store, instead of the global one",
   "@restaurantCommissionsEntryHint": {
     "description": "Under the entry to the restaurant commissions page, on Settings → Financials"
   },
-  "restaurantCommissionsHelp": "A restaurant without a rate of its own pays the global one. 0 means no commission. A change applies to the orders placed after it.",
+  "restaurantCommissionsHelp": "A restaurant or a store without a rate of its own pays the global one. 0 means no commission. A change applies to the orders placed after it.",
   "@restaurantCommissionsHelp": {
     "description": "Restaurant commissions page: how a rate works"
   },
-  "searchRestaurantsByName": "Search a restaurant by name",
+  "searchRestaurantsByName": "Restaurant or store name",
   "@searchRestaurantsByName": {
     "description": "Restaurant commissions page: the search field"
   },
-  "noRestaurantsFound": "No restaurants found",
+  "noRestaurantsFound": "No restaurants or stores found",
   "@noRestaurantsFound": {
     "description": "Restaurant commissions page: nothing to list, or nothing matches the search"
   },
@@ -2982,6 +2986,14 @@
   "itemNotAvailable": "Not available",
   "@itemNotAvailable": {
     "description": "Order page, a shop's order: beside a product the shop did not have, no longer in the order"
+  },
+  "ifMissingRemoveIt": "If a product is missing: remove it",
+  "@ifMissingRemoveIt": {
+    "description": "Order page: what a shop's customer chose at checkout: the product leaves the order"
+  },
+  "ifMissingCancelOrder": "If a product is missing: cancel the order",
+  "@ifMissingCancelOrder": {
+    "description": "Order page: what a shop's customer chose at checkout: the whole order is cancelled"
   },
   "orderPrice": "Price",
   "@orderPrice": {
@@ -3284,7 +3296,7 @@
   "@financeRoundingToDrivers": {
     "description": "Finance report: the rounding that paid part of the platform's debts to drivers"
   },
-  "financeRoundingToRestaurants": "Rounding taken off what the platform owes restaurants",
+  "financeRoundingToRestaurants": "Rounding taken off what the platform owes restaurants and stores",
   "@financeRoundingToRestaurants": {
     "description": "Finance report: the rounding that paid part of the platform's debts to restaurants"
   },
@@ -3300,11 +3312,11 @@
   "@financeCommissionAccrued": {
     "description": "Finance report: the commission of the orders settled"
   },
-  "financeCommissionAccruedDesc": "The commission on the restaurants' dishes and the drivers' delivery fees, at each order's own rates.",
+  "financeCommissionAccruedDesc": "The commission on the restaurants' dishes, the stores' products and the drivers' delivery fees, at each order's own rates.",
   "@financeCommissionAccruedDesc": {
     "description": "Finance report: what the commission earned is"
   },
-  "financeCommissionFromRestaurants": "From restaurants",
+  "financeCommissionFromRestaurants": "From restaurants and stores",
   "@financeCommissionFromRestaurants": {
     "description": "Finance report: the commission on the dishes"
   },
@@ -3312,7 +3324,7 @@
   "@financeCommissionFromDrivers": {
     "description": "Finance report: the commission on the delivery fees"
   },
-  "financeCommissionCollectedDesc": "The part of the commission drivers and restaurants owe the platform, whether they have paid it yet or not.",
+  "financeCommissionCollectedDesc": "The part of the commission drivers, restaurants and stores owe the platform, whether they have paid it yet or not.",
   "@financeCommissionCollectedDesc": {
     "description": "Finance report: what the commission owed to the platform is"
   },
@@ -3324,7 +3336,7 @@
   "@financeDiscountsPlatform": {
     "description": "Finance report: the discounts the platform funded"
   },
-  "financeDiscountsRestaurants": "Discounts paid by restaurants",
+  "financeDiscountsRestaurants": "Discounts paid by restaurants and stores",
   "@financeDiscountsRestaurants": {
     "description": "Finance report: the discounts the restaurants funded"
   },
@@ -3681,7 +3693,7 @@
   "@discountPaidByPlatform": {
     "description": "Results: the discount of the manager's and loyalty codes"
   },
-  "discountPaidByRestaurants": "Discount paid by restaurants",
+  "discountPaidByRestaurants": "Discount paid by restaurants and stores",
   "@discountPaidByRestaurants": {
     "description": "Results: the discount of the restaurants' own codes"
   },

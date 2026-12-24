@@ -93,7 +93,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get userAuthentication => 'Gestion des utilisateurs';
 
   @override
-  String get userAuthenticationDescription => 'Approuver les livreurs, restaurants et opérateurs, et gérer les suspensions de comptes';
+  String get userAuthenticationDescription => 'Approuver les livreurs, restaurants, magasins et opérateurs, et gérer les suspensions de comptes';
 
   @override
   String get multiLanguageSupport => 'Analyses et rapports';
@@ -170,13 +170,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ordersAcceptedByOperator => 'Acceptées par l\'opérateur';
 
   @override
-  String get ordersAcceptedByRestaurant => 'Acceptées par le restaurant';
+  String get ordersAcceptedByRestaurant => 'Acceptées par le restaurant ou le magasin';
 
   @override
   String get ordersRejectedByOperator => 'Rejetées par l\'opérateur';
 
   @override
-  String get ordersRejectedByRestaurant => 'Rejetées par le restaurant';
+  String get ordersRejectedByRestaurant => 'Rejetées par le restaurant ou le magasin';
 
   @override
   String get ordersAcceptedByDriver => 'Acceptées par le livreur';
@@ -758,10 +758,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get systemDebtDescription => 'Montant dû au gestionnaire du système pour les frais de livraison';
 
   @override
-  String get restaurantDebts => 'Dettes restaurant';
+  String get restaurantDebts => 'Dettes des restaurants et magasins';
 
   @override
-  String get restaurantCredits => 'Restaurants';
+  String get restaurantCredits => 'Restaurants et magasins';
 
   @override
   String get recordPayment => 'Enregistrer le paiement';
@@ -786,6 +786,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get selectRestaurant => 'Sélectionner un restaurant';
+
+  @override
+  String get selectStore => 'Sélectionner un magasin';
 
   @override
   String get paymentDate => 'Date de paiement';
@@ -936,7 +939,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coupons => 'Coupons';
 
   @override
-  String get restaurantCoupons => 'Coupons de restaurant';
+  String get restaurantCoupons => 'Coupons des restaurants et magasins';
 
   @override
   String get deliveryCoupons => 'Coupons de livraison';
@@ -987,7 +990,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expired => 'Expiré';
 
   @override
-  String get globalAllRestaurants => 'Global (tous les restaurants)';
+  String get globalAllRestaurants => 'Global (tous les restaurants et magasins)';
 
   @override
   String get issuer => 'Émetteur: ';
@@ -1053,7 +1056,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get endDate => 'Date de fin';
 
   @override
-  String get restaurantOptional => 'Restaurant (Optionnel)';
+  String get restaurantOptional => 'Restaurant ou magasin (Optionnel)';
 
   @override
   String get couponZonesOptional => 'Zones de coupon (Optionnel)';
@@ -1098,13 +1101,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get selectZonesInfo => 'Sélectionner les zones (s\'applique à tous si aucune sélection)';
 
   @override
-  String get noRestaurantsAvailable => 'Aucun restaurant disponible. Ce coupon sera global.';
+  String get noRestaurantsAvailable => 'Aucun restaurant ni magasin disponible. Ce coupon sera global.';
 
   @override
   String get selectedRestaurant => 'Restaurant sélectionné';
 
   @override
-  String get allRestaurantsGlobal => 'Tous les restaurants (Global)';
+  String get allRestaurantsGlobal => 'Tous les restaurants et magasins (Global)';
 
   @override
   String get kmRadius => 'km de rayon';
@@ -1178,7 +1181,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get totalRevenue => 'Revenu total';
 
   @override
-  String get subtotalRevenue => 'Sous-total nourriture';
+  String get subtotalRevenue => 'Plats et produits';
 
   @override
   String get deliveryFeesCollected => 'Frais de livraison';
@@ -1202,25 +1205,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get restaurantEarnings => 'Gains des restaurants';
 
   @override
-  String get restaurantsShort => 'Restaurants';
+  String get restaurantsShort => 'Restaurants et magasins';
 
   @override
-  String get totalRevenueDesc => 'Montant total payé par les clients pour toutes les commandes livrées, incluant le coût des plats et les frais de livraison.';
+  String get totalRevenueDesc => 'Montant total payé par les clients pour toutes les commandes livrées : les plats, les produits et les frais de livraison.';
 
   @override
-  String get subtotalRevenueDesc => 'Total du coût des plats sur toutes les commandes livrées, hors frais de livraison.';
+  String get subtotalRevenueDesc => 'Le total des plats et des produits de toutes les commandes livrées, hors frais de livraison.';
 
   @override
   String get deliveryFeesDesc => 'Total des frais de livraison facturés aux clients sur toutes les commandes livrées.';
 
   @override
-  String get platformRevenueDesc => 'La commission de la plateforme : un pourcentage prélevé sur les commandes de nourriture des restaurants et sur les frais de livraison des livreurs.';
+  String get platformRevenueDesc => 'La commission de la plateforme : un pourcentage prélevé sur les commandes des restaurants et magasins et sur les frais de livraison des livreurs.';
 
   @override
   String get driversRevenueDesc => 'Ce que les livreurs conservent réellement : frais de livraison collectés moins la commission de la plateforme sur les livraisons.';
 
   @override
-  String get restaurantsRevenueDesc => 'Ce que les restaurants conservent réellement : revenus des commandes alimentaires moins la commission de la plateforme sur les plats.';
+  String get restaurantsRevenueDesc => 'Ce que les restaurants et magasins conservent réellement : les revenus de leurs commandes moins la commission de la plateforme.';
 
   @override
   String get restaurantEarningsSection => 'Gains';
@@ -1235,7 +1238,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get driverNetEarnings => 'Gains nets';
 
   @override
-  String get averageOrderValueDesc => 'Montant total moyen (nourriture + livraison) par commande livrée dans la période sélectionnée.';
+  String get averageOrderValueDesc => 'Montant total moyen (plats ou produits + livraison) par commande livrée dans la période sélectionnée.';
 
   @override
   String get orderMetrics => 'Métriques des commandes';
@@ -1328,7 +1331,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get outOf5 => 'sur 5';
 
   @override
-  String get restaurantsTab => 'Restaurants';
+  String get restaurantsTab => 'Restaurants et magasins';
 
   @override
   String get reviews => 'avis';
@@ -1660,10 +1663,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingBirthdayGiftCapHelp => 'Le plus qu\'un cadeau d\'anniversaire couvre, dans la devise de la plateforme. Par exemple, avec un plafond de 500, une commande d\'anniversaire de 700 DZD est réduite de 500 DZD. Cela garde le cadeau raisonnable sur les grosses commandes.';
 
   @override
-  String get settingCustomerRestaurantRadiusKmName => 'Rayon de recherche des restaurants (km)';
+  String get settingCustomerRestaurantRadiusKmName => 'Rayon de recherche des restaurants et magasins (km)';
 
   @override
-  String get settingCustomerRestaurantRadiusKmRole => 'Les restaurants qu\'un client voit';
+  String get settingCustomerRestaurantRadiusKmRole => 'Les restaurants et magasins qu\'un client voit';
 
   @override
   String get settingCustomerRestaurantRadiusKmHelp => 'Un client voit les restaurants situés à moins de ce nombre de kilomètres de lui. Un rayon plus grand offre plus de choix, mais peut montrer des restaurants trop loin pour livrer à temps.';
@@ -1672,7 +1675,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingCustomerRestaurantPrefilterRadiusKmName => 'Rayon du pré-filtre de recherche (km)';
 
   @override
-  String get settingCustomerRestaurantPrefilterRadiusKmRole => 'Un premier tri, plus rapide, des restaurants';
+  String get settingCustomerRestaurantPrefilterRadiusKmRole => 'Un premier tri, plus rapide, des restaurants et magasins';
 
   @override
   String get settingCustomerRestaurantPrefilterRadiusKmHelp => 'Avant le calcul exact de la distance, la base de données ne garde que les restaurants dans ce rayon plus large, ce qui est plus rapide. Il doit être au moins égal au rayon de recherche des restaurants : plus petit, il écarterait des restaurants proches ; beaucoup plus grand, il ne fait que ralentir la recherche.';
@@ -1924,13 +1927,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingLocalTimezoneName => 'Fuseau horaire';
 
   @override
-  String get settingLocalTimezoneRole => 'Des horaires d\'ouverture des restaurants';
+  String get settingLocalTimezoneRole => 'Des horaires d\'ouverture des restaurants et magasins';
 
   @override
   String get settingLocalTimezoneHelp => 'Les restaurants saisissent leurs horaires en heure locale, par exemple de 11:00 à 23:00. C\'est le fuseau horaire dans lequel ces horaires sont lus quand la plateforme décide si un restaurant est ouvert. Utilisez un nom standard comme « Africa/Algiers » ; tout autre est refusé.';
 
   @override
-  String get settingBestSellerCountName => 'Meilleures ventes par restaurant';
+  String get settingBestSellerCountName => 'Meilleures ventes par restaurant ou magasin';
 
   @override
   String get settingBestSellerCountRole => 'Combien de plats ont le badge';
@@ -2253,19 +2256,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ordersCompleted => 'Terminées';
 
   @override
-  String get restaurantCommissions => 'Commissions des restaurants';
+  String get restaurantCommissions => 'Commissions des restaurants et magasins';
 
   @override
-  String get restaurantCommissionsEntryHint => 'Un taux convenu avec un restaurant, à la place du taux général';
+  String get restaurantCommissionsEntryHint => 'Un taux convenu avec un restaurant ou un magasin, à la place du taux général';
 
   @override
-  String get restaurantCommissionsHelp => 'Un restaurant sans taux propre paie le taux général. 0 signifie aucune commission. Un changement s\'applique aux commandes passées après lui.';
+  String get restaurantCommissionsHelp => 'Un restaurant ou un magasin sans taux propre paie le taux général. 0 signifie aucune commission. Un changement s\'applique aux commandes passées après lui.';
 
   @override
-  String get searchRestaurantsByName => 'Nom du restaurant';
+  String get searchRestaurantsByName => 'Restaurant ou magasin';
 
   @override
-  String get noRestaurantsFound => 'Aucun restaurant trouvé';
+  String get noRestaurantsFound => 'Aucun restaurant ni magasin trouvé';
 
   @override
   String commissionGlobalRate(String rate) {
@@ -2459,6 +2462,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get itemNotAvailable => 'Non disponible';
+
+  @override
+  String get ifMissingRemoveIt => 'Si un produit manque : le retirer';
+
+  @override
+  String get ifMissingCancelOrder => 'Si un produit manque : annuler la commande';
 
   @override
   String get orderPrice => 'Prix';
@@ -2678,7 +2687,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financeRoundingToDrivers => 'Arrondi déduit de ce que la plateforme doit aux livreurs';
 
   @override
-  String get financeRoundingToRestaurants => 'Arrondi déduit de ce que la plateforme doit aux restaurants';
+  String get financeRoundingToRestaurants => 'Arrondi déduit de ce que la plateforme doit aux restaurants et magasins';
 
   @override
   String get financeRoundingHeld => 'Arrondi gardé par les livreurs';
@@ -2690,16 +2699,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financeCommissionAccrued => 'Commission acquise';
 
   @override
-  String get financeCommissionAccruedDesc => 'La commission sur les plats des restaurants et sur les frais de livraison des livreurs, aux taux propres à chaque commande.';
+  String get financeCommissionAccruedDesc => 'La commission sur les plats des restaurants, les produits des magasins et les frais de livraison des livreurs, aux taux propres à chaque commande.';
 
   @override
-  String get financeCommissionFromRestaurants => 'Des restaurants';
+  String get financeCommissionFromRestaurants => 'Des restaurants et magasins';
 
   @override
   String get financeCommissionFromDrivers => 'Des livreurs';
 
   @override
-  String get financeCommissionCollectedDesc => 'La part de la commission que les livreurs et les restaurants doivent à la plateforme, déjà payée ou non.';
+  String get financeCommissionCollectedDesc => 'La part de la commission que les livreurs, les restaurants et les magasins doivent à la plateforme, déjà payée ou non.';
 
   @override
   String get financeCommissionAbsorbedDesc => 'La commission pour laquelle les coupons n\'ont laissé aucune espèce. Elle n\'est jamais due à la plateforme.';
@@ -2708,7 +2717,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financeDiscountsPlatform => 'Remises payées par la plateforme';
 
   @override
-  String get financeDiscountsRestaurants => 'Remises payées par les restaurants';
+  String get financeDiscountsRestaurants => 'Remises payées par les restaurants et magasins';
 
   @override
   String get financeDiscountsDrivers => 'Remises payées par les livreurs';
@@ -2966,7 +2975,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get discountPaidByPlatform => 'Remise payée par la plateforme';
 
   @override
-  String get discountPaidByRestaurants => 'Remise payée par les restaurants';
+  String get discountPaidByRestaurants => 'Remise payée par les restaurants et magasins';
 
   @override
   String get platformShare => 'Part de la plateforme';
@@ -3228,7 +3237,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalog => 'Catalogue';
 
   @override
-  String get searchCatalog => 'Chercher par nom ou code-barres';
+  String get searchCatalog => 'Nom ou code-barres';
 
   @override
   String get catalogEmpty => 'Le catalogue est vide';

@@ -7,6 +7,7 @@ import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
 import 'package:delivery_manager/core/network/api_constance.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
 import 'package:delivery_manager/core/utils/server_time.dart';
+import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -347,6 +348,7 @@ class _DriverReview {
   final int id;
   final String customerName;
   final String restaurantName;
+  final bool isStore;
   final int? driverRating;
   final int? deliverySpeedRating;
   final String? driverComment;
@@ -357,6 +359,7 @@ class _DriverReview {
     required this.id,
     required this.customerName,
     required this.restaurantName,
+    required this.isStore,
     this.driverRating,
     this.deliverySpeedRating,
     this.driverComment,
@@ -371,6 +374,7 @@ class _DriverReview {
       id: (json['id'] as num?)?.toInt() ?? 0,
       customerName: customer['name']?.toString() ?? '-',
       restaurantName: restaurant['name']?.toString() ?? '-',
+      isStore: restaurant['store_type'] == 'store',
       driverRating: (json['driver_rating'] as num?)?.toInt(),
       deliverySpeedRating: (json['delivery_speed_rating'] as num?)?.toInt(),
       driverComment: json['driver_comment']?.toString(),
@@ -708,7 +712,11 @@ class _DriverReviewCard extends StatelessWidget {
                           SizedBox(width: 1.w),
                           Expanded(
                             child: Text(
-                              review.restaurantName,
+                              restaurantLabel(
+                                l,
+                                review.restaurantName,
+                                review.isStore,
+                              ),
                               style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(
                                     color: Theme.of(context)

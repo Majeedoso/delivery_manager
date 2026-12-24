@@ -26,7 +26,7 @@ class CouponsHomeScreen extends StatelessWidget {
               children: [
                 _buildIconContainer(
                   context,
-                  title: localizations.restaurantCoupons,
+                  title: localizations.restaurantsTab,
                   iconPath: 'assets/images/pizza_boxes.ico',
                   onTap: () => Navigator.of(context).pushNamed(
                     AppRoutes.restaurantCoupons,

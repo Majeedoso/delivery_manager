@@ -233,6 +233,17 @@ void main() {
       }
     });
 
+    test('what a shop\'s customer chose for a missing product', () {
+      IfItemMissing? read(String? choice) => OrderDetailsModel.fromJson(
+        orderDetailsJson(ifItemMissing: choice)['data'] as Map<String, dynamic>,
+      ).ifItemMissing;
+
+      expect(read('remove'), IfItemMissing.remove);
+      expect(read('cancel'), IfItemMissing.cancel);
+      expect(read(null), isNull, reason: 'a restaurant\'s order');
+      expect(read('replace'), isNull, reason: 'a choice this app has no word for');
+    });
+
     test('placed since 2026-12-16: a discount\'s centimes, the rounding and '
         'its money, as the server keeps it', () {
       final details = OrderDetailsModel.fromJson(

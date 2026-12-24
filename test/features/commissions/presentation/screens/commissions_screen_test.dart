@@ -18,7 +18,7 @@ import '../../../../helpers/fakes.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
 
-/// "Restaurant commissions" and "Driver commissions" (Settings →
+/// "Restaurant and store commissions" and "Driver commissions" (Settings →
 /// Financials): each pays the global rate, or one the manager agreed with
 /// them, 0 for none (the owner's ask, 2026-12-06).
 void main() {

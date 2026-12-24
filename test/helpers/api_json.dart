@@ -1151,6 +1151,7 @@ Map<String, dynamic> orderDetailsJson({
   },
   List<Map<String, dynamic>> missingItems = const [],
   int? originalTotalAmount,
+  String? ifItemMissing,
 }) => ok({
   ...(order ?? managerOrderJson()),
   'customer': {
@@ -1184,6 +1185,8 @@ Map<String, dynamic> orderDetailsJson({
       'special_instructions': null,
     },
   ],
+  // What a shop's customer chose (null: a restaurant's order)
+  'if_item_missing': ifItemMissing,
   // What a shop did not have, and the total before (null: nothing removed)
   'missing_items': missingItems,
   'original_total_amount': originalTotalAmount,
@@ -1549,6 +1552,7 @@ Map<String, dynamic> reviewJson({
   String? comment = 'Rapide et chaud',
   String? driverComment = 'Très poli',
   String ratedAt = '2026-09-29T23:30:00.000000Z',
+  String storeType = 'restaurant',
 }) => {
   'id': id,
   'order_id': 31,
@@ -1569,7 +1573,11 @@ Map<String, dynamic> reviewJson({
   'would_recommend': true,
   'rated_at': ratedAt,
   'customer': {'id': 12, 'name': 'Amina Kaci'},
-  'restaurant': {'id': 4, 'name': 'Pizzeria Le Phare'},
+  'restaurant': {
+    'id': 4,
+    'name': 'Pizzeria Le Phare',
+    'store_type': storeType,
+  },
   'order': {'id': 31, 'order_number': orderNumberOf(31)},
 };
 

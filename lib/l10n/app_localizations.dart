@@ -268,7 +268,7 @@ abstract class AppLocalizations {
   /// User authentication description
   ///
   /// In en, this message translates to:
-  /// **'Approve drivers, restaurants, and operators, and manage account suspensions'**
+  /// **'Approve drivers, restaurants, stores, and operators, and manage account suspensions'**
   String get userAuthenticationDescription;
 
   /// Multi-language support feature
@@ -418,7 +418,7 @@ abstract class AppLocalizations {
   /// Orders accepted by restaurant count label
   ///
   /// In en, this message translates to:
-  /// **'Accepted by Restaurant'**
+  /// **'Accepted by Restaurant or Store'**
   String get ordersAcceptedByRestaurant;
 
   /// Orders rejected by operator count label
@@ -430,7 +430,7 @@ abstract class AppLocalizations {
   /// Orders rejected by restaurant count label
   ///
   /// In en, this message translates to:
-  /// **'Rejected by Restaurant'**
+  /// **'Rejected by Restaurant or Store'**
   String get ordersRejectedByRestaurant;
 
   /// Orders accepted by driver count label
@@ -1582,13 +1582,13 @@ abstract class AppLocalizations {
   /// Restaurant debts section title
   ///
   /// In en, this message translates to:
-  /// **'Restaurants'**
+  /// **'Restaurants & Stores'**
   String get restaurantDebts;
 
   /// Restaurants section title
   ///
   /// In en, this message translates to:
-  /// **'Restaurants'**
+  /// **'Restaurants & Stores'**
   String get restaurantCredits;
 
   /// Record payment dialog title
@@ -1638,6 +1638,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Restaurant'**
   String get selectRestaurant;
+
+  /// New transaction: the store that pays, chosen among those that owe
+  ///
+  /// In en, this message translates to:
+  /// **'Select Store'**
+  String get selectStore;
 
   /// Label for payment date selection
   ///
@@ -1930,7 +1936,7 @@ abstract class AppLocalizations {
   /// No description provided for @restaurantCoupons.
   ///
   /// In en, this message translates to:
-  /// **'Restaurant Coupons'**
+  /// **'Restaurant & Store Coupons'**
   String get restaurantCoupons;
 
   /// No description provided for @deliveryCoupons.
@@ -2032,7 +2038,7 @@ abstract class AppLocalizations {
   /// No description provided for @globalAllRestaurants.
   ///
   /// In en, this message translates to:
-  /// **'Global (all restaurants)'**
+  /// **'Global (all restaurants and stores)'**
   String get globalAllRestaurants;
 
   /// No description provided for @issuer.
@@ -2164,7 +2170,7 @@ abstract class AppLocalizations {
   /// No description provided for @restaurantOptional.
   ///
   /// In en, this message translates to:
-  /// **'Restaurant (Optional)'**
+  /// **'Restaurant or Store (Optional)'**
   String get restaurantOptional;
 
   /// No description provided for @couponZonesOptional.
@@ -2254,7 +2260,7 @@ abstract class AppLocalizations {
   /// No description provided for @noRestaurantsAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No restaurants available. This coupon will be global.'**
+  /// **'No restaurants or stores available. This coupon will be global.'**
   String get noRestaurantsAvailable;
 
   /// No description provided for @selectedRestaurant.
@@ -2266,7 +2272,7 @@ abstract class AppLocalizations {
   /// No description provided for @allRestaurantsGlobal.
   ///
   /// In en, this message translates to:
-  /// **'All Restaurants (Global)'**
+  /// **'All Restaurants & Stores (Global)'**
   String get allRestaurantsGlobal;
 
   /// No description provided for @kmRadius.
@@ -2410,7 +2416,7 @@ abstract class AppLocalizations {
   /// Food subtotal label
   ///
   /// In en, this message translates to:
-  /// **'Food Subtotal'**
+  /// **'Dishes & Products'**
   String get subtotalRevenue;
 
   /// Delivery fees collected label
@@ -2458,19 +2464,19 @@ abstract class AppLocalizations {
   /// Short label for restaurants earnings card
   ///
   /// In en, this message translates to:
-  /// **'Restaurants'**
+  /// **'Restaurants & Stores'**
   String get restaurantsShort;
 
   /// No description provided for @totalRevenueDesc.
   ///
   /// In en, this message translates to:
-  /// **'Total amount paid by customers for all delivered orders, including food cost and delivery fees.'**
+  /// **'Total amount paid by customers for all delivered orders: the dishes, the products and the delivery fees.'**
   String get totalRevenueDesc;
 
   /// No description provided for @subtotalRevenueDesc.
   ///
   /// In en, this message translates to:
-  /// **'The food cost total across all delivered orders, excluding delivery fees.'**
+  /// **'The total of the dishes and products in all delivered orders, excluding delivery fees.'**
   String get subtotalRevenueDesc;
 
   /// No description provided for @deliveryFeesDesc.
@@ -2482,7 +2488,7 @@ abstract class AppLocalizations {
   /// No description provided for @platformRevenueDesc.
   ///
   /// In en, this message translates to:
-  /// **'The platform\'s commission: a percentage taken from restaurant food orders and from driver delivery fees.'**
+  /// **'The platform\'s commission: a percentage taken from the orders of restaurants and stores and from driver delivery fees.'**
   String get platformRevenueDesc;
 
   /// No description provided for @driversRevenueDesc.
@@ -2494,7 +2500,7 @@ abstract class AppLocalizations {
   /// No description provided for @restaurantsRevenueDesc.
   ///
   /// In en, this message translates to:
-  /// **'What restaurants actually keep: food order revenue minus the platform\'s commission on food orders.'**
+  /// **'What restaurants and stores actually keep: the revenue of their orders minus the platform\'s commission.'**
   String get restaurantsRevenueDesc;
 
   /// No description provided for @restaurantEarningsSection.
@@ -2524,7 +2530,7 @@ abstract class AppLocalizations {
   /// No description provided for @averageOrderValueDesc.
   ///
   /// In en, this message translates to:
-  /// **'The average total amount (food + delivery) per delivered order in the selected period.'**
+  /// **'The average total amount (dishes or products + delivery) per delivered order in the selected period.'**
   String get averageOrderValueDesc;
 
   /// Order metrics section header
@@ -2710,7 +2716,7 @@ abstract class AppLocalizations {
   /// Restaurants tab label in ratings screen
   ///
   /// In en, this message translates to:
-  /// **'Restaurants'**
+  /// **'Restaurants & Stores'**
   String get restaurantsTab;
 
   /// Reviews count suffix
@@ -3346,13 +3352,13 @@ abstract class AppLocalizations {
   /// The platform setting customer_restaurant_radius_km: its name
   ///
   /// In en, this message translates to:
-  /// **'Restaurant search radius (km)'**
+  /// **'Restaurant and store search radius (km)'**
   String get settingCustomerRestaurantRadiusKmName;
 
   /// The platform setting customer_restaurant_radius_km: its what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'Which restaurants a customer sees'**
+  /// **'Which restaurants and stores a customer sees'**
   String get settingCustomerRestaurantRadiusKmRole;
 
   /// The platform setting customer_restaurant_radius_km: its how it works
@@ -3370,7 +3376,7 @@ abstract class AppLocalizations {
   /// The platform setting customer_restaurant_prefilter_radius_km: its what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'A first, quicker sorting of the restaurants'**
+  /// **'A first, quicker sorting of the restaurants and stores'**
   String get settingCustomerRestaurantPrefilterRadiusKmRole;
 
   /// The platform setting customer_restaurant_prefilter_radius_km: its how it works
@@ -3874,7 +3880,7 @@ abstract class AppLocalizations {
   /// The platform setting local_timezone: its what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'Of the restaurants\' opening hours'**
+  /// **'Of the opening hours of restaurants and stores'**
   String get settingLocalTimezoneRole;
 
   /// The platform setting local_timezone: its how it works
@@ -3886,7 +3892,7 @@ abstract class AppLocalizations {
   /// The platform setting best_seller_count: its name
   ///
   /// In en, this message translates to:
-  /// **'Best sellers per restaurant'**
+  /// **'Best sellers per restaurant or store'**
   String get settingBestSellerCountName;
 
   /// The platform setting best_seller_count: its what it is for, in a line
@@ -4492,31 +4498,31 @@ abstract class AppLocalizations {
   /// The manager's page of each restaurant's commission, and its entry on Settings → Financials
   ///
   /// In en, this message translates to:
-  /// **'Restaurant commissions'**
+  /// **'Restaurant and store commissions'**
   String get restaurantCommissions;
 
   /// Under the entry to the restaurant commissions page, on Settings → Financials
   ///
   /// In en, this message translates to:
-  /// **'A rate agreed with a restaurant, instead of the global one'**
+  /// **'A rate agreed with a restaurant or a store, instead of the global one'**
   String get restaurantCommissionsEntryHint;
 
   /// Restaurant commissions page: how a rate works
   ///
   /// In en, this message translates to:
-  /// **'A restaurant without a rate of its own pays the global one. 0 means no commission. A change applies to the orders placed after it.'**
+  /// **'A restaurant or a store without a rate of its own pays the global one. 0 means no commission. A change applies to the orders placed after it.'**
   String get restaurantCommissionsHelp;
 
   /// Restaurant commissions page: the search field
   ///
   /// In en, this message translates to:
-  /// **'Search a restaurant by name'**
+  /// **'Restaurant or store name'**
   String get searchRestaurantsByName;
 
   /// Restaurant commissions page: nothing to list, or nothing matches the search
   ///
   /// In en, this message translates to:
-  /// **'No restaurants found'**
+  /// **'No restaurants or stores found'**
   String get noRestaurantsFound;
 
   /// Restaurant commissions page: a restaurant without a rate of its own pays the global one
@@ -4872,6 +4878,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not available'**
   String get itemNotAvailable;
+
+  /// Order page: what a shop's customer chose at checkout: the product leaves the order
+  ///
+  /// In en, this message translates to:
+  /// **'If a product is missing: remove it'**
+  String get ifMissingRemoveIt;
+
+  /// Order page: what a shop's customer chose at checkout: the whole order is cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'If a product is missing: cancel the order'**
+  String get ifMissingCancelOrder;
 
   /// Order page: what the customer pays and the platform's shares
   ///
@@ -5260,7 +5278,7 @@ abstract class AppLocalizations {
   /// Finance report: the rounding that paid part of the platform's debts to restaurants
   ///
   /// In en, this message translates to:
-  /// **'Rounding taken off what the platform owes restaurants'**
+  /// **'Rounding taken off what the platform owes restaurants and stores'**
   String get financeRoundingToRestaurants;
 
   /// Finance report: the rounding drivers keep for the platform
@@ -5284,13 +5302,13 @@ abstract class AppLocalizations {
   /// Finance report: what the commission earned is
   ///
   /// In en, this message translates to:
-  /// **'The commission on the restaurants\' dishes and the drivers\' delivery fees, at each order\'s own rates.'**
+  /// **'The commission on the restaurants\' dishes, the stores\' products and the drivers\' delivery fees, at each order\'s own rates.'**
   String get financeCommissionAccruedDesc;
 
   /// Finance report: the commission on the dishes
   ///
   /// In en, this message translates to:
-  /// **'From restaurants'**
+  /// **'From restaurants and stores'**
   String get financeCommissionFromRestaurants;
 
   /// Finance report: the commission on the delivery fees
@@ -5302,7 +5320,7 @@ abstract class AppLocalizations {
   /// Finance report: what the commission owed to the platform is
   ///
   /// In en, this message translates to:
-  /// **'The part of the commission drivers and restaurants owe the platform, whether they have paid it yet or not.'**
+  /// **'The part of the commission drivers, restaurants and stores owe the platform, whether they have paid it yet or not.'**
   String get financeCommissionCollectedDesc;
 
   /// Finance report: what the commission absorbed by the coupons is
@@ -5320,7 +5338,7 @@ abstract class AppLocalizations {
   /// Finance report: the discounts the restaurants funded
   ///
   /// In en, this message translates to:
-  /// **'Discounts paid by restaurants'**
+  /// **'Discounts paid by restaurants and stores'**
   String get financeDiscountsRestaurants;
 
   /// Finance report: the discounts the drivers funded
@@ -5758,7 +5776,7 @@ abstract class AppLocalizations {
   /// Results: the discount of the restaurants' own codes
   ///
   /// In en, this message translates to:
-  /// **'Discount paid by restaurants'**
+  /// **'Discount paid by restaurants and stores'**
   String get discountPaidByRestaurants;
 
   /// Results: the platform's commissions on those orders

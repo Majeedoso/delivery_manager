@@ -105,7 +105,7 @@ class _CouponsListScreenState extends State<CouponsListScreen> {
       // The light grey stayed under dark mode's black bar and dark cards
       backgroundColor: isDark ? null : Colors.grey.shade50,
       appBar: AppBar(
-        title: Text(widget.title),
+        title: FittedBox(fit: BoxFit.scaleDown, child: Text(widget.title)),
         backgroundColor: isDark ? Colors.black : Colors.white,
         foregroundColor: isDark ? Colors.white : Colors.black,
         elevation: 0,

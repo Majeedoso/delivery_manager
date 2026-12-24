@@ -1148,7 +1148,10 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
           items: [
             DropdownMenuItem<int?>(
               value: null,
-              child: Text(localizations.allRestaurantsGlobal),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(localizations.allRestaurantsGlobal),
+              ),
             ),
             ...restaurantItems,
           ],

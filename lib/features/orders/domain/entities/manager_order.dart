@@ -199,6 +199,18 @@ class OrderDish extends Equatable {
   List<Object?> get props => [name, quantity, total, options, instructions];
 }
 
+/// What a shop's customer chose at checkout for an item the shop does not
+/// have: it leaves the order, or the whole order is cancelled.
+enum IfItemMissing {
+  remove,
+  cancel;
+
+  /// The server's `if_item_missing`: null for a restaurant's order, and for a
+  /// choice this app does not know.
+  static IfItemMissing? named(Object? serverName) =>
+      values.asNameMap()[serverName];
+}
+
 /// An item of an order the shop did not have, or how many of it.
 class MissingItem extends Equatable {
   final String name;
@@ -330,6 +342,9 @@ class OrderDetails extends Equatable {
   final String? instructions;
   final List<OrderDish> dishes;
 
+  /// Null for a restaurant's order.
+  final IfItemMissing? ifItemMissing;
+
   /// What a shop did not have, and the total before (null: it never changed).
   final List<MissingItem> missingItems;
   final int? originalTotalAmount;
@@ -345,6 +360,7 @@ class OrderDetails extends Equatable {
     required this.address,
     this.instructions,
     this.dishes = const [],
+    this.ifItemMissing,
     this.missingItems = const [],
     this.originalTotalAmount,
     this.commission = const OrderCommission(),
@@ -359,6 +375,7 @@ class OrderDetails extends Equatable {
     address,
     instructions,
     dishes,
+    ifItemMissing,
     missingItems,
     originalTotalAmount,
     commission,

@@ -42,7 +42,7 @@ class _BankArchiveScreenState extends State<BankArchiveScreen> {
   DateTime? _dateFrom;
   DateTime? _dateTo;
 
-  /// Of one kind: a transaction type, 'platform', 'set_off', or all
+  /// Of one kind: a transaction type, 'store', 'platform', 'set_off', or all
   String _kind = 'all';
 
   @override
@@ -196,6 +196,7 @@ class _BankArchiveScreenState extends State<BankArchiveScreen> {
               {'value': 'all', 'label': l10n.allKinds},
               {'value': 'driver_to_system_payment', 'label': l10n.driver},
               {'value': 'restaurant_to_system_payment', 'label': l10n.restaurant},
+              {'value': 'store', 'label': l10n.store},
               {'value': 'platform', 'label': l10n.paidByThePlatform},
               {'value': 'set_off', 'label': l10n.setOffLabel},
             ],

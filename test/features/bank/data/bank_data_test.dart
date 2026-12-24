@@ -498,6 +498,25 @@ void main() {
       );
     });
 
+    // The owner's ask, 2026-12-24: to the server both are of one type
+    test('the stores\' payments, apart from the restaurants\'', () async {
+      backend.reply('GET', paymentsPath, body: systemPaymentsPageJson([]));
+
+      for (final (kind, storeType) in [
+        ('store', 'store'),
+        ('restaurant_to_system_payment', 'restaurant'),
+      ]) {
+        await source.getTransactions(type: kind);
+
+        expect(backend.last('GET', paymentsPath).query, {
+          'page': 1,
+          'per_page': 10,
+          'type': 'restaurant_to_system_payment',
+          'store_type': storeType,
+        });
+      }
+    });
+
     test('the payments sent from the apps, a page at a time', () async {
       backend.reply(
         'GET',

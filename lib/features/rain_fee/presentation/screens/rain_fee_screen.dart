@@ -122,7 +122,10 @@ class _RainFeeScreenState extends State<RainFeeScreen> {
           },
           child: Scaffold(
             appBar: AppBar(
-              title: Text(l10n.rainFee),
+              title: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(l10n.rainFee),
+              ),
               backgroundColor: isDark ? Colors.black : RainFeeScreen._orange,
               foregroundColor: Colors.white,
               elevation: 0,

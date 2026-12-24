@@ -37,6 +37,7 @@ void main() {
     Map<String, dynamic>? money,
     List<Map<String, dynamic>> missingItems = const [],
     int? originalTotalAmount,
+    String? ifItemMissing,
   }) => OrderDetailsModel.fromJson(
     orderDetailsJson(
       order: order,
@@ -44,6 +45,7 @@ void main() {
       money: money,
       missingItems: missingItems,
       originalTotalAmount: originalTotalAmount,
+      ifItemMissing: ifItemMissing,
       commission:
           commission ??
           const {
@@ -492,6 +494,43 @@ void main() {
       await expectLine(tester, '2 × Yaourt nature', en.itemNotAvailable);
       await expectLine(tester, en.orderNetTotal, '1800 DZD');
       await expectLine(tester, en.totalWhenOrdered, '1850 DZD');
+    });
+
+    // The owner's ask, 2026-12-24: the operator read it, the manager did not
+    for (final (choice, said, red) in [
+      ('remove', en.ifMissingRemoveIt, false),
+      ('cancel', en.ifMissingCancelOrder, true),
+    ]) {
+      testWidgets('what a shop\'s customer chose for a missing product: '
+          '$choice', (tester) async {
+        await pump(
+          tester,
+          state: shown(
+            detailsOf(
+              order: managerOrderJson(storeType: 'store'),
+              ifItemMissing: choice,
+            ),
+          ),
+        );
+        await scrollTo(tester, find.text(said));
+
+        final error = Theme.of(
+          tester.element(find.text(said)),
+        ).colorScheme.error;
+        expect(
+          tester.widget<Text>(find.text(said)).style?.color == error,
+          red,
+          reason: 'red when it cancels the order',
+        );
+      });
+    }
+
+    testWidgets('a restaurant\'s order says no such choice', (tester) async {
+      await pump(tester);
+      await scrollTo(tester, find.text('1 × Lemonade'));
+
+      expect(find.text(en.ifMissingRemoveIt), findsNothing);
+      expect(find.text(en.ifMissingCancelOrder), findsNothing);
     });
 
     testWidgets('a shop that had nothing: what was missing shows with no '
@@ -1088,6 +1127,7 @@ void main() {
   // Everything a shop's order may show: every coupon, both sides owed, what
   // was missing, each step a shop takes
   final ofAShop = detailsOf(
+    ifItemMissing: 'cancel',
     missingItems: [
       {
         'name': 'Chocolat noir de couverture 70 % en pistoles (1 kg)',

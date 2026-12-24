@@ -7,7 +7,6 @@ import 'package:delivery_manager/core/utils/amounts.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/widgets/period_date_selector.dart';
 import 'package:delivery_manager/core/utils/period_calculator.dart';
-import 'package:delivery_manager/core/utils/store_name.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_bloc.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_event.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_state.dart';
@@ -27,6 +26,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
   final _amountController = TextEditingController();
   final _notesController = TextEditingController();
 
+  /// 'restaurant', 'store' or 'driver': who pays the platform
   String _selectedPaymentType = 'restaurant';
   int? _selectedRestaurantId;
   int? _selectedDriverId;
@@ -75,6 +75,10 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
     super.dispose();
   }
 
+  String get _selectRestaurantOrStore => _selectedPaymentType == 'store'
+      ? AppLocalizations.of(context)!.selectStore
+      : AppLocalizations.of(context)!.selectRestaurant;
+
   void _calculateAmount() {
     if (_selectedRestaurantId == null) return;
 
@@ -114,10 +118,10 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
         _dateTo = range.to;
       });
       // Recalculate amount when date changes
-      if (_selectedPaymentType == 'restaurant') {
-        _calculateAmount();
-      } else if (_selectedPaymentType == 'driver') {
+      if (_selectedPaymentType == 'driver') {
         _calculateDriverAmount();
+      } else {
+        _calculateAmount();
       }
     }
   }
@@ -131,12 +135,9 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
       return;
     }
 
-    if (_selectedPaymentType == 'restaurant') {
+    if (_selectedPaymentType != 'driver') {
       if (_selectedRestaurantId == null) {
-        ErrorSnackBar.show(
-          context,
-          AppLocalizations.of(context)!.selectRestaurant,
-        );
+        ErrorSnackBar.show(context, _selectRestaurantOrStore);
         return;
       }
       context.read<BankBloc>().add(
@@ -215,11 +216,8 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                     .map(
                       (credit) => {
                         'id': credit.restaurantId,
-                        'name': restaurantLabel(
-                          AppLocalizations.of(context)!,
-                          credit.restaurantName,
-                          credit.isStore,
-                        ),
+                        'name': credit.restaurantName,
+                        'isStore': credit.isStore,
                         'amount': credit.amount,
                       },
                     )
@@ -276,7 +274,12 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
 
             // Use cached restaurant list from widget state
             // (populated in listener when BalanceLoaded is received)
-            final restaurants = _restaurants;
+            final restaurants = _restaurants
+                .where(
+                  (item) =>
+                      item['isStore'] == (_selectedPaymentType == 'store'),
+                )
+                .toList();
             final drivers = _drivers;
 
             return SingleChildScrollView(
@@ -300,17 +303,21 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     SizedBox(height: 1.h),
+                    // No icons: the three words need the width of a phone
                     SegmentedButton<String>(
+                      showSelectedIcon: false,
                       segments: [
                         ButtonSegment(
                           value: 'restaurant',
                           label: Text(AppLocalizations.of(context)!.restaurant),
-                          icon: const Icon(Icons.restaurant),
+                        ),
+                        ButtonSegment(
+                          value: 'store',
+                          label: Text(AppLocalizations.of(context)!.store),
                         ),
                         ButtonSegment(
                           value: 'driver',
                           label: Text(AppLocalizations.of(context)!.driver),
-                          icon: const Icon(Icons.person),
                         ),
                       ],
                       selected: {_selectedPaymentType},
@@ -371,10 +378,10 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                           _calculatedDriverAmount = null;
                         });
                         // Recalculate amount when period changes
-                        if (_selectedPaymentType == 'restaurant') {
-                          _calculateAmount();
-                        } else if (_selectedPaymentType == 'driver') {
+                        if (_selectedPaymentType == 'driver') {
                           _calculateDriverAmount();
+                        } else {
+                          _calculateAmount();
                         }
                       },
                       onDateFromSelected: (DateTime? date) async {
@@ -386,10 +393,10 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                     ),
                     SizedBox(height: 2.h),
 
-                    // Restaurant Selection (only for restaurant payments) - WITHOUT amounts
-                    if (_selectedPaymentType == 'restaurant') ...[
+                    // Restaurant or store Selection (not for driver payments) - WITHOUT amounts
+                    if (_selectedPaymentType != 'driver') ...[
                       Text(
-                        AppLocalizations.of(context)!.selectRestaurant,
+                        _selectRestaurantOrStore,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       SizedBox(height: 1.h),
@@ -420,7 +427,7 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                                 fit: BoxFit.scaleDown,
                                 alignment: AlignmentDirectional.centerStart,
                                 child: Text(
-                                  AppLocalizations.of(context)!.selectRestaurant,
+                                  _selectRestaurantOrStore,
                                   style: Theme.of(context).textTheme.bodyMedium
                                       ?.copyWith(
                                         color: Theme.of(context).colorScheme.onSurface,
@@ -793,9 +800,9 @@ class _NewTransactionScreenState extends State<NewTransactionScreen> {
                         suffixText: AppLocalizations.of(context)!.currency,
                         helperText:
                             _carriedForward > 0 &&
-                                (_selectedPaymentType == 'restaurant'
-                                        ? _calculatedAmount
-                                        : _calculatedDriverAmount) !=
+                                (_selectedPaymentType == 'driver'
+                                        ? _calculatedDriverAmount
+                                        : _calculatedAmount) !=
                                     null
                             ? AppLocalizations.of(context)!.centimesKept(
                                 '${_carriedForward.toStringAsFixed(2)} ${AppLocalizations.of(context)!.currency}',
