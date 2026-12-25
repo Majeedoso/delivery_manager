@@ -24,6 +24,10 @@ import 'package:delivery_manager/features/catalog/data/datasource/catalog_remote
 import 'package:delivery_manager/features/catalog/domain/repository/base_catalog_repository.dart';
 import 'package:delivery_manager/features/catalog/domain/usecases/catalog_usecases.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
+import 'package:delivery_manager/features/app_status/data/datasource/apps_status_remote_data_source.dart';
+import 'package:delivery_manager/features/app_status/domain/repository/base_apps_status_repository.dart';
+import 'package:delivery_manager/features/app_status/domain/usecases/apps_status_usecases.dart';
+import 'package:delivery_manager/features/app_status/presentation/controller/apps_status_bloc.dart';
 import 'package:delivery_manager/features/kinds/data/datasource/kinds_remote_data_source.dart';
 import 'package:delivery_manager/features/kinds/domain/repository/base_kinds_repository.dart';
 import 'package:delivery_manager/features/kinds/domain/usecases/kinds_usecases.dart';
@@ -375,6 +379,11 @@ final registrations = Map.fromEntries([
   _entry<GetPlacesUseCase>(),
   _entry<SetPlaceVisibilityUseCase>(),
   _entry<PlacesBloc>(),
+  _entry<BaseAppsStatusRemoteDataSource>(),
+  _entry<BaseAppsStatusRepository>(),
+  _entry<GetAppsStatusUseCase>(),
+  _entry<SaveAppsStatusUseCase>(),
+  _entry<AppsStatusBloc>(),
   _entry<BaseDashboardRemoteDataSource>(),
   _entry<BaseDashboardRepository>(),
   _entry<DashboardBloc>(),

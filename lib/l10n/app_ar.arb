@@ -1124,5 +1124,16 @@
   "tellPlaceOwnerHint": "يصله إشعار على هاتفه.",
   "placeOwnerMessage": "رسالة إلى صاحب المحل (اختيارية)",
   "hidePlace": "إخفاء",
-  "showPlace": "إظهار"
+  "showPlace": "إظهار",
+  "appsStatus": "حالة التطبيقات",
+  "appsStatusHelp": "يعمل: يعمل التطبيق كالمعتاد. مغلق: لا يعرض إلا رسالة، ريثما تُجري التعديلات. معاينة: يمكن الاطلاع على كل شيء، ولا يمكن تعديل أي شيء ولا الطلب.",
+  "allApps": "كل التطبيقات",
+  "appStatusOnline": "يعمل",
+  "appStatusOffline": "مغلق",
+  "appStatusPreview": "معاينة",
+  "offlineNote": "رسالة شاشة الإغلاق",
+  "offlineNoteHelp": "اختياري: السبب، ومتى تعود التطبيقات.",
+  "ordersInProgressWarning": "الطلبات الجارية: {count}. لن تتقدّم ما دام أحد التطبيقات لا يعمل.",
+  "appsStatusConfirmTitle": "إيقاف الطلبات الجارية؟",
+  "appsStatusSaved": "تم حفظ حالة التطبيقات"
 }

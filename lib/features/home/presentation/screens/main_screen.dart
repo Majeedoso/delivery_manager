@@ -113,6 +113,16 @@ class _MainScreenState extends State<MainScreen> {
                             Navigator.of(context).pushNamed(AppRoutes.catalog),
                       ),
 
+                      // The other apps Online, Offline or Preview
+                      _buildIconContainer(
+                        context,
+                        title: AppLocalizations.of(context)!.appsStatus,
+                        iconData: Icons.power_settings_new,
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.appsStatus),
+                      ),
+
                       // The kinds of places on the customer's home
                       _buildIconContainer(
                         context,

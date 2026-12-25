@@ -6696,6 +6696,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show'**
   String get showPlace;
+
+  /// Home door and title of the page where the manager sets each other app Online, Offline or Preview
+  ///
+  /// In en, this message translates to:
+  /// **'Apps status'**
+  String get appsStatus;
+
+  /// What each status of the apps means
+  ///
+  /// In en, this message translates to:
+  /// **'Online: the app works as usual. Offline: it shows only a message, while you make changes. Preview: everything can be seen, nothing can be changed or ordered.'**
+  String get appsStatusHelp;
+
+  /// Row that sets the five apps at once
+  ///
+  /// In en, this message translates to:
+  /// **'All apps'**
+  String get allApps;
+
+  /// An app works as usual
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get appStatusOnline;
+
+  /// An app shows only a message
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get appStatusOffline;
+
+  /// An app shows everything and sends nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get appStatusPreview;
+
+  /// Field: what the apps set Offline show under their sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Message on the Offline screen'**
+  String get offlineNote;
+
+  /// Help under the Offline message field
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: why, and when the apps come back.'**
+  String get offlineNoteHelp;
+
+  /// Warning on the apps status page
+  ///
+  /// In en, this message translates to:
+  /// **'Orders in progress: {count}. They will not move while an app is not Online.'**
+  String ordersInProgressWarning(int count);
+
+  /// Asked before an app leaves Online while orders are in progress
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the orders in progress?'**
+  String get appsStatusConfirmTitle;
+
+  /// Confirmation once the apps status is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Apps status saved'**
+  String get appsStatusSaved;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

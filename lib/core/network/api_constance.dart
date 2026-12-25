@@ -90,6 +90,9 @@ class ApiConstance {
   static const String managerRainFeePath = "/manager/rain-fee";
   static const String managerRainFeeLevelsPath = "/manager/rain-fee-levels";
   static const String managerRainOverridePath = "/manager/rain-override";
+  // The apps' status: each app Online, Offline or Preview, and the Offline
+  // screen's note (GET, and PUT the five whole)
+  static const String managerAppStatusPath = "/manager/app-status";
   static const String managerCouponsPath = "/manager/coupons";
   static String managerCouponByIdPath(int id) => "/manager/coupons/$id";
   // The catalog the shops choose their products from: names, photos, units

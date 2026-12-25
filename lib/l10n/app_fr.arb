@@ -1124,5 +1124,16 @@
   "tellPlaceOwnerHint": "Il reçoit une notification sur son téléphone.",
   "placeOwnerMessage": "Message au propriétaire (facultatif)",
   "hidePlace": "Masquer",
-  "showPlace": "Afficher"
+  "showPlace": "Afficher",
+  "appsStatus": "État des applications",
+  "appsStatusHelp": "En ligne : l'application fonctionne comme d'habitude. Hors ligne : elle n'affiche qu'un message, pendant que vous faites des modifications. Aperçu : tout peut être consulté, rien ne peut être modifié ni commandé.",
+  "allApps": "Toutes les applications",
+  "appStatusOnline": "En ligne",
+  "appStatusOffline": "Hors ligne",
+  "appStatusPreview": "Aperçu",
+  "offlineNote": "Message de l'écran Hors ligne",
+  "offlineNoteHelp": "Facultatif : pourquoi, et quand les applications reviennent.",
+  "ordersInProgressWarning": "Commandes en cours : {count}. Elles n'avanceront pas tant qu'une application n'est pas En ligne.",
+  "appsStatusConfirmTitle": "Arrêter les commandes en cours ?",
+  "appsStatusSaved": "État des applications enregistré"
 }

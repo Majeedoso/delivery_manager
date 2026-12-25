@@ -3518,4 +3518,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get showPlace => 'إظهار';
+
+  @override
+  String get appsStatus => 'حالة التطبيقات';
+
+  @override
+  String get appsStatusHelp => 'يعمل: يعمل التطبيق كالمعتاد. مغلق: لا يعرض إلا رسالة، ريثما تُجري التعديلات. معاينة: يمكن الاطلاع على كل شيء، ولا يمكن تعديل أي شيء ولا الطلب.';
+
+  @override
+  String get allApps => 'كل التطبيقات';
+
+  @override
+  String get appStatusOnline => 'يعمل';
+
+  @override
+  String get appStatusOffline => 'مغلق';
+
+  @override
+  String get appStatusPreview => 'معاينة';
+
+  @override
+  String get offlineNote => 'رسالة شاشة الإغلاق';
+
+  @override
+  String get offlineNoteHelp => 'اختياري: السبب، ومتى تعود التطبيقات.';
+
+  @override
+  String ordersInProgressWarning(int count) {
+    return 'الطلبات الجارية: $count. لن تتقدّم ما دام أحد التطبيقات لا يعمل.';
+  }
+
+  @override
+  String get appsStatusConfirmTitle => 'إيقاف الطلبات الجارية؟';
+
+  @override
+  String get appsStatusSaved => 'تم حفظ حالة التطبيقات';
 }

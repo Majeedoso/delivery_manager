@@ -76,6 +76,8 @@ void main() {
       (en.campaigns, AppRoutes.campaigns),
       // The products the shops choose from (the owner's ask, 2026-12-23)
       (en.catalog, AppRoutes.catalog),
+      // The other apps Online, Offline or Preview (the owner's ask, 2026-12-25)
+      (en.appsStatus, AppRoutes.appsStatus),
       // The pictures of the customer's home (the owner's ask, 2026-12-24)
       (en.kinds, AppRoutes.kinds),
       // The restaurants and stores hidden from customers (the owner's ask, 2026-12-25)
@@ -110,6 +112,7 @@ void main() {
         l10n.coupons,
         l10n.campaigns,
         l10n.catalog,
+        l10n.appsStatus,
         l10n.kinds,
         l10n.placesTitle,
         l10n.userManagement,
@@ -123,6 +126,7 @@ void main() {
         'Coupons',
         'Campaigns',
         'Catalog',
+        'Apps status',
         'Kinds of places',
         'Restaurants & Stores',
         'User Management',

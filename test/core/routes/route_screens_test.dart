@@ -8,6 +8,10 @@ import 'package:delivery_manager/core/usecase/base_usecase.dart';
 import 'package:delivery_manager/core/utils/app_navigator.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/features/app_config/domain/entities/contact_info.dart';
+import 'package:delivery_manager/features/app_status/presentation/controller/apps_status_bloc.dart';
+import 'package:delivery_manager/features/app_status/presentation/controller/apps_status_event.dart';
+import 'package:delivery_manager/features/app_status/presentation/controller/apps_status_state.dart';
+import 'package:delivery_manager/features/app_status/presentation/screens/apps_status_screen.dart';
 import 'package:delivery_manager/features/app_config/domain/entities/legal_urls.dart';
 import 'package:delivery_manager/features/app_config/domain/usecases/get_contact_info_usecase.dart';
 import 'package:delivery_manager/features/app_config/domain/usecases/get_legal_urls_parameters.dart';
@@ -165,6 +169,9 @@ class _MockAuthLocalDataSource extends Mock
 class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
     implements PlacesBloc {}
 
+class _MockAppsStatusBloc extends MockBloc<AppsStatusEvent, AppsStatusState>
+    implements AppsStatusBloc {}
+
 /// Every name in the route table builds its screen with the blocs and
 /// services the app gives it. A route whose builder throws, or reads a bloc
 /// nobody provides, only fails when the manager taps their way to it.
@@ -174,6 +181,7 @@ void main() {
     registerFallbackValue(const NoParameters());
     registerFallbackValue(const GetLegalUrlsParameters());
     registerFallbackValue(const LoadPlacesEvent());
+    registerFallbackValue(const LoadAppsStatusEvent());
   });
 
   late List<BlocProvider> appBlocs;
@@ -191,6 +199,7 @@ void main() {
   late MockCatalogBloc catalog;
   late MockKindsBloc kinds;
   late _MockPlacesBloc places;
+  late _MockAppsStatusBloc appsStatus;
 
   setUp(() async {
     T stub<T extends BlocBase<S>, S>(T bloc, S state) {
@@ -303,6 +312,12 @@ void main() {
       places = stub<_MockPlacesBloc, PlacesState>(
         _MockPlacesBloc(),
         const PlacesState(),
+      ),
+    );
+    registerBloc<AppsStatusBloc>(
+      appsStatus = stub<_MockAppsStatusBloc, AppsStatusState>(
+        _MockAppsStatusBloc(),
+        const AppsStatusState(),
       ),
     );
     registerBloc<CatalogBloc>(
@@ -527,6 +542,7 @@ void main() {
     AppRoutes.kinds: (null, KindsScreen),
     AppRoutes.kind: (null, KindScreen),
     AppRoutes.places: (null, PlacesScreen),
+    AppRoutes.appsStatus: (null, AppsStatusScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
     AppRoutes.dashboardCategory: (
@@ -832,6 +848,15 @@ void main() {
       tester,
     ) async {
       await asksOnce(tester, AppRoutes.places, places, const LoadPlacesEvent());
+    });
+
+    testWidgets('the apps\' status', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.appsStatus,
+        appsStatus,
+        const LoadAppsStatusEvent(),
+      );
     });
 
     testWidgets('the campaigns a code can join, to choose one', (

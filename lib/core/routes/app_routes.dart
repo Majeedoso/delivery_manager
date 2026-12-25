@@ -85,6 +85,9 @@ class AppRoutes {
   // The extra of each amount of rain (Settings → Delivery)
   static const String rainFee = '/rain-fee';
 
+  // Each other app Online, Offline or Preview (home)
+  static const String appsStatus = '/apps-status';
+
   // Each restaurant's and each driver's own commission (Settings → Financials)
   static const String restaurantCommissions = '/restaurant-commissions';
   static const String driverCommissions = '/driver-commissions';

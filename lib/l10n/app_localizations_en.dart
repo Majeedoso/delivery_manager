@@ -3490,4 +3490,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showPlace => 'Show';
+
+  @override
+  String get appsStatus => 'Apps status';
+
+  @override
+  String get appsStatusHelp => 'Online: the app works as usual. Offline: it shows only a message, while you make changes. Preview: everything can be seen, nothing can be changed or ordered.';
+
+  @override
+  String get allApps => 'All apps';
+
+  @override
+  String get appStatusOnline => 'Online';
+
+  @override
+  String get appStatusOffline => 'Offline';
+
+  @override
+  String get appStatusPreview => 'Preview';
+
+  @override
+  String get offlineNote => 'Message on the Offline screen';
+
+  @override
+  String get offlineNoteHelp => 'Optional: why, and when the apps come back.';
+
+  @override
+  String ordersInProgressWarning(int count) {
+    return 'Orders in progress: $count. They will not move while an app is not Online.';
+  }
+
+  @override
+  String get appsStatusConfirmTitle => 'Stop the orders in progress?';
+
+  @override
+  String get appsStatusSaved => 'Apps status saved';
 }

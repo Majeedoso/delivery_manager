@@ -105,6 +105,11 @@ import '../../features/delivery_fee_sessions/data/repository/delivery_fee_sessio
 import '../../features/delivery_fee_sessions/domain/repository/base_delivery_fee_sessions_repository.dart';
 import '../../features/delivery_fee_sessions/domain/usecases/delivery_fee_sessions_usecases.dart';
 import '../../features/delivery_fee_sessions/presentation/controller/delivery_fee_sessions_bloc.dart';
+import '../../features/app_status/data/datasource/apps_status_remote_data_source.dart';
+import '../../features/app_status/data/repository/apps_status_repository_impl.dart';
+import '../../features/app_status/domain/repository/base_apps_status_repository.dart';
+import '../../features/app_status/domain/usecases/apps_status_usecases.dart';
+import '../../features/app_status/presentation/controller/apps_status_bloc.dart';
 import '../../features/rain_fee/data/datasource/rain_fee_remote_data_source.dart';
 import '../../features/rain_fee/data/repository/rain_fee_repository_impl.dart';
 import '../../features/rain_fee/domain/repository/base_rain_fee_repository.dart';
@@ -589,6 +594,19 @@ class ServicesLocator {
     sl.registerLazySingleton(() => SaveDeliveryFeeSessionsUseCase(sl()));
     sl.registerFactory(
       () => DeliveryFeeSessionsBloc(getSessions: sl(), saveSessions: sl()),
+    );
+
+    // The other apps Online, Offline or Preview (the owner's ask, 2026-12-25)
+    sl.registerLazySingleton<BaseAppsStatusRemoteDataSource>(
+      () => AppsStatusRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseAppsStatusRepository>(
+      () => AppsStatusRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetAppsStatusUseCase(sl()));
+    sl.registerLazySingleton(() => SaveAppsStatusUseCase(sl()));
+    sl.registerFactory(
+      () => AppsStatusBloc(getAppsStatus: sl(), saveAppsStatus: sl()),
     );
 
     // The delivery fee in the rain: the levels and the manager's override

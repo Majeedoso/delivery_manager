@@ -4394,5 +4394,54 @@
   "showPlace": "Show",
   "@showPlace": {
     "description": "The button that shows a hidden place to customers again"
+  },
+  "appsStatus": "Apps status",
+  "@appsStatus": {
+    "description": "Home door and title of the page where the manager sets each other app Online, Offline or Preview"
+  },
+  "appsStatusHelp": "Online: the app works as usual. Offline: it shows only a message, while you make changes. Preview: everything can be seen, nothing can be changed or ordered.",
+  "@appsStatusHelp": {
+    "description": "What each status of the apps means"
+  },
+  "allApps": "All apps",
+  "@allApps": {
+    "description": "Row that sets the five apps at once"
+  },
+  "appStatusOnline": "Online",
+  "@appStatusOnline": {
+    "description": "An app works as usual"
+  },
+  "appStatusOffline": "Offline",
+  "@appStatusOffline": {
+    "description": "An app shows only a message"
+  },
+  "appStatusPreview": "Preview",
+  "@appStatusPreview": {
+    "description": "An app shows everything and sends nothing"
+  },
+  "offlineNote": "Message on the Offline screen",
+  "@offlineNote": {
+    "description": "Field: what the apps set Offline show under their sentence"
+  },
+  "offlineNoteHelp": "Optional: why, and when the apps come back.",
+  "@offlineNoteHelp": {
+    "description": "Help under the Offline message field"
+  },
+  "ordersInProgressWarning": "Orders in progress: {count}. They will not move while an app is not Online.",
+  "@ordersInProgressWarning": {
+    "description": "Warning on the apps status page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appsStatusConfirmTitle": "Stop the orders in progress?",
+  "@appsStatusConfirmTitle": {
+    "description": "Asked before an app leaves Online while orders are in progress"
+  },
+  "appsStatusSaved": "Apps status saved",
+  "@appsStatusSaved": {
+    "description": "Confirmation once the apps status is saved"
   }
 }

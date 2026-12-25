@@ -3490,4 +3490,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get showPlace => 'Afficher';
+
+  @override
+  String get appsStatus => 'État des applications';
+
+  @override
+  String get appsStatusHelp => 'En ligne : l\'application fonctionne comme d\'habitude. Hors ligne : elle n\'affiche qu\'un message, pendant que vous faites des modifications. Aperçu : tout peut être consulté, rien ne peut être modifié ni commandé.';
+
+  @override
+  String get allApps => 'Toutes les applications';
+
+  @override
+  String get appStatusOnline => 'En ligne';
+
+  @override
+  String get appStatusOffline => 'Hors ligne';
+
+  @override
+  String get appStatusPreview => 'Aperçu';
+
+  @override
+  String get offlineNote => 'Message de l\'écran Hors ligne';
+
+  @override
+  String get offlineNoteHelp => 'Facultatif : pourquoi, et quand les applications reviennent.';
+
+  @override
+  String ordersInProgressWarning(int count) {
+    return 'Commandes en cours : $count. Elles n\'avanceront pas tant qu\'une application n\'est pas En ligne.';
+  }
+
+  @override
+  String get appsStatusConfirmTitle => 'Arrêter les commandes en cours ?';
+
+  @override
+  String get appsStatusSaved => 'État des applications enregistré';
 }
