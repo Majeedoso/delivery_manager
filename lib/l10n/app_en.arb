@@ -4332,5 +4332,67 @@
   "settingMaxNoDriverRemindersHelp": "After the first alert, the operators are reminded of an order that still waits, at most this many times. Offering it to the drivers again starts the count over. 0 sets no limit.",
   "@settingMaxNoDriverRemindersHelp": {
     "description": "Setting: how it works"
+  },
+  "placesTitle": "Restaurants & Stores",
+  "@placesTitle": {
+    "description": "The home's tile and the title of the page that hides restaurants and stores from customers"
+  },
+  "placesHint": "Switch a place off to hide it from customers: they can't find it or order from it. Orders already placed carry on, and its own app keeps working.",
+  "@placesHint": {
+    "description": "Over the list of the places to hide or show"
+  },
+  "placeShown": "Shown to customers",
+  "@placeShown": {
+    "description": "A place customers find, on its card"
+  },
+  "placeHidden": "Hidden from customers",
+  "@placeHidden": {
+    "description": "A place the manager hid, on its card"
+  },
+  "hidePlaceQuestion": "Hide {name} from customers?",
+  "@hidePlaceQuestion": {
+    "description": "The question before a place is hidden",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "showPlaceQuestion": "Show {name} to customers again?",
+  "@showPlaceQuestion": {
+    "description": "The question before a hidden place is shown again",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hidePlaceExplained": "Customers won't find it or be able to order from it. Orders already placed carry on, and its own app keeps working.",
+  "@hidePlaceExplained": {
+    "description": "In the question before a place is hidden"
+  },
+  "showPlaceExplained": "Customers will find it and can order from it again.",
+  "@showPlaceExplained": {
+    "description": "In the question before a hidden place is shown again"
+  },
+  "tellPlaceOwner": "Tell the owner",
+  "@tellPlaceOwner": {
+    "description": "A switch in the question: the owner gets a notification"
+  },
+  "tellPlaceOwnerHint": "They get a notification on their phone.",
+  "@tellPlaceOwnerHint": {
+    "description": "Under the switch that tells the owner"
+  },
+  "placeOwnerMessage": "Message to the owner (optional)",
+  "@placeOwnerMessage": {
+    "description": "The field of the manager's own words in the notification"
+  },
+  "hidePlace": "Hide",
+  "@hidePlace": {
+    "description": "The button that hides a place from customers"
+  },
+  "showPlace": "Show",
+  "@showPlace": {
+    "description": "The button that shows a hidden place to customers again"
   }
 }

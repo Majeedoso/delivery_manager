@@ -6618,6 +6618,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'After the first alert, the operators are reminded of an order that still waits, at most this many times. Offering it to the drivers again starts the count over. 0 sets no limit.'**
   String get settingMaxNoDriverRemindersHelp;
+
+  /// The home's tile and the title of the page that hides restaurants and stores from customers
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants & Stores'**
+  String get placesTitle;
+
+  /// Over the list of the places to hide or show
+  ///
+  /// In en, this message translates to:
+  /// **'Switch a place off to hide it from customers: they can\'t find it or order from it. Orders already placed carry on, and its own app keeps working.'**
+  String get placesHint;
+
+  /// A place customers find, on its card
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to customers'**
+  String get placeShown;
+
+  /// A place the manager hid, on its card
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from customers'**
+  String get placeHidden;
+
+  /// The question before a place is hidden
+  ///
+  /// In en, this message translates to:
+  /// **'Hide {name} from customers?'**
+  String hidePlaceQuestion(String name);
+
+  /// The question before a hidden place is shown again
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name} to customers again?'**
+  String showPlaceQuestion(String name);
+
+  /// In the question before a place is hidden
+  ///
+  /// In en, this message translates to:
+  /// **'Customers won\'t find it or be able to order from it. Orders already placed carry on, and its own app keeps working.'**
+  String get hidePlaceExplained;
+
+  /// In the question before a hidden place is shown again
+  ///
+  /// In en, this message translates to:
+  /// **'Customers will find it and can order from it again.'**
+  String get showPlaceExplained;
+
+  /// A switch in the question: the owner gets a notification
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the owner'**
+  String get tellPlaceOwner;
+
+  /// Under the switch that tells the owner
+  ///
+  /// In en, this message translates to:
+  /// **'They get a notification on their phone.'**
+  String get tellPlaceOwnerHint;
+
+  /// The field of the manager's own words in the notification
+  ///
+  /// In en, this message translates to:
+  /// **'Message to the owner (optional)'**
+  String get placeOwnerMessage;
+
+  /// The button that hides a place from customers
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get hidePlace;
+
+  /// The button that shows a hidden place to customers again
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get showPlace;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -130,6 +130,11 @@ import '../../features/kinds/data/repository/kinds_repository_impl.dart';
 import '../../features/kinds/domain/repository/base_kinds_repository.dart';
 import '../../features/kinds/domain/usecases/kinds_usecases.dart';
 import '../../features/kinds/presentation/controller/kinds_bloc.dart';
+import '../../features/places/data/datasource/places_remote_data_source.dart';
+import '../../features/places/data/repository/places_repository_impl.dart';
+import '../../features/places/domain/repository/base_places_repository.dart';
+import '../../features/places/domain/usecases/places_usecases.dart';
+import '../../features/places/presentation/controller/places_bloc.dart';
 import '../../features/orders/data/datasource/orders_remote_data_source.dart';
 import '../../features/orders/data/repository/orders_repository_impl.dart';
 import '../../features/orders/domain/repository/base_orders_repository.dart';
@@ -617,6 +622,19 @@ class ServicesLocator {
     sl.registerLazySingleton(() => SetCommissionUseCase(sl()));
     sl.registerFactory(
       () => CommissionsBloc(getCommissions: sl(), setCommission: sl()),
+    );
+
+    // The restaurants and stores hidden from customers or shown again
+    sl.registerLazySingleton<BasePlacesRemoteDataSource>(
+      () => PlacesRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BasePlacesRepository>(
+      () => PlacesRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetPlacesUseCase(sl()));
+    sl.registerLazySingleton(() => SetPlaceVisibilityUseCase(sl()));
+    sl.registerFactory(
+      () => PlacesBloc(getPlaces: sl(), setVisibility: sl()),
     );
 
     // Every order on the platform

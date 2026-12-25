@@ -101,6 +101,10 @@ class ApiConstance {
   static const String managerKindsPath = "/manager/kinds";
   static const String managerKindsOrderPath = "/manager/kinds/order";
   static String managerKindPath(int id) => "/manager/kinds/$id";
+  // The restaurants and stores hidden from customers or shown again
+  static const String managerPlacesPath = "/manager/places";
+  static String managerPlaceVisibilityPath(int id) =>
+      "/manager/places/$id/visibility";
   static String managerRestaurantKindPath(int restaurantId) =>
       "/manager/restaurants/$restaurantId/kind";
   static const String managerCampaignsPath = "/manager/campaigns";

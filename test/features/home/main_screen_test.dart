@@ -78,6 +78,8 @@ void main() {
       (en.catalog, AppRoutes.catalog),
       // The pictures of the customer's home (the owner's ask, 2026-12-24)
       (en.kinds, AppRoutes.kinds),
+      // The restaurants and stores hidden from customers (the owner's ask, 2026-12-25)
+      (en.placesTitle, AppRoutes.places),
       (en.userManagement, AppRoutes.users),
       (en.dashboard, AppRoutes.dashboard),
       // Decision 4 of manager_suite_report.md: no page for them
@@ -109,6 +111,7 @@ void main() {
         l10n.campaigns,
         l10n.catalog,
         l10n.kinds,
+        l10n.placesTitle,
         l10n.userManagement,
         l10n.dashboard,
         l10n.deliveryAreas,
@@ -121,6 +124,7 @@ void main() {
         'Campaigns',
         'Catalog',
         'Kinds of places',
+        'Restaurants & Stores',
         'User Management',
         'Dashboard',
         'Delivery Zones',

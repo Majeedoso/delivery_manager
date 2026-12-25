@@ -3447,4 +3447,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingMaxNoDriverRemindersHelp => 'Après la première alerte, les opérateurs reçoivent un rappel pour une commande qui attend toujours, au plus ce nombre de fois. La proposer de nouveau aux livreurs remet le compte à zéro. 0 ne fixe aucune limite.';
+
+  @override
+  String get placesTitle => 'Restaurants et magasins';
+
+  @override
+  String get placesHint => 'Désactivez un établissement pour le masquer aux clients : ils ne peuvent ni le trouver ni y commander. Les commandes déjà passées continuent, et son application fonctionne comme avant.';
+
+  @override
+  String get placeShown => 'Visible pour les clients';
+
+  @override
+  String get placeHidden => 'Masqué aux clients';
+
+  @override
+  String hidePlaceQuestion(String name) {
+    return 'Masquer $name aux clients ?';
+  }
+
+  @override
+  String showPlaceQuestion(String name) {
+    return 'Afficher de nouveau $name aux clients ?';
+  }
+
+  @override
+  String get hidePlaceExplained => 'Les clients ne le trouveront pas et ne pourront pas y commander. Les commandes déjà passées continuent, et son application fonctionne comme avant.';
+
+  @override
+  String get showPlaceExplained => 'Les clients le trouveront et pourront de nouveau y commander.';
+
+  @override
+  String get tellPlaceOwner => 'Prévenir le propriétaire';
+
+  @override
+  String get tellPlaceOwnerHint => 'Il reçoit une notification sur son téléphone.';
+
+  @override
+  String get placeOwnerMessage => 'Message au propriétaire (facultatif)';
+
+  @override
+  String get hidePlace => 'Masquer';
+
+  @override
+  String get showPlace => 'Afficher';
 }

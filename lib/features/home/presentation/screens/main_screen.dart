@@ -122,6 +122,15 @@ class _MainScreenState extends State<MainScreen> {
                             Navigator.of(context).pushNamed(AppRoutes.kinds),
                       ),
 
+                      // The restaurants and stores hidden from customers
+                      _buildIconContainer(
+                        context,
+                        title: AppLocalizations.of(context)!.placesTitle,
+                        iconData: Icons.visibility_outlined,
+                        onTap: () =>
+                            Navigator.of(context).pushNamed(AppRoutes.places),
+                      ),
+
                       // Users Container
                       _buildUsersContainer(context),
 

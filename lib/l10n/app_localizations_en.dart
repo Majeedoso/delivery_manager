@@ -3447,4 +3447,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingMaxNoDriverRemindersHelp => 'After the first alert, the operators are reminded of an order that still waits, at most this many times. Offering it to the drivers again starts the count over. 0 sets no limit.';
+
+  @override
+  String get placesTitle => 'Restaurants & Stores';
+
+  @override
+  String get placesHint => 'Switch a place off to hide it from customers: they can\'t find it or order from it. Orders already placed carry on, and its own app keeps working.';
+
+  @override
+  String get placeShown => 'Shown to customers';
+
+  @override
+  String get placeHidden => 'Hidden from customers';
+
+  @override
+  String hidePlaceQuestion(String name) {
+    return 'Hide $name from customers?';
+  }
+
+  @override
+  String showPlaceQuestion(String name) {
+    return 'Show $name to customers again?';
+  }
+
+  @override
+  String get hidePlaceExplained => 'Customers won\'t find it or be able to order from it. Orders already placed carry on, and its own app keeps working.';
+
+  @override
+  String get showPlaceExplained => 'Customers will find it and can order from it again.';
+
+  @override
+  String get tellPlaceOwner => 'Tell the owner';
+
+  @override
+  String get tellPlaceOwnerHint => 'They get a notification on their phone.';
+
+  @override
+  String get placeOwnerMessage => 'Message to the owner (optional)';
+
+  @override
+  String get hidePlace => 'Hide';
+
+  @override
+  String get showPlace => 'Show';
 }

@@ -3475,4 +3475,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingMaxNoDriverRemindersHelp => 'بعد التنبيه الأول، يُذكَّر موظفو التحقق بالطلب الذي ما زال ينتظر، بهذا العدد من المرات على الأكثر. ويبدأ العدّ من جديد إذا عُرض الطلب على السائقين مرة أخرى. القيمة 0 تعني بلا حد.';
+
+  @override
+  String get placesTitle => 'المطاعم والمتاجر';
+
+  @override
+  String get placesHint => 'ألغِ تفعيل المحل لإخفائه عن العملاء: لن يجدوه ولن يطلبوا منه. تستمر الطلبات السابقة، ويعمل تطبيقه كما هو.';
+
+  @override
+  String get placeShown => 'ظاهر للعملاء';
+
+  @override
+  String get placeHidden => 'مخفي عن العملاء';
+
+  @override
+  String hidePlaceQuestion(String name) {
+    return 'إخفاء $name عن العملاء؟';
+  }
+
+  @override
+  String showPlaceQuestion(String name) {
+    return 'إظهار $name للعملاء من جديد؟';
+  }
+
+  @override
+  String get hidePlaceExplained => 'لن يجده العملاء ولن يتمكنوا من الطلب منه. تستمر الطلبات السابقة، ويعمل تطبيقه كما هو.';
+
+  @override
+  String get showPlaceExplained => 'سيجده العملاء ويمكنهم الطلب منه من جديد.';
+
+  @override
+  String get tellPlaceOwner => 'إبلاغ صاحب المحل';
+
+  @override
+  String get tellPlaceOwnerHint => 'يصله إشعار على هاتفه.';
+
+  @override
+  String get placeOwnerMessage => 'رسالة إلى صاحب المحل (اختيارية)';
+
+  @override
+  String get hidePlace => 'إخفاء';
+
+  @override
+  String get showPlace => 'إظهار';
 }

@@ -1111,5 +1111,18 @@
   "settingMaxRestaurantAddsForDriverHelp": "Il limite les montants indiqués dans le profil et celui saisi en acceptant une commande. Dans tous les cas, un restaurant ou un magasin n'ajoute jamais plus que le prix de ce qui a été commandé. 0 n'autorise rien.",
   "settingMaxNoDriverRemindersName": "Commande sans livreur : nombre maximum de rappels",
   "settingMaxNoDriverRemindersRole": "Combien de fois les opérateurs reçoivent un rappel pour une commande qu'aucun livreur ne prend",
-  "settingMaxNoDriverRemindersHelp": "Après la première alerte, les opérateurs reçoivent un rappel pour une commande qui attend toujours, au plus ce nombre de fois. La proposer de nouveau aux livreurs remet le compte à zéro. 0 ne fixe aucune limite."
+  "settingMaxNoDriverRemindersHelp": "Après la première alerte, les opérateurs reçoivent un rappel pour une commande qui attend toujours, au plus ce nombre de fois. La proposer de nouveau aux livreurs remet le compte à zéro. 0 ne fixe aucune limite.",
+  "placesTitle": "Restaurants et magasins",
+  "placesHint": "Désactivez un établissement pour le masquer aux clients : ils ne peuvent ni le trouver ni y commander. Les commandes déjà passées continuent, et son application fonctionne comme avant.",
+  "placeShown": "Visible pour les clients",
+  "placeHidden": "Masqué aux clients",
+  "hidePlaceQuestion": "Masquer {name} aux clients ?",
+  "showPlaceQuestion": "Afficher de nouveau {name} aux clients ?",
+  "hidePlaceExplained": "Les clients ne le trouveront pas et ne pourront pas y commander. Les commandes déjà passées continuent, et son application fonctionne comme avant.",
+  "showPlaceExplained": "Les clients le trouveront et pourront de nouveau y commander.",
+  "tellPlaceOwner": "Prévenir le propriétaire",
+  "tellPlaceOwnerHint": "Il reçoit une notification sur son téléphone.",
+  "placeOwnerMessage": "Message au propriétaire (facultatif)",
+  "hidePlace": "Masquer",
+  "showPlace": "Afficher"
 }

@@ -28,6 +28,10 @@ import 'package:delivery_manager/features/kinds/data/datasource/kinds_remote_dat
 import 'package:delivery_manager/features/kinds/domain/repository/base_kinds_repository.dart';
 import 'package:delivery_manager/features/kinds/domain/usecases/kinds_usecases.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
+import 'package:delivery_manager/features/places/data/datasource/places_remote_data_source.dart';
+import 'package:delivery_manager/features/places/domain/repository/base_places_repository.dart';
+import 'package:delivery_manager/features/places/domain/usecases/places_usecases.dart';
+import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/orders/data/datasource/orders_remote_data_source.dart';
 import 'package:delivery_manager/features/orders/domain/repository/base_orders_repository.dart';
 import 'package:delivery_manager/features/orders/domain/usecases/orders_usecases.dart';
@@ -366,6 +370,11 @@ final registrations = Map.fromEntries([
   _entry<OrderKindsUseCase>(),
   _entry<SetPlaceKindUseCase>(),
   _entry<KindsBloc>(),
+  _entry<BasePlacesRemoteDataSource>(),
+  _entry<BasePlacesRepository>(),
+  _entry<GetPlacesUseCase>(),
+  _entry<SetPlaceVisibilityUseCase>(),
+  _entry<PlacesBloc>(),
   _entry<BaseDashboardRemoteDataSource>(),
   _entry<BaseDashboardRepository>(),
   _entry<DashboardBloc>(),

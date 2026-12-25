@@ -56,6 +56,10 @@ import 'package:delivery_manager/features/kinds/presentation/controller/kinds_ev
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_state.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kind_screen.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kinds_screen.dart';
+import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
+import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
+import 'package:delivery_manager/features/places/presentation/controller/places_state.dart';
+import 'package:delivery_manager/features/places/presentation/screens/places_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_event.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_state.dart';
@@ -158,6 +162,9 @@ class _MockGetContactInfoUseCase extends Mock
 class _MockAuthLocalDataSource extends Mock
     implements BaseAuthLocalDataSource {}
 
+class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
+    implements PlacesBloc {}
+
 /// Every name in the route table builds its screen with the blocs and
 /// services the app gives it. A route whose builder throws, or reads a bloc
 /// nobody provides, only fails when the manager taps their way to it.
@@ -166,6 +173,7 @@ void main() {
     registerFallbacks();
     registerFallbackValue(const NoParameters());
     registerFallbackValue(const GetLegalUrlsParameters());
+    registerFallbackValue(const LoadPlacesEvent());
   });
 
   late List<BlocProvider> appBlocs;
@@ -182,6 +190,7 @@ void main() {
   late MockCampaignsBloc campaigns;
   late MockCatalogBloc catalog;
   late MockKindsBloc kinds;
+  late _MockPlacesBloc places;
 
   setUp(() async {
     T stub<T extends BlocBase<S>, S>(T bloc, S state) {
@@ -288,6 +297,12 @@ void main() {
       kinds = stub<MockKindsBloc, KindsState>(
         MockKindsBloc(),
         const KindsState(),
+      ),
+    );
+    registerBloc<PlacesBloc>(
+      places = stub<_MockPlacesBloc, PlacesState>(
+        _MockPlacesBloc(),
+        const PlacesState(),
       ),
     );
     registerBloc<CatalogBloc>(
@@ -511,6 +526,7 @@ void main() {
     AppRoutes.catalogProduct: (null, CatalogProductScreen),
     AppRoutes.kinds: (null, KindsScreen),
     AppRoutes.kind: (null, KindScreen),
+    AppRoutes.places: (null, PlacesScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
     AppRoutes.dashboardCategory: (
@@ -810,6 +826,12 @@ void main() {
       final stores = KindModel.fromJson(kindJson());
       await openRoute(tester, AppRoutes.kind, stores);
       expect(tester.widget<KindScreen>(find.byType(KindScreen)).kind, stores);
+    });
+
+    testWidgets('the restaurants and stores to hide from customers', (
+      tester,
+    ) async {
+      await asksOnce(tester, AppRoutes.places, places, const LoadPlacesEvent());
     });
 
     testWidgets('the campaigns a code can join, to choose one', (

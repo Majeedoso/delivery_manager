@@ -84,6 +84,9 @@ import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kind_screen.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kinds_screen.dart';
+import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
+import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
+import 'package:delivery_manager/features/places/presentation/screens/places_screen.dart';
 import 'package:delivery_manager/features/orders/presentation/controller/orders_bloc.dart';
 import 'package:delivery_manager/features/orders/presentation/controller/orders_event.dart';
 import 'package:delivery_manager/features/orders/presentation/screens/order_details_screen.dart';
@@ -539,6 +542,11 @@ class RouteGenerator {
         child: KindScreen(
           kind: ModalRoute.of(context)?.settings.arguments as Kind?,
         ),
+      ),
+      // The restaurants and stores hidden from customers or shown again
+      AppRoutes.places: (context) => BlocProvider(
+        create: (context) => sl<PlacesBloc>()..add(const LoadPlacesEvent()),
+        child: const PlacesScreen(),
       ),
       // User management routes
       AppRoutes.users: (context) => BlocProvider(

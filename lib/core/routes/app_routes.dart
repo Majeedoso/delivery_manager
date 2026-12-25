@@ -114,6 +114,9 @@ class AppRoutes {
   static const String kinds = '/kinds';
   static const String kind = '/kind';
 
+  // The restaurants and stores hidden from customers or shown again
+  static const String places = '/places';
+
   // User management routes
   static const String users = '/users';
 
