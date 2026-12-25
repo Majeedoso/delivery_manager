@@ -70,6 +70,9 @@ class OrderPrice extends Equatable {
   /// the slots (the usual price per metre), and before 2026-12-17.
   final double? slotPricePerMeter;
 
+  /// The part of [deliveryFee] the customer added to find a driver.
+  final int deliveryFeeAdded;
+
   /// What rounding the payment up to the next 5 DZD added (orders placed
   /// since 2026-12-16; 0 before).
   final num rounding;
@@ -82,6 +85,7 @@ class OrderPrice extends Equatable {
     required this.deliveryFee,
     this.deliveryFeeRain = 0,
     this.slotPricePerMeter,
+    this.deliveryFeeAdded = 0,
     this.rounding = 0,
     required this.total,
   });
@@ -94,6 +98,7 @@ class OrderPrice extends Equatable {
     deliveryFee,
     deliveryFeeRain,
     slotPricePerMeter,
+    deliveryFeeAdded,
     rounding,
     total,
   ];
@@ -309,6 +314,9 @@ class OrderStep extends Equatable {
   final String? reason;
   final String? notes;
 
+  /// In dinars: what the customer added to the delivery fee (`fee_added`).
+  final int? amount;
+
   const OrderStep({
     required this.type,
     required this.at,
@@ -318,6 +326,7 @@ class OrderStep extends Equatable {
     this.driver,
     this.reason,
     this.notes,
+    this.amount,
   });
 
   @override
@@ -330,6 +339,7 @@ class OrderStep extends Equatable {
     driver,
     reason,
     notes,
+    amount,
   ];
 }
 

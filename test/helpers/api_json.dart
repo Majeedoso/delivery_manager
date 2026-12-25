@@ -1028,6 +1028,7 @@ Map<String, dynamic> managerOrderJson({
   num rounding = 0,
   int deliveryFeeRain = 0,
   num? slotPricePerMeter,
+  int deliveryFeeAdded = 0,
   String? reason,
 }) => {
   'id': id,
@@ -1067,6 +1068,8 @@ Map<String, dynamic> managerOrderJson({
             (rounding * 100).round()) ~/
         100,
   },
+  // The part of the fee the customer added to find a driver
+  'delivery_fee_added': deliveryFeeAdded,
   'rejection_reason': reason,
 };
 
@@ -1096,6 +1099,7 @@ Map<String, dynamic> orderStepJson(
   String? driver,
   String? reason,
   String? notes,
+  int? amount,
 }) => {
   'at': at,
   'type': type,
@@ -1104,6 +1108,8 @@ Map<String, dynamic> orderStepJson(
   'driver': driver,
   'reason': reason,
   'notes': notes,
+  // What the customer added, on that step only
+  'amount': ?amount,
 };
 
 /// The timeline of an order an operator let through, delivered by Karim.
@@ -1261,6 +1267,7 @@ Map<String, dynamic> orderMoneyJson({
   'driver_commission': 14,
   'driver_net': 56,
   'driver_bonus': 0,
+  'restaurant_added': 0,
   'system_commission': 42,
   'restaurant_target': 322,
   'restaurant_funding_debt': 0,

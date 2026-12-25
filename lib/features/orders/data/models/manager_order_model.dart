@@ -104,6 +104,7 @@ class ManagerOrderModel extends ManagerOrder {
         deliveryFee: _amount(price['delivery_fee']),
         deliveryFeeRain: _amount(price['delivery_fee_rain']),
         slotPricePerMeter: _number(price['delivery_slot_price_per_meter']),
+        deliveryFeeAdded: _amount(json['delivery_fee_added']),
         rounding: _exact(price['rounding']),
         total: _amount(price['total']),
       ),
@@ -191,6 +192,7 @@ class OrderDetailsModel extends OrderDetails {
                 driver: _text(step['driver']),
                 reason: _text(step['reason']),
                 notes: _text(step['notes']),
+                amount: _number(step['amount'])?.toInt(),
               ),
       ],
     );

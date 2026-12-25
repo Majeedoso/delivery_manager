@@ -1846,10 +1846,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingNoDriverAlertMinutesName => 'Commande sans livreur : minutes avant chaque alerte';
 
   @override
-  String get settingNoDriverAlertMinutesRole => 'Temps qu\'une commande prête attend un livreur avant l\'alerte aux opérateurs, puis entre deux rappels';
+  String get settingNoDriverAlertMinutesRole => 'Temps qu\'une commande attend un livreur avant l\'alerte aux opérateurs, puis entre deux rappels';
 
   @override
-  String get settingNoDriverAlertMinutesHelp => 'Quand chaque livreur a le plus de commandes permis, une commande prête peut attendre sans personne pour la prendre. Après ce délai, les opérateurs reçoivent une alerte urgente et la trouvent parmi leurs commandes problématiques, avec les numéros du client et du restaurant, pour la proposer de nouveau ou l\'annuler. Tant qu\'elle attend, ils reçoivent un rappel chaque fois que ce délai passe, jusqu\'à ce qu\'un livreur la prenne. Le serveur vérifie toutes les 5 minutes : une alerte peut arriver jusqu\'à 5 minutes plus tard. La proposer de nouveau fait repartir les minutes de ce moment.';
+  String get settingNoDriverAlertMinutesHelp => 'Une commande, préparée ou non, peut attendre sans personne pour la prendre. Après ce délai, les opérateurs reçoivent une alerte urgente et la trouvent parmi leurs commandes problématiques, avec les numéros du client et du restaurant, pour la proposer de nouveau ou l\'annuler. Si le client vient d\'ajouter un montant aux frais de livraison, les livreurs ont d\'abord leur délai pour répondre. Si tous les livreurs ont refusé et que le client ne peut plus rien ajouter, les opérateurs sont alertés aussitôt. Tant qu\'elle attend, ils reçoivent un rappel chaque fois que ce délai passe. Le serveur vérifie toutes les 5 minutes : une alerte peut arriver jusqu\'à 5 minutes plus tard. La proposer de nouveau fait repartir les minutes de ce moment.';
 
   @override
   String get settingMaxArrivalNoticesName => 'Avis d\'arrivée par commande';
@@ -3356,4 +3356,95 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get placeKindSaved => 'Type de commerce modifié';
+
+  @override
+  String get stepOpenedToAll => 'Proposée à tous les livreurs';
+
+  @override
+  String stepFeeAdded(String price) {
+    return '$price ajoutés aux frais de livraison';
+  }
+
+  @override
+  String orderFeeAdded(String price) {
+    return 'Ajouté par le client : $price';
+  }
+
+  @override
+  String get moneyRestaurantAdded => 'Ajouté par le restaurant pour le livreur';
+
+  @override
+  String get moneyStoreAdded => 'Ajouté par le magasin pour le livreur';
+
+  @override
+  String get settingWaitForDriverBeforePreparingName => 'Attendre un livreur avant la préparation';
+
+  @override
+  String get settingWaitForDriverBeforePreparingRole => 'Une livraison n\'est préparée qu\'une fois acceptée par un livreur';
+
+  @override
+  String get settingWaitForDriverBeforePreparingHelp => 'Le restaurant ou le magasin accepte la commande, puis les livreurs sont sollicités, et rien n\'est préparé tant qu\'aucun n\'a accepté. Si personne n\'accepte, le client peut ajouter un montant aux frais de livraison, attendre, ou annuler sans frais. Désactivé, une livraison peut être préparée aussitôt et le client ne peut rien ajouter. Les retraits et les repas sur place n\'ont pas de livreur et n\'attendent jamais.';
+
+  @override
+  String get settingNoDriverCustomerMinutesName => 'Pas encore de livreur : minutes avant de prévenir le client';
+
+  @override
+  String get settingNoDriverCustomerMinutesRole => 'Temps laissé aux livreurs avant de dire au client que personne n\'a accepté';
+
+  @override
+  String get settingNoDriverCustomerMinutesHelp => 'Après ce délai, ou dès que tous les livreurs ont refusé, le client reçoit une alerte et peut ajouter un montant aux frais de livraison, attendre, ou annuler sans frais. Chaque fois que le client ajoute un montant, les livreurs sont sollicités de nouveau pendant le même délai. Quand un restaurant demande d\'abord à ses livreurs préférés, ils ont ce délai avant tous les autres. Le serveur vérifie toutes les 5 minutes : l\'alerte peut arriver jusqu\'à 5 minutes plus tard.';
+
+  @override
+  String get settingMaxDeliveryFeeAddedName => 'Maximum que le client peut ajouter aux frais de livraison (DZD)';
+
+  @override
+  String get settingMaxDeliveryFeeAddedRole => 'Pour une commande, tous les ajouts du client compris';
+
+  @override
+  String get settingMaxDeliveryFeeAddedHelp => 'Quand aucun livreur n\'accepte, le client peut ajouter 20, 50 ou 100 DZD, ou saisir un montant : un multiple de 5, au moins 20. Les livreurs sont alors sollicités de nouveau avec les nouveaux frais. La plateforme prélève son pourcentage dessus, comme sur le reste des frais de livraison, et ce qui reste revient au livreur. 0 n\'autorise aucun ajout, de même que tout montant inférieur à 20.';
+
+  @override
+  String get settingScheduledDeliveryOpensMinutesName => 'Livraison programmée : ouverte avant son heure (minutes)';
+
+  @override
+  String get settingScheduledDeliveryOpensMinutesRole => 'Combien de temps avant son heure le restaurant ou le magasin et les livreurs reçoivent une livraison programmée';
+
+  @override
+  String get settingScheduledDeliveryOpensMinutesHelp => 'Avec 15, une livraison prévue à 20:00 s\'ouvre à 19:45 : elle rejoint les nouvelles commandes de son restaurant ou magasin, et les livreurs peuvent l\'accepter, pour qu\'elle soit préparée à temps. Elle n\'est jamais marquée prête avant son heure. Avec 0, elle s\'ouvre à son heure, comme lorsque les livraisons n\'attendent pas de livreur.';
+
+  @override
+  String get settingNoDriverCancelMinutesName => 'Sans livreur : minutes avant l\'annulation de la commande';
+
+  @override
+  String get settingNoDriverCancelMinutesRole => 'Combien de temps une commande attend un livreur avant d\'être annulée automatiquement';
+
+  @override
+  String get settingNoDriverCancelMinutesHelp => 'Une commande qu\'aucun livreur n\'a acceptée pendant ce délai, et donc pas préparée, est annulée automatiquement : sinon un livreur pourrait l\'accepter le lendemain matin, et elle serait préparée pour personne. Le client et le restaurant ou le magasin en reçoivent la raison. Une commande déjà préparée n\'est jamais annulée automatiquement. Les minutes repartent quand un opérateur la propose de nouveau, ou quand un livreur se désiste. 0 n\'annule jamais.';
+
+  @override
+  String get settingRestaurantAddsForDriverName => 'Part du restaurant ou du magasin pour le livreur';
+
+  @override
+  String get settingRestaurantAddsForDriverRole => 'Un restaurant ou un magasin peut payer au livreur une partie de la livraison';
+
+  @override
+  String get settingRestaurantAddsForDriverHelp => 'Dans son profil, chacun indique combien il ajoute pour le livreur, selon le prix de la commande, et il peut changer le montant d\'une commande en l\'acceptant. Le client paie le même prix : le livreur remet d\'autant moins au restaurant ou au magasin. La plateforme prélève aussi son pourcentage de la livraison dessus. Désactivé, rien n\'est ajouté aux nouvelles commandes, et les montants indiqués sont conservés pour le jour où vous le réactivez.';
+
+  @override
+  String get settingMaxRestaurantAddsForDriverName => 'Maximum que le restaurant ou le magasin peut ajouter pour le livreur (DZD)';
+
+  @override
+  String get settingMaxRestaurantAddsForDriverRole => 'Le montant le plus élevé pour une commande';
+
+  @override
+  String get settingMaxRestaurantAddsForDriverHelp => 'Il limite les montants indiqués dans le profil et celui saisi en acceptant une commande. Dans tous les cas, un restaurant ou un magasin n\'ajoute jamais plus que le prix de ce qui a été commandé. 0 n\'autorise rien.';
+
+  @override
+  String get settingMaxNoDriverRemindersName => 'Commande sans livreur : nombre maximum de rappels';
+
+  @override
+  String get settingMaxNoDriverRemindersRole => 'Combien de fois les opérateurs reçoivent un rappel pour une commande qu\'aucun livreur ne prend';
+
+  @override
+  String get settingMaxNoDriverRemindersHelp => 'Après la première alerte, les opérateurs reçoivent un rappel pour une commande qui attend toujours, au plus ce nombre de fois. La proposer de nouveau aux livreurs remet le compte à zéro. 0 ne fixe aucune limite.';
 }

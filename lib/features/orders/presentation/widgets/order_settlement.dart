@@ -56,6 +56,13 @@ class OrderSettlementLines extends StatelessWidget {
               : l10n.moneyRestaurantCommission(rate('restaurant_rate')),
           '+${dzd(m['restaurant_commission'])}',
         ),
+        // Its part of the delivery: the driver's commission is taken on it too,
+        // and the driver hands over that much less
+        if (m['restaurant_added'] > 0)
+          OrderAmount(
+            isStore ? l10n.moneyStoreAdded : l10n.moneyRestaurantAdded,
+            dzd(m['restaurant_added']),
+          ),
         if (byDriver && m.isShared)
           OrderAmount(
             l10n.moneyDriverCommission(rate('driver_rate')),

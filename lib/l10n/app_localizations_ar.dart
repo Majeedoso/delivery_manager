@@ -1856,10 +1856,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingNoDriverAlertMinutesName => 'طلب بلا سائق: المدة قبل كل تنبيه (بالدقائق)';
 
   @override
-  String get settingNoDriverAlertMinutesRole => 'المدة التي ينتظر فيها طلب جاهز سائقًا قبل تنبيه موظفي التحقق، ثم بين كل تذكير وآخر';
+  String get settingNoDriverAlertMinutesRole => 'المدة التي ينتظر فيها الطلب سائقًا قبل تنبيه موظفي التحقق، ثم بين كل تذكير وآخر';
 
   @override
-  String get settingNoDriverAlertMinutesHelp => 'حين يبلغ كل سائق أقصى عدد مسموح به من الطلبات، قد ينتظر طلب جاهز ولا أحد يأخذه. فإذا طال انتظاره هذه المدة، يتلقى موظفو التحقق تنبيهًا عاجلًا ويجدونه بين الطلبات المتعثرة مع رقمَي العميل والمطعم، ليعرضوه من جديد أو يلغوه. وما دام ينتظر يُذكَّرون به كلما مرت هذه المدة، إلى أن يأخذه سائق. يتحقق الخادم كل 5 دقائق، فقد يتأخر التنبيه حتى 5 دقائق. وإذا عُرض الطلب من جديد تُحسب الدقائق من تلك اللحظة.';
+  String get settingNoDriverAlertMinutesHelp => 'قد ينتظر طلب، حُضِّر أم لم يُحضَّر، ولا أحد يأخذه. فإذا طال انتظاره هذه المدة، يتلقى موظفو التحقق تنبيهًا عاجلًا ويجدونه بين الطلبات المتعثرة مع رقمَي العميل والمطعم، ليعرضوه من جديد أو يلغوه. وإذا كان العميل قد زاد رسوم التوصيل للتو، فللسائقين مهلتهم أولًا. وإذا رفض جميع السائقين ولم يعد بوسع العميل أن يضيف شيئًا، يُنبَّه موظفو التحقق فورًا. وما دام الطلب ينتظر يُذكَّرون به كلما مرت هذه المدة. يتحقق الخادم كل 5 دقائق، فقد يتأخر التنبيه حتى 5 دقائق. وإذا عُرض الطلب من جديد تُحسب الدقائق من تلك اللحظة.';
 
   @override
   String get settingMaxArrivalNoticesName => 'إشعارات الوصول لكل طلب';
@@ -3384,4 +3384,95 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get placeKindSaved => 'تم تغيير نوع المحل';
+
+  @override
+  String get stepOpenedToAll => 'عُرض على جميع السائقين';
+
+  @override
+  String stepFeeAdded(String price) {
+    return 'أُضيف $price إلى رسوم التوصيل';
+  }
+
+  @override
+  String orderFeeAdded(String price) {
+    return 'أضافه العميل: $price';
+  }
+
+  @override
+  String get moneyRestaurantAdded => 'أضافه المطعم للسائق';
+
+  @override
+  String get moneyStoreAdded => 'أضافه المتجر للسائق';
+
+  @override
+  String get settingWaitForDriverBeforePreparingName => 'انتظار السائق قبل التحضير';
+
+  @override
+  String get settingWaitForDriverBeforePreparingRole => 'لا يُحضَّر طلب التوصيل إلا بعد أن يقبله سائق';
+
+  @override
+  String get settingWaitForDriverBeforePreparingHelp => 'يقبل المطعم أو المتجر الطلب، ثم يُعرض على السائقين، ولا يُحضَّر شيء قبل أن يقبله أحدهم. وإذا لم يقبله أحد، يمكن للعميل أن يزيد رسوم التوصيل أو ينتظر أو يلغي الطلب مجانًا. وحين يكون الإعداد متوقفًا يمكن تحضير الطلب فورًا، ولا يستطيع العميل إضافة شيء. أما الطلبات التي تُستلم أو تُؤكل في المكان فلا سائق لها ولا تنتظر أبدًا.';
+
+  @override
+  String get settingNoDriverCustomerMinutesName => 'لا سائق بعد: المدة قبل إبلاغ العميل (بالدقائق)';
+
+  @override
+  String get settingNoDriverCustomerMinutesRole => 'المدة الممنوحة للسائقين قبل إبلاغ العميل بأن أحدًا لم يقبل';
+
+  @override
+  String get settingNoDriverCustomerMinutesHelp => 'بعد هذه المدة، أو فور رفض جميع السائقين، يتلقى العميل تنبيهًا ويمكنه أن يزيد رسوم التوصيل أو ينتظر أو يلغي الطلب مجانًا. وكلما أضاف العميل مبلغًا، يُسأل السائقون من جديد للمدة نفسها. وإذا اختار المطعم سؤال سائقيه المفضلين أولًا، فلهم هذه المدة قبل سائر السائقين. يتحقق الخادم كل 5 دقائق، فقد يتأخر التنبيه حتى 5 دقائق.';
+
+  @override
+  String get settingMaxDeliveryFeeAddedName => 'أقصى ما يمكن للعميل إضافته إلى رسوم التوصيل (DZD)';
+
+  @override
+  String get settingMaxDeliveryFeeAddedRole => 'للطلب الواحد، مجموع ما يضيفه العميل';
+
+  @override
+  String get settingMaxDeliveryFeeAddedHelp => 'حين لا يقبل أي سائق، يمكن للعميل أن يضيف 20 أو 50 أو 100 DZD، أو يكتب مبلغًا من مضاعفات 5 لا يقل عن 20. ثم يُسأل السائقون من جديد بالرسوم الجديدة. تأخذ المنصة نسبتها منه كما تأخذها من باقي رسوم التوصيل، وما يبقى للسائق. القيمة 0 تمنع أي إضافة، وكذلك كل قيمة أقل من 20.';
+
+  @override
+  String get settingScheduledDeliveryOpensMinutesName => 'توصيل مجدول: يُفتح قبل موعده (بالدقائق)';
+
+  @override
+  String get settingScheduledDeliveryOpensMinutesRole => 'المدة قبل الموعد التي يصل فيها طلب التوصيل المجدول إلى المطعم أو المتجر والسائقين';
+
+  @override
+  String get settingScheduledDeliveryOpensMinutesHelp => 'بالقيمة 15 يُفتح طلب التوصيل المحدد للساعة 20:00 عند 19:45: يظهر بين الطلبات الجديدة للمطعم أو المتجر، ويمكن للسائقين قبوله، فيُحضَّر في موعده. ولا يُسجَّل جاهزًا قبل موعده أبدًا. وبالقيمة 0 يُفتح في موعده، كما يحدث حين لا تنتظر طلبات التوصيل سائقًا.';
+
+  @override
+  String get settingNoDriverCancelMinutesName => 'بلا سائق: المدة قبل إلغاء الطلب (بالدقائق)';
+
+  @override
+  String get settingNoDriverCancelMinutesRole => 'المدة التي ينتظر فيها الطلب سائقًا قبل أن يُلغى تلقائيًا';
+
+  @override
+  String get settingNoDriverCancelMinutesHelp => 'الطلب الذي لم يقبله أي سائق طوال هذه المدة، ولم يُحضَّر بعد، يُلغى تلقائيًا، وإلا فقد يقبله سائق صباح اليوم التالي فيُحضَّر دون أن ينتظره أحد. ويُبلَّغ العميل والمطعم أو المتجر بالسبب. أما الطلب الذي حُضِّر فلا يُلغى تلقائيًا أبدًا. وتُحسب المدة من جديد حين يعيد موظف التحقق عرض الطلب، أو حين يتخلى عنه سائق. القيمة 0 تعني عدم الإلغاء أبدًا.';
+
+  @override
+  String get settingRestaurantAddsForDriverName => 'ما يضيفه المطعم أو المتجر للسائق';
+
+  @override
+  String get settingRestaurantAddsForDriverRole => 'يمكن للمطعم أو المتجر أن يدفع للسائق جزءًا من التوصيل';
+
+  @override
+  String get settingRestaurantAddsForDriverHelp => 'يكتب كل مطعم أو متجر في ملفه ما يضيفه للسائق حسب سعر الطلب، ويمكنه تغيير المبلغ لطلب ما عند قبوله. يدفع العميل المبلغ نفسه، ويسلّم السائق للمطعم أو المتجر أقل بهذا القدر. وتأخذ المنصة منه أيضًا نسبتها من التوصيل. وحين يكون الإعداد متوقفًا لا يُضاف شيء إلى الطلبات الجديدة، وتبقى المبالغ المكتوبة محفوظة إلى أن تعيد تشغيله.';
+
+  @override
+  String get settingMaxRestaurantAddsForDriverName => 'أقصى ما يضيفه المطعم أو المتجر للسائق (DZD)';
+
+  @override
+  String get settingMaxRestaurantAddsForDriverRole => 'أعلى مبلغ للطلب الواحد';
+
+  @override
+  String get settingMaxRestaurantAddsForDriverHelp => 'يحدّ المبالغ المكتوبة في الملف والمبلغ المكتوب عند قبول الطلب. وفي كل الأحوال لا يضيف المطعم أو المتجر أكثر من سعر ما طُلب. القيمة 0 تمنع أي إضافة.';
+
+  @override
+  String get settingMaxNoDriverRemindersName => 'طلب بلا سائق: أقصى عدد من التذكيرات';
+
+  @override
+  String get settingMaxNoDriverRemindersRole => 'عدد المرات التي يُذكَّر فيها موظفو التحقق بطلب لا يأخذه أي سائق';
+
+  @override
+  String get settingMaxNoDriverRemindersHelp => 'بعد التنبيه الأول، يُذكَّر موظفو التحقق بالطلب الذي ما زال ينتظر، بهذا العدد من المرات على الأكثر. ويبدأ العدّ من جديد إذا عُرض الطلب على السائقين مرة أخرى. القيمة 0 تعني بلا حد.';
 }

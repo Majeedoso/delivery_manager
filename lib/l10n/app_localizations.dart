@@ -3718,13 +3718,13 @@ abstract class AppLocalizations {
   /// The platform setting no_driver_alert_minutes: its what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'How long a ready order waits for a driver before the operators are alerted, then between reminders'**
+  /// **'How long an order waits for a driver before the operators are alerted, then between reminders'**
   String get settingNoDriverAlertMinutesRole;
 
   /// The platform setting no_driver_alert_minutes: its how it works
   ///
   /// In en, this message translates to:
-  /// **'When every driver holds the most orders allowed, a ready order can wait with nobody to take it. Once it has waited this long, the operators get an urgent alert and find it among their problem orders, with the customer\'s and the restaurant\'s numbers, to offer it again or cancel it. While it still waits, they are reminded each time this many minutes pass, until a driver takes it. The server checks every 5 minutes, so an alert can come up to 5 minutes later. Offering it again counts the minutes from then.'**
+  /// **'An order, prepared or not, can wait with nobody to take it. Once it has waited this long, the operators get an urgent alert and find it among their problem orders, with the customer\'s and the restaurant\'s numbers, to offer it again or cancel it. When the customer has just added to the delivery fee, the drivers get their minutes first. When every driver has refused and the customer can add no more, the operators are alerted at once. While it still waits, they are reminded each time this many minutes pass. The server checks every 5 minutes, so an alert can come up to 5 minutes later. Offering it again counts the minutes from then.'**
   String get settingNoDriverAlertMinutesHelp;
 
   /// The platform setting max_arrival_notices: its name
@@ -6444,6 +6444,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kind of place changed'**
   String get placeKindSaved;
+
+  /// Order timeline: the restaurant's preferred drivers did not accept, every driver is asked
+  ///
+  /// In en, this message translates to:
+  /// **'Offered to all the drivers'**
+  String get stepOpenedToAll;
+
+  /// Order timeline: the customer added money to find a driver (50 DZD); who did it is said under it
+  ///
+  /// In en, this message translates to:
+  /// **'{price} added to the delivery fee'**
+  String stepFeeAdded(String price);
+
+  /// Under an order's delivery fee: the part of it the customer added to find a driver
+  ///
+  /// In en, this message translates to:
+  /// **'Added by the customer: {price}'**
+  String orderFeeAdded(String price);
+
+  /// Order's money: the part of the delivery the restaurant pays the driver
+  ///
+  /// In en, this message translates to:
+  /// **'Added by the restaurant for the driver'**
+  String get moneyRestaurantAdded;
+
+  /// Order's money: the part of the delivery the store pays the driver
+  ///
+  /// In en, this message translates to:
+  /// **'Added by the store for the driver'**
+  String get moneyStoreAdded;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for a driver before preparing'**
+  String get settingWaitForDriverBeforePreparingName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'A delivery is prepared only once a driver has accepted it'**
+  String get settingWaitForDriverBeforePreparingRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'The restaurant or the store accepts the order, then the drivers are asked, and nothing is prepared until one of them accepts. When nobody accepts, the customer can add to the delivery fee, wait, or cancel for free. Switched off, a delivery can be prepared at once, and the customer can add nothing. Pickup and dine-in have no driver and never wait.'**
+  String get settingWaitForDriverBeforePreparingHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'No driver yet: minutes before the customer is told'**
+  String get settingNoDriverCustomerMinutesName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How long the drivers are asked before the customer reads that nobody accepted'**
+  String get settingNoDriverCustomerMinutesRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'After these minutes, or as soon as every driver has refused, the customer gets an alert and can add to the delivery fee, wait, or cancel for free. Each time the customer adds money, the drivers are asked again for the same time. When a restaurant asks its preferred drivers first, they get this time before all the others. The server checks every 5 minutes, so the alert can come up to 5 minutes later.'**
+  String get settingNoDriverCustomerMinutesHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Most a customer can add to the delivery fee (DZD)'**
+  String get settingMaxDeliveryFeeAddedName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'For one order, all the customer\'s additions together'**
+  String get settingMaxDeliveryFeeAddedRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'When no driver accepts, the customer can add 20, 50 or 100 DZD, or type an amount: a multiple of 5, at least 20. The drivers are then asked again at the new fee. The platform takes its percentage on it, as on the rest of the delivery fee, and the driver gets what is left. 0 allows no addition, and so does anything below 20.'**
+  String get settingMaxDeliveryFeeAddedHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery for later: opens before its hour (minutes)'**
+  String get settingScheduledDeliveryOpensMinutesName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How long before its hour the restaurant or the store and the drivers get a delivery ordered for later'**
+  String get settingScheduledDeliveryOpensMinutesRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'With 15, a delivery for 20:00 opens at 19:45: it joins the new orders of its restaurant or store, and the drivers can accept it, so that it is prepared on time. It is never marked ready before its hour. With 0 it opens at its hour, as it does while deliveries do not wait for a driver.'**
+  String get settingScheduledDeliveryOpensMinutesHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'No driver: minutes before the order is cancelled'**
+  String get settingNoDriverCancelMinutesName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How long an order waits for a driver before it is cancelled by itself'**
+  String get settingNoDriverCancelMinutesRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'An order no driver has accepted for this long, and so not prepared, is cancelled by itself: otherwise a driver could accept it the next morning, and it would be prepared for nobody. The customer and the restaurant or the store are told why. An order already prepared is never cancelled by itself. The minutes start again when an operator offers it again, or when a driver gives it back. 0 never cancels.'**
+  String get settingNoDriverCancelMinutesHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants and stores add for the driver'**
+  String get settingRestaurantAddsForDriverName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'A restaurant or a store can pay the driver a part of the delivery'**
+  String get settingRestaurantAddsForDriverRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'In its profile, each one writes how much it adds for the driver, by the price of the order, and it can change the amount of an order as it accepts it. The customer pays the same: the driver hands the restaurant or the store that much less. The platform takes its percentage of the delivery on it too. Switched off, nothing is added to the new orders, and the amounts written are kept for the day you switch it on again.'**
+  String get settingRestaurantAddsForDriverHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Most a restaurant or a store can add for the driver (DZD)'**
+  String get settingMaxRestaurantAddsForDriverName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'The highest amount for one order'**
+  String get settingMaxRestaurantAddsForDriverRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'It limits the amounts written in the profile and the one typed as an order is accepted. Whatever it is, a restaurant or a store never adds more than the price of what was ordered. 0 allows nothing.'**
+  String get settingMaxRestaurantAddsForDriverHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Order without a driver: most reminders'**
+  String get settingMaxNoDriverRemindersName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How many times the operators are reminded of one order no driver takes'**
+  String get settingMaxNoDriverRemindersRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'After the first alert, the operators are reminded of an order that still waits, at most this many times. Offering it to the drivers again starts the count over. 0 sets no limit.'**
+  String get settingMaxNoDriverRemindersHelp;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

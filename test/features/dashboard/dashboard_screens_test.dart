@@ -650,7 +650,7 @@ void main() {
     }
   });
 
-  // Every setting the server has today (55) has its texts in the three
+  // Every setting the server has today has its texts in the three
   // languages; one added since shows its key
   test('every setting of the server has its name, its line and its help', () {
     const serverSettings = [
@@ -690,11 +690,14 @@ void main() {
       'max_coupon_categories',
       'max_coupons_per_category',
       'max_delivery_distance_km',
+      'max_delivery_fee_added',
       'max_driver_concurrent_orders',
       'max_items_per_order',
       'max_items_per_shop_order',
+      'max_no_driver_reminders',
       'max_quantity_per_item',
       'max_quantity_per_shop_item',
+      'max_restaurant_adds_for_driver',
       'max_route_lookups_per_customer_per_day',
       'max_route_lookups_per_day',
       'max_saved_addresses',
@@ -702,16 +705,21 @@ void main() {
       'min_order_scheduling_minutes',
       'minimum_delivery_fee',
       'no_driver_alert_minutes',
+      'no_driver_cancel_minutes',
+      'no_driver_customer_minutes',
       'number_of_orders_to_be_trusted',
       'otp_resend_wait_seconds',
       'otp_validity_minutes',
       'price_per_meter',
       'privacy_policy_url',
       'rain_fee_enabled',
+      'restaurant_adds_for_driver',
       'route_cache_minutes',
+      'scheduled_delivery_opens_minutes',
       'system_manager_delivery_fee_percentage',
       'system_manager_order_percentage',
       'terms_of_service_url',
+      'wait_for_driver_before_preparing',
     ];
     for (final language in ['en', 'fr', 'ar']) {
       final l10n = lookupAppLocalizations(Locale(language));

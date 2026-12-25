@@ -122,6 +122,15 @@ void main() {
       expect((before.deliveryFeeRain, before.slotPricePerMeter), (0, null));
     });
 
+    test('what the customer added to the fee to find a driver, none from an '
+        'older server', () {
+      final sent = managerOrderJson(deliveryFeeAdded: 50);
+      expect(ManagerOrderModel.fromJson(sent).price.deliveryFeeAdded, 50);
+
+      sent.remove('delivery_fee_added');
+      expect(ManagerOrderModel.fromJson(sent).price.deliveryFeeAdded, 0);
+    });
+
     test('an operator\'s refusal, with its reason', () {
       final order = ManagerOrderModel.fromJson(
         managerOrderJson(
@@ -350,6 +359,27 @@ void main() {
       );
       expect(details.timeline[2].byRole, isNull, reason: 'the system');
       expect(details.timeline[6].driver, 'Karim');
+    });
+
+    test('the step of an addition says how much', () {
+      final details = OrderDetailsModel.fromJson(
+        orderDetailsJson(
+          timeline: [
+            orderStepJson('placed', '2026-09-30T10:40:00.000000Z'),
+            orderStepJson(
+              'fee_added',
+              '2026-09-30T10:52:00.000000Z',
+              status: 'restaurant_confirmed',
+              role: 'customer',
+              name: 'Samir Haddad',
+              amount: 50,
+            ),
+          ],
+        )['data'] as Map<String, dynamic>,
+      );
+
+      expect(details.timeline.map((step) => step.amount), [null, 50]);
+      expect(details.timeline.first, isNot(details.timeline.last));
     });
 
     test('a step without a time is left out', () {

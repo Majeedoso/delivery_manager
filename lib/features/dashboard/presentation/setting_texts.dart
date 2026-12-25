@@ -213,6 +213,46 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingNoDriverAlertMinutesRole,
     help: l10n.settingNoDriverAlertMinutesHelp,
   ),
+  'max_no_driver_reminders' => SettingTexts(
+    name: l10n.settingMaxNoDriverRemindersName,
+    role: l10n.settingMaxNoDriverRemindersRole,
+    help: l10n.settingMaxNoDriverRemindersHelp,
+  ),
+  'wait_for_driver_before_preparing' => SettingTexts(
+    name: l10n.settingWaitForDriverBeforePreparingName,
+    role: l10n.settingWaitForDriverBeforePreparingRole,
+    help: l10n.settingWaitForDriverBeforePreparingHelp,
+  ),
+  'no_driver_customer_minutes' => SettingTexts(
+    name: l10n.settingNoDriverCustomerMinutesName,
+    role: l10n.settingNoDriverCustomerMinutesRole,
+    help: l10n.settingNoDriverCustomerMinutesHelp,
+  ),
+  'max_delivery_fee_added' => SettingTexts(
+    name: l10n.settingMaxDeliveryFeeAddedName,
+    role: l10n.settingMaxDeliveryFeeAddedRole,
+    help: l10n.settingMaxDeliveryFeeAddedHelp,
+  ),
+  'scheduled_delivery_opens_minutes' => SettingTexts(
+    name: l10n.settingScheduledDeliveryOpensMinutesName,
+    role: l10n.settingScheduledDeliveryOpensMinutesRole,
+    help: l10n.settingScheduledDeliveryOpensMinutesHelp,
+  ),
+  'no_driver_cancel_minutes' => SettingTexts(
+    name: l10n.settingNoDriverCancelMinutesName,
+    role: l10n.settingNoDriverCancelMinutesRole,
+    help: l10n.settingNoDriverCancelMinutesHelp,
+  ),
+  'restaurant_adds_for_driver' => SettingTexts(
+    name: l10n.settingRestaurantAddsForDriverName,
+    role: l10n.settingRestaurantAddsForDriverRole,
+    help: l10n.settingRestaurantAddsForDriverHelp,
+  ),
+  'max_restaurant_adds_for_driver' => SettingTexts(
+    name: l10n.settingMaxRestaurantAddsForDriverName,
+    role: l10n.settingMaxRestaurantAddsForDriverRole,
+    help: l10n.settingMaxRestaurantAddsForDriverHelp,
+  ),
   'max_arrival_notices' => SettingTexts(
     name: l10n.settingMaxArrivalNoticesName,
     role: l10n.settingMaxArrivalNoticesRole,

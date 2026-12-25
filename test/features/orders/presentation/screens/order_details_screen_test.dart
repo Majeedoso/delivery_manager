@@ -314,6 +314,46 @@ void main() {
       );
     });
 
+    // The owner's decision, 2026-12-25: the preferred drivers first, then
+    // all of them, then the customer may add to the delivery fee
+    testWidgets('the search for a driver: offered to all, then what the '
+        'customer added', (tester) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            timeline: [
+              orderStepJson(
+                'opened_to_all',
+                '2026-09-30T10:50:00Z',
+                status: 'restaurant_confirmed',
+              ),
+              orderStepJson(
+                'fee_added',
+                '2026-09-30T10:56:00Z',
+                status: 'restaurant_confirmed',
+                role: 'customer',
+                name: 'Samir Haddad',
+                amount: 50,
+              ),
+            ],
+          ),
+        ),
+      );
+
+      await expectStep(
+        tester,
+        'Offered to all the drivers',
+        lines: [at('2026-09-30T10:50:00Z')],
+      );
+      await expectStep(
+        tester,
+        '50 DZD added to the delivery fee',
+        lines: [at('2026-09-30T10:56:00Z'), '${en.customer}: Samir Haddad'],
+      );
+      expect(find.textContaining('Status changed'), findsNothing);
+    });
+
     testWidgets('a cancellation says who cancelled it, and why', (
       tester,
     ) async {
@@ -614,6 +654,29 @@ void main() {
       expect(find.text('40 DZD'), findsOneWidget);
     });
 
+    testWidgets('what the customer added to find a driver, under the fee', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: shown(
+          detailsOf(
+            order: managerOrderJson(deliveryFeeRain: 35, deliveryFeeAdded: 50),
+          ),
+        ),
+      );
+
+      await scrollTo(tester, find.text(en.deliveryFee));
+      expect(
+        find.text('Rain: +35 DZD · Added by the customer: 50 DZD'),
+        findsOneWidget,
+      );
+
+      states.add(shown(detailsOf()));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Added by the customer'), findsNothing);
+    });
+
     testWidgets('a discount\'s centimes and what rounding the payment up to '
         '5 DZD added', (tester) async {
       await pump(
@@ -841,6 +904,50 @@ void main() {
       }
       expect(find.text(en.moneyCommissionAbsorbed), findsNothing);
     });
+
+    // The owner's decision, 2026-12-25: it explains the driver's commission,
+    // taken on it too, and what the driver hands over
+    for (final (storeType, label) in [
+      ('restaurant', 'Added by the restaurant for the driver'),
+      ('store', 'Added by the store for the driver'),
+    ]) {
+      testWidgets('a part of the delivery the $storeType pays: said with its '
+          'amount, before any driver took it too', (tester) async {
+        final order = managerOrderJson(storeType: storeType);
+        await pump(
+          tester,
+          state: shown(
+            detailsOf(
+              order: order,
+              money: orderMoneyJson(overrides: {'restaurant_added': 50}),
+            ),
+          ),
+        );
+        await expectLine(tester, label, '50 DZD');
+
+        states.add(
+          shown(
+            detailsOf(
+              order: order,
+              money: orderMoneyJson(
+                overrides: {
+                  for (final name in driverFiguresOfMoney) name: null,
+                  'restaurant_added': 50,
+                  'settled_at': null,
+                },
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(en.moneyWaitsForDriver), findsOneWidget);
+        await expectLine(tester, label, '50 DZD');
+
+        states.add(shown(detailsOf(order: order, money: orderMoneyJson())));
+        await tester.pumpAndSettle();
+        expect(find.text(label), findsNothing);
+      });
+    }
 
     testWidgets('a delivery no driver took yet: the cash waits for one', (
       tester,
@@ -1089,6 +1196,7 @@ void main() {
       rounding: 1.25,
       deliveryFeeRain: 35,
       slotPricePerMeter: 0.0125,
+      deliveryFeeAdded: 100,
       reason: 'The restaurant was closed for the holiday',
     ),
     money: orderMoneyJson(
@@ -1098,6 +1206,7 @@ void main() {
         'rounding_to_restaurant': 2.5,
         'system_owes_driver': 10,
         'driver_bonus': 40,
+        'restaurant_added': 50,
         'reversed_at': '2026-12-17T09:00:00+00:00',
       },
     ),
@@ -1110,6 +1219,14 @@ void main() {
         name: 'Karim',
         reason: 'The customer was not answering the phone',
         notes: 'Waited ten minutes at the door',
+      ),
+      orderStepJson('opened_to_all', '2026-09-30T11:10:00Z'),
+      orderStepJson(
+        'fee_added',
+        '2026-09-30T11:15:00Z',
+        role: 'customer',
+        name: 'Abdelkader Benmohamed-Boumediene',
+        amount: 100,
       ),
       orderStepJson(
         'no_driver_alert',
@@ -1151,7 +1268,11 @@ void main() {
       reason: 'Closed for the holiday',
     ),
     money: orderMoneyJson(
-      overrides: {'restaurant_owes_system': 28, 'driver_bonus': 40},
+      overrides: {
+        'restaurant_owes_system': 28,
+        'driver_bonus': 40,
+        'restaurant_added': 50,
+      },
     ),
     timeline: [
       ...deliveredTimelineJson(),

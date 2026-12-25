@@ -154,6 +154,8 @@ String orderStepLabel(
       'driver_gave_back' => l10n.stepDriverGaveBack,
       'resent_to_pool' => l10n.stepResentToPool,
       'no_driver_alert' => l10n.stepNoDriverAlert,
+      'opened_to_all' => l10n.stepOpenedToAll,
+      'fee_added' => l10n.stepFeeAdded(orderMoney(l10n, step.amount ?? 0)),
       // Their status says which (a cancellation, who cancelled)
       'picked_up' ||
       'on_delivery' ||
@@ -216,7 +218,8 @@ String dishOptionChanges(AppLocalizations l10n, OrderDish dish) => [
 /// 5 DZD added. Each discount names its codes and is followed by the total it
 /// leaves; the last total is the net total, what the customer was charged. A
 /// line: its label, its amount, whether it is a total, and a discount's codes
-/// (under the delivery fee, where it came from: the hour slot, the rain).
+/// (under the delivery fee, where it came from: the hour slot, the rain, what
+/// the customer added to find a driver).
 List<(String, String, bool, String?)> orderPriceSteps(
   AppLocalizations l10n,
   ManagerOrder order,
@@ -279,6 +282,8 @@ List<(String, String, bool, String?)> orderPriceSteps(
         l10n.orderFeeRain(
           l10n.rainExtra('${price.deliveryFeeRain}', l10n.currency),
         ),
+      if (price.deliveryFeeAdded > 0)
+        l10n.orderFeeAdded(orderMoney(l10n, price.deliveryFeeAdded)),
     ];
     steps.add((
       l10n.deliveryFee,
