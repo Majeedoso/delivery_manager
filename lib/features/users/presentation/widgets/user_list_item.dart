@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 import 'package:delivery_manager/features/users/presentation/widgets/user_labels.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
@@ -15,6 +16,11 @@ class UserListItem extends StatelessWidget {
   final VoidCallback? onSuspend;
   final VoidCallback? onActivate;
 
+  /// The kinds this restaurant or shop can be given: chosen when there are
+  /// two or more.
+  final List<Kind> kinds;
+  final ValueChanged<int>? onKindChanged;
+
   const UserListItem({
     super.key,
     required this.user,
@@ -23,6 +29,8 @@ class UserListItem extends StatelessWidget {
     this.onReject,
     this.onSuspend,
     this.onActivate,
+    this.kinds = const [],
+    this.onKindChanged,
   });
 
   Color _getRoleColor() {
@@ -187,6 +195,48 @@ class UserListItem extends StatelessWidget {
     );
   }
 
+  Widget _buildKindDropdown(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final language = Localizations.localeOf(context).languageCode;
+
+    return DropdownButton2<int>(
+      isExpanded: true,
+      value: kinds.any((kind) => kind.id == user.kindId) ? user.kindId : null,
+      items: [
+        for (final kind in kinds)
+          DropdownMenuItem<int>(
+            value: kind.id,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                kind.isActive
+                    ? kind.nameIn(language)
+                    : localizations.hiddenKind(kind.nameIn(language)),
+              ),
+            ),
+          ),
+      ],
+      onChanged: isUpdating
+          ? null
+          : (kindId) {
+              if (kindId != null && kindId != user.kindId) {
+                onKindChanged?.call(kindId);
+              }
+            },
+      underline: const SizedBox.shrink(),
+      buttonStyleData: ButtonStyleData(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey[300]!),
+        ),
+      ),
+      dropdownStyleData: DropdownStyleData(
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -325,6 +375,19 @@ class UserListItem extends StatelessWidget {
               ],
               const SizedBox(height: 12),
               _buildStatusDropdown(context),
+              if (kinds.length > 1) ...[
+                const SizedBox(height: 12),
+                Text(
+                  AppLocalizations.of(context)!.kindOfPlace,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 4),
+                Semantics(
+                  identifier: 'user.kind',
+                  container: true,
+                  child: _buildKindDropdown(context),
+                ),
+              ],
             ],
           ),
         ),

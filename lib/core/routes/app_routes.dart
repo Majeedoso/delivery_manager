@@ -109,6 +109,11 @@ class AppRoutes {
   static const String catalog = '/catalog';
   static const String catalogProduct = '/catalog-product';
 
+  // The kinds of places on the customer's home; a kind's form (arguments:
+  // the Kind to edit, none for a new one), which pops the kinds saved
+  static const String kinds = '/kinds';
+  static const String kind = '/kind';
+
   // User management routes
   static const String users = '/users';
 

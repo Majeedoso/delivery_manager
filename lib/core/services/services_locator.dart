@@ -125,6 +125,11 @@ import '../../features/catalog/data/repository/catalog_repository_impl.dart';
 import '../../features/catalog/domain/repository/base_catalog_repository.dart';
 import '../../features/catalog/domain/usecases/catalog_usecases.dart';
 import '../../features/catalog/presentation/controller/catalog_bloc.dart';
+import '../../features/kinds/data/datasource/kinds_remote_data_source.dart';
+import '../../features/kinds/data/repository/kinds_repository_impl.dart';
+import '../../features/kinds/domain/repository/base_kinds_repository.dart';
+import '../../features/kinds/domain/usecases/kinds_usecases.dart';
+import '../../features/kinds/presentation/controller/kinds_bloc.dart';
 import '../../features/orders/data/datasource/orders_remote_data_source.dart';
 import '../../features/orders/data/repository/orders_repository_impl.dart';
 import '../../features/orders/domain/repository/base_orders_repository.dart';
@@ -543,6 +548,8 @@ class ServicesLocator {
         rejectUserUseCase: sl(),
         suspendUserUseCase: sl(),
         activateUserUseCase: sl(),
+        getKindsUseCase: sl(),
+        setPlaceKindUseCase: sl(),
       ),
     );
 
@@ -656,6 +663,21 @@ class ServicesLocator {
     sl.registerLazySingleton(() => SaveCatalogProductUseCase(sl()));
     sl.registerFactory(
       () => CatalogBloc(getCatalog: sl(), saveProduct: sl()),
+    );
+
+    // The kinds of places on the customer's home
+    sl.registerLazySingleton<BaseKindsRemoteDataSource>(
+      () => KindsRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseKindsRepository>(
+      () => KindsRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetKindsUseCase(sl()));
+    sl.registerLazySingleton(() => SaveKindUseCase(sl()));
+    sl.registerLazySingleton(() => OrderKindsUseCase(sl()));
+    sl.registerLazySingleton(() => SetPlaceKindUseCase(sl()));
+    sl.registerFactory(
+      () => KindsBloc(getKinds: sl(), saveKind: sl(), orderKinds: sl()),
     );
 
     // Dashboard Remote Data Source

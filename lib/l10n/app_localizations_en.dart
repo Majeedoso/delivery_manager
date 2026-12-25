@@ -3297,4 +3297,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoNotPicked => 'The photo could not be used. Check that the app may use the camera and your photos, then try again.';
+
+  @override
+  String get kinds => 'Kinds of places';
+
+  @override
+  String get kindsHint => 'Customers see these pictures first on their home, in this order. A change shows the next time their app starts.';
+
+  @override
+  String get addKind => 'Add a kind';
+
+  @override
+  String get editKind => 'Edit the kind';
+
+  @override
+  String get kindSaved => 'Kind saved';
+
+  @override
+  String get newKindHint => 'Customers do not see a new kind until you switch it on in the list.';
+
+  @override
+  String get nameInArabic => 'Name in Arabic';
+
+  @override
+  String get nameInFrench => 'Name in French';
+
+  @override
+  String get nameInEnglish => 'Name in English';
+
+  @override
+  String get kindNameRequired => 'Write the name in the three languages';
+
+  @override
+  String get kindWorksLike => 'Its places work like';
+
+  @override
+  String get kindWorksLikeHint => 'A restaurant sells dishes, a store sells products. You cannot change this later.';
+
+  @override
+  String placesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+      zero: 'No place yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kindOfPlace => 'Kind of place';
+
+  @override
+  String hiddenKind(String name) {
+    return '$name (hidden)';
+  }
+
+  @override
+  String get placeKindSaved => 'Kind of place changed';
 }

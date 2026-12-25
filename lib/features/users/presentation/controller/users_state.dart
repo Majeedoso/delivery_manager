@@ -1,4 +1,5 @@
 import 'package:delivery_manager/core/utils/enums.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 
 enum UsersAction {
@@ -6,6 +7,7 @@ enum UsersAction {
   rejected,
   suspended,
   activated,
+  kindChanged,
 }
 
 class UsersState {
@@ -17,6 +19,9 @@ class UsersState {
   final Set<int> updatingIds;
   final String errorMessage;
   final UsersAction? action;
+
+  /// Every kind of place, for the choice on a restaurant's or a shop's card.
+  final List<Kind> kinds;
 
   // Current filters
   final UserRole? selectedRole;
@@ -32,6 +37,7 @@ class UsersState {
     this.updatingIds = const {},
     this.errorMessage = '',
     this.action,
+    this.kinds = const [],
     this.selectedRole,
     this.selectedStatus,
     this.searchQuery = '',
@@ -47,6 +53,7 @@ class UsersState {
     String? errorMessage,
     UsersAction? action,
     bool resetAction = false,
+    List<Kind>? kinds,
     UserRole? selectedRole,
     UserStatus? selectedStatus,
     bool clearRoleFilter = false,
@@ -62,6 +69,7 @@ class UsersState {
       updatingIds: updatingIds ?? this.updatingIds,
       errorMessage: errorMessage ?? this.errorMessage,
       action: resetAction ? null : (action ?? this.action),
+      kinds: kinds ?? this.kinds,
       selectedRole:
           clearRoleFilter ? null : (selectedRole ?? this.selectedRole),
       selectedStatus:

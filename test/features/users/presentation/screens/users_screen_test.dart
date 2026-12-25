@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
+import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/users/data/models/user_management_model.dart';
 import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_bloc.dart';
@@ -35,6 +37,7 @@ void main() {
     String name, {
     required String role,
     String? storeType,
+    int? kindId,
     required String status,
     String? phone = '0661234567',
     String? reason,
@@ -47,6 +50,7 @@ void main() {
       phone: phone,
       role: role,
       storeType: storeType,
+      kindId: kindId,
       status: status,
       rejectionReason: reason,
       emailVerifiedAt: verified ? '2026-09-29T08:00:00.000000Z' : null,
@@ -99,6 +103,7 @@ void main() {
     Set<int> updatingIds = const {},
     String errorMessage = '',
     UsersAction? action,
+    List<Kind> kinds = const [],
   }) => UsersState(
     requestState: RequestState.loaded,
     users: list,
@@ -110,6 +115,7 @@ void main() {
     updatingIds: updatingIds,
     errorMessage: errorMessage,
     action: action,
+    kinds: kinds,
   );
 
   setUpAll(registerFallbacks);
@@ -311,6 +317,156 @@ void main() {
       expect(find.text('موظف التحقق'), findsWidgets);
       expect(find.text('Operator'), findsNothing);
     });
+  });
+
+  // The kind of a restaurant or of a shop (the owner's ask, 2026-12-24)
+  group('the kind of a place', () {
+    final kinds = [
+      KindModel.fromJson(kindJson()),
+      KindModel.fromJson(
+        kindJson(id: 2, nameFr: 'Magasins', nameEn: 'Stores', storeType: 'store'),
+      ),
+      KindModel.fromJson(
+        kindJson(
+          id: 3,
+          nameAr: 'الجزارون',
+          nameFr: 'Boucheries',
+          nameEn: 'Butchers',
+          storeType: 'store',
+          isActive: false,
+        ),
+      ),
+    ];
+    final shop = account(
+      16,
+      'Superette Nour',
+      role: 'restaurant',
+      storeType: 'store',
+      kindId: 2,
+      status: 'active',
+    );
+    final kindMenu = find.byType(DropdownButton2<int>);
+
+    testWidgets('is chosen among those that work the same way, a hidden one '
+        'marked', (tester) async {
+      await pump(tester, state: loaded([shop], kinds: kinds));
+      expect(find.text('Kind of place'), findsOneWidget);
+      expect(
+        find.descendant(of: kindMenu, matching: find.text('Stores')),
+        findsOneWidget,
+      );
+
+      await tester.tap(kindMenu);
+      await tester.pumpAndSettle();
+      expect(find.text('Restaurants'), findsNothing);
+      await tester.tap(find.text('Butchers (hidden)').last);
+      await tester.pumpAndSettle();
+
+      final change = added().single as ChangePlaceKindEvent;
+      expect((change.user, change.kindId), (shop, 3));
+    });
+
+    testWidgets('the one it has, tapped again, changes nothing', (
+      tester,
+    ) async {
+      await pump(tester, state: loaded([shop], kinds: kinds));
+      await tester.tap(kindMenu);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Stores').last);
+      await tester.pumpAndSettle();
+
+      verifyNever(() => users.add(any()));
+    });
+
+    testWidgets('is not asked with a single kind, nor of who has no place', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: loaded([phare, yacine, amina], kinds: kinds),
+      );
+
+      expect(kindMenu, findsNothing);
+      expect(find.text('Kind of place'), findsNothing);
+    });
+
+    testWidgets('a kind this list does not hold leaves the choice empty', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: loaded([shop.copyWith(kindId: 9)], kinds: kinds),
+      );
+
+      expect(kindMenu, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('waits while its account changes', (tester) async {
+      await pump(
+        tester,
+        state: loaded([shop], kinds: kinds, updatingIds: {16}),
+        settle: false,
+      );
+
+      expect(
+        tester.widget<DropdownButton2<int>>(kindMenu).onChanged,
+        isNull,
+      );
+    });
+
+    testWidgets('changed, the page says so', (tester) async {
+      await pump(tester, state: loaded([shop], kinds: kinds));
+      states.add(
+        loaded([shop], kinds: kinds, action: UsersAction.kindChanged),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text('Kind of place changed'), findsOneWidget);
+    });
+
+    for (final (locale, name) in const [
+      (Locale('fr'), 'Boucheries (masqué)'),
+      (Locale('ar'), 'الجزارون (مخفي)'),
+    ]) {
+      testWidgets('fits a phone in ${locale.languageCode}', (tester) async {
+        final long = KindModel.fromJson(
+          kindJson(
+            id: 4,
+            nameAr: 'محلات المواد الغذائية والخضر',
+            nameFr: 'Alimentation, fruits, légumes',
+            storeType: 'store',
+            isActive: false,
+          ),
+        );
+        await pump(
+          tester,
+          state: loaded([shop.copyWith(kindId: 4)], kinds: [...kinds, long]),
+          locale: locale,
+        );
+        await tester.tap(kindMenu);
+        await tester.pumpAndSettle();
+
+        expect(find.text(name), findsOneWidget);
+        // A long one shrinks to its line: on two, the line under it was cut
+        expect(
+          tester
+              .getSize(
+                find
+                    .text(
+                      lookupAppLocalizations(
+                        locale,
+                      ).hiddenKind(long.nameIn(locale.languageCode)),
+                    )
+                    .last,
+              )
+              .height,
+          lessThan(30),
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 
   group('the filters', () {

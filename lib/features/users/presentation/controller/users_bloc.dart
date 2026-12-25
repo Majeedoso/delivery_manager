@@ -1,7 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:delivery_manager/core/usecase/base_usecase.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/core/services/logging_service.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
+import 'package:delivery_manager/features/kinds/domain/usecases/kinds_usecases.dart';
 import 'package:delivery_manager/features/users/domain/usecases/get_users_usecase.dart';
 import 'package:delivery_manager/features/users/domain/usecases/approve_user_usecase.dart';
 import 'package:delivery_manager/features/users/domain/usecases/reject_user_usecase.dart';
@@ -16,6 +19,8 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
   final RejectUserUseCase rejectUserUseCase;
   final SuspendUserUseCase suspendUserUseCase;
   final ActivateUserUseCase activateUserUseCase;
+  final GetKindsUseCase getKindsUseCase;
+  final SetPlaceKindUseCase setPlaceKindUseCase;
   final LoggingService _logger;
 
   /// Counts the requests for the list (a load, a filter, a search): the
@@ -29,6 +34,8 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
     required this.rejectUserUseCase,
     required this.suspendUserUseCase,
     required this.activateUserUseCase,
+    required this.getKindsUseCase,
+    required this.setPlaceKindUseCase,
     LoggingService? logger,
   })  : _logger = logger ?? sl<LoggingService>(),
         super(const UsersState()) {
@@ -40,6 +47,8 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
     on<RejectUserEvent>(_onRejectUser);
     on<SuspendUserEvent>(_onSuspendUser);
     on<ActivateUserEvent>(_onActivateUser);
+    on<LoadPlaceKindsEvent>(_onLoadPlaceKinds);
+    on<ChangePlaceKindEvent>(_onChangePlaceKind);
     on<ClearUsersFeedbackEvent>(_onClearFeedback);
   }
 
@@ -375,6 +384,65 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
         // Refresh list
         add(const LoadUsersEvent(showLoading: false));
       },
+    );
+  }
+
+  /// Not read, the cards have no choice of a kind: the accounts matter more.
+  Future<void> _onLoadPlaceKinds(
+    LoadPlaceKindsEvent event,
+    Emitter<UsersState> emit,
+  ) async {
+    final result = await getKindsUseCase(const NoParameters());
+    result.fold(
+      (failure) =>
+          _logger.error('UsersBloc: Failed to load the kinds', error: failure),
+      (kinds) => emit(state.copyWith(kinds: kinds)),
+    );
+  }
+
+  Future<void> _onChangePlaceKind(
+    ChangePlaceKindEvent event,
+    Emitter<UsersState> emit,
+  ) async {
+    final userId = event.user.id;
+    if (state.updatingIds.contains(userId)) return;
+
+    emit(
+      state.copyWith(
+        updatingIds: {...state.updatingIds, userId},
+        errorMessage: '',
+        resetAction: true,
+      ),
+    );
+
+    final result = await setPlaceKindUseCase(
+      PlaceKind(restaurantId: event.user.restaurantId!, kindId: event.kindId),
+    );
+    final updatingIds = {...state.updatingIds}..remove(userId);
+
+    result.fold(
+      (failure) {
+        _logger.error('UsersBloc: Failed to change a kind', error: failure);
+        emit(
+          state.copyWith(
+            updatingIds: updatingIds,
+            errorMessage: failure.message,
+            resetAction: true,
+          ),
+        );
+      },
+      // Nothing else of the account changes: its card says it where it is
+      (_) => emit(
+        state.copyWith(
+          users: [
+            for (final user in state.users)
+              user.id == userId ? user.copyWith(kindId: event.kindId) : user,
+          ],
+          updatingIds: updatingIds,
+          action: UsersAction.kindChanged,
+          errorMessage: '',
+        ),
+      ),
     );
   }
 

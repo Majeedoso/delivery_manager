@@ -56,6 +56,11 @@ import 'package:delivery_manager/features/catalog/domain/usecases/catalog_usecas
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
+import 'package:delivery_manager/features/kinds/domain/usecases/kinds_usecases.dart';
+import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
+import 'package:delivery_manager/features/kinds/presentation/controller/kinds_event.dart';
+import 'package:delivery_manager/features/kinds/presentation/controller/kinds_state.dart';
 import 'package:delivery_manager/features/coupons/data/datasource/coupons_remote_data_source.dart';
 import 'package:delivery_manager/features/coupons/domain/repository/base_coupons_repository.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
@@ -274,6 +279,17 @@ class MockGetCatalogUseCase extends Mock implements GetCatalogUseCase {}
 class MockSaveCatalogProductUseCase extends Mock
     implements SaveCatalogProductUseCase {}
 
+class MockKindsBloc extends MockBloc<KindsEvent, KindsState>
+    implements KindsBloc {}
+
+class MockGetKindsUseCase extends Mock implements GetKindsUseCase {}
+
+class MockSaveKindUseCase extends Mock implements SaveKindUseCase {}
+
+class MockOrderKindsUseCase extends Mock implements OrderKindsUseCase {}
+
+class MockSetPlaceKindUseCase extends Mock implements SetPlaceKindUseCase {}
+
 class MockCampaignsBloc extends MockBloc<CampaignsEvent, CampaignsState>
     implements CampaignsBloc {}
 
@@ -399,6 +415,8 @@ class _AnyOrdersEvent extends Fake implements OrdersEvent {}
 
 class _AnyCatalogEvent extends Fake implements CatalogEvent {}
 
+class _AnyKindsEvent extends Fake implements KindsEvent {}
+
 class _AnyCampaignsEvent extends Fake implements CampaignsEvent {}
 
 class _AnyCouponsEvent extends Fake implements CouponsEvent {}
@@ -467,6 +485,9 @@ void registerFallbacks() {
   registerFallbackValue(_AnyCatalogEvent());
   registerFallbackValue(const CatalogQuery());
   registerFallbackValue(const CatalogDraft(name: '', unit: SaleUnit.piece));
+  registerFallbackValue(_AnyKindsEvent());
+  registerFallbackValue(const KindDraft());
+  registerFallbackValue(const PlaceKind(restaurantId: 0, kindId: 0));
   registerFallbackValue(_AnyCampaignsEvent());
   registerFallbackValue(const CampaignsQuery());
   registerFallbackValue(const CampaignDraft(name: ''));

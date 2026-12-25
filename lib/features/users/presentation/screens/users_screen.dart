@@ -82,6 +82,11 @@ class _UsersScreenState extends State<UsersScreen> {
         icon = Icons.check_circle;
         color = Colors.green.shade800;
         break;
+      case UsersAction.kindChanged:
+        message = localizations.placeKindSaved;
+        icon = Icons.check_circle;
+        color = Colors.green.shade800;
+        break;
     }
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -327,6 +332,15 @@ class _UsersScreenState extends State<UsersScreen> {
         return UserListItem(
           user: user,
           isUpdating: isUpdating,
+          kinds: user.restaurantId == null
+              ? const []
+              : [
+                  for (final kind in state.kinds)
+                    if (kind.isStore == (user.role == UserRole.store)) kind,
+                ],
+          onKindChanged: (kindId) => context.read<UsersBloc>().add(
+            ChangePlaceKindEvent(user, kindId),
+          ),
           onApprove: user.status == UserStatus.pendingApproval
               ? () {
                   context.read<UsersBloc>().add(ApproveUserEvent(user.id));

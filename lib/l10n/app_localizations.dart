@@ -6348,6 +6348,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The photo could not be used. Check that the app may use the camera and your photos, then try again.'**
   String get photoNotPicked;
+
+  /// What the customer's home shows as pictures (Restaurants, Stores...): the home's tile and the page's title
+  ///
+  /// In en, this message translates to:
+  /// **'Kinds of places'**
+  String get kinds;
+
+  /// Over the list of the kinds of places
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see these pictures first on their home, in this order. A change shows the next time their app starts.'**
+  String get kindsHint;
+
+  /// The + button and the title of a new kind's form
+  ///
+  /// In en, this message translates to:
+  /// **'Add a kind'**
+  String get addKind;
+
+  /// The title of a kind's form
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the kind'**
+  String get editKind;
+
+  /// After a kind of place is added or edited
+  ///
+  /// In en, this message translates to:
+  /// **'Kind saved'**
+  String get kindSaved;
+
+  /// In a new kind's form
+  ///
+  /// In en, this message translates to:
+  /// **'Customers do not see a new kind until you switch it on in the list.'**
+  String get newKindHint;
+
+  /// A field in the kind's form
+  ///
+  /// In en, this message translates to:
+  /// **'Name in Arabic'**
+  String get nameInArabic;
+
+  /// A field in the kind's form
+  ///
+  /// In en, this message translates to:
+  /// **'Name in French'**
+  String get nameInFrench;
+
+  /// A field in the kind's form
+  ///
+  /// In en, this message translates to:
+  /// **'Name in English'**
+  String get nameInEnglish;
+
+  /// Under each name left empty in the kind's form
+  ///
+  /// In en, this message translates to:
+  /// **'Write the name in the three languages'**
+  String get kindNameRequired;
+
+  /// Over the choice in a new kind's form: Restaurant or Store
+  ///
+  /// In en, this message translates to:
+  /// **'Its places work like'**
+  String get kindWorksLike;
+
+  /// Under the choice in a new kind's form: Restaurant or Store
+  ///
+  /// In en, this message translates to:
+  /// **'A restaurant sells dishes, a store sells products. You cannot change this later.'**
+  String get kindWorksLikeHint;
+
+  /// On a kind's card: its restaurants or shops
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No place yet} =1{1 place} other{{count} places}}'**
+  String placesCount(int count);
+
+  /// Over the choice of a restaurant's or a shop's kind, on its account's card
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of place'**
+  String get kindOfPlace;
+
+  /// A kind that customers do not see, in the choice of a place's kind
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (hidden)'**
+  String hiddenKind(String name);
+
+  /// After a restaurant or a shop is given another kind
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of place changed'**
+  String get placeKindSaved;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

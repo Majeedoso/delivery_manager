@@ -143,6 +143,7 @@ Map<String, dynamic> managedUserJson({
   String? phone = '0661234567',
   String role = 'driver',
   String? storeType,
+  int? kindId,
   String status = 'pending_approval',
   String? emailVerifiedAt = '2026-09-29T08:00:00.000000Z',
   String? rejectionReason,
@@ -163,6 +164,8 @@ Map<String, dynamic> managedUserJson({
   'role': role,
   // A shop's account has the role `restaurant` too: this tells them apart
   'store_type': storeType ?? (role == 'restaurant' ? 'restaurant' : null),
+  'restaurant_id': role == 'restaurant' ? id + 100 : null,
+  'kind_id': kindId,
   'has_password': false,
   'customer': role == 'customer' ? {'user_id': id, 'trust_level': 'new'} : null,
   'roles': [
@@ -333,6 +336,40 @@ Map<String, dynamic> catalogPageJson(
     'has_more_pages': hasMore,
   },
 }, message: 'Catalog retrieved successfully');
+
+// ---------------------------------------------------- The kinds of places
+
+/// A kind of place on the customer's home as KindController sends it.
+Map<String, dynamic> kindJson({
+  int id = 1,
+  String nameAr = 'المطاعم',
+  String nameFr = 'Restaurants',
+  String nameEn = 'Restaurants',
+  String storeType = 'restaurant',
+  String imageUrl = 'http://test.local/images/kinds/restaurant.png',
+  bool isActive = true,
+  int placesCount = 7,
+}) => {
+  'id': id,
+  'name_ar': nameAr,
+  'name_fr': nameFr,
+  'name_en': nameEn,
+  'store_type': storeType,
+  'image_url': imageUrl,
+  'is_active': isActive,
+  'places_count': placesCount,
+};
+
+/// Every answer about the kinds: all of them, in the home's order.
+Map<String, dynamic> kindsJson(List<Map<String, dynamic>> kinds) => ok({
+  'kinds': kinds,
+  'pagination': {
+    'current_page': 1,
+    'last_page': 1,
+    'per_page': 100,
+    'total': kinds.length,
+  },
+}, message: 'Kinds retrieved successfully');
 
 // ------------------------------------------------------------ Campaigns
 

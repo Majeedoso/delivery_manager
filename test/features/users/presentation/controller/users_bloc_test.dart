@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:delivery_manager/core/error/failure.dart';
+import 'package:delivery_manager/core/usecase/base_usecase.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
+import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/users/data/models/user_management_model.dart';
 import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 import 'package:delivery_manager/features/users/domain/repository/base_users_repository.dart';
@@ -26,6 +29,8 @@ void main() {
   late MockRejectUserUseCase reject;
   late MockSuspendUserUseCase suspend;
   late MockActivateUserUseCase activate;
+  late MockGetKindsUseCase getKinds;
+  late MockSetPlaceKindUseCase setPlaceKind;
 
   ManagedUser account(
     int id, {
@@ -83,10 +88,12 @@ void main() {
     rejectUserUseCase: reject,
     suspendUserUseCase: suspend,
     activateUserUseCase: activate,
+    getKindsUseCase: getKinds,
+    setPlaceKindUseCase: setPlaceKind,
     logger: silentLogger(),
   );
 
-  Matcher state({
+  TypeMatcher<UsersState> state({
     RequestState? requestState,
     List<int>? ids,
     int? currentPage,
@@ -198,10 +205,87 @@ void main() {
     reject = MockRejectUserUseCase();
     suspend = MockSuspendUserUseCase();
     activate = MockActivateUserUseCase();
+    getKinds = MockGetKindsUseCase();
+    setPlaceKind = MockSetPlaceKindUseCase();
   });
 
   test('starts by loading', () {
     expect(build().state, state(requestState: RequestState.loading, ids: []));
+  });
+
+  // The kind of a restaurant or of a shop (the owner's ask, 2026-12-24)
+  group('the kinds of places', () {
+    final kinds = [
+      KindModel.fromJson(kindJson()),
+      KindModel.fromJson(kindJson(id: 3, nameEn: 'Pizzerias')),
+    ];
+    const toPizzerias = PlaceKind(restaurantId: 113, kindId: 3);
+
+    blocTest<UsersBloc, UsersState>(
+      'are read for the choice on the cards',
+      setUp: () => when(
+        () => getKinds(const NoParameters()),
+      ).thenAnswer((_) async => Right(kinds)),
+      build: build,
+      act: (bloc) => bloc.add(const LoadPlaceKindsEvent()),
+      expect: () => [isA<UsersState>().having((s) => s.kinds, 'kinds', kinds)],
+    );
+
+    blocTest<UsersBloc, UsersState>(
+      'not read, the accounts are there all the same, without the choice',
+      setUp: () => when(
+        () => getKinds(const NoParameters()),
+      ).thenAnswer((_) async => const Left(ServerFailure('No'))),
+      build: build,
+      act: (bloc) => bloc.add(const LoadPlaceKindsEvent()),
+      expect: () => <UsersState>[],
+    );
+
+    blocTest<UsersBloc, UsersState>(
+      'a place given another: its card says it at once, the list stays',
+      setUp: () => when(
+        () => setPlaceKind(toPizzerias),
+      ).thenAnswer((_) async => const Right(null)),
+      build: build,
+      seed: () => loaded([driver, restaurant], hasMorePages: true),
+      act: (bloc) => bloc.add(ChangePlaceKindEvent(restaurant, 3)),
+      expect: () => [
+        state(updatingIds: {13}, action: null),
+        state(
+          ids: [12, 13],
+          hasMorePages: true,
+          updatingIds: {},
+          action: UsersAction.kindChanged,
+        ).having((s) => s.users.last.kindId, 'the kind', 3),
+      ],
+    );
+
+    blocTest<UsersBloc, UsersState>(
+      'refused, the place keeps its own, and the page says why',
+      setUp: () => when(
+        () => setPlaceKind(toPizzerias),
+      ).thenAnswer((_) async => const Left(ServerFailure('Refusé'))),
+      build: build,
+      seed: () => loaded([restaurant]),
+      act: (bloc) => bloc.add(ChangePlaceKindEvent(restaurant, 3)),
+      expect: () => [
+        state(updatingIds: {13}),
+        state(
+          updatingIds: {},
+          errorMessage: 'Refusé',
+          action: null,
+        ).having((s) => s.users.single, 'the account', restaurant),
+      ],
+    );
+
+    blocTest<UsersBloc, UsersState>(
+      'one change at a time for an account',
+      build: build,
+      seed: () => loaded([restaurant], updatingIds: {13}),
+      act: (bloc) => bloc.add(ChangePlaceKindEvent(restaurant, 3)),
+      expect: () => <UsersState>[],
+      verify: (_) => verifyZeroInteractions(setPlaceKind),
+    );
   });
 
   group('the list', () {

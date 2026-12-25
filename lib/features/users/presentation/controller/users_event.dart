@@ -48,6 +48,19 @@ class ActivateUserEvent extends UsersEvent {
   const ActivateUserEvent(this.userId);
 }
 
+/// Reads the kinds a restaurant or a shop can be given, on its card.
+class LoadPlaceKindsEvent extends UsersEvent {
+  const LoadPlaceKindsEvent();
+}
+
+/// Gives the place of [user] another kind.
+class ChangePlaceKindEvent extends UsersEvent {
+  final ManagedUser user;
+  final int kindId;
+
+  const ChangePlaceKindEvent(this.user, this.kindId);
+}
+
 class ClearUsersFeedbackEvent extends UsersEvent {
   const ClearUsersFeedbackEvent();
 }

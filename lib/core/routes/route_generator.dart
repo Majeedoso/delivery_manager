@@ -80,6 +80,10 @@ import 'package:delivery_manager/features/catalog/domain/entities/catalog_produc
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
+import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
+import 'package:delivery_manager/features/kinds/presentation/screens/kind_screen.dart';
+import 'package:delivery_manager/features/kinds/presentation/screens/kinds_screen.dart';
 import 'package:delivery_manager/features/orders/presentation/controller/orders_bloc.dart';
 import 'package:delivery_manager/features/orders/presentation/controller/orders_event.dart';
 import 'package:delivery_manager/features/orders/presentation/screens/order_details_screen.dart';
@@ -525,9 +529,22 @@ class RouteGenerator {
               ModalRoute.of(context)?.settings.arguments as CatalogProduct?,
         ),
       ),
+      // The kinds of places on the customer's home; a kind's form
+      AppRoutes.kinds: (context) => BlocProvider(
+        create: (context) => sl<KindsBloc>(),
+        child: const KindsScreen(),
+      ),
+      AppRoutes.kind: (context) => BlocProvider(
+        create: (context) => sl<KindsBloc>(),
+        child: KindScreen(
+          kind: ModalRoute.of(context)?.settings.arguments as Kind?,
+        ),
+      ),
       // User management routes
       AppRoutes.users: (context) => BlocProvider(
-        create: (context) => sl<UsersBloc>()..add(const LoadUsersEvent()),
+        create: (context) => sl<UsersBloc>()
+          ..add(const LoadUsersEvent())
+          ..add(const LoadPlaceKindsEvent()),
         child: const UsersScreen(),
       ),
       // Dashboard (settings editor) routes

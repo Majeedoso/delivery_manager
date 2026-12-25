@@ -17,12 +17,23 @@ class ProductPhotoField extends StatelessWidget {
   /// The photo framed; null once it is removed.
   final ValueChanged<File?> onChanged;
 
+  /// The picture of a kind of place, on the customer's home: kept in PNG (a
+  /// transparent background stays), and never removed, only changed.
+  final bool ofKind;
+
   const ProductPhotoField({
     super.key,
     this.photo,
     this.url,
     required this.onChanged,
-  });
+  }) : ofKind = false;
+
+  const ProductPhotoField.ofKind({
+    super.key,
+    this.photo,
+    this.url,
+    required this.onChanged,
+  }) : ofKind = true;
 
   static const _size = 200.0;
 
@@ -57,6 +68,9 @@ class ProductPhotoField extends StatelessWidget {
         // Light on a phone's network: customers and shops load it in lists
         maxWidth: 600,
         maxHeight: 600,
+        compressFormat: ofKind
+            ? ImageCompressFormat.png
+            : ImageCompressFormat.jpg,
         compressQuality: 85,
         uiSettings: [
           AndroidUiSettings(
@@ -84,7 +98,7 @@ class ProductPhotoField extends StatelessWidget {
     return Column(
       children: [
         Semantics(
-          identifier: 'catalogProduct.photo',
+          identifier: ofKind ? 'kind.photo' : 'catalogProduct.photo',
           container: true,
           button: true,
           label: hasPhoto ? l10n.selectImage : null,
@@ -120,7 +134,7 @@ class ProductPhotoField extends StatelessWidget {
             },
           ),
         ),
-        if (hasPhoto)
+        if (ofKind ? photo != null : hasPhoto)
           TextButton.icon(
             onPressed: () => onChanged(null),
             icon: const Icon(Icons.delete_outline),

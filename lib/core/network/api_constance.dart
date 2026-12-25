@@ -97,6 +97,12 @@ class ApiConstance {
   static const String managerCatalogPath = "/manager/catalog-products";
   static String managerCatalogProductPath(int id) =>
       "/manager/catalog-products/$id";
+  // The kinds of places on the customer's home, and the kind of one place
+  static const String managerKindsPath = "/manager/kinds";
+  static const String managerKindsOrderPath = "/manager/kinds/order";
+  static String managerKindPath(int id) => "/manager/kinds/$id";
+  static String managerRestaurantKindPath(int restaurantId) =>
+      "/manager/restaurants/$restaurantId/kind";
   static const String managerCampaignsPath = "/manager/campaigns";
   static String managerCampaignPath(int id) => "/manager/campaigns/$id";
 

@@ -3297,4 +3297,63 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get photoNotPicked => 'La photo n\'a pas pu être utilisée. Vérifiez que l\'application peut accéder à l\'appareil photo et à vos photos, puis réessayez.';
+
+  @override
+  String get kinds => 'Types de commerces';
+
+  @override
+  String get kindsHint => 'Les clients voient d\'abord ces images sur leur accueil, dans cet ordre. Un changement s\'affiche au prochain démarrage de leur application.';
+
+  @override
+  String get addKind => 'Ajouter un type';
+
+  @override
+  String get editKind => 'Modifier le type';
+
+  @override
+  String get kindSaved => 'Type enregistré';
+
+  @override
+  String get newKindHint => 'Les clients ne voient pas un nouveau type tant que vous ne l\'activez pas dans la liste.';
+
+  @override
+  String get nameInArabic => 'Nom en arabe';
+
+  @override
+  String get nameInFrench => 'Nom en français';
+
+  @override
+  String get nameInEnglish => 'Nom en anglais';
+
+  @override
+  String get kindNameRequired => 'Écrivez le nom dans les trois langues';
+
+  @override
+  String get kindWorksLike => 'Ses commerces fonctionnent comme';
+
+  @override
+  String get kindWorksLikeHint => 'Un restaurant vend des plats, un magasin vend des produits. Ce choix est définitif.';
+
+  @override
+  String placesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commerces',
+      one: '1 commerce',
+      zero: 'Aucun commerce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kindOfPlace => 'Type de commerce';
+
+  @override
+  String hiddenKind(String name) {
+    return '$name (masqué)';
+  }
+
+  @override
+  String get placeKindSaved => 'Type de commerce modifié';
 }

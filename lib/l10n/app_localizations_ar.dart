@@ -3322,4 +3322,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get photoNotPicked => 'تعذّر استخدام الصورة. تأكد من السماح للتطبيق باستخدام الكاميرا والصور، ثم حاول مرة أخرى.';
+
+  @override
+  String get kinds => 'أنواع المحلات';
+
+  @override
+  String get kindsHint => 'يرى العملاء هذه الصور أولًا في صفحتهم الرئيسية، وبهذا الترتيب. يظهر أي تغيير عند فتح التطبيق من جديد.';
+
+  @override
+  String get addKind => 'إضافة نوع';
+
+  @override
+  String get editKind => 'تعديل النوع';
+
+  @override
+  String get kindSaved => 'تم حفظ النوع';
+
+  @override
+  String get newKindHint => 'لا يرى العملاء النوع الجديد حتى تفعّله من القائمة.';
+
+  @override
+  String get nameInArabic => 'الاسم بالعربية';
+
+  @override
+  String get nameInFrench => 'الاسم بالفرنسية';
+
+  @override
+  String get nameInEnglish => 'الاسم بالإنجليزية';
+
+  @override
+  String get kindNameRequired => 'اكتب الاسم باللغات الثلاث';
+
+  @override
+  String get kindWorksLike => 'تعمل محلاته مثل';
+
+  @override
+  String get kindWorksLikeHint => 'المطعم يبيع أطباقًا والمتجر يبيع منتجات. لا يمكن تغيير هذا الاختيار لاحقًا.';
+
+  @override
+  String placesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count محل',
+      many: '$count محلًا',
+      few: '$count محلات',
+      two: 'محلان',
+      one: 'محل واحد',
+      zero: 'لا محلات بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kindOfPlace => 'نوع المحل';
+
+  @override
+  String hiddenKind(String name) {
+    return '$name (مخفي)';
+  }
+
+  @override
+  String get placeKindSaved => 'تم تغيير نوع المحل';
 }

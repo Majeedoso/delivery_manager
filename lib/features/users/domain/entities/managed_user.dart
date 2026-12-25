@@ -37,6 +37,11 @@ class ManagedUser extends Equatable {
   final DateTime? emailVerifiedAt;
   final bool hasPassword;
   final int? trustLevel;
+
+  /// The restaurant or the shop of the account, and its kind on the
+  /// customer's home; null for the other roles.
+  final int? restaurantId;
+  final int? kindId;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -54,6 +59,8 @@ class ManagedUser extends Equatable {
     this.emailVerifiedAt,
     this.hasPassword = false,
     this.trustLevel,
+    this.restaurantId,
+    this.kindId,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -72,6 +79,8 @@ class ManagedUser extends Equatable {
     DateTime? emailVerifiedAt,
     bool? hasPassword,
     int? trustLevel,
+    int? restaurantId,
+    int? kindId,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -89,6 +98,8 @@ class ManagedUser extends Equatable {
       emailVerifiedAt: emailVerifiedAt ?? this.emailVerifiedAt,
       hasPassword: hasPassword ?? this.hasPassword,
       trustLevel: trustLevel ?? this.trustLevel,
+      restaurantId: restaurantId ?? this.restaurantId,
+      kindId: kindId ?? this.kindId,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -109,6 +120,8 @@ class ManagedUser extends Equatable {
         emailVerifiedAt,
         hasPassword,
         trustLevel,
+        restaurantId,
+        kindId,
         createdAt,
         updatedAt,
       ];

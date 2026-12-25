@@ -265,6 +265,7 @@ class FakeImageCropper extends ImageCropperPlatform
   final cropped = <String>[];
   CropAspectRatio? aspectRatio;
   (int?, int?)? maxSize;
+  ImageCompressFormat? format;
 
   @override
   Future<CroppedFile?> cropImage({
@@ -279,6 +280,7 @@ class FakeImageCropper extends ImageCropperPlatform
     cropped.add(sourcePath);
     this.aspectRatio = aspectRatio;
     maxSize = (maxWidth, maxHeight);
+    format = compressFormat;
     return cancels ? null : CroppedFile(sourcePath);
   }
 }

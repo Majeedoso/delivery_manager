@@ -4132,5 +4132,79 @@
   "photoNotPicked": "The photo could not be used. Check that the app may use the camera and your photos, then try again.",
   "@photoNotPicked": {
     "description": "The camera or the gallery failed"
+  },
+  "kinds": "Kinds of places",
+  "@kinds": {
+    "description": "What the customer's home shows as pictures (Restaurants, Stores...): the home's tile and the page's title"
+  },
+  "kindsHint": "Customers see these pictures first on their home, in this order. A change shows the next time their app starts.",
+  "@kindsHint": {
+    "description": "Over the list of the kinds of places"
+  },
+  "addKind": "Add a kind",
+  "@addKind": {
+    "description": "The + button and the title of a new kind's form"
+  },
+  "editKind": "Edit the kind",
+  "@editKind": {
+    "description": "The title of a kind's form"
+  },
+  "kindSaved": "Kind saved",
+  "@kindSaved": {
+    "description": "After a kind of place is added or edited"
+  },
+  "newKindHint": "Customers do not see a new kind until you switch it on in the list.",
+  "@newKindHint": {
+    "description": "In a new kind's form"
+  },
+  "nameInArabic": "Name in Arabic",
+  "@nameInArabic": {
+    "description": "A field in the kind's form"
+  },
+  "nameInFrench": "Name in French",
+  "@nameInFrench": {
+    "description": "A field in the kind's form"
+  },
+  "nameInEnglish": "Name in English",
+  "@nameInEnglish": {
+    "description": "A field in the kind's form"
+  },
+  "kindNameRequired": "Write the name in the three languages",
+  "@kindNameRequired": {
+    "description": "Under each name left empty in the kind's form"
+  },
+  "kindWorksLike": "Its places work like",
+  "@kindWorksLike": {
+    "description": "Over the choice in a new kind's form: Restaurant or Store"
+  },
+  "kindWorksLikeHint": "A restaurant sells dishes, a store sells products. You cannot change this later.",
+  "@kindWorksLikeHint": {
+    "description": "Under the choice in a new kind's form: Restaurant or Store"
+  },
+  "placesCount": "{count, plural, =0{No place yet} =1{1 place} other{{count} places}}",
+  "@placesCount": {
+    "description": "On a kind's card: its restaurants or shops",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kindOfPlace": "Kind of place",
+  "@kindOfPlace": {
+    "description": "Over the choice of a restaurant's or a shop's kind, on its account's card"
+  },
+  "hiddenKind": "{name} (hidden)",
+  "@hiddenKind": {
+    "description": "A kind that customers do not see, in the choice of a place's kind",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeKindSaved": "Kind of place changed",
+  "@placeKindSaved": {
+    "description": "After a restaurant or a shop is given another kind"
   }
 }

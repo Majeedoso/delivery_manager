@@ -1066,5 +1066,21 @@
   "takePhoto": "Prendre une photo",
   "chooseFromGallery": "Choisir dans la galerie",
   "cropPhoto": "Recadrer la photo",
-  "photoNotPicked": "La photo n'a pas pu être utilisée. Vérifiez que l'application peut accéder à l'appareil photo et à vos photos, puis réessayez."
+  "photoNotPicked": "La photo n'a pas pu être utilisée. Vérifiez que l'application peut accéder à l'appareil photo et à vos photos, puis réessayez.",
+  "kinds": "Types de commerces",
+  "kindsHint": "Les clients voient d'abord ces images sur leur accueil, dans cet ordre. Un changement s'affiche au prochain démarrage de leur application.",
+  "addKind": "Ajouter un type",
+  "editKind": "Modifier le type",
+  "kindSaved": "Type enregistré",
+  "newKindHint": "Les clients ne voient pas un nouveau type tant que vous ne l'activez pas dans la liste.",
+  "nameInArabic": "Nom en arabe",
+  "nameInFrench": "Nom en français",
+  "nameInEnglish": "Nom en anglais",
+  "kindNameRequired": "Écrivez le nom dans les trois langues",
+  "kindWorksLike": "Ses commerces fonctionnent comme",
+  "kindWorksLikeHint": "Un restaurant vend des plats, un magasin vend des produits. Ce choix est définitif.",
+  "placesCount": "{count, plural, =0{Aucun commerce} =1{1 commerce} other{{count} commerces}}",
+  "kindOfPlace": "Type de commerce",
+  "hiddenKind": "{name} (masqué)",
+  "placeKindSaved": "Type de commerce modifié"
 }

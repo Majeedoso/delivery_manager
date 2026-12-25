@@ -50,6 +50,12 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
+import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
+import 'package:delivery_manager/features/kinds/presentation/controller/kinds_event.dart';
+import 'package:delivery_manager/features/kinds/presentation/controller/kinds_state.dart';
+import 'package:delivery_manager/features/kinds/presentation/screens/kind_screen.dart';
+import 'package:delivery_manager/features/kinds/presentation/screens/kinds_screen.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_event.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_state.dart';
@@ -175,6 +181,7 @@ void main() {
   late MockOrdersBloc orders;
   late MockCampaignsBloc campaigns;
   late MockCatalogBloc catalog;
+  late MockKindsBloc kinds;
 
   setUp(() async {
     T stub<T extends BlocBase<S>, S>(T bloc, S state) {
@@ -275,6 +282,12 @@ void main() {
       campaigns = stub<MockCampaignsBloc, CampaignsState>(
         MockCampaignsBloc(),
         const CampaignsState(),
+      ),
+    );
+    registerBloc<KindsBloc>(
+      kinds = stub<MockKindsBloc, KindsState>(
+        MockKindsBloc(),
+        const KindsState(),
       ),
     );
     registerBloc<CatalogBloc>(
@@ -496,6 +509,8 @@ void main() {
     AppRoutes.couponResults: (<String, dynamic>{'id': 31}, CouponResultsScreen),
     AppRoutes.catalog: (null, CatalogScreen),
     AppRoutes.catalogProduct: (null, CatalogProductScreen),
+    AppRoutes.kinds: (null, KindsScreen),
+    AppRoutes.kind: (null, KindScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
     AppRoutes.dashboardCategory: (
@@ -646,7 +661,15 @@ void main() {
     });
 
     testWidgets('the users', (tester) async {
-      await asksOnce(tester, AppRoutes.users, users, const LoadUsersEvent());
+      await openRoute(tester, AppRoutes.users);
+      expect(verify(() => users.add(captureAny())).captured, const [
+        LoadUsersEvent(),
+        // (the choice of a place's kind, on its card)
+        LoadPlaceKindsEvent(),
+      ]);
+
+      await redrawApp(tester);
+      verifyNever(() => users.add(any()));
     });
 
     testWidgets('the platform\'s settings', (tester) async {
@@ -777,6 +800,16 @@ void main() {
             .product,
         semolina,
       );
+    });
+
+    testWidgets('the kinds of places, and the kind its form edits', (
+      tester,
+    ) async {
+      await asksOnce(tester, AppRoutes.kinds, kinds, const LoadKindsEvent());
+
+      final stores = KindModel.fromJson(kindJson());
+      await openRoute(tester, AppRoutes.kind, stores);
+      expect(tester.widget<KindScreen>(find.byType(KindScreen)).kind, stores);
     });
 
     testWidgets('the campaigns a code can join, to choose one', (

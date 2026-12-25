@@ -113,6 +113,15 @@ class _MainScreenState extends State<MainScreen> {
                             Navigator.of(context).pushNamed(AppRoutes.catalog),
                       ),
 
+                      // The kinds of places on the customer's home
+                      _buildIconContainer(
+                        context,
+                        title: AppLocalizations.of(context)!.kinds,
+                        iconData: Icons.category_outlined,
+                        onTap: () =>
+                            Navigator.of(context).pushNamed(AppRoutes.kinds),
+                      ),
+
                       // Users Container
                       _buildUsersContainer(context),
 

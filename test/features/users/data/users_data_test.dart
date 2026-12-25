@@ -78,6 +78,19 @@ void main() {
       );
     });
 
+    test('a place is read with its kind, by the restaurant\'s own id', () {
+      final shop = UserManagementModel.fromJson(
+        managedUserJson(id: 16, role: 'restaurant', kindId: 2),
+      );
+      expect((shop.restaurantId, shop.kindId), (116, 2));
+      expect(shop.copyWith(kindId: 3).kindId, 3);
+      expect(shop.copyWith(name: 'Nour').restaurantId, 116);
+      expect(shop.copyWith(kindId: 3), isNot(shop));
+
+      final driver = UserManagementModel.fromJson(managedUserJson());
+      expect((driver.restaurantId, driver.kindId), (null, null));
+    });
+
     test('an account without a phone (Google), its email not verified', () {
       final user = UserManagementModel.fromJson(
         managedUserJson(phone: null, emailVerifiedAt: null),
