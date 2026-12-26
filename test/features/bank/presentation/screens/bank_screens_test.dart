@@ -275,6 +275,54 @@ void main() {
       },
     );
 
+    // What an erased person owes stays in the bank, the server naming them
+    // in the app's language (2026-12-26)
+    testWidgets('the line of a deleted account opens its details', (
+      tester,
+    ) async {
+      final routes = RouteLog();
+      final deleted = balanceOf(
+        credits: [
+          balanceEntryJson(
+            type: 'driver',
+            counterpartyId: 25,
+            name: 'Compte supprimé',
+            balance: 200,
+          ),
+        ],
+      );
+      await pump(
+        tester,
+        const ReceivablesPayablesScreen(),
+        initial: BalanceLoaded(balance: deleted),
+        locale: const Locale('fr'),
+        routes: routes,
+      );
+
+      await tapOn(tester, find.text('Compte supprimé'));
+
+      expect(routes.last.name, AppRoutes.driverDebtDetails);
+      // The page opened stays over the next one otherwise
+      await tester.pumpWidget(const SizedBox.shrink());
+      await pump(
+        tester,
+        DriverDebtDetailsScreen(
+          debtItem: routes.lastArguments['item'] as RestaurantDebt,
+        ),
+        initial: BalanceLoaded(balance: deleted),
+        locale: const Locale('fr'),
+      );
+      expect(
+        sent().last,
+        const GetDriverBalanceEvent(
+          counterpartyType: 'driver',
+          counterpartyId: 25,
+          side: 'credits',
+        ),
+      );
+      expect(find.text('Compte supprimé'), findsOneWidget);
+    });
+
     // M35: the platform's debts come as positive amounts, and each opened as
     // a credit ("Credit Details", a green +)
     testWidgets('what the platform owes opens as a debt', (tester) async {

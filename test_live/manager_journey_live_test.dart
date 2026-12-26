@@ -22,6 +22,7 @@ import 'package:delivery_manager/features/dashboard/domain/repository/base_dashb
 import 'package:delivery_manager/features/delivery_areas/domain/entities/delivery_area.dart';
 import 'package:delivery_manager/features/delivery_areas/domain/repository/base_delivery_areas_repository.dart';
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
+import 'package:delivery_manager/features/orders/domain/repository/base_orders_repository.dart';
 import 'package:delivery_manager/features/profile/domain/repository/base_profile_repository.dart';
 import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 import 'package:delivery_manager/features/users/domain/repository/base_users_repository.dart';
@@ -298,15 +299,8 @@ void main() {
     'order_legitimate': true,
   };
 
-  /// An order taken all the way to the customer's door, then rated. One the
-  /// operator let through already is not confirmed again ([letThrough]).
-  Future<void> deliver(int id, {bool letThrough = true}) async {
-    if (letThrough) {
-      await operator.post('/operator/orders/$id/confirm', operatorChecks);
-    }
-    await restaurantOwner.patch('/restaurant/orders/$id/status', {
-      'status': 'restaurant_confirmed',
-    });
+  /// The driver takes it, the restaurant cooks it, and it reaches the door.
+  Future<void> carry(int id) async {
     await driver.post('/driver/orders/$id/accept');
     for (final status in ['preparing', 'ready_for_pickup']) {
       await restaurantOwner.patch('/restaurant/orders/$id/status', {
@@ -320,6 +314,18 @@ void main() {
         'driver_longitude': driverLongitude,
       });
     }
+  }
+
+  /// An order taken all the way to the customer's door, then rated. One the
+  /// operator let through already is not confirmed again ([letThrough]).
+  Future<void> deliver(int id, {bool letThrough = true}) async {
+    if (letThrough) {
+      await operator.post('/operator/orders/$id/confirm', operatorChecks);
+    }
+    await restaurantOwner.patch('/restaurant/orders/$id/status', {
+      'status': 'restaurant_confirmed',
+    });
+    await carry(id);
   }
 
   /// What the sign-in and password screens do: the auth bloc asks the server
@@ -1015,6 +1021,67 @@ void main() {
         'it owed',
       );
     });
+  });
+
+  group('a higher delivery fee', () {
+    test('the most a customer may add, raised, counts at once; the order says '
+        'who added what', () async {
+      final settings = sl<BaseDashboardRepository>();
+      final found = ok(
+        await settings.getSettings(search: 'max_delivery_fee_added'),
+        'the setting',
+      );
+      final most = (found['settings'] as List<AppDashboard>).singleWhere(
+        (s) => s.key == 'max_delivery_fee_added',
+      );
+      expect(most.value, '100');
+      ok(await settings.updateSetting(most.id, '150'), 'save 150');
+
+      // Two Margheritas; the restaurant adds 50, the driver finds it too low,
+      // the customer adds 120
+      final placed = await customerOrders();
+      final id = placed['id'] as int;
+      final fee = double.parse('${placed['delivery_fee']}').toInt();
+      if (placed['status'] == 'pending_verification') {
+        await operator.post('/operator/orders/$id/confirm', operatorChecks);
+      }
+      await restaurantOwner.patch('/restaurant/orders/$id/status', {
+        'status': 'restaurant_confirmed',
+        'added_for_driver': 50,
+      });
+      await driver.post('/driver/orders/$id/reject', {
+        'rejection_reason': 'low_earnings',
+      });
+      await customer.post('/customer/orders/$id/raise-delivery-fee', {
+        'added': 120,
+      });
+      await carry(id);
+
+      final read = ok(
+        await sl<BaseOrdersRepository>().getOrderDetails(id),
+        'the order',
+      );
+      expect(read.order.price.deliveryFee, fee + 120);
+      expect(read.order.price.deliveryFeeAdded, 120);
+      expect(read.order.price.total, 2400 + fee + 120);
+      expect(
+        [
+          for (final step in read.timeline)
+            if (step.type == 'fee_added') (step.byRole, step.amount),
+        ],
+        [('customer', 120)],
+      );
+      final money = read.money!;
+      expect(money['restaurant_added'], 50);
+      expect(money['restaurant_commission'], 240, reason: '10 % of the dishes');
+      expect(
+        money['driver_commission'],
+        closeTo((fee + 120 + 50) * 0.2, 0.001),
+        reason: '20 % of all the driver is paid for the road',
+      );
+
+      ok(await settings.updateSetting(most.id, most.value), 'put it back');
+    }, timeout: const Timeout(Duration(minutes: 2)));
   });
 
   group('the account', () {

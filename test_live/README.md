@@ -22,7 +22,8 @@ restaurant's payment recorded: it owes nothing more → the driver pays from the
 manager confirms it, and a second answer is refused in the app's language → the coupon's
 order delivered: the platform owes the restaurant the 20 % it took off; paying more is refused,
 in the app's language; paid, it owes nothing more, and the restaurant's archive lists the
-payment → the account's name and phone corrected → sign out → a forgotten password reset by emailed code, and signed
+payment → the most a customer may add to the delivery fee, raised: it counts at once, and the
+order's page says who added what → the account's name and phone corrected → sign out → a forgotten password reset by emailed code, and signed
 in with the new one.
 
 The customer, the restaurant, the drivers and the operators play their part through the API
