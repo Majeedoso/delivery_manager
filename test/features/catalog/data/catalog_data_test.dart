@@ -32,11 +32,13 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(const CatalogQuery());
-    registerFallbackValue(const CatalogDraft(name: '', unit: SaleUnit.piece));
+    registerFallbackValue(
+      const CatalogDraft(name: '', unit: SaleUnit.piece, storeCategoryId: 0),
+    );
   });
 
   group('a product', () {
-    test('reads its name, its unit, its barcode and its photo', () {
+    test('reads its name, its unit, its barcode, its photo and its category', () {
       final product = CatalogProductModel.fromJson(catalogProductJson());
 
       expect(product.id, 4);
@@ -44,16 +46,23 @@ void main() {
       expect(product.unit, SaleUnit.kg);
       expect(product.barcode, '6130012345676');
       expect(product.imageUrl, 'http://test.local/storage/catalog/semoule.jpg');
+      expect(product.storeCategoryId, 1);
     });
 
-    test('has neither barcode nor photo until it is given them', () {
+    test('has no barcode, photo or category until it is given them', () {
       final product = CatalogProductModel.fromJson(
-        catalogProductJson(unit: 'piece', barcode: null, imageUrl: null),
+        catalogProductJson(
+          unit: 'piece',
+          barcode: null,
+          imageUrl: null,
+          storeCategoryId: null,
+        ),
       );
 
       expect(product.unit, SaleUnit.piece);
       expect(product.barcode, isNull);
       expect(product.imageUrl, isNull);
+      expect(product.storeCategoryId, isNull);
     });
 
     test('a unit this app does not know yet reads as the piece', () {
@@ -112,6 +121,29 @@ void main() {
       expect(page.hasMore, isFalse);
     });
 
+    test('keeps one category, those without one, or a kind of shops', () async {
+      backend.reply('GET', path, body: catalogPageJson([]));
+      Future<Map<String, dynamic>> asked(CatalogQuery query) async {
+        await source.getProducts(query);
+        return backend.last('GET', path).query..remove('per_page');
+      }
+
+      expect(await asked(const CatalogQuery(categoryId: 3)), {
+        'page': 1,
+        'store_category_id': 3,
+      });
+      expect(
+        await asked(
+          const CatalogQuery(categoryId: CatalogQuery.withoutCategory),
+        ),
+        {'page': 1, 'store_category_id': 'none'},
+      );
+      expect(await asked(const CatalogQuery(kindId: 7).nextPage()), {
+        'page': 2,
+        'kind_id': 7,
+      });
+    });
+
     test('adds a product without a photo', () async {
       backend.reply(
         'POST',
@@ -125,6 +157,7 @@ void main() {
           name: 'Levure',
           unit: SaleUnit.piece,
           barcode: '6130012345676',
+          storeCategoryId: 3,
         ),
       );
 
@@ -132,6 +165,7 @@ void main() {
         'name': 'Levure',
         'unit': 'piece',
         'barcode': '6130012345676',
+        'store_category_id': 3,
       });
       expect(saved.id, 30);
     });
@@ -144,6 +178,7 @@ void main() {
           id: 4,
           name: 'Semoule fine',
           unit: SaleUnit.kg,
+          storeCategoryId: 1,
           withoutPhoto: true,
         ),
       );
@@ -152,6 +187,7 @@ void main() {
         'name': 'Semoule fine',
         'unit': 'kg',
         'barcode': '',
+        'store_category_id': 1,
         'image': '',
       });
     });
@@ -180,12 +216,22 @@ void main() {
         ..reply('POST', '$path/4', body: ok(catalogProductJson()));
 
       await source.saveProduct(
-        CatalogDraft(name: 'Semoule', unit: SaleUnit.kg, photo: photo),
+        CatalogDraft(
+          name: 'Semoule',
+          unit: SaleUnit.kg,
+          storeCategoryId: 1,
+          photo: photo,
+        ),
       );
       final added = backend.last('POST', path).data as FormData;
       expect(
         Map.fromEntries(added.fields),
-        {'name': 'Semoule', 'unit': 'kg', 'barcode': ''},
+        {
+          'name': 'Semoule',
+          'unit': 'kg',
+          'barcode': '',
+          'store_category_id': '1',
+        },
       );
       expect(added.files.single.key, 'image');
       expect(added.files.single.value.filename, 'semoule.jpg');
@@ -194,16 +240,29 @@ void main() {
         'name': 'Semoule',
         'unit': 'kg',
         'barcode': '',
+        'store_category_id': 1,
         'image': photo,
       });
 
       await source.saveProduct(
-        CatalogDraft(id: 4, name: 'Semoule', unit: SaleUnit.kg, photo: photo),
+        CatalogDraft(
+          id: 4,
+          name: 'Semoule',
+          unit: SaleUnit.kg,
+          storeCategoryId: 1,
+          photo: photo,
+        ),
       );
       final edited = backend.last('POST', '$path/4').data as FormData;
       expect(
         Map.fromEntries(edited.fields),
-        {'name': 'Semoule', 'unit': 'kg', 'barcode': '', '_method': 'PUT'},
+        {
+          'name': 'Semoule',
+          'unit': 'kg',
+          'barcode': '',
+          'store_category_id': '1',
+          '_method': 'PUT',
+        },
       );
     });
 
@@ -219,7 +278,11 @@ void main() {
 
       await expectLater(
         source.saveProduct(
-          const CatalogDraft(name: 'Levure', unit: SaleUnit.piece),
+          const CatalogDraft(
+            name: 'Levure',
+            unit: SaleUnit.piece,
+            storeCategoryId: 3,
+          ),
         ),
         throwsA(
           isA<ServerException>().having(
@@ -264,7 +327,11 @@ void main() {
       );
       expect(
         await repository.saveProduct(
-          const CatalogDraft(name: 'Semoule fine', unit: SaleUnit.kg),
+          const CatalogDraft(
+            name: 'Semoule fine',
+            unit: SaleUnit.kg,
+            storeCategoryId: 1,
+          ),
         ),
         Right<Failure, CatalogProduct>(product),
       );
@@ -310,7 +377,11 @@ void main() {
     });
 
     test('to save one', () {
-      const draft = CatalogDraft(name: 'Levure', unit: SaleUnit.piece);
+      const draft = CatalogDraft(
+        name: 'Levure',
+        unit: SaleUnit.piece,
+        storeCategoryId: 3,
+      );
       return expectPassThrough<CatalogProduct>(
         stub: (answer) => when(
           () => repository.saveProduct(draft),

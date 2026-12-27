@@ -13,7 +13,8 @@ back in → the users list by role, by status and by name → a coupon zone arou
 street, made wider → the coupon form offers every restaurant → a coupon for the restaurant in
 that zone takes 20 % off the customer's order; the zone switched off, the coupon is refused at
 that door → the delivery zone around the door switched off: the door can no longer be
-delivered; switched on again → another delivery zone made, widened and deleted → the
+delivered; switched on again → another delivery zone made, widened and deleted → a category of
+the shops' catalog added, a product put in it, then moved, and the category deleted → the
 platform's share of the food raised to 15 %: an order delivered afterwards pays
 15 %, then the share goes back → the customer rates it → today's orders, money, deliveries and
 ratings, as the statistics pages ask for them; the restaurant's stars are its customers'

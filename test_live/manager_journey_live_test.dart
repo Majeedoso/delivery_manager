@@ -16,6 +16,8 @@ import 'package:delivery_manager/features/auth/presentation/controller/auth_stat
 import 'package:delivery_manager/features/auth/presentation/helpers/auth_navigation_helper.dart';
 import 'package:delivery_manager/features/bank/domain/entities/restaurant_debt.dart';
 import 'package:delivery_manager/features/bank/domain/repositories/base_bank_repository.dart';
+import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
+import 'package:delivery_manager/features/catalog/domain/repository/base_catalog_repository.dart';
 import 'package:delivery_manager/features/coupons/domain/repository/base_coupons_repository.dart';
 import 'package:delivery_manager/features/dashboard/domain/entities/app_dashboard.dart';
 import 'package:delivery_manager/features/dashboard/domain/repository/base_dashboard_repository.dart';
@@ -24,6 +26,8 @@ import 'package:delivery_manager/features/delivery_areas/domain/repository/base_
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
 import 'package:delivery_manager/features/orders/domain/repository/base_orders_repository.dart';
 import 'package:delivery_manager/features/profile/domain/repository/base_profile_repository.dart';
+import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
+import 'package:delivery_manager/features/store_categories/domain/repository/base_store_categories_repository.dart';
 import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 import 'package:delivery_manager/features/users/domain/repository/base_users_repository.dart';
 import 'package:dio/dio.dart';
@@ -732,6 +736,79 @@ void main() {
       expect(
         ok(await zones().getAreas(), 'the zones').map((zone) => zone.id),
         isNot(contains(made.id)),
+      );
+    });
+  });
+
+  group('the shops\' catalog', () {
+    test('a category added goes with its product; it is deleted once nothing '
+        'uses it', () async {
+      final shelves = sl<BaseStoreCategoriesRepository>();
+      final catalog = sl<BaseCatalogRepository>();
+      final before = ok(await shelves.getCategories(), 'the categories');
+      expect(before.length, greaterThanOrEqualTo(18));
+
+      final after = ok(
+        await shelves.saveCategory(
+          StoreCategoryDraft(
+            nameAr: 'اللحوم $stamp',
+            nameFr: 'Viandes $stamp',
+            nameEn: 'Meat $stamp',
+          ),
+        ),
+        'a new category',
+      );
+      final meat = after.last;
+      expect(meat.nameFr, 'Viandes $stamp');
+
+      final minced = ok(
+        await catalog.saveProduct(
+          CatalogDraft(
+            name: 'Viande hachée $stamp',
+            unit: SaleUnit.kg,
+            barcode: '',
+            storeCategoryId: meat.id,
+          ),
+        ),
+        'a product in it',
+      );
+      final found = ok(
+        await catalog.getProducts(CatalogQuery(categoryId: meat.id)),
+        'its products',
+      );
+      expect(found.products.map((product) => product.id), [minced.id]);
+
+      final first = ok(
+        await shelves.orderCategories([
+          meat.id,
+          for (final category in before) category.id,
+        ]),
+        'put first',
+      );
+      expect(first.first.id, meat.id);
+      expect(first.first.productsCount, 1);
+
+      expect(
+        (await shelves.deleteCategory(meat.id)).isLeft(),
+        isTrue,
+        reason: 'a product uses it',
+      );
+      ok(
+        await catalog.saveProduct(
+          CatalogDraft(
+            id: minced.id,
+            name: minced.name,
+            unit: minced.unit,
+            barcode: '',
+            storeCategoryId: before.first.id,
+          ),
+        ),
+        'the product moved',
+      );
+      final left = ok(await shelves.deleteCategory(meat.id), 'delete it');
+      expect(
+        left.map((category) => category.id),
+        before.map((category) => category.id),
       );
     });
   });

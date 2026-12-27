@@ -6,6 +6,7 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
+import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,7 +36,22 @@ void main() {
     unit: SaleUnit.kg,
     barcode: '6130012345676',
     imageUrl: 'http://test.local/storage/catalog/semoule.jpg',
+    storeCategoryId: 1,
   );
+  const categories = [
+    StoreCategory(
+      id: 1,
+      nameAr: 'الدقيق والسميد',
+      nameFr: 'Farines et semoules',
+      nameEn: 'Flour & semolina',
+    ),
+    StoreCategory(
+      id: 14,
+      nameAr: 'المعكرونة والأرز والبقوليات',
+      nameFr: 'Pâtes, riz et légumes secs',
+      nameEn: 'Pasta, rice & pulses',
+    ),
+  ];
 
   setUpAll(registerFallbacks);
 
@@ -59,7 +75,10 @@ void main() {
       MaterialPageRoute(
         builder: (_) => BlocProvider<CatalogBloc>.value(
           value: catalog,
-          child: CatalogProductScreen(product: product),
+          child: CatalogProductScreen(
+            product: product,
+            categories: categories,
+          ),
         ),
       ),
     ),
@@ -77,6 +96,17 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Chooses [name] in the list of the categories.
+  Future<void> chooseCategory(WidgetTester tester, String name) async {
+    final field = find.byKey(const ValueKey('catalogProduct.category'));
+    await tester.ensureVisible(field);
+    await tester.pumpAndSettle();
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(name).last);
+    await tester.pumpAndSettle();
+  }
+
   /// The product the form sent.
   CatalogDraft sent() =>
       (verify(() => catalog.add(captureAny())).captured.single
@@ -90,14 +120,22 @@ void main() {
   }
 
   group('a new product', () {
-    testWidgets('a name is enough', (tester) async {
+    testWidgets('a name and a category are enough', (tester) async {
       await open(tester);
       expect(find.text(en.addProduct), findsOneWidget);
 
       await tester.enterText(name, ' Levure ');
+      await chooseCategory(tester, 'Pasta, rice & pulses');
       await tapText(tester, en.save);
 
-      expect(sent(), const CatalogDraft(name: 'Levure', unit: SaleUnit.piece));
+      expect(
+        sent(),
+        const CatalogDraft(
+          name: 'Levure',
+          unit: SaleUnit.piece,
+          storeCategoryId: 14,
+        ),
+      );
     });
 
     testWidgets('sold by weight, with its barcode: digits only', (
@@ -105,6 +143,7 @@ void main() {
     ) async {
       await open(tester);
       await tester.enterText(name, 'Semoule');
+      await chooseCategory(tester, 'Flour & semolina');
       await tapText(tester, en.soldByWeight);
       await tester.enterText(barcode, '6 130012 345676');
       await tapText(tester, en.save);
@@ -115,18 +154,19 @@ void main() {
           name: 'Semoule',
           unit: SaleUnit.kg,
           barcode: '6130012345676',
+          storeCategoryId: 1,
         ),
       );
     });
 
-    testWidgets('without a name nothing is sent, and it says so', (
-      tester,
-    ) async {
+    testWidgets('without a name or a category nothing is sent, and it says '
+        'so', (tester) async {
       await open(tester);
       await tester.enterText(name, '  ');
       await tapText(tester, en.save);
 
       expect(find.text(en.productNameRequired), findsOneWidget);
+      expect(find.text(en.storeCategoryRequired), findsOneWidget);
       verifyNever(() => catalog.add(any()));
     });
   });
@@ -152,6 +192,7 @@ void main() {
         expect(find.byType(Image), findsOneWidget);
 
         await tester.enterText(name, 'Levure');
+        await chooseCategory(tester, 'Flour & semolina');
         await tapText(tester, en.save);
         final draft = sent();
         expect(draft.photo!.path, imageCropper.cropped.single);
@@ -211,9 +252,17 @@ void main() {
       await pick(tester, en.takePhoto);
       await tapText(tester, en.remove);
       await tester.enterText(name, 'Levure');
+      await chooseCategory(tester, 'Flour & semolina');
       await tapText(tester, en.save);
 
-      expect(sent(), const CatalogDraft(name: 'Levure', unit: SaleUnit.piece));
+      expect(
+        sent(),
+        const CatalogDraft(
+          name: 'Levure',
+          unit: SaleUnit.piece,
+          storeCategoryId: 1,
+        ),
+      );
     });
   });
 
@@ -232,8 +281,47 @@ void main() {
 
       expect(
         sent(),
-        const CatalogDraft(id: 4, name: 'Semoule extra', unit: SaleUnit.kg),
+        const CatalogDraft(
+          id: 4,
+          name: 'Semoule extra',
+          unit: SaleUnit.kg,
+          storeCategoryId: 1,
+        ),
       );
+    });
+
+    testWidgets('one without a category yet is given one', (tester) async {
+      await open(
+        tester,
+        product: const CatalogProduct(
+          id: 9,
+          name: 'Riz',
+          unit: SaleUnit.kg,
+        ),
+      );
+      await tapText(tester, en.save);
+      expect(find.text(en.storeCategoryRequired), findsOneWidget);
+      verifyNever(() => catalog.add(any()));
+
+      await chooseCategory(tester, 'Pasta, rice & pulses');
+      await tapText(tester, en.save);
+      expect(sent().storeCategoryId, 14);
+    });
+
+    testWidgets('of a category added by someone else since: it is chosen '
+        'again', (tester) async {
+      await open(
+        tester,
+        product: const CatalogProduct(
+          id: 9,
+          name: 'Riz',
+          unit: SaleUnit.kg,
+          storeCategoryId: 99,
+        ),
+      );
+      await tapText(tester, en.save);
+
+      expect(find.text(en.storeCategoryRequired), findsOneWidget);
     });
   });
 
@@ -304,6 +392,14 @@ void main() {
       expect(find.byType(CatalogProductScreen), findsNothing);
     });
 
+    testWidgets('with another category, it asks too', (tester) async {
+      await open(tester, product: semolina);
+      await chooseCategory(tester, 'Pasta, rice & pulses');
+      await goBack(tester);
+
+      expect(find.text(en.unsavedChanges), findsOneWidget);
+    });
+
     testWidgets('and can save from there', (tester) async {
       await open(tester, product: semolina);
       await tester.enterText(name, 'Semoule extra');
@@ -332,6 +428,7 @@ void main() {
 
       expect(find.text(l10n.productNameRequired), findsOneWidget);
       expect(find.text(l10n.barcodeHint), findsOneWidget);
+      await chooseCategory(tester, categories.last.nameIn(locale.languageCode));
       await tester.ensureVisible(find.text(l10n.remove));
       await tester.pumpAndSettle();
       await tapText(tester, l10n.remove);

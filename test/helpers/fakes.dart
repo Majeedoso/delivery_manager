@@ -61,6 +61,11 @@ import 'package:delivery_manager/features/kinds/domain/usecases/kinds_usecases.d
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_event.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_state.dart';
+import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
+import 'package:delivery_manager/features/store_categories/domain/usecases/store_categories_usecases.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_event.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_state.dart';
 import 'package:delivery_manager/features/coupons/data/datasource/coupons_remote_data_source.dart';
 import 'package:delivery_manager/features/coupons/domain/repository/base_coupons_repository.dart';
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
@@ -290,6 +295,22 @@ class MockOrderKindsUseCase extends Mock implements OrderKindsUseCase {}
 
 class MockSetPlaceKindUseCase extends Mock implements SetPlaceKindUseCase {}
 
+class MockStoreCategoriesBloc
+    extends MockBloc<StoreCategoriesEvent, StoreCategoriesState>
+    implements StoreCategoriesBloc {}
+
+class MockGetStoreCategoriesUseCase extends Mock
+    implements GetStoreCategoriesUseCase {}
+
+class MockSaveStoreCategoryUseCase extends Mock
+    implements SaveStoreCategoryUseCase {}
+
+class MockOrderStoreCategoriesUseCase extends Mock
+    implements OrderStoreCategoriesUseCase {}
+
+class MockDeleteStoreCategoryUseCase extends Mock
+    implements DeleteStoreCategoryUseCase {}
+
 class MockCampaignsBloc extends MockBloc<CampaignsEvent, CampaignsState>
     implements CampaignsBloc {}
 
@@ -417,6 +438,8 @@ class _AnyCatalogEvent extends Fake implements CatalogEvent {}
 
 class _AnyKindsEvent extends Fake implements KindsEvent {}
 
+class _AnyStoreCategoriesEvent extends Fake implements StoreCategoriesEvent {}
+
 class _AnyCampaignsEvent extends Fake implements CampaignsEvent {}
 
 class _AnyCouponsEvent extends Fake implements CouponsEvent {}
@@ -484,9 +507,15 @@ void registerFallbacks() {
   registerFallbackValue(const OrdersQuery());
   registerFallbackValue(_AnyCatalogEvent());
   registerFallbackValue(const CatalogQuery());
-  registerFallbackValue(const CatalogDraft(name: '', unit: SaleUnit.piece));
+  registerFallbackValue(
+    const CatalogDraft(name: '', unit: SaleUnit.piece, storeCategoryId: 0),
+  );
   registerFallbackValue(_AnyKindsEvent());
   registerFallbackValue(const KindDraft());
+  registerFallbackValue(_AnyStoreCategoriesEvent());
+  registerFallbackValue(
+    const StoreCategoryDraft(nameAr: '', nameFr: '', nameEn: ''),
+  );
   registerFallbackValue(const PlaceKind(restaurantId: 0, kindId: 0));
   registerFallbackValue(_AnyCampaignsEvent());
   registerFallbackValue(const CampaignsQuery());

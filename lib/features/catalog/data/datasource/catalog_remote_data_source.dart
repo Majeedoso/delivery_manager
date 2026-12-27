@@ -28,6 +28,11 @@ class CatalogRemoteDataSource implements BaseCatalogRemoteDataSource {
           'page': query.page,
           'per_page': 10,
           if (query.search.isNotEmpty) 'search': query.search,
+          if (query.categoryId case final id?)
+            'store_category_id': id == CatalogQuery.withoutCategory
+                ? 'none'
+                : id,
+          'kind_id': ?query.kindId,
         },
       );
       return CatalogPageModel.fromJson(
@@ -49,6 +54,7 @@ class CatalogRemoteDataSource implements BaseCatalogRemoteDataSource {
       'name': draft.name,
       'unit': draft.unit.name,
       'barcode': draft.barcode,
+      'store_category_id': draft.storeCategoryId,
       if (draft.withoutPhoto) 'image': '',
     };
     try {

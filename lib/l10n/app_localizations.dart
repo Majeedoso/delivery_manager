@@ -6762,6 +6762,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Apps status saved'**
   String get appsStatusSaved;
+
+  /// The categories of the shops' products: the page's title, and the icon on the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get storeCategories;
+
+  /// Over the list of the categories
+  ///
+  /// In en, this message translates to:
+  /// **'Stores put their products in these categories. Customers see them in this order.'**
+  String get storeCategoriesHint;
+
+  /// The + button and the title of a new category's form
+  ///
+  /// In en, this message translates to:
+  /// **'Add a category'**
+  String get addCategory;
+
+  /// The title of a category's form
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the category'**
+  String get editCategory;
+
+  /// After a category is added or edited
+  ///
+  /// In en, this message translates to:
+  /// **'Category saved'**
+  String get categorySaved;
+
+  /// After a category is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Category deleted'**
+  String get categoryDeleted;
+
+  /// The button in a category's form, and the title of its question
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the category'**
+  String get deleteCategory;
+
+  /// Asked before a category is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the category “{name}”?'**
+  String deleteCategoryQuestion(String name);
+
+  /// On a category's card: the catalog's products in it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No product in the catalog} =1{1 product in the catalog} other{{count} products in the catalog}}'**
+  String productsInCatalog(int count);
+
+  /// Over the kinds of stores to tick in a category's form
+  ///
+  /// In en, this message translates to:
+  /// **'Which stores see it first'**
+  String get whichStoresFirst;
+
+  /// Under the kinds of stores to tick in a category's form
+  ///
+  /// In en, this message translates to:
+  /// **'Every store can use every category. Tick none for one that all stores use.'**
+  String get whichStoresFirstHint;
+
+  /// A category that every kind of store uses, and the catalog's filter by kind
+  ///
+  /// In en, this message translates to:
+  /// **'All stores'**
+  String get allStores;
+
+  /// The catalog's filter by category
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get allCategories;
+
+  /// The catalog's filter, and the card of a product not sorted yet
+  ///
+  /// In en, this message translates to:
+  /// **'Without a category'**
+  String get withoutCategory;
+
+  /// The field in the form of a product of the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get storeCategory;
+
+  /// Under the category's field, left empty
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get storeCategoryRequired;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

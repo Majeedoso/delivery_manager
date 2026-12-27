@@ -107,10 +107,16 @@ class AppRoutes {
   static const String couponResults = '/coupon-results';
 
   // The catalog the shops choose their products from; a product's form
-  // (arguments: the CatalogProduct to edit, none for a new one), which pops
-  // the product saved
+  // (arguments: ({CatalogProduct? product, List<StoreCategory> categories}),
+  // no product for a new one), which pops the product saved
   static const String catalog = '/catalog';
   static const String catalogProduct = '/catalog-product';
+
+  // The categories of the shops' products; a category's form (arguments:
+  // ({StoreCategory? category, List<Kind> kinds}), no category for a new
+  // one), which pops true once the list has changed
+  static const String storeCategories = '/store-categories';
+  static const String storeCategory = '/store-category';
 
   // The kinds of places on the customer's home; a kind's form (arguments:
   // the Kind to edit, none for a new one), which pops the kinds saved

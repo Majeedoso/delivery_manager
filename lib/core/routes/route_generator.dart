@@ -87,6 +87,10 @@ import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kind_screen.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kinds_screen.dart';
+import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
+import 'package:delivery_manager/features/store_categories/presentation/screens/store_categories_screen.dart';
+import 'package:delivery_manager/features/store_categories/presentation/screens/store_category_screen.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
 import 'package:delivery_manager/features/places/presentation/screens/places_screen.dart';
@@ -530,17 +534,42 @@ class RouteGenerator {
         );
       },
       // The catalog the shops choose their products from; a product's form
-      AppRoutes.catalog: (context) => BlocProvider(
-        create: (context) => sl<CatalogBloc>(),
+      AppRoutes.catalog: (context) => MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => sl<CatalogBloc>()),
+          BlocProvider(create: (context) => sl<StoreCategoriesBloc>()),
+        ],
         child: const CatalogScreen(),
       ),
-      AppRoutes.catalogProduct: (context) => BlocProvider(
-        create: (context) => sl<CatalogBloc>(),
-        child: CatalogProductScreen(
-          product:
-              ModalRoute.of(context)?.settings.arguments as CatalogProduct?,
-        ),
+      AppRoutes.catalogProduct: (context) {
+        final given =
+            ModalRoute.of(context)?.settings.arguments
+                as ({CatalogProduct? product, List<StoreCategory> categories})?;
+        return BlocProvider(
+          create: (context) => sl<CatalogBloc>(),
+          child: CatalogProductScreen(
+            product: given?.product,
+            categories: given?.categories ?? const [],
+          ),
+        );
+      },
+      // The categories of the shops' products; a category's form
+      AppRoutes.storeCategories: (context) => BlocProvider(
+        create: (context) => sl<StoreCategoriesBloc>(),
+        child: const StoreCategoriesScreen(),
       ),
+      AppRoutes.storeCategory: (context) {
+        final given =
+            ModalRoute.of(context)?.settings.arguments
+                as ({StoreCategory? category, List<Kind> kinds})?;
+        return BlocProvider(
+          create: (context) => sl<StoreCategoriesBloc>(),
+          child: StoreCategoryScreen(
+            category: given?.category,
+            kinds: given?.kinds ?? const [],
+          ),
+        );
+      },
       // The kinds of places on the customer's home; a kind's form
       AppRoutes.kinds: (context) => BlocProvider(
         create: (context) => sl<KindsBloc>(),

@@ -9,19 +9,27 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/widgets/product_photo_field.dart';
+import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Adds a product to the shops' catalog, or edits one: a photo, a name, how
-/// it is sold and its barcode; never a price, each shop sets its own. It
-/// closes with the product saved.
+/// it is sold, its category and its barcode; never a price, each shop sets
+/// its own. It closes with the product saved.
 class CatalogProductScreen extends StatefulWidget {
   /// The product to edit; null for a new one.
   final CatalogProduct? product;
 
-  const CatalogProductScreen({super.key, this.product});
+  /// The categories to choose from.
+  final List<StoreCategory> categories;
+
+  const CatalogProductScreen({
+    super.key,
+    this.product,
+    this.categories = const [],
+  });
 
   @override
   State<CatalogProductScreen> createState() => _CatalogProductScreenState();
@@ -32,6 +40,7 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
   late final _name = TextEditingController(text: widget.product?.name);
   late final _barcode = TextEditingController(text: widget.product?.barcode);
   late SaleUnit _unit = widget.product?.unit ?? SaleUnit.piece;
+  late int? _categoryId = widget.product?.storeCategoryId;
   File? _photo;
   bool _photoRemoved = false;
 
@@ -43,6 +52,7 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
     return _name.text.trim() != (product?.name ?? '') ||
         _barcode.text != (product?.barcode ?? '') ||
         _unit != (product?.unit ?? SaleUnit.piece) ||
+        _categoryId != product?.storeCategoryId ||
         _photo != null ||
         _photoUrl != product?.imageUrl;
   }
@@ -72,6 +82,7 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
           name: _name.text.trim(),
           unit: _unit,
           barcode: _barcode.text,
+          storeCategoryId: _categoryId!,
           photo: _photo,
           withoutPhoto: _photo == null && _photoUrl != widget.product?.imageUrl,
         ),
@@ -159,6 +170,34 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
           validator: (typed) => (typed ?? '').trim().isEmpty
               ? l10n.productNameRequired
               : null,
+        ),
+        const SizedBox(height: 16),
+        Semantics(
+          identifier: 'catalogProduct.category',
+          container: true,
+          child: DropdownButtonFormField<int>(
+            key: const ValueKey('catalogProduct.category'),
+            // (one added by someone else since the list was read is not in it)
+            initialValue: widget.categories.any((one) => one.id == _categoryId)
+                ? _categoryId
+                : null,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.storeCategory,
+              border: const OutlineInputBorder(),
+            ),
+            items: [
+              for (final category in widget.categories)
+                DropdownMenuItem(
+                  value: category.id,
+                  child: Text(
+                    category.nameIn(Localizations.localeOf(context).languageCode),
+                  ),
+                ),
+            ],
+            onChanged: (id) => setState(() => _categoryId = id),
+            validator: (id) => id == null ? l10n.storeCategoryRequired : null,
+          ),
         ),
         const SizedBox(height: 24),
         Text(l10n.howItIsSold, style: Theme.of(context).textTheme.titleSmall),

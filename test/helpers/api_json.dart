@@ -313,12 +313,14 @@ Map<String, dynamic> catalogProductJson({
   String unit = 'kg',
   String? barcode = '6130012345676',
   String? imageUrl = 'http://test.local/storage/catalog/semoule.jpg',
+  int? storeCategoryId = 1,
 }) => {
   'id': id,
   'name': name,
   'unit': unit,
   'barcode': barcode,
   'image_url': imageUrl,
+  'store_category_id': storeCategoryId,
 };
 
 /// GET /manager/catalog-products: a page of the catalog, by name.
@@ -336,6 +338,36 @@ Map<String, dynamic> catalogPageJson(
     'has_more_pages': hasMore,
   },
 }, message: 'Catalog retrieved successfully');
+
+/// A category of the shops' products as StoreCategoryController sends it.
+Map<String, dynamic> storeCategoryJson({
+  int id = 1,
+  String nameAr = 'الدقيق والسميد',
+  String nameFr = 'Farines et semoules',
+  String nameEn = 'Flour & semolina',
+  List<int> kindIds = const [],
+  int productsCount = 12,
+}) => {
+  'id': id,
+  'name_ar': nameAr,
+  'name_fr': nameFr,
+  'name_en': nameEn,
+  'kind_ids': kindIds,
+  'products_count': productsCount,
+};
+
+/// Every answer about the categories: all of them, in the manager's order.
+Map<String, dynamic> storeCategoriesJson(
+  List<Map<String, dynamic>> categories,
+) => ok({
+  'categories': categories,
+  'pagination': {
+    'current_page': 1,
+    'last_page': 1,
+    'per_page': 100,
+    'total': categories.length,
+  },
+}, message: 'Categories retrieved successfully');
 
 // ---------------------------------------------------- The kinds of places
 

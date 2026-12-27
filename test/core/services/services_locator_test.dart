@@ -32,6 +32,10 @@ import 'package:delivery_manager/features/kinds/data/datasource/kinds_remote_dat
 import 'package:delivery_manager/features/kinds/domain/repository/base_kinds_repository.dart';
 import 'package:delivery_manager/features/kinds/domain/usecases/kinds_usecases.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
+import 'package:delivery_manager/features/store_categories/data/datasource/store_categories_remote_data_source.dart';
+import 'package:delivery_manager/features/store_categories/domain/repository/base_store_categories_repository.dart';
+import 'package:delivery_manager/features/store_categories/domain/usecases/store_categories_usecases.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
 import 'package:delivery_manager/features/places/data/datasource/places_remote_data_source.dart';
 import 'package:delivery_manager/features/places/domain/repository/base_places_repository.dart';
 import 'package:delivery_manager/features/places/domain/usecases/places_usecases.dart';
@@ -367,6 +371,13 @@ final registrations = Map.fromEntries([
   _entry<GetCatalogUseCase>(),
   _entry<SaveCatalogProductUseCase>(),
   _entry<CatalogBloc>(),
+  _entry<BaseStoreCategoriesRemoteDataSource>(),
+  _entry<BaseStoreCategoriesRepository>(),
+  _entry<GetStoreCategoriesUseCase>(),
+  _entry<SaveStoreCategoryUseCase>(),
+  _entry<OrderStoreCategoriesUseCase>(),
+  _entry<DeleteStoreCategoryUseCase>(),
+  _entry<StoreCategoriesBloc>(),
   _entry<BaseKindsRemoteDataSource>(),
   _entry<BaseKindsRepository>(),
   _entry<GetKindsUseCase>(),

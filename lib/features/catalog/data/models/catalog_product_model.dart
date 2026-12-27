@@ -7,6 +7,7 @@ class CatalogProductModel extends CatalogProduct {
     required super.unit,
     super.barcode,
     super.imageUrl,
+    super.storeCategoryId,
   });
 
   factory CatalogProductModel.fromJson(Map<String, dynamic> json) =>
@@ -16,6 +17,7 @@ class CatalogProductModel extends CatalogProduct {
         unit: SaleUnit.of(json['unit']),
         barcode: json['barcode'] as String?,
         imageUrl: json['image_url'] as String?,
+        storeCategoryId: json['store_category_id'] as int?,
       );
 }
 

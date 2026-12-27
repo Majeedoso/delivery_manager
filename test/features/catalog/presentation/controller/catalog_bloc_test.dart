@@ -24,7 +24,11 @@ void main() {
   CatalogPage pageOf(List<int> ids, {bool hasMore = false}) =>
       CatalogPage(products: [for (final id in ids) product(id)], hasMore: hasMore);
 
-  const draft = CatalogDraft(name: 'Levure', unit: SaleUnit.piece);
+  const draft = CatalogDraft(
+    name: 'Levure',
+    unit: SaleUnit.piece,
+    storeCategoryId: 3,
+  );
 
   CatalogBloc build() =>
       CatalogBloc(getCatalog: getCatalog, saveProduct: saveProduct);
@@ -95,8 +99,8 @@ void main() {
       },
       build: build,
       act: (bloc) => bloc
-        ..add(const LoadCatalogEvent('se'))
-        ..add(const LoadCatalogEvent('sel')),
+        ..add(const LoadCatalogEvent(CatalogQuery(search: 'se')))
+        ..add(const LoadCatalogEvent(CatalogQuery(search: 'sel'))),
       wait: Duration.zero,
       expect: () => [
         const CatalogState(query: CatalogQuery(search: 'se')),
@@ -168,6 +172,54 @@ void main() {
           ],
         ),
       ],
+    );
+
+    const unsorted = CatalogQuery(categoryId: CatalogQuery.withoutCategory);
+    const sorted = CatalogProduct(
+      id: 2,
+      name: 'Semoule',
+      unit: SaleUnit.kg,
+      storeCategoryId: 3,
+    );
+
+    blocTest<CatalogBloc, CatalogState>(
+      'a product that left the category shown: the list is read again, or its '
+      'next page would skip one',
+      setUp: () => when(
+        () => getCatalog(unsorted),
+      ).thenAnswer((_) async => Right(pageOf([1, 3], hasMore: true))),
+      build: build,
+      seed: () => CatalogState(
+        query: unsorted.nextPage(),
+        status: CatalogStatus.loaded,
+        products: [product(1), product(2)],
+        hasMore: true,
+      ),
+      act: (bloc) => bloc.add(const CatalogProductSavedEvent(sorted)),
+      expect: () => [
+        const CatalogState(query: unsorted),
+        CatalogState(
+          query: unsorted,
+          status: CatalogStatus.loaded,
+          products: [product(1), product(3)],
+          hasMore: true,
+        ),
+      ],
+    );
+
+    blocTest<CatalogBloc, CatalogState>(
+      'on the whole list it stays in its place, and so does one that kept its '
+      'category',
+      build: build,
+      seed: () => listOf([1, 2]),
+      act: (bloc) => bloc.add(const CatalogProductSavedEvent(sorted)),
+      expect: () => [
+        CatalogState(
+          status: CatalogStatus.loaded,
+          products: [product(1), sorted],
+        ),
+      ],
+      verify: (_) => verifyNever(() => getCatalog(any())),
     );
 
     blocTest<CatalogBloc, CatalogState>(

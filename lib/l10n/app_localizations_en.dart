@@ -3525,4 +3525,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appsStatusSaved => 'Apps status saved';
+
+  @override
+  String get storeCategories => 'Categories';
+
+  @override
+  String get storeCategoriesHint => 'Stores put their products in these categories. Customers see them in this order.';
+
+  @override
+  String get addCategory => 'Add a category';
+
+  @override
+  String get editCategory => 'Edit the category';
+
+  @override
+  String get categorySaved => 'Category saved';
+
+  @override
+  String get categoryDeleted => 'Category deleted';
+
+  @override
+  String get deleteCategory => 'Delete the category';
+
+  @override
+  String deleteCategoryQuestion(String name) {
+    return 'Delete the category “$name”?';
+  }
+
+  @override
+  String productsInCatalog(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products in the catalog',
+      one: '1 product in the catalog',
+      zero: 'No product in the catalog',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whichStoresFirst => 'Which stores see it first';
+
+  @override
+  String get whichStoresFirstHint => 'Every store can use every category. Tick none for one that all stores use.';
+
+  @override
+  String get allStores => 'All stores';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get withoutCategory => 'Without a category';
+
+  @override
+  String get storeCategory => 'Category';
+
+  @override
+  String get storeCategoryRequired => 'Choose a category';
 }

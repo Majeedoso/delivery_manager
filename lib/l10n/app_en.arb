@@ -4443,5 +4443,79 @@
   "appsStatusSaved": "Apps status saved",
   "@appsStatusSaved": {
     "description": "Confirmation once the apps status is saved"
+  },
+  "storeCategories": "Categories",
+  "@storeCategories": {
+    "description": "The categories of the shops' products: the page's title, and the icon on the catalog"
+  },
+  "storeCategoriesHint": "Stores put their products in these categories. Customers see them in this order.",
+  "@storeCategoriesHint": {
+    "description": "Over the list of the categories"
+  },
+  "addCategory": "Add a category",
+  "@addCategory": {
+    "description": "The + button and the title of a new category's form"
+  },
+  "editCategory": "Edit the category",
+  "@editCategory": {
+    "description": "The title of a category's form"
+  },
+  "categorySaved": "Category saved",
+  "@categorySaved": {
+    "description": "After a category is added or edited"
+  },
+  "categoryDeleted": "Category deleted",
+  "@categoryDeleted": {
+    "description": "After a category is deleted"
+  },
+  "deleteCategory": "Delete the category",
+  "@deleteCategory": {
+    "description": "The button in a category's form, and the title of its question"
+  },
+  "deleteCategoryQuestion": "Delete the category “{name}”?",
+  "@deleteCategoryQuestion": {
+    "description": "Asked before a category is deleted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productsInCatalog": "{count, plural, =0{No product in the catalog} =1{1 product in the catalog} other{{count} products in the catalog}}",
+  "@productsInCatalog": {
+    "description": "On a category's card: the catalog's products in it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whichStoresFirst": "Which stores see it first",
+  "@whichStoresFirst": {
+    "description": "Over the kinds of stores to tick in a category's form"
+  },
+  "whichStoresFirstHint": "Every store can use every category. Tick none for one that all stores use.",
+  "@whichStoresFirstHint": {
+    "description": "Under the kinds of stores to tick in a category's form"
+  },
+  "allStores": "All stores",
+  "@allStores": {
+    "description": "A category that every kind of store uses, and the catalog's filter by kind"
+  },
+  "allCategories": "All categories",
+  "@allCategories": {
+    "description": "The catalog's filter by category"
+  },
+  "withoutCategory": "Without a category",
+  "@withoutCategory": {
+    "description": "The catalog's filter, and the card of a product not sorted yet"
+  },
+  "storeCategory": "Category",
+  "@storeCategory": {
+    "description": "The field in the form of a product of the catalog"
+  },
+  "storeCategoryRequired": "Choose a category",
+  "@storeCategoryRequired": {
+    "description": "Under the category's field, left empty"
   }
 }

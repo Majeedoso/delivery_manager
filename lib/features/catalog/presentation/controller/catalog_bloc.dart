@@ -1,4 +1,3 @@
-import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/domain/usecases/catalog_usecases.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
@@ -30,7 +29,7 @@ class CatalogBloc extends Bloc<CatalogEvent, CatalogState> {
     Emitter<CatalogState> emit,
   ) async {
     final request = ++_listRequest;
-    final query = CatalogQuery(search: event.search);
+    final query = event.query;
     emit(CatalogState(query: query));
 
     final result = await getCatalog(query);
@@ -93,12 +92,19 @@ class CatalogBloc extends Bloc<CatalogEvent, CatalogState> {
   }
 
   /// A product edited stays in its place; a new one comes first, where the
-  /// manager sees it.
+  /// manager sees it. One that left its category may have left a filtered
+  /// list: the list is read again, or its next page would skip a product.
   void _onSaved(CatalogProductSavedEvent event, Emitter<CatalogState> emit) {
-    if (state.status != CatalogStatus.loaded) {
-      return add(LoadCatalogEvent(state.query.search));
-    }
     final saved = event.product;
+    final hasMoved = state.products.any(
+      (product) =>
+          product.id == saved.id &&
+          product.storeCategoryId != saved.storeCategoryId,
+    );
+    if (state.status != CatalogStatus.loaded ||
+        (hasMoved && state.query.isFiltered)) {
+      return add(LoadCatalogEvent(state.query.firstPage()));
+    }
     final isShown = state.products.any((product) => product.id == saved.id);
     emit(
       state.copyWith(

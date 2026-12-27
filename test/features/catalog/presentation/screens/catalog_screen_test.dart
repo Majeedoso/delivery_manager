@@ -8,12 +8,18 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:delivery_manager/features/store_categories/data/models/store_category_model.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_event.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_state.dart';
+import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../../helpers/api_json.dart';
 import '../../../../helpers/fakes.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
@@ -21,10 +27,13 @@ import '../../../../helpers/routes.dart';
 
 /// The manager's Catalog page (the owner's ask, 2026-12-23): the products
 /// every shop chooses from, 10 at a time as it is scrolled, found by a name
-/// or a barcode; a tap on one edits it, the + adds one.
+/// or a barcode, a category or a kind of shops; a tap on one edits it, the +
+/// adds one.
 void main() {
   late MockCatalogBloc catalog;
   late StreamController<CatalogState> states;
+  late MockStoreCategoriesBloc shelves;
+  late StreamController<StoreCategoriesState> shelfStates;
   final en = lookupAppLocalizations(const Locale('en'));
 
   const semolina = CatalogProduct(
@@ -32,14 +41,42 @@ void main() {
     name: 'Semoule fine',
     unit: SaleUnit.kg,
     barcode: '6130012345676',
+    storeCategoryId: 1,
+  );
+
+  final flour = StoreCategoryModel.fromJson(storeCategoryJson());
+  final pasta = StoreCategoryModel.fromJson(
+    storeCategoryJson(
+      id: 14,
+      nameAr: 'المعكرونة والأرز والبقوليات',
+      nameFr: 'Pâtes, riz et légumes secs',
+      nameEn: 'Pasta, rice & pulses',
+    ),
+  );
+  final stores = KindModel.fromJson(
+    kindJson(id: 2, nameEn: 'Stores', storeType: 'store'),
+  );
+  final butchers = KindModel.fromJson(
+    kindJson(id: 7, nameEn: 'Butchers', storeType: 'store'),
+  );
+  final sorted = StoreCategoriesState(
+    status: StoreCategoriesStatus.loaded,
+    categories: [flour, pasta],
+    kinds: [stores],
   );
 
   CatalogState listOf(
     List<CatalogProduct> products, {
     bool hasMore = false,
     String search = '',
+    int? categoryId,
+    int? kindId,
   }) => CatalogState(
-    query: CatalogQuery(search: search),
+    query: CatalogQuery(
+      search: search,
+      categoryId: categoryId,
+      kindId: kindId,
+    ),
     status: CatalogStatus.loaded,
     products: products,
     hasMore: hasMore,
@@ -50,13 +87,20 @@ void main() {
   setUp(() {
     catalog = MockCatalogBloc();
     states = StreamController<CatalogState>.broadcast();
+    shelves = MockStoreCategoriesBloc();
+    shelfStates = StreamController<StoreCategoriesState>.broadcast();
   });
 
-  tearDown(() => states.close());
+  tearDown(() {
+    states.close();
+    shelfStates.close();
+  });
 
   Future<void> pump(
     WidgetTester tester, {
     CatalogState? state,
+    StoreCategoriesState? categories,
+    bool settle = true,
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
     RouteLog? routes,
@@ -66,13 +110,18 @@ void main() {
       states.stream,
       initialState: state ?? listOf([semolina]),
     );
+    whenListen(shelves, shelfStates.stream, initialState: categories ?? sorted);
     return pumpPage(
       tester,
       const CatalogScreen(),
       locale: locale,
       themeMode: themeMode,
       routes: routes,
-      blocs: [BlocProvider<CatalogBloc>.value(value: catalog)],
+      settle: settle,
+      blocs: [
+        BlocProvider<CatalogBloc>.value(value: catalog),
+        BlocProvider<StoreCategoriesBloc>.value(value: shelves),
+      ],
     );
   }
 
@@ -88,7 +137,7 @@ void main() {
       expect(find.text(en.catalog), findsOneWidget);
     });
 
-    testWidgets('a card: its name, how it is sold and its barcode', (
+    testWidgets('a card: its name, its category, how it is sold and its barcode', (
       tester,
     ) async {
       await pump(
@@ -105,6 +154,8 @@ void main() {
       expect(find.text('Levure'), findsOneWidget);
       expect(find.text(en.soldByPiece), findsOneWidget);
       expect(find.textContaining('Barcode'), findsNWidgets(1));
+      expect(find.text('Flour & semolina'), findsOneWidget);
+      expect(find.text(en.withoutCategory), findsOneWidget);
     });
 
     testWidgets('words typed find the products, once typing stops', (
@@ -118,7 +169,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'sem ');
       await tester.pump(const Duration(milliseconds: 600));
 
-      expect(added(), [const LoadCatalogEvent('sem')]);
+      expect(added(), [const LoadCatalogEvent(CatalogQuery(search: 'sem'))]);
     });
 
     testWidgets('a short page with more behind asks for the next one', (
@@ -212,7 +263,10 @@ void main() {
       await tester.tap(find.byTooltip(en.addProduct));
       await tester.pumpAndSettle();
       expect(routes.last.name, AppRoutes.catalogProduct);
-      expect(routes.last.arguments, isNull);
+      expect(routes.last.arguments, (
+        product: null,
+        categories: sorted.categories,
+      ));
 
       const saved = CatalogProduct(id: 9, name: 'Levure', unit: SaleUnit.piece);
       navigatorKey.currentState!.pop(saved);
@@ -229,11 +283,142 @@ void main() {
       await tester.tap(find.text('Semoule fine'));
       await tester.pumpAndSettle();
       expect(routes.last.name, AppRoutes.catalogProduct);
-      expect(routes.last.arguments, semolina);
+      expect(routes.last.arguments, (
+        product: semolina,
+        categories: sorted.categories,
+      ));
 
       navigatorKey.currentState!.pop();
       await tester.pumpAndSettle();
       verifyNever(() => catalog.add(any()));
+    });
+  });
+
+  group('the filters', () {
+    Finder filter(String name) =>
+        find.bySemanticsIdentifier('catalog.filter.$name');
+
+    Future<void> choose(WidgetTester tester, String name, String choice) async {
+      await tester.tap(filter(name));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(choice).last);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('one category, or the products without one, with the words '
+        'typed', (tester) async {
+      await pump(tester, state: listOf([semolina], search: 'sem'));
+      await tester.enterText(find.byType(TextField), 'sem');
+      await tester.pump(const Duration(milliseconds: 600));
+      added();
+
+      await choose(tester, 'category', 'Pasta, rice & pulses');
+      await choose(tester, 'category', en.withoutCategory);
+
+      expect(added(), const [
+        LoadCatalogEvent(CatalogQuery(search: 'sem', categoryId: 14)),
+        LoadCatalogEvent(
+          CatalogQuery(
+            search: 'sem',
+            categoryId: CatalogQuery.withoutCategory,
+          ),
+        ),
+      ]);
+    });
+
+    testWidgets('the kind of shops, only once there are two', (tester) async {
+      await pump(tester);
+      expect(filter('kind'), findsNothing);
+
+      shelfStates.add(sorted.copyWith(kinds: [stores, butchers]));
+      await tester.pumpAndSettle();
+      added();
+      await choose(tester, 'kind', 'Butchers');
+
+      expect(added(), const [LoadCatalogEvent(CatalogQuery(kindId: 7))]);
+    });
+
+    testWidgets('stay when other words are typed, and at a pull', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: listOf([semolina], categoryId: 1, kindId: 7),
+        categories: sorted.copyWith(kinds: [stores, butchers]),
+      );
+      expect(find.text('Butchers'), findsOneWidget);
+      added();
+
+      await tester.enterText(find.byType(TextField), 'ri');
+      await tester.pump(const Duration(milliseconds: 600));
+
+      expect(added(), const [
+        LoadCatalogEvent(CatalogQuery(search: 'ri', categoryId: 1, kindId: 7)),
+      ]);
+    });
+
+    testWidgets('nothing in a category: says so, not that the catalog is '
+        'empty', (tester) async {
+      await pump(tester, state: listOf([], categoryId: 14));
+
+      expect(find.text(en.noProductsFound), findsOneWidget);
+      expect(find.text(en.catalogEmpty), findsNothing);
+    });
+
+    testWidgets('the category chosen was deleted meanwhile: every product '
+        'again', (tester) async {
+      await pump(tester, state: listOf([semolina], categoryId: 14));
+      added();
+
+      shelfStates.add(sorted.copyWith(categories: [flour]));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(added(), const [LoadCatalogEvent()]);
+    });
+  });
+
+  group('the categories', () {
+    testWidgets('are read with the products, and again on the way back from '
+        'their page', (tester) async {
+      final routes = RouteLog();
+      await pump(tester, routes: routes);
+      verify(() => shelves.add(const LoadStoreCategoriesEvent())).called(1);
+
+      await tester.tap(find.byTooltip(en.storeCategories));
+      await tester.pumpAndSettle();
+      expect(routes.last.name, AppRoutes.storeCategories);
+      verifyNever(() => shelves.add(any()));
+
+      navigatorKey.currentState!.pop();
+      await tester.pumpAndSettle();
+      verify(() => shelves.add(const LoadStoreCategoriesEvent())).called(1);
+    });
+
+    testWidgets('not there yet: no product can be added', (tester) async {
+      await pump(
+        tester,
+        categories: const StoreCategoriesState(),
+        settle: false,
+      );
+
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(FloatingActionButton), findsNothing);
+    });
+
+    testWidgets('not read: why, and Retry reads them again', (tester) async {
+      await pump(
+        tester,
+        categories: const StoreCategoriesState(
+          status: StoreCategoriesStatus.error,
+          errorMessage: 'Network connection error',
+        ),
+      );
+      verify(() => shelves.add(any())).called(1);
+
+      expect(find.text(en.errorConnectionError), findsOneWidget);
+      await tester.tap(find.text(en.retry));
+      verify(() => shelves.add(const LoadStoreCategoriesEvent())).called(1);
     });
   });
 
@@ -250,7 +435,8 @@ void main() {
       await pump(
         tester,
         locale: locale,
-        state: listOf([
+        categories: sorted.copyWith(kinds: [stores, butchers]),
+        state: listOf(categoryId: 14, kindId: 7, [
           const CatalogProduct(
             id: 4,
             name:
@@ -258,11 +444,14 @@ void main() {
                 'de 5 kg',
             unit: SaleUnit.kg,
             barcode: '16130012345673',
+            storeCategoryId: 14,
           ),
         ]),
       );
       final barcode = find.text(l10n.barcodeIs('16130012345673'));
       expect(barcode, findsOneWidget);
+      // On the card and in the filter
+      expect(find.text(pasta.nameIn(locale.languageCode)), findsNWidgets(2));
       expect(
         tester.getSize(barcode).height,
         lessThan(1.5 * tester.getSize(find.text(l10n.soldByWeight)).height),
@@ -271,6 +460,8 @@ void main() {
 
       states.add(listOf([]));
       await tester.pumpAndSettle();
+      expect(find.text(l10n.allCategories), findsOneWidget);
+      expect(find.text(l10n.allStores), findsOneWidget);
       expect(find.text(l10n.catalogEmptyHint), findsOneWidget);
     });
   }

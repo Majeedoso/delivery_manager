@@ -22,30 +22,66 @@ class CatalogProduct extends Equatable {
   final String? barcode;
   final String? imageUrl;
 
+  /// Its category among the shops'; null for one not sorted yet.
+  final int? storeCategoryId;
+
   const CatalogProduct({
     required this.id,
     required this.name,
     required this.unit,
     this.barcode,
     this.imageUrl,
+    this.storeCategoryId,
   });
 
   @override
-  List<Object?> get props => [id, name, unit, barcode, imageUrl];
+  List<Object?> get props => [
+    id,
+    name,
+    unit,
+    barcode,
+    imageUrl,
+    storeCategoryId,
+  ];
 }
 
 /// Which products are asked for: those whose name holds [search], or whose
 /// barcode it is, 10 at a time.
 class CatalogQuery extends Equatable {
+  /// The [categoryId] that asks for the products without a category.
+  static const withoutCategory = 0;
+
   final String search;
+
+  /// Of this category only; null for all of them.
+  final int? categoryId;
+
+  /// Of the categories this kind of shops uses; null for all of them.
+  final int? kindId;
   final int page;
 
-  const CatalogQuery({this.search = '', this.page = 1});
+  const CatalogQuery({
+    this.search = '',
+    this.categoryId,
+    this.kindId,
+    this.page = 1,
+  });
 
-  CatalogQuery nextPage() => CatalogQuery(search: search, page: page + 1);
+  bool get isFiltered => categoryId != null || kindId != null;
+
+  CatalogQuery nextPage() => CatalogQuery(
+    search: search,
+    categoryId: categoryId,
+    kindId: kindId,
+    page: page + 1,
+  );
+
+  /// The same products from the first page.
+  CatalogQuery firstPage() =>
+      CatalogQuery(search: search, categoryId: categoryId, kindId: kindId);
 
   @override
-  List<Object?> get props => [search, page];
+  List<Object?> get props => [search, categoryId, kindId, page];
 }
 
 class CatalogPage extends Equatable {
@@ -66,6 +102,7 @@ class CatalogDraft extends Equatable {
 
   /// Empty for a product without one.
   final String barcode;
+  final int storeCategoryId;
 
   /// A photo just taken or picked; null keeps the one it has.
   final File? photo;
@@ -78,6 +115,7 @@ class CatalogDraft extends Equatable {
     required this.name,
     required this.unit,
     this.barcode = '',
+    required this.storeCategoryId,
     this.photo,
     this.withoutPhoto = false,
   });
@@ -88,6 +126,7 @@ class CatalogDraft extends Equatable {
     name,
     unit,
     barcode,
+    storeCategoryId,
     photo?.path,
     withoutPhoto,
   ];

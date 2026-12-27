@@ -3525,4 +3525,63 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appsStatusSaved => 'État des applications enregistré';
+
+  @override
+  String get storeCategories => 'Catégories';
+
+  @override
+  String get storeCategoriesHint => 'Les magasins rangent leurs produits dans ces catégories. Les clients les voient dans cet ordre.';
+
+  @override
+  String get addCategory => 'Ajouter une catégorie';
+
+  @override
+  String get editCategory => 'Modifier la catégorie';
+
+  @override
+  String get categorySaved => 'Catégorie enregistrée';
+
+  @override
+  String get categoryDeleted => 'Catégorie supprimée';
+
+  @override
+  String get deleteCategory => 'Supprimer la catégorie';
+
+  @override
+  String deleteCategoryQuestion(String name) {
+    return 'Supprimer la catégorie « $name » ?';
+  }
+
+  @override
+  String productsInCatalog(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count produits dans le catalogue',
+      one: '1 produit dans le catalogue',
+      zero: 'Aucun produit dans le catalogue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whichStoresFirst => 'Quels magasins la voient en premier';
+
+  @override
+  String get whichStoresFirstHint => 'Chaque magasin peut utiliser toutes les catégories. Ne cochez rien si tous les magasins l\'utilisent.';
+
+  @override
+  String get allStores => 'Tous les magasins';
+
+  @override
+  String get allCategories => 'Toutes les catégories';
+
+  @override
+  String get withoutCategory => 'Sans catégorie';
+
+  @override
+  String get storeCategory => 'Catégorie';
+
+  @override
+  String get storeCategoryRequired => 'Choisissez une catégorie';
 }

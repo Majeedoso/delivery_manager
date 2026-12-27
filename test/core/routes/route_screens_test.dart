@@ -55,11 +55,19 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
 import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_event.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_state.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kind_screen.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kinds_screen.dart';
+import 'package:delivery_manager/features/store_categories/data/models/store_category_model.dart';
+import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_event.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_state.dart';
+import 'package:delivery_manager/features/store_categories/presentation/screens/store_categories_screen.dart';
+import 'package:delivery_manager/features/store_categories/presentation/screens/store_category_screen.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_state.dart';
@@ -198,6 +206,7 @@ void main() {
   late MockCampaignsBloc campaigns;
   late MockCatalogBloc catalog;
   late MockKindsBloc kinds;
+  late MockStoreCategoriesBloc storeCategories;
   late _MockPlacesBloc places;
   late _MockAppsStatusBloc appsStatus;
 
@@ -306,6 +315,12 @@ void main() {
       kinds = stub<MockKindsBloc, KindsState>(
         MockKindsBloc(),
         const KindsState(),
+      ),
+    );
+    registerBloc<StoreCategoriesBloc>(
+      storeCategories = stub<MockStoreCategoriesBloc, StoreCategoriesState>(
+        MockStoreCategoriesBloc(),
+        const StoreCategoriesState(),
       ),
     );
     registerBloc<PlacesBloc>(
@@ -539,6 +554,8 @@ void main() {
     AppRoutes.couponResults: (<String, dynamic>{'id': 31}, CouponResultsScreen),
     AppRoutes.catalog: (null, CatalogScreen),
     AppRoutes.catalogProduct: (null, CatalogProductScreen),
+    AppRoutes.storeCategories: (null, StoreCategoriesScreen),
+    AppRoutes.storeCategory: (null, StoreCategoryScreen),
     AppRoutes.kinds: (null, KindsScreen),
     AppRoutes.kind: (null, KindScreen),
     AppRoutes.places: (null, PlacesScreen),
@@ -825,13 +842,41 @@ void main() {
         name: 'Semoule fine',
         unit: SaleUnit.kg,
       );
-      await openRoute(tester, AppRoutes.catalogProduct, semolina);
-      expect(
-        tester
-            .widget<CatalogProductScreen>(find.byType(CatalogProductScreen))
-            .product,
-        semolina,
+      verify(
+        () => storeCategories.add(const LoadStoreCategoriesEvent()),
+      ).called(1);
+      final flour = StoreCategoryModel.fromJson(storeCategoryJson());
+      await openRoute(tester, AppRoutes.catalogProduct, (
+        product: semolina,
+        categories: <StoreCategory>[flour],
+      ));
+      final form = tester.widget<CatalogProductScreen>(
+        find.byType(CatalogProductScreen),
       );
+      expect(form.product, semolina);
+      expect(form.categories, [flour]);
+    });
+
+    testWidgets('the categories of the shops\' products, and the one its form '
+        'edits', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.storeCategories,
+        storeCategories,
+        const LoadStoreCategoriesEvent(),
+      );
+
+      final flour = StoreCategoryModel.fromJson(storeCategoryJson());
+      final stores = KindModel.fromJson(kindJson(storeType: 'store'));
+      await openRoute(tester, AppRoutes.storeCategory, (
+        category: flour,
+        kinds: <Kind>[stores],
+      ));
+      final form = tester.widget<StoreCategoryScreen>(
+        find.byType(StoreCategoryScreen),
+      );
+      expect(form.category, flour);
+      expect(form.kinds, [stores]);
     });
 
     testWidgets('the kinds of places, and the kind its form edits', (

@@ -135,6 +135,11 @@ import '../../features/kinds/data/repository/kinds_repository_impl.dart';
 import '../../features/kinds/domain/repository/base_kinds_repository.dart';
 import '../../features/kinds/domain/usecases/kinds_usecases.dart';
 import '../../features/kinds/presentation/controller/kinds_bloc.dart';
+import 'package:delivery_manager/features/store_categories/data/datasource/store_categories_remote_data_source.dart';
+import 'package:delivery_manager/features/store_categories/data/repository/store_categories_repository_impl.dart';
+import 'package:delivery_manager/features/store_categories/domain/repository/base_store_categories_repository.dart';
+import 'package:delivery_manager/features/store_categories/domain/usecases/store_categories_usecases.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
 import '../../features/places/data/datasource/places_remote_data_source.dart';
 import '../../features/places/data/repository/places_repository_impl.dart';
 import '../../features/places/domain/repository/base_places_repository.dart';
@@ -699,6 +704,27 @@ class ServicesLocator {
     sl.registerLazySingleton(() => SaveCatalogProductUseCase(sl()));
     sl.registerFactory(
       () => CatalogBloc(getCatalog: sl(), saveProduct: sl()),
+    );
+
+    // The categories of the shops' products
+    sl.registerLazySingleton<BaseStoreCategoriesRemoteDataSource>(
+      () => StoreCategoriesRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseStoreCategoriesRepository>(
+      () => StoreCategoriesRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetStoreCategoriesUseCase(sl()));
+    sl.registerLazySingleton(() => SaveStoreCategoryUseCase(sl()));
+    sl.registerLazySingleton(() => OrderStoreCategoriesUseCase(sl()));
+    sl.registerLazySingleton(() => DeleteStoreCategoryUseCase(sl()));
+    sl.registerFactory(
+      () => StoreCategoriesBloc(
+        getCategories: sl(),
+        getKinds: sl(),
+        saveCategory: sl(),
+        orderCategories: sl(),
+        deleteCategory: sl(),
+      ),
     );
 
     // The kinds of places on the customer's home

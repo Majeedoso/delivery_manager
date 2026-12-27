@@ -8,15 +8,15 @@ abstract class CatalogEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Reads the first page of the products [search] finds: on opening, new
-/// words, a pull, a retry.
+/// Reads the first page of these products: on opening, new words, another
+/// filter, a pull, a retry.
 class LoadCatalogEvent extends CatalogEvent {
-  final String search;
+  final CatalogQuery query;
 
-  const LoadCatalogEvent([this.search = '']);
+  const LoadCatalogEvent([this.query = const CatalogQuery()]);
 
   @override
-  List<Object?> get props => [search];
+  List<Object?> get props => [query];
 }
 
 /// Reads the next page as the list is scrolled.

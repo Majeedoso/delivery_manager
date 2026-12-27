@@ -3553,4 +3553,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appsStatusSaved => 'تم حفظ حالة التطبيقات';
+
+  @override
+  String get storeCategories => 'الفئات';
+
+  @override
+  String get storeCategoriesHint => 'تضع المتاجر منتجاتها في هذه الفئات. ويراها العملاء بهذا الترتيب.';
+
+  @override
+  String get addCategory => 'إضافة فئة';
+
+  @override
+  String get editCategory => 'تعديل الفئة';
+
+  @override
+  String get categorySaved => 'تم حفظ الفئة';
+
+  @override
+  String get categoryDeleted => 'تم حذف الفئة';
+
+  @override
+  String get deleteCategory => 'حذف الفئة';
+
+  @override
+  String deleteCategoryQuestion(String name) {
+    return 'هل تريد حذف فئة «$name»؟';
+  }
+
+  @override
+  String productsInCatalog(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منتج في الكتالوج',
+      many: '$count منتجًا في الكتالوج',
+      few: '$count منتجات في الكتالوج',
+      two: 'منتجان في الكتالوج',
+      one: 'منتج واحد في الكتالوج',
+      zero: 'لا منتجات في الكتالوج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whichStoresFirst => 'المتاجر التي تراها أولًا';
+
+  @override
+  String get whichStoresFirstHint => 'يمكن لكل متجر استعمال كل الفئات. لا تحدد شيئًا إذا كانت لكل المتاجر.';
+
+  @override
+  String get allStores => 'كل المتاجر';
+
+  @override
+  String get allCategories => 'كل الفئات';
+
+  @override
+  String get withoutCategory => 'دون فئة';
+
+  @override
+  String get storeCategory => 'الفئة';
+
+  @override
+  String get storeCategoryRequired => 'اختر فئة';
 }

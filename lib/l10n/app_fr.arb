@@ -1135,5 +1135,21 @@
   "offlineNoteHelp": "Facultatif : pourquoi, et quand les applications reviennent.",
   "ordersInProgressWarning": "Commandes en cours : {count}. Elles n'avanceront pas tant qu'une application n'est pas En ligne.",
   "appsStatusConfirmTitle": "Arrêter les commandes en cours ?",
-  "appsStatusSaved": "État des applications enregistré"
+  "appsStatusSaved": "État des applications enregistré",
+  "storeCategories": "Catégories",
+  "storeCategoriesHint": "Les magasins rangent leurs produits dans ces catégories. Les clients les voient dans cet ordre.",
+  "addCategory": "Ajouter une catégorie",
+  "editCategory": "Modifier la catégorie",
+  "categorySaved": "Catégorie enregistrée",
+  "categoryDeleted": "Catégorie supprimée",
+  "deleteCategory": "Supprimer la catégorie",
+  "deleteCategoryQuestion": "Supprimer la catégorie « {name} » ?",
+  "productsInCatalog": "{count, plural, =0{Aucun produit dans le catalogue} =1{1 produit dans le catalogue} other{{count} produits dans le catalogue}}",
+  "whichStoresFirst": "Quels magasins la voient en premier",
+  "whichStoresFirstHint": "Chaque magasin peut utiliser toutes les catégories. Ne cochez rien si tous les magasins l'utilisent.",
+  "allStores": "Tous les magasins",
+  "allCategories": "Toutes les catégories",
+  "withoutCategory": "Sans catégorie",
+  "storeCategory": "Catégorie",
+  "storeCategoryRequired": "Choisissez une catégorie"
 }
