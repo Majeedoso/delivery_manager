@@ -143,6 +143,11 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingOperatorSeesCustomerNamesRole,
     help: l10n.settingOperatorSeesCustomerNamesHelp,
   ),
+  'restaurant_customer_phone' => SettingTexts(
+    name: l10n.settingRestaurantCustomerPhoneName,
+    role: l10n.settingRestaurantCustomerPhoneRole,
+    help: l10n.settingRestaurantCustomerPhoneHelp,
+  ),
   'otp_validity_minutes' => SettingTexts(
     name: l10n.settingOtpValidityMinutesName,
     role: l10n.settingOtpValidityMinutesRole,
@@ -380,6 +385,18 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
   ),
   _ => null,
 };
+
+/// The values of the setting [key] when it has only a few, as the manager reads
+/// them; null for any other. The server refuses any other value.
+Map<String, String>? settingChoices(AppLocalizations l10n, String key) =>
+    switch (key) {
+      'restaurant_customer_phone' => {
+        'in_progress': l10n.settingRestaurantCustomerPhoneInProgress,
+        'always': l10n.settingRestaurantCustomerPhoneAlways,
+        'never': l10n.settingRestaurantCustomerPhoneNever,
+      },
+      _ => null,
+    };
 
 /// A setting's name; one the app has none for shows its key, made readable.
 String settingName(AppLocalizations l10n, String key) =>

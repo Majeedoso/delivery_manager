@@ -494,6 +494,94 @@ void main() {
       }
     });
 
+    group('a setting with a few values', () {
+      const customers = DashboardCategoryScreen(category: 'customers_orders');
+      AppDashboard phone(String value) => setting(
+        settingJson(
+          id: 8,
+          key: 'restaurant_customer_phone',
+          value: value,
+          typedValue: value,
+          type: 'string',
+          category: 'customers_orders',
+          description:
+              'When restaurants and stores see the customer\'s phone number on '
+              'an order',
+        ),
+      );
+
+      testWidgets('shows them on its card and sends the one tapped', (
+        tester,
+      ) async {
+        await pump(tester, customers, state: loaded([phone('always')]));
+        added();
+
+        expect(
+          tester
+              .widget<RadioGroup<String>>(find.byType(RadioGroup<String>))
+              .groupValue,
+          'always',
+        );
+        expect(find.byType(RadioListTile<String>), findsNWidgets(3));
+        await tester.tap(find.text(en.settingRestaurantCustomerPhoneNever));
+        await tester.pump();
+
+        expect(added(), [const UpdateSettingEvent(id: 8, value: 'never')]);
+      });
+
+      testWidgets('is not typed: a long tap offers no edit', (tester) async {
+        await pump(tester, customers, state: loaded([phone('always')]));
+
+        await tester.longPress(
+          find.text(en.settingRestaurantCustomerPhoneName),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text(en.editValue), findsNothing);
+      });
+
+      testWidgets('says the value in words in its details', (tester) async {
+        await pump(tester, customers, state: loaded([phone('never')]));
+
+        await tester.tap(find.text(en.settingRestaurantCustomerPhoneName));
+        await tester.pumpAndSettle();
+
+        // Once on the card, once as the current value
+        expect(
+          find.text(en.settingRestaurantCustomerPhoneNever),
+          findsNWidgets(2),
+        );
+        expect(find.text('never'), findsNothing);
+      });
+
+      for (final locale in const [Locale('fr'), Locale('ar')]) {
+        testWidgets('fits a phone in ${locale.languageCode}, its help too', (
+          tester,
+        ) async {
+          final l10n = lookupAppLocalizations(locale);
+          await pump(
+            tester,
+            customers,
+            state: loaded([phone('in_progress')]),
+            locale: locale,
+          );
+          expect(tester.takeException(), isNull);
+          expect(
+            find.text(l10n.settingRestaurantCustomerPhoneInProgress),
+            findsOneWidget,
+          );
+
+          await tester.tap(find.text(l10n.settingRestaurantCustomerPhoneName));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(
+            find.text(l10n.settingRestaurantCustomerPhoneHelp),
+            findsOneWidget,
+          );
+        });
+      }
+    });
+
     group('a change', () {
       Future<void> edit(WidgetTester tester, String name) async {
         await tester.longPress(find.text(name));
@@ -714,6 +802,7 @@ void main() {
       'privacy_policy_url',
       'rain_fee_enabled',
       'restaurant_adds_for_driver',
+      'restaurant_customer_phone',
       'route_cache_minutes',
       'scheduled_delivery_opens_minutes',
       'stuck_order_cancel_minutes',

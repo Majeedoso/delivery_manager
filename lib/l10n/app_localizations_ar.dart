@@ -1733,7 +1733,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingOperatorSeesCustomerNamesRole => 'هل يرى موظفو التحقق اسم العميل في الطلبات والتنبيهات';
 
   @override
-  String get settingOperatorSeesCustomerNamesHelp => 'لا يرى السائقون ولا المطاعم اسم العميل أبدًا، بل رقم هاتفه والعنوان والطلب فقط. ويراه موظفو التحقق ما دام هذا الإعداد مفعّلًا، في الطلبات التي يتحققون منها والطلبات المتعثرة وتنبيهاتها. وعند تعطيله يرون رقم الهاتف دون الاسم.';
+  String get settingOperatorSeesCustomerNamesHelp => 'لا يرى السائقون ولا المطاعم اسم العميل أبدًا. ويراه موظفو التحقق ما دام هذا الإعداد مفعّلًا، في الطلبات التي يتحققون منها والطلبات المتعثرة وتنبيهاتها. وعند تعطيله يرون رقم الهاتف دون الاسم.';
+
+  @override
+  String get settingRestaurantCustomerPhoneName => 'هاتف العميل للمطاعم والمتاجر';
+
+  @override
+  String get settingRestaurantCustomerPhoneRole => 'متى ترى المطاعم والمتاجر رقم هاتف العميل في الطلبات';
+
+  @override
+  String get settingRestaurantCustomerPhoneHelp => 'للطلبات الجارية فقط: يرى المطعم أو المتجر رقم الهاتف في الطلب إلى أن يُسلَّم الطلب أو يُرفض أو يُلغى، ثم يختفي الرقم. دائمًا: يبقى ظاهرًا بعد ذلك أيضًا في الأرشيف. أبدًا: لا يظهر في أي وقت، سواء أكان الطلب للتوصيل أم للاستلام أم للتناول في المطعم. ولا يتغير شيء لدى السائقين وموظفي التحقق.';
+
+  @override
+  String get settingRestaurantCustomerPhoneInProgress => 'للطلبات الجارية فقط';
+
+  @override
+  String get settingRestaurantCustomerPhoneAlways => 'دائمًا';
+
+  @override
+  String get settingRestaurantCustomerPhoneNever => 'أبدًا';
 
   @override
   String get settingOtpValidityMinutesName => 'مدة صلاحية الرمز (بالدقائق)';

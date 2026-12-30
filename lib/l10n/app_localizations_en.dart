@@ -1723,7 +1723,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingOperatorSeesCustomerNamesRole => 'Whether operators read the customer\'s name on orders and alerts';
 
   @override
-  String get settingOperatorSeesCustomerNamesHelp => 'Drivers and restaurants never see the customer\'s name: only the phone number, the address and the order. Operators see it while this is switched on, on the orders to check, the problem orders and their alerts. Switched off, operators see the phone number without a name.';
+  String get settingOperatorSeesCustomerNamesHelp => 'Drivers and restaurants never see the customer\'s name. Operators see it while this is switched on, on the orders to check, the problem orders and their alerts. Switched off, operators see the phone number without a name.';
+
+  @override
+  String get settingRestaurantCustomerPhoneName => 'Customer\'s phone for restaurants & stores';
+
+  @override
+  String get settingRestaurantCustomerPhoneRole => 'When restaurants and stores read the customer\'s phone number on an order';
+
+  @override
+  String get settingRestaurantCustomerPhoneHelp => 'In progress only: a restaurant or a store reads the phone number of an order until it is delivered, refused or cancelled, then no longer. Always: afterwards too, in its archive. Never: not at all, for delivery, pickup and dine-in alike. Drivers and operators are not affected.';
+
+  @override
+  String get settingRestaurantCustomerPhoneInProgress => 'In progress only';
+
+  @override
+  String get settingRestaurantCustomerPhoneAlways => 'Always';
+
+  @override
+  String get settingRestaurantCustomerPhoneNever => 'Never';
 
   @override
   String get settingOtpValidityMinutesName => 'Code validity (minutes)';

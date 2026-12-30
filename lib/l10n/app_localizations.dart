@@ -3472,8 +3472,44 @@ abstract class AppLocalizations {
   /// The platform setting operator_sees_customer_names: its how it works
   ///
   /// In en, this message translates to:
-  /// **'Drivers and restaurants never see the customer\'s name: only the phone number, the address and the order. Operators see it while this is switched on, on the orders to check, the problem orders and their alerts. Switched off, operators see the phone number without a name.'**
+  /// **'Drivers and restaurants never see the customer\'s name. Operators see it while this is switched on, on the orders to check, the problem orders and their alerts. Switched off, operators see the phone number without a name.'**
   String get settingOperatorSeesCustomerNamesHelp;
+
+  /// The platform setting restaurant_customer_phone: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Customer\'s phone for restaurants & stores'**
+  String get settingRestaurantCustomerPhoneName;
+
+  /// The platform setting restaurant_customer_phone: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'When restaurants and stores read the customer\'s phone number on an order'**
+  String get settingRestaurantCustomerPhoneRole;
+
+  /// The platform setting restaurant_customer_phone: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'In progress only: a restaurant or a store reads the phone number of an order until it is delivered, refused or cancelled, then no longer. Always: afterwards too, in its archive. Never: not at all, for delivery, pickup and dine-in alike. Drivers and operators are not affected.'**
+  String get settingRestaurantCustomerPhoneHelp;
+
+  /// A choice of restaurant_customer_phone: only while the order is in progress
+  ///
+  /// In en, this message translates to:
+  /// **'In progress only'**
+  String get settingRestaurantCustomerPhoneInProgress;
+
+  /// A choice of restaurant_customer_phone: on every order
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get settingRestaurantCustomerPhoneAlways;
+
+  /// A choice of restaurant_customer_phone: on no order
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get settingRestaurantCustomerPhoneNever;
 
   /// The platform setting otp_validity_minutes: its name
   ///

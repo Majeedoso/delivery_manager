@@ -1723,7 +1723,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingOperatorSeesCustomerNamesRole => 'Si les opérateurs lisent le nom du client sur les commandes et les alertes';
 
   @override
-  String get settingOperatorSeesCustomerNamesHelp => 'Les livreurs et les restaurants ne voient jamais le nom du client : seulement son numéro, l\'adresse et la commande. Les opérateurs le voient tant que ce réglage est activé, sur les commandes à vérifier, les commandes problématiques et leurs alertes. Désactivé, les opérateurs voient le numéro sans le nom.';
+  String get settingOperatorSeesCustomerNamesHelp => 'Les livreurs et les restaurants ne voient jamais le nom du client. Les opérateurs le voient tant que ce réglage est activé, sur les commandes à vérifier, les commandes problématiques et leurs alertes. Désactivé, les opérateurs voient le numéro sans le nom.';
+
+  @override
+  String get settingRestaurantCustomerPhoneName => 'Téléphone du client pour les restaurants et magasins';
+
+  @override
+  String get settingRestaurantCustomerPhoneRole => 'Quand les restaurants et les magasins lisent le numéro de téléphone du client sur une commande';
+
+  @override
+  String get settingRestaurantCustomerPhoneHelp => 'En cours uniquement : le restaurant ou le magasin voit le numéro d\'une commande jusqu\'à sa livraison, son refus ou son annulation, mais plus après. Toujours : aussi ensuite, dans ses archives. Jamais : à aucun moment, en livraison, à emporter comme sur place. Rien ne change pour les livreurs ni pour les opérateurs.';
+
+  @override
+  String get settingRestaurantCustomerPhoneInProgress => 'En cours uniquement';
+
+  @override
+  String get settingRestaurantCustomerPhoneAlways => 'Toujours';
+
+  @override
+  String get settingRestaurantCustomerPhoneNever => 'Jamais';
 
   @override
   String get settingOtpValidityMinutesName => 'Validité des codes (minutes)';

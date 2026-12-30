@@ -25,12 +25,15 @@ bool? _switchedOn(AppDashboard setting) => switch (setting.type) {
   _ => null,
 };
 
-/// The value as the manager reads it: On or Off for a yes-or-no setting.
+/// The value as the manager reads it: On or Off for a yes-or-no setting, the
+/// choice's words for one with a few values.
 String _shownValue(AppLocalizations l10n, AppDashboard setting) =>
     switch (_switchedOn(setting)) {
       true => l10n.settingOn,
       false => l10n.settingOff,
-      null => setting.value.isEmpty ? l10n.emptyInParentheses : setting.value,
+      null =>
+        settingChoices(l10n, setting.key)?[setting.value] ??
+            (setting.value.isEmpty ? l10n.emptyInParentheses : setting.value),
     };
 
 class DashboardCategoryScreen extends StatefulWidget {
@@ -224,14 +227,16 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
         state.updatingSettingId == setting.id &&
         state.updateStatus == DashboardUpdateStatus.loading;
     final switchedOn = _switchedOn(setting);
+    final choices = settingChoices(l10n, setting.key);
 
     return Card(
       margin: EdgeInsets.symmetric(vertical: 0.4.h, horizontal: 1.w),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: isUpdatingThis ? null : () => _showInfoDialog(context, setting),
-        // A yes-or-no setting has its switch instead
-        onLongPress: isUpdatingThis || switchedOn != null
+        // A yes-or-no setting has its switch instead, one with a few values
+        // its radio buttons
+        onLongPress: isUpdatingThis || switchedOn != null || choices != null
             ? null
             : () => _showEditBottomSheet(context, setting),
         child: Padding(
@@ -250,24 +255,47 @@ class _DashboardCategoryScreenState extends State<DashboardCategoryScreen> {
                       ),
                     ),
                     SizedBox(height: 0.6.h),
-                    Wrap(
-                      spacing: 1.w,
-                      runSpacing: 0.3.h,
-                      children: [
-                        _buildChip(
-                          context,
-                          _shownValue(l10n, setting),
-                          Theme.of(context).colorScheme.primaryContainer,
-                          Theme.of(context).colorScheme.onPrimaryContainer,
+                    if (choices == null)
+                      Wrap(
+                        spacing: 1.w,
+                        runSpacing: 0.3.h,
+                        children: [
+                          _buildChip(
+                            context,
+                            _shownValue(l10n, setting),
+                            Theme.of(context).colorScheme.primaryContainer,
+                            Theme.of(context).colorScheme.onPrimaryContainer,
+                          ),
+                          _buildChip(
+                            context,
+                            settingTypeName(l10n, setting.type),
+                            Theme.of(context).colorScheme.secondaryContainer,
+                            Theme.of(context).colorScheme.onSecondaryContainer,
+                          ),
+                        ],
+                      )
+                    else
+                      RadioGroup<String>(
+                        groupValue: setting.value,
+                        onChanged: (value) {
+                          if (value == null) return;
+                          context.read<DashboardBloc>().add(
+                            UpdateSettingEvent(id: setting.id, value: value),
+                          );
+                        },
+                        child: Column(
+                          children: [
+                            for (final MapEntry(:key, :value)
+                                in choices.entries)
+                              RadioListTile<String>(
+                                contentPadding: EdgeInsets.zero,
+                                value: key,
+                                title: Text(value),
+                                enabled: !isUpdatingThis,
+                              ),
+                          ],
                         ),
-                        _buildChip(
-                          context,
-                          settingTypeName(l10n, setting.type),
-                          Theme.of(context).colorScheme.secondaryContainer,
-                          Theme.of(context).colorScheme.onSecondaryContainer,
-                        ),
-                      ],
-                    ),
+                      ),
                     SizedBox(height: 0.3.h),
                   ],
                 ),

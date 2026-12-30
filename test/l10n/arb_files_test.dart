@@ -70,6 +70,9 @@ void main() {
         'settingCustomerRestaurantPrefilterRadiusKmRole',
         'settingBestSellerCountName',
         'settingLocalTimezoneRole',
+        'settingRestaurantCustomerPhoneName',
+        'settingRestaurantCustomerPhoneRole',
+        'settingRestaurantCustomerPhoneHelp',
         'userAuthenticationDescription',
       ]) {
         expect(texts[key], matches(both), reason: '$language: $key');
