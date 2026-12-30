@@ -4048,7 +4048,7 @@
   "@catalog": {
     "description": "The products the shops choose from: the home's tile and the page's title"
   },
-  "searchCatalog": "Search by name or barcode",
+  "searchCatalog": "Name or barcode",
   "@searchCatalog": {
     "description": "The catalog's search box"
   },
@@ -4099,6 +4099,14 @@
   "barcodeHint": "The digits under the bars",
   "@barcodeHint": {
     "description": "Under the barcode's field"
+  },
+  "scanBarcode": "Scan the barcode with the camera",
+  "@scanBarcode": {
+    "description": "The camera at the start of a barcode's field"
+  },
+  "scannerUnavailable": "The scanner did not open. Check the internet connection and try again, or type the digits.",
+  "@scannerUnavailable": {
+    "description": "The camera could not read a barcode: Google's scanner is missing, or not downloaded yet"
   },
   "barcodeIs": "Barcode: {barcode}",
   "@barcodeIs": {
@@ -4490,21 +4498,25 @@
       }
     }
   },
-  "whichStoresFirst": "Which stores see it first",
-  "@whichStoresFirst": {
+  "whichStores": "Which kinds of stores use it",
+  "@whichStores": {
     "description": "Over the kinds of stores to tick in a category's form"
   },
-  "whichStoresFirstHint": "Every store can use every category. Tick none for one that all stores use.",
-  "@whichStoresFirstHint": {
+  "whichStoresHint": "A store chooses a kind to see its categories, and can use every one. Tick none for one that all stores use.",
+  "@whichStoresHint": {
     "description": "Under the kinds of stores to tick in a category's form"
   },
   "allStores": "All stores",
   "@allStores": {
-    "description": "A category that every kind of store uses, and the catalog's filter by kind"
+    "description": "A category that every kind of store uses"
   },
   "allCategories": "All categories",
   "@allCategories": {
     "description": "The catalog's filter by category"
+  },
+  "kindOfStore": "Kind of store",
+  "@kindOfStore": {
+    "description": "The list before the categories: it shows the categories of one kind of store, or all of them"
   },
   "withoutCategory": "Without a category",
   "@withoutCategory": {

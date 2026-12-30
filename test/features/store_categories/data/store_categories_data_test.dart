@@ -2,12 +2,14 @@ import 'package:dartz/dartz.dart';
 import 'package:delivery_manager/core/error/exceptions.dart';
 import 'package:delivery_manager/core/error/failure.dart';
 import 'package:delivery_manager/core/usecase/base_usecase.dart';
+import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
 import 'package:delivery_manager/features/store_categories/data/datasource/store_categories_remote_data_source.dart';
 import 'package:delivery_manager/features/store_categories/data/models/store_category_model.dart';
 import 'package:delivery_manager/features/store_categories/data/repository/store_categories_repository_impl.dart';
 import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/features/store_categories/domain/repository/base_store_categories_repository.dart';
 import 'package:delivery_manager/features/store_categories/domain/usecases/store_categories_usecases.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_state.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -46,6 +48,31 @@ void main() {
     expect(category.nameIn('en'), 'Flour & semolina');
     expect(category.kindIds, [2, 7]);
     expect(category.productsCount, 12);
+  });
+
+  test('a category is of the kinds it names, of every one when it names none',
+      () {
+    final meat = StoreCategoryModel.fromJson(storeCategoryJson(kindIds: [7]));
+    final bags = StoreCategoryModel.fromJson(storeCategoryJson(kindIds: []));
+
+    expect([meat.isOf(7), meat.isOf(2), meat.isOf(null)], [true, false, true]);
+    expect([bags.isOf(7), bags.isOf(2), bags.isOf(null)], [true, true, true]);
+  });
+
+  test('the kinds offered are those a category names, in their order', () {
+    final kinds = [
+      for (final id in [2, 7, 9])
+        KindModel.fromJson(kindJson(id: id, storeType: 'store')),
+    ];
+    final state = StoreCategoriesState(
+      kinds: kinds,
+      categories: [
+        StoreCategoryModel.fromJson(storeCategoryJson(kindIds: [9, 7])),
+        StoreCategoryModel.fromJson(storeCategoryJson(id: 2, kindIds: [])),
+      ],
+    );
+
+    expect(state.usedKinds, [kinds[1], kinds[2]]);
   });
 
   group('the server', () {

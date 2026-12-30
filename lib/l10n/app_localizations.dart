@@ -6232,7 +6232,7 @@ abstract class AppLocalizations {
   /// The catalog's search box
   ///
   /// In en, this message translates to:
-  /// **'Search by name or barcode'**
+  /// **'Name or barcode'**
   String get searchCatalog;
 
   /// No product in the catalog yet
@@ -6306,6 +6306,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The digits under the bars'**
   String get barcodeHint;
+
+  /// The camera at the start of a barcode's field
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the barcode with the camera'**
+  String get scanBarcode;
+
+  /// The camera could not read a barcode: Google's scanner is missing, or not downloaded yet
+  ///
+  /// In en, this message translates to:
+  /// **'The scanner did not open. Check the internet connection and try again, or type the digits.'**
+  String get scannerUnavailable;
 
   /// A product's barcode on its card
   ///
@@ -6820,16 +6832,16 @@ abstract class AppLocalizations {
   /// Over the kinds of stores to tick in a category's form
   ///
   /// In en, this message translates to:
-  /// **'Which stores see it first'**
-  String get whichStoresFirst;
+  /// **'Which kinds of stores use it'**
+  String get whichStores;
 
   /// Under the kinds of stores to tick in a category's form
   ///
   /// In en, this message translates to:
-  /// **'Every store can use every category. Tick none for one that all stores use.'**
-  String get whichStoresFirstHint;
+  /// **'A store chooses a kind to see its categories, and can use every one. Tick none for one that all stores use.'**
+  String get whichStoresHint;
 
-  /// A category that every kind of store uses, and the catalog's filter by kind
+  /// A category that every kind of store uses
   ///
   /// In en, this message translates to:
   /// **'All stores'**
@@ -6840,6 +6852,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All categories'**
   String get allCategories;
+
+  /// The list before the categories: it shows the categories of one kind of store, or all of them
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of store'**
+  String get kindOfStore;
 
   /// The catalog's filter, and the card of a product not sorted yet
   ///

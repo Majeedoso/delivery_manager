@@ -3237,7 +3237,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalog => 'Catalog';
 
   @override
-  String get searchCatalog => 'Search by name or barcode';
+  String get searchCatalog => 'Name or barcode';
 
   @override
   String get catalogEmpty => 'The catalog is empty';
@@ -3274,6 +3274,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get barcodeHint => 'The digits under the bars';
+
+  @override
+  String get scanBarcode => 'Scan the barcode with the camera';
+
+  @override
+  String get scannerUnavailable => 'The scanner did not open. Check the internet connection and try again, or type the digits.';
 
   @override
   String barcodeIs(String barcode) {
@@ -3565,16 +3571,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get whichStoresFirst => 'Which stores see it first';
+  String get whichStores => 'Which kinds of stores use it';
 
   @override
-  String get whichStoresFirstHint => 'Every store can use every category. Tick none for one that all stores use.';
+  String get whichStoresHint => 'A store chooses a kind to see its categories, and can use every one. Tick none for one that all stores use.';
 
   @override
   String get allStores => 'All stores';
 
   @override
   String get allCategories => 'All categories';
+
+  @override
+  String get kindOfStore => 'Kind of store';
 
   @override
   String get withoutCategory => 'Without a category';

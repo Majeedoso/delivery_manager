@@ -6,6 +6,8 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
+import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +18,7 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../../helpers/api_json.dart';
 import '../../../../helpers/fakes.dart';
 import '../../../../helpers/platform.dart';
 import '../../../../helpers/pump.dart';
@@ -23,8 +26,9 @@ import '../../../../helpers/readable.dart';
 
 /// The form that adds a product to the shops' catalog or edits one (the
 /// owner's ask, 2026-12-23: "like taking picture or choosing a picture from
-/// gallery, and adding the name and barcode"): a photo, a name, how it is
-/// sold and a barcode; never a price.
+/// gallery, and adding the name and barcode"): a photo, a name, a category,
+/// among those of a kind of shops, how it is sold and a barcode, typed or
+/// scanned (2026-12-27); never a price.
 void main() {
   late MockCatalogBloc catalog;
   late StreamController<CatalogState> states;
@@ -53,6 +57,40 @@ void main() {
     ),
   ];
 
+  /// A category of one kind of shops, two of another, and one of all shops.
+  const byKind = [
+    StoreCategory(
+      id: 1,
+      nameAr: 'الدقيق والسميد',
+      nameFr: 'Farines et semoules',
+      nameEn: 'Flour & semolina',
+      kindIds: [3],
+    ),
+    StoreCategory(
+      id: 5,
+      nameAr: 'اللحم المفروم والمرقاز',
+      nameFr: 'Viande hachée et merguez',
+      nameEn: 'Minced meat & merguez',
+      kindIds: [7],
+    ),
+    StoreCategory(
+      id: 6,
+      nameAr: 'التوابل',
+      nameFr: 'Épices',
+      nameEn: 'Spices',
+      kindIds: [3, 7],
+    ),
+    StoreCategory(id: 8, nameAr: 'أكياس', nameFr: 'Sacs', nameEn: 'Bags'),
+  ];
+  final kinds = [
+    KindModel.fromJson(
+      kindJson(id: 3, nameEn: 'Grocery', storeType: 'store'),
+    ),
+    KindModel.fromJson(
+      kindJson(id: 7, nameEn: 'Butchers', storeType: 'store'),
+    ),
+  ];
+
   setUpAll(registerFallbacks);
 
   setUp(() {
@@ -67,6 +105,9 @@ void main() {
   Future<Future<Object?>> open(
     WidgetTester tester, {
     CatalogProduct? product,
+    List<StoreCategory> categories = categories,
+    List<Kind> kinds = const [],
+    int? kindId,
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
   }) => pumpOpener<Object?>(
@@ -78,6 +119,8 @@ void main() {
           child: CatalogProductScreen(
             product: product,
             categories: categories,
+            kinds: kinds,
+            kindId: kindId,
           ),
         ),
       ),
@@ -96,16 +139,23 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Chooses [name] in the list of the categories.
-  Future<void> chooseCategory(WidgetTester tester, String name) async {
-    final field = find.byKey(const ValueKey('catalogProduct.category'));
+  Future<void> openList(WidgetTester tester, String list) async {
+    final field = find.byKey(ValueKey('catalogProduct.$list'));
     await tester.ensureVisible(field);
     await tester.pumpAndSettle();
     await tester.tap(field);
     await tester.pumpAndSettle();
+  }
+
+  /// Chooses [name] in the [list] of the categories, or of the kinds.
+  Future<void> choose(WidgetTester tester, String list, String name) async {
+    await openList(tester, list);
     await tester.tap(find.text(name).last);
     await tester.pumpAndSettle();
   }
+
+  Future<void> chooseCategory(WidgetTester tester, String name) =>
+      choose(tester, 'category', name);
 
   /// The product the form sent.
   CatalogDraft sent() =>
@@ -169,6 +219,115 @@ void main() {
       expect(find.text(en.storeCategoryRequired), findsOneWidget);
       verifyNever(() => catalog.add(any()));
     });
+  });
+
+  group('the kind of shops', () {
+    testWidgets('no category names one: there is nothing to choose', (
+      tester,
+    ) async {
+      await open(tester);
+
+      expect(find.text(en.kindOfStore), findsNothing);
+    });
+
+    testWidgets('comes before the category, on the one the list was filtered '
+        'by: its categories and those of all shops', (tester) async {
+      await open(tester, categories: byKind, kinds: kinds, kindId: 7);
+      expect(find.text('Butchers'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text(en.kindOfStore)).dy,
+        lessThan(tester.getTopLeft(find.text(en.storeCategory)).dy),
+      );
+
+      await openList(tester, 'category');
+      for (final name in ['Minced meat & merguez', 'Spices', 'Bags']) {
+        expect(find.text(name), findsOneWidget);
+      }
+      expect(find.text('Flour & semolina'), findsNothing);
+    });
+
+    testWidgets('changed, it takes away a category it does not have, and asks '
+        'for another', (tester) async {
+      await open(tester, categories: byKind, kinds: kinds);
+      expect(find.text(en.allKinds), findsOneWidget);
+      await tester.enterText(name, 'Merguez');
+      await chooseCategory(tester, 'Spices');
+      await choose(tester, 'kind', 'Butchers');
+      expect(find.text('Spices'), findsOneWidget, reason: 'both use it');
+
+      await chooseCategory(tester, 'Minced meat & merguez');
+      await choose(tester, 'kind', 'Grocery');
+      expect(find.text('Minced meat & merguez'), findsNothing);
+      await tapText(tester, en.save);
+      expect(find.text(en.storeCategoryRequired), findsOneWidget);
+
+      await choose(tester, 'kind', en.allKinds);
+      await chooseCategory(tester, 'Minced meat & merguez');
+      await tapText(tester, en.save);
+      expect(sent().storeCategoryId, 5);
+    });
+
+    testWidgets('of a product whose category is of another kind: all of them, '
+        'and nothing to save', (tester) async {
+      final closed = await open(
+        tester,
+        product: semolina,
+        categories: byKind,
+        kinds: kinds,
+        kindId: 7,
+      );
+      expect(find.text(en.allKinds), findsOneWidget);
+      expect(find.text('Flour & semolina'), findsOneWidget);
+
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(await closed, isNull);
+    });
+
+    testWidgets('and the category are searched, whatever the accents and the '
+        'capitals', (tester) async {
+      Future<void> search(String list, String words) async {
+        await openList(tester, list);
+        await tester.enterText(
+          find.byKey(ValueKey('catalogProduct.$list.search')),
+          words,
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await open(
+        tester,
+        categories: byKind,
+        kinds: kinds,
+        locale: const Locale('fr'),
+      );
+      await search('category', 'EPI');
+      expect(find.text('Sacs'), findsNothing);
+      await tester.tap(find.text('Épices'));
+      await tester.pumpAndSettle();
+      expect(find.text('Épices'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the barcode scanned by the camera is written in its field', (
+    tester,
+  ) async {
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('delivery/barcode'),
+      (_) async => '6130012345676',
+    );
+    await open(tester);
+    await tester.enterText(barcode, '12');
+    final camera = find.byTooltip(en.scanBarcode);
+    await tester.ensureVisible(camera);
+    await tester.pumpAndSettle();
+    await tester.tap(camera);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(name, 'Levure');
+    await chooseCategory(tester, 'Flour & semolina');
+    await tapText(tester, en.save);
+    expect(sent().barcode, '6130012345676');
   });
 
   group('the photo', () {

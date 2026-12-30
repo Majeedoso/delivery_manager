@@ -206,7 +206,7 @@ class _StoreCategoryScreenState extends State<StoreCategoryScreen> {
           ),
         if (widget.kinds.length > 1) ...[
           const SizedBox(height: 8),
-          Text(l10n.whichStoresFirst, style: theme.textTheme.titleSmall),
+          Text(l10n.whichStores, style: theme.textTheme.titleSmall),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -225,7 +225,7 @@ class _StoreCategoryScreenState extends State<StoreCategoryScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          Text(l10n.whichStoresFirstHint, style: theme.textTheme.bodySmall),
+          Text(l10n.whichStoresHint, style: theme.textTheme.bodySmall),
         ],
         const SizedBox(height: 24),
         ElevatedButton(

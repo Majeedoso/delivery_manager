@@ -36,6 +36,14 @@ class StoreCategoriesState extends Equatable {
     this.actionFailure,
   });
 
+  /// The kinds that categories name: one that none does would show only what
+  /// all shops use.
+  List<Kind> get usedKinds => [
+    for (final kind in kinds)
+      if (categories.any((category) => category.kindIds.contains(kind.id)))
+        kind,
+  ];
+
   /// A copy with these changes; what is said once is not kept.
   StoreCategoriesState copyWith({
     StoreCategoriesStatus? status,

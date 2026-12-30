@@ -3,12 +3,15 @@ import 'dart:io';
 import 'package:delivery_manager/core/theme/theme.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
+import 'package:delivery_manager/core/widgets/scan_barcode_button.dart';
+import 'package:delivery_manager/core/widgets/search_dropdown.dart';
 import 'package:delivery_manager/core/widgets/unsaved_changes_dialog.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/widgets/product_photo_field.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -22,13 +25,19 @@ class CatalogProductScreen extends StatefulWidget {
   /// The product to edit; null for a new one.
   final CatalogProduct? product;
 
-  /// The categories to choose from.
+  /// The categories to choose from, and the kinds of shops that name some.
   final List<StoreCategory> categories;
+  final List<Kind> kinds;
+
+  /// The kind the categories open on.
+  final int? kindId;
 
   const CatalogProductScreen({
     super.key,
     this.product,
     this.categories = const [],
+    this.kinds = const [],
+    this.kindId,
   });
 
   @override
@@ -41,6 +50,7 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
   late final _barcode = TextEditingController(text: widget.product?.barcode);
   late SaleUnit _unit = widget.product?.unit ?? SaleUnit.piece;
   late int? _categoryId = widget.product?.storeCategoryId;
+  late int? _kindId = widget.kindId;
   File? _photo;
   bool _photoRemoved = false;
 
@@ -146,6 +156,54 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
     );
   }
 
+  /// A kind of shops, then one of its categories.
+  List<Widget> _category(AppLocalizations l10n) {
+    final language = Localizations.localeOf(context).languageCode;
+    // Every kind while the product's category is not one of this kind's
+    final kindId = _hasCategory(_kindId) ? _kindId : null;
+    return [
+      if (widget.kinds.isNotEmpty) ...[
+        SearchDropdown(
+          identifier: 'catalogProduct.kind',
+          label: l10n.kindOfStore,
+          chosen: kindId,
+          choices: {
+            null: l10n.allKinds,
+            for (final kind in widget.kinds) kind.id: kind.nameIn(language),
+          },
+          alwaysShown: const {null},
+          onChosen: (id) => setState(() {
+            _kindId = id;
+            if (!_hasCategory(id)) _categoryId = null;
+          }),
+        ),
+        const SizedBox(height: 16),
+      ],
+      SearchDropdown(
+        identifier: 'catalogProduct.category',
+        label: l10n.storeCategory,
+        // (one added by someone else since the list was read is not in it)
+        chosen: _categoryId,
+        choices: {
+          for (final category in widget.categories)
+            if (category.isOf(kindId)) category.id: category.nameIn(language),
+        },
+        onChosen: (id) => setState(() {
+          _kindId = kindId;
+          _categoryId = id;
+        }),
+        validator: (id) => id == null ? l10n.storeCategoryRequired : null,
+      ),
+    ];
+  }
+
+  /// This kind has the category chosen, or none is chosen yet.
+  bool _hasCategory(int? kindId) =>
+      _categoryId == null ||
+      widget.categories.any(
+        (category) => category.id == _categoryId && category.isOf(kindId),
+      );
+
   Widget _fields(AppLocalizations l10n) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -172,33 +230,7 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
               : null,
         ),
         const SizedBox(height: 16),
-        Semantics(
-          identifier: 'catalogProduct.category',
-          container: true,
-          child: DropdownButtonFormField<int>(
-            key: const ValueKey('catalogProduct.category'),
-            // (one added by someone else since the list was read is not in it)
-            initialValue: widget.categories.any((one) => one.id == _categoryId)
-                ? _categoryId
-                : null,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: l10n.storeCategory,
-              border: const OutlineInputBorder(),
-            ),
-            items: [
-              for (final category in widget.categories)
-                DropdownMenuItem(
-                  value: category.id,
-                  child: Text(
-                    category.nameIn(Localizations.localeOf(context).languageCode),
-                  ),
-                ),
-            ],
-            onChanged: (id) => setState(() => _categoryId = id),
-            validator: (id) => id == null ? l10n.storeCategoryRequired : null,
-          ),
-        ),
+        ..._category(l10n),
         const SizedBox(height: 24),
         Text(l10n.howItIsSold, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),
@@ -219,6 +251,9 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
           decoration: InputDecoration(
             labelText: l10n.barcodeOptional,
             helperText: l10n.barcodeHint,
+            prefixIcon: ScanBarcodeButton.forField(
+              onScanned: (digits) => _barcode.text = digits,
+            ),
             border: const OutlineInputBorder(),
           ),
         ),

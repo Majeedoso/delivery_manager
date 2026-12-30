@@ -544,12 +544,19 @@ class RouteGenerator {
       AppRoutes.catalogProduct: (context) {
         final given =
             ModalRoute.of(context)?.settings.arguments
-                as ({CatalogProduct? product, List<StoreCategory> categories})?;
+                as ({
+                  CatalogProduct? product,
+                  List<StoreCategory> categories,
+                  List<Kind> kinds,
+                  int? kindId,
+                })?;
         return BlocProvider(
           create: (context) => sl<CatalogBloc>(),
           child: CatalogProductScreen(
             product: given?.product,
             categories: given?.categories ?? const [],
+            kinds: given?.kinds ?? const [],
+            kindId: given?.kindId,
           ),
         );
       },

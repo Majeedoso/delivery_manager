@@ -9,12 +9,15 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
 import 'package:delivery_manager/features/store_categories/data/models/store_category_model.dart';
+import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_event.dart';
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_state.dart';
 import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
+import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -25,10 +28,18 @@ import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
 import '../../../../helpers/routes.dart';
 
+/// What the form is opened with.
+typedef _Given = ({
+  CatalogProduct? product,
+  List<StoreCategory> categories,
+  List<Kind> kinds,
+  int? kindId,
+});
+
 /// The manager's Catalog page (the owner's ask, 2026-12-23): the products
 /// every shop chooses from, 10 at a time as it is scrolled, found by a name
-/// or a barcode, a category or a kind of shops; a tap on one edits it, the +
-/// adds one.
+/// or a barcode, typed or scanned, a kind of shops and a category; a tap on
+/// one edits it, the + adds one.
 void main() {
   late MockCatalogBloc catalog;
   late StreamController<CatalogState> states;
@@ -63,6 +74,20 @@ void main() {
     status: StoreCategoriesStatus.loaded,
     categories: [flour, pasta],
     kinds: [stores],
+  );
+
+  /// The same once the categories name kinds of shops.
+  final meat = StoreCategoryModel.fromJson(
+    storeCategoryJson(id: 5, nameEn: 'Meat', kindIds: [7]),
+  );
+  final byKind = StoreCategoriesState(
+    status: StoreCategoriesStatus.loaded,
+    categories: [
+      StoreCategoryModel.fromJson(storeCategoryJson(kindIds: [2])),
+      pasta,
+      meat,
+    ],
+    kinds: [stores, butchers],
   );
 
   CatalogState listOf(
@@ -257,16 +282,22 @@ void main() {
       tester,
     ) async {
       final routes = RouteLog();
-      await pump(tester, routes: routes);
+      await pump(
+        tester,
+        routes: routes,
+        categories: byKind,
+        state: listOf([semolina], kindId: 7),
+      );
       added();
 
       await tester.tap(find.byTooltip(en.addProduct));
       await tester.pumpAndSettle();
       expect(routes.last.name, AppRoutes.catalogProduct);
-      expect(routes.last.arguments, (
-        product: null,
-        categories: sorted.categories,
-      ));
+      final given = routes.last.arguments! as _Given;
+      expect(
+        [given.product, given.categories, given.kinds, given.kindId],
+        [null, byKind.categories, byKind.kinds, 7],
+      );
 
       const saved = CatalogProduct(id: 9, name: 'Levure', unit: SaleUnit.piece);
       navigatorKey.currentState!.pop(saved);
@@ -283,10 +314,11 @@ void main() {
       await tester.tap(find.text('Semoule fine'));
       await tester.pumpAndSettle();
       expect(routes.last.name, AppRoutes.catalogProduct);
-      expect(routes.last.arguments, (
-        product: semolina,
-        categories: sorted.categories,
-      ));
+      final given = routes.last.arguments! as _Given;
+      expect(
+        [given.product, given.categories, given.kinds, given.kindId],
+        [semolina, sorted.categories, isEmpty, null],
+      );
 
       navigatorKey.currentState!.pop();
       await tester.pumpAndSettle();
@@ -326,16 +358,99 @@ void main() {
       ]);
     });
 
-    testWidgets('the kind of shops, only once there are two', (tester) async {
+    testWidgets('the kind of shops first, once a category names one', (
+      tester,
+    ) async {
       await pump(tester);
       expect(filter('kind'), findsNothing);
 
-      shelfStates.add(sorted.copyWith(kinds: [stores, butchers]));
+      shelfStates.add(byKind);
       await tester.pumpAndSettle();
       added();
+      expect(
+        tester.getTopLeft(filter('kind')).dy,
+        lessThan(tester.getTopLeft(filter('category')).dy),
+      );
       await choose(tester, 'kind', 'Butchers');
 
       expect(added(), const [LoadCatalogEvent(CatalogQuery(kindId: 7))]);
+    });
+
+    testWidgets('a kind offers its categories and those of all shops', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: listOf([], kindId: 7),
+        categories: byKind,
+      );
+      await tester.tap(filter('category'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Meat'), findsOneWidget);
+      expect(find.text('Pasta, rice & pulses'), findsOneWidget);
+      expect(find.text('Flour & semolina'), findsNothing);
+      expect(find.text(en.withoutCategory), findsNothing);
+    });
+
+    for (final (what, category, kept) in [
+      ('one it has stays', 5, 5),
+      ('one of all shops stays', 14, 14),
+      ('one it does not have goes', 1, null),
+      (
+        'the products without one go',
+        CatalogQuery.withoutCategory,
+        null,
+      ),
+    ]) {
+      testWidgets('another kind chosen, the category: $what', (tester) async {
+        await pump(
+          tester,
+          state: listOf([semolina], categoryId: category),
+          categories: byKind,
+        );
+        added();
+        await choose(tester, 'kind', 'Butchers');
+
+        expect(added(), [
+          LoadCatalogEvent(CatalogQuery(categoryId: kept, kindId: 7)),
+        ]);
+      });
+    }
+
+    testWidgets('no category names the kind chosen any more: every product '
+        'again', (tester) async {
+      await pump(
+        tester,
+        state: listOf([semolina], kindId: 7),
+        categories: byKind,
+      );
+      added();
+
+      shelfStates.add(byKind.copyWith(categories: [flour, pasta]));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(added(), const [LoadCatalogEvent()]);
+    });
+
+    testWidgets('a barcode scanned is looked for at once, once', (
+      tester,
+    ) async {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('delivery/barcode'),
+        (_) async => '6130012345676',
+      );
+      await pump(tester);
+      added();
+      await tester.enterText(find.byType(TextField), 'sem');
+      await tester.tap(find.byTooltip(en.scanBarcode));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+
+      expect(added(), const [
+        LoadCatalogEvent(CatalogQuery(search: '6130012345676')),
+      ]);
     });
 
     testWidgets('stay when other words are typed, and at a pull', (
@@ -343,8 +458,8 @@ void main() {
     ) async {
       await pump(
         tester,
-        state: listOf([semolina], categoryId: 1, kindId: 7),
-        categories: sorted.copyWith(kinds: [stores, butchers]),
+        state: listOf([semolina], categoryId: 5, kindId: 7),
+        categories: byKind,
       );
       expect(find.text('Butchers'), findsOneWidget);
       added();
@@ -353,7 +468,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
 
       expect(added(), const [
-        LoadCatalogEvent(CatalogQuery(search: 'ri', categoryId: 1, kindId: 7)),
+        LoadCatalogEvent(CatalogQuery(search: 'ri', categoryId: 5, kindId: 7)),
       ]);
     });
 
@@ -435,7 +550,7 @@ void main() {
       await pump(
         tester,
         locale: locale,
-        categories: sorted.copyWith(kinds: [stores, butchers]),
+        categories: byKind,
         state: listOf(categoryId: 14, kindId: 7, [
           const CatalogProduct(
             id: 4,
@@ -461,7 +576,7 @@ void main() {
       states.add(listOf([]));
       await tester.pumpAndSettle();
       expect(find.text(l10n.allCategories), findsOneWidget);
-      expect(find.text(l10n.allStores), findsOneWidget);
+      expect(find.text(l10n.allKinds), findsOneWidget);
       expect(find.text(l10n.catalogEmptyHint), findsOneWidget);
     });
   }

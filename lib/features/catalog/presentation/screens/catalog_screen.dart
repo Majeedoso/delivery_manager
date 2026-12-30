@@ -4,6 +4,8 @@ import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
+import 'package:delivery_manager/core/widgets/scan_barcode_button.dart';
+import 'package:delivery_manager/core/widgets/search_dropdown.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
@@ -19,9 +21,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The catalog the shops choose their products from (the owner's ask,
 /// 2026-12-23), 10 at a time as the list is scrolled, found by a name or a
-/// barcode, a category or a kind of shops. A tap on a product, or on +, opens
-/// its form, which closes with the product saved; the icon at the top opens
-/// the categories.
+/// barcode, typed or scanned, a kind of shops and a category. A tap on a
+/// product, or on +, opens its form, which closes with the product saved; the
+/// icon at the top opens the categories.
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
 
@@ -55,9 +57,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
   CatalogQuery get _query => context.read<CatalogBloc>().state.query;
 
   void _load() =>
-      _filter(categoryId: _query.categoryId, kindId: _query.kindId);
+      _show(categoryId: _query.categoryId, kindId: _query.kindId);
 
-  void _filter({required int? categoryId, required int? kindId}) =>
+  void _show({required int? categoryId, required int? kindId}) =>
       context.read<CatalogBloc>().add(
         LoadCatalogEvent(
           CatalogQuery(
@@ -77,14 +79,23 @@ class _CatalogScreenState extends State<CatalogScreen> {
     });
   }
 
+  void _onScanned(String digits) {
+    _typing?.cancel();
+    _search.text = digits;
+    _load();
+  }
+
   Future<void> _openForm([CatalogProduct? product]) async {
+    final shelves = context.read<StoreCategoriesBloc>().state;
     final saved = await Navigator.of(
       context,
     ).pushNamed(
       AppRoutes.catalogProduct,
       arguments: (
         product: product,
-        categories: context.read<StoreCategoriesBloc>().state.categories,
+        categories: shelves.categories,
+        kinds: shelves.usedKinds,
+        kindId: _query.kindId,
       ),
     );
     if (mounted && saved is CatalogProduct) {
@@ -101,15 +112,30 @@ class _CatalogScreenState extends State<CatalogScreen> {
     if (state.actionFailure case final failure?) {
       ErrorSnackBar.show(context, failure);
     }
-    // The filter's category was deleted meanwhile
-    final chosen = _query.categoryId;
-    if (state.status == StoreCategoriesStatus.loaded &&
-        chosen != null &&
-        chosen != CatalogQuery.withoutCategory &&
-        state.categories.every((category) => category.id != chosen)) {
-      _filter(categoryId: null, kindId: _query.kindId);
+    if (state.status != StoreCategoriesStatus.loaded) return;
+    // What the filters say may be gone since
+    final isUsed = state.usedKinds.any((kind) => kind.id == _query.kindId);
+    final kindId = isUsed ? _query.kindId : null;
+    final categoryId = _keptCategory(state, _query.categoryId, kindId);
+    if (kindId != _query.kindId || categoryId != _query.categoryId) {
+      _show(categoryId: categoryId, kindId: kindId);
     }
   }
+
+  /// The category of the filter while this kind has it.
+  static int? _keptCategory(
+    StoreCategoriesState shelves,
+    int? categoryId,
+    int? kindId,
+  ) => switch (categoryId) {
+    CatalogQuery.withoutCategory => kindId == null ? categoryId : null,
+    _ =>
+      shelves.categories.any(
+            (category) => category.id == categoryId && category.isOf(kindId),
+          )
+          ? categoryId
+          : null,
+  };
 
   @override
   Widget build(BuildContext context) =>
@@ -172,6 +198,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 decoration: InputDecoration(
                   hintText: l10n.searchCatalog,
                   prefixIcon: const Icon(Icons.search),
+                  suffixIcon: ScanBarcodeButton.forField(onScanned: _onScanned),
                   border: const OutlineInputBorder(),
                 ),
               ),
@@ -190,30 +217,58 @@ class _CatalogScreenState extends State<CatalogScreen> {
     StoreCategoriesState shelves,
   ) {
     final language = Localizations.localeOf(context).languageCode;
+    final kinds = shelves.usedKinds;
     return [
-      _Filter(
+      if (kinds.isNotEmpty)
+        _filter(
+          identifier: 'catalog.filter.kind',
+          label: l10n.kindOfStore,
+          chosen: query.kindId,
+          choices: {
+            null: l10n.allKinds,
+            for (final kind in kinds) kind.id: kind.nameIn(language),
+          },
+          onChosen: (id) => _show(
+            categoryId: _keptCategory(shelves, query.categoryId, id),
+            kindId: id,
+          ),
+        ),
+      _filter(
         identifier: 'catalog.filter.category',
+        label: l10n.storeCategory,
         chosen: query.categoryId,
         choices: {
           null: l10n.allCategories,
-          CatalogQuery.withoutCategory: l10n.withoutCategory,
+          // (a product without one is of no kind)
+          if (query.kindId == null)
+            CatalogQuery.withoutCategory: l10n.withoutCategory,
           for (final category in shelves.categories)
-            category.id: category.nameIn(language),
+            if (category.isOf(query.kindId))
+              category.id: category.nameIn(language),
         },
-        onChosen: (id) => _filter(categoryId: id, kindId: query.kindId),
+        onChosen: (id) => _show(categoryId: id, kindId: query.kindId),
       ),
-      if (shelves.kinds.length > 1)
-        _Filter(
-          identifier: 'catalog.filter.kind',
-          chosen: query.kindId,
-          choices: {
-            null: l10n.allStores,
-            for (final kind in shelves.kinds) kind.id: kind.nameIn(language),
-          },
-          onChosen: (id) => _filter(categoryId: query.categoryId, kindId: id),
-        ),
     ];
   }
+
+  /// One choice that narrows the list, "all of them" (null) first.
+  Widget _filter({
+    required String identifier,
+    required String label,
+    required int? chosen,
+    required Map<int?, String> choices,
+    required ValueChanged<int?> onChosen,
+  }) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+    child: SearchDropdown(
+      identifier: identifier,
+      label: label,
+      chosen: chosen,
+      choices: choices,
+      alwaysShown: const {null},
+      onChosen: onChosen,
+    ),
+  );
 
   Widget _content(
     BuildContext context,
@@ -303,48 +358,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
       ),
     );
   }
-}
-
-/// One choice that narrows the list, "all of them" (null) first.
-class _Filter extends StatelessWidget {
-  final String identifier;
-  final int? chosen;
-  final Map<int?, String> choices;
-  final ValueChanged<int?> onChosen;
-
-  const _Filter({
-    required this.identifier,
-    required this.chosen,
-    required this.choices,
-    required this.onChosen,
-  });
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-    child: Semantics(
-      identifier: identifier,
-      container: true,
-      child: InputDecorator(
-        decoration: const InputDecoration(
-          isDense: true,
-          contentPadding: EdgeInsets.symmetric(horizontal: 12),
-          border: OutlineInputBorder(),
-        ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<int?>(
-            value: choices.containsKey(chosen) ? chosen : null,
-            isExpanded: true,
-            items: [
-              for (final MapEntry(:key, :value) in choices.entries)
-                DropdownMenuItem(value: key, child: Text(value)),
-            ],
-            onChanged: onChosen,
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 class _ProductCard extends StatelessWidget {

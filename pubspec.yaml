@@ -2,7 +2,7 @@ name: delivery_manager
 description: "Delivery Manager App - Management application for the delivery system."
 publish_to: 'none'
 
-version: 1.2.1+6
+version: 1.2.2+7
 
 environment:
   sdk: ^3.10.0

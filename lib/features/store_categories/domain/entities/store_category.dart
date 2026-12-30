@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// A category of the shops' products, in the three languages. Every shop can
-/// use it; the kinds of shops it names see it first.
+/// use it; the kinds of shops it names only shorten the list it is chosen from.
 class StoreCategory extends Equatable {
   final int id;
   final String nameAr;
@@ -28,6 +28,10 @@ class StoreCategory extends Equatable {
     'fr' => nameFr,
     _ => nameEn,
   };
+
+  /// This kind of shops uses it; null is every kind.
+  bool isOf(int? kindId) =>
+      kindId == null || kindIds.isEmpty || kindIds.contains(kindId);
 
   @override
   List<Object?> get props => [

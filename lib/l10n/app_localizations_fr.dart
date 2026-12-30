@@ -3276,6 +3276,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get barcodeHint => 'Les chiffres sous les barres';
 
   @override
+  String get scanBarcode => 'Scanner le code-barres avec l\'appareil photo';
+
+  @override
+  String get scannerUnavailable => 'Le lecteur ne s\'est pas ouvert. Vérifiez la connexion internet et réessayez, ou tapez les chiffres.';
+
+  @override
   String barcodeIs(String barcode) {
     return 'Code-barres : $barcode';
   }
@@ -3565,16 +3571,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get whichStoresFirst => 'Quels magasins la voient en premier';
+  String get whichStores => 'Quels types de magasins l\'utilisent';
 
   @override
-  String get whichStoresFirstHint => 'Chaque magasin peut utiliser toutes les catégories. Ne cochez rien si tous les magasins l\'utilisent.';
+  String get whichStoresHint => 'Un magasin choisit un type pour voir ses catégories, et peut toutes les utiliser. Ne cochez rien si tous les magasins l\'utilisent.';
 
   @override
   String get allStores => 'Tous les magasins';
 
   @override
   String get allCategories => 'Toutes les catégories';
+
+  @override
+  String get kindOfStore => 'Type de magasin';
 
   @override
   String get withoutCategory => 'Sans catégorie';

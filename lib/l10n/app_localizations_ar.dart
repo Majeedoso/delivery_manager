@@ -3301,6 +3301,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get barcodeHint => 'الأرقام المكتوبة تحت الخطوط';
 
   @override
+  String get scanBarcode => 'قراءة الباركود بالكاميرا';
+
+  @override
+  String get scannerUnavailable => 'تعذّر فتح قارئ الباركود. تحقق من الاتصال بالإنترنت وحاول مرة أخرى، أو اكتب الأرقام.';
+
+  @override
   String barcodeIs(String barcode) {
     return 'الباركود: $barcode';
   }
@@ -3596,16 +3602,19 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get whichStoresFirst => 'المتاجر التي تراها أولًا';
+  String get whichStores => 'أنواع المتاجر التي تستعملها';
 
   @override
-  String get whichStoresFirstHint => 'يمكن لكل متجر استعمال كل الفئات. لا تحدد شيئًا إذا كانت لكل المتاجر.';
+  String get whichStoresHint => 'يختار المتجر نوعًا ليرى فئاته، ويمكنه استعمال كل الفئات. لا تحدد شيئًا إذا كانت لكل المتاجر.';
 
   @override
   String get allStores => 'كل المتاجر';
 
   @override
   String get allCategories => 'كل الفئات';
+
+  @override
+  String get kindOfStore => 'نوع المتجر';
 
   @override
   String get withoutCategory => 'دون فئة';

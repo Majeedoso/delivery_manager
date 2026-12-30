@@ -846,15 +846,20 @@ void main() {
         () => storeCategories.add(const LoadStoreCategoriesEvent()),
       ).called(1);
       final flour = StoreCategoryModel.fromJson(storeCategoryJson());
+      final stores = KindModel.fromJson(kindJson(id: 8, storeType: 'store'));
       await openRoute(tester, AppRoutes.catalogProduct, (
         product: semolina,
         categories: <StoreCategory>[flour],
+        kinds: <Kind>[stores],
+        kindId: 8,
       ));
       final form = tester.widget<CatalogProductScreen>(
         find.byType(CatalogProductScreen),
       );
       expect(form.product, semolina);
       expect(form.categories, [flour]);
+      expect(form.kinds, [stores]);
+      expect(form.kindId, 8);
     });
 
     testWidgets('the categories of the shops\' products, and the one its form '

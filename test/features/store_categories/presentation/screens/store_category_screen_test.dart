@@ -136,7 +136,7 @@ void main() {
   testWidgets('with a single kind of shops there is nothing to tick, and what '
       'was ticked before is kept', (tester) async {
     await open(tester, category: meat, of: [kinds.first]);
-    expect(find.text(en.whichStoresFirst), findsNothing);
+    expect(find.text(en.whichStores), findsNothing);
     expect(find.byType(FilterChip), findsNothing);
 
     await tapText(tester, en.save);
@@ -281,8 +281,8 @@ void main() {
 
       expect(find.text(l10n.kindNameRequired), findsNWidgets(3));
       for (final words in [
-        l10n.whichStoresFirst,
-        l10n.whichStoresFirstHint,
+        l10n.whichStores,
+        l10n.whichStoresHint,
         kinds.last.nameIn(locale.languageCode),
       ]) {
         await tester.ensureVisible(find.text(words));
