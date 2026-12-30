@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
 import 'package:delivery_manager/core/utils/store_name.dart';
@@ -16,7 +17,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The restaurants and stores the manager hides from customers or shows
 /// again (the owner's ask, 2026-12-25), the hidden ones first. Each change is
-/// asked first, and the manager chooses whether its owner is told.
+/// asked first, and the manager chooses whether its owner is told. A tap on
+/// one opens its menu, or a store's products (the owner's ask, 2026-12-30).
 class PlacesScreen extends StatefulWidget {
   const PlacesScreen({super.key});
 
@@ -199,73 +201,99 @@ class _PlaceTile extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        child: Row(
-          children: [
-            Icon(
-              place.isStore ? Icons.storefront : Icons.restaurant,
-              color: scheme.onSurfaceVariant,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    restaurantLabel(l10n, place.name, place.isStore),
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: [
-                      Icon(
-                        hidden
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined,
-                        size: 16,
-                        color: hidden ? scheme.error : scheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(width: 4),
-                      Flexible(
-                        child: Text(
-                          hidden ? l10n.placeHidden : l10n.placeShown,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                color: hidden
-                                    ? scheme.error
-                                    : scheme.onSurfaceVariant,
-                                fontWeight: FontWeight.w500,
-                              ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => Navigator.of(context).pushNamed(
+          place.isStore ? AppRoutes.placeProducts : AppRoutes.placeMenu,
+          arguments: place,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              Icon(
+                place.isStore ? Icons.storefront : Icons.restaurant,
+                color: scheme.onSurfaceVariant,
               ),
-            ),
-            const SizedBox(width: 8),
-            busy
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: PlacesScreen._orange,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      restaurantLabel(l10n, place.name, place.isStore),
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  )
-                // The switch only asks: nothing changes before the answer
-                : Semantics(
-                    identifier: 'places.shown.${place.id}',
-                    container: true,
-                    child: Switch(
-                      value: !hidden,
-                      onChanged: (_) => onChange(),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(
+                          hidden
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          size: 16,
+                          color: hidden ? scheme.error : scheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            hidden ? l10n.placeHidden : l10n.placeShown,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: hidden
+                                      ? scheme.error
+                                      : scheme.onSurfaceVariant,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-          ],
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.menu_book_outlined,
+                          size: 16,
+                          color: scheme.primary,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            place.isStore ? l10n.orderProducts : l10n.placeMenu,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right, size: 16),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              busy
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: PlacesScreen._orange,
+                      ),
+                    )
+                  // The switch only asks: nothing changes before the answer
+                  : Semantics(
+                      identifier: 'places.shown.${place.id}',
+                      container: true,
+                      child: Switch(
+                        value: !hidden,
+                        onChanged: (_) => onChange(),
+                      ),
+                    ),
+            ],
+          ),
         ),
       ),
     );

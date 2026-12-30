@@ -3593,4 +3593,245 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storeCategoryRequired => 'Choose a category';
+
+  @override
+  String get placeMenu => 'Menu';
+
+  @override
+  String get menuOrderHint => 'Customers see them in this order: drag one by its handle.';
+
+  @override
+  String get menuEmpty => 'No category yet. Tap + to add the first one.';
+
+  @override
+  String categoryDishes(int count, int available) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dishes, $available available',
+      one: '1 dish, $available available',
+      zero: 'No dish yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryName => 'Category name';
+
+  @override
+  String get categoryNameRequired => 'Write the category\'s name';
+
+  @override
+  String get categoryShown => 'Shown to customers';
+
+  @override
+  String get categoryEmpty => 'No dish yet. Tap + to add the first one.';
+
+  @override
+  String get addDish => 'Add a dish';
+
+  @override
+  String get editDish => 'Edit the dish';
+
+  @override
+  String get deleteDish => 'Delete the dish';
+
+  @override
+  String get dishSaved => 'Dish saved';
+
+  @override
+  String get dishDeleted => 'Dish deleted';
+
+  @override
+  String deleteItemQuestion(String name) {
+    return 'Delete “$name”? Customers will no longer see it. Past orders keep it.';
+  }
+
+  @override
+  String get dishName => 'Dish name';
+
+  @override
+  String get dishNameRequired => 'Write the dish\'s name';
+
+  @override
+  String get wholePriceRequired => 'Write a whole price, from 1 to 99999';
+
+  @override
+  String get preparationMinutes => 'Preparation time (minutes)';
+
+  @override
+  String get preparationMinutesRequired => 'Write the minutes, from 1 to 300';
+
+  @override
+  String get searchWords => 'Search words';
+
+  @override
+  String get searchWordsHint => 'Other ways customers write it: “pitza” for pizza';
+
+  @override
+  String get addSearchWord => 'Add the word';
+
+  @override
+  String get ingredients => 'Ingredients';
+
+  @override
+  String get addIngredient => 'Add the ingredient';
+
+  @override
+  String get itemAvailable => 'Available';
+
+  @override
+  String get saveAndAddAnother => 'Save and add another';
+
+  @override
+  String get menuOptions => 'Options';
+
+  @override
+  String get chooseDishOptions => 'Choose this dish\'s options';
+
+  @override
+  String get dishOptionsCaption => 'How the dish comes with each option';
+
+  @override
+  String get manageOptions => 'Manage options';
+
+  @override
+  String get noOptionsYet => 'No options yet: add them on the Options page';
+
+  @override
+  String get optionNo => 'No';
+
+  @override
+  String get optionNormal => 'Normal';
+
+  @override
+  String get optionExtra => 'Extra';
+
+  @override
+  String get optionsEmpty => 'No options yet. Add the ones the dishes can take, like Onions or Olives, then tick them on each dish.';
+
+  @override
+  String optionUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'On $count dishes',
+      one: 'On 1 dish',
+      zero: 'On no dish yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteOption => 'Delete the option';
+
+  @override
+  String deleteOptionQuestion(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $name? It leaves the $count dishes that have it.',
+      one: 'Delete $name? It leaves the dish that has it.',
+      zero: 'Delete $name?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get renameOption => 'Rename the option';
+
+  @override
+  String get optionName => 'Option name';
+
+  @override
+  String get addOption => 'Add the option';
+
+  @override
+  String get ownerMessage => 'Message to the owner';
+
+  @override
+  String get ownerMessageRequired => 'Write the message';
+
+  @override
+  String get sendMessage => 'Send';
+
+  @override
+  String get ownerTold => 'Message sent to the owner';
+
+  @override
+  String get otherProducts => 'Other products';
+
+  @override
+  String get weightSold => 'Weight sold';
+
+  @override
+  String get otherWeight => 'Other';
+
+  @override
+  String get weightInGrams => 'Weight in grams';
+
+  @override
+  String get weightInvalid => 'Write a weight from 1 to 25000 grams';
+
+  @override
+  String get weightSoldHint => 'A customer can take it several times: 3 × 500 g is 1.5 kg.';
+
+  @override
+  String get fromTheCatalog => 'From the catalog';
+
+  @override
+  String get chosenFromCatalog => 'Chosen from the catalog';
+
+  @override
+  String get barcodeUnknown => 'Not in the catalog. Write its name: the barcode is kept with the product.';
+
+  @override
+  String get clearName => 'Clear the name';
+
+  @override
+  String get categoriesNotRead => 'The categories could not be loaded';
+
+  @override
+  String get deleteProduct => 'Delete the product';
+
+  @override
+  String get productDeleted => 'Product deleted';
+
+  @override
+  String gramsAmount(int grams) {
+    return '$grams g';
+  }
+
+  @override
+  String kilogramsAmount(double kilograms) {
+    final intl.NumberFormat kilogramsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String kilogramsString = kilogramsNumberFormat.format(kilograms);
+
+    return '$kilogramsString kg';
+  }
+
+  @override
+  String pricePerKg(int price, String currency) {
+    return '$price $currency per kg';
+  }
+
+  @override
+  String get priceOfOnePiece => 'Price of one piece';
+
+  @override
+  String priceOfWeight(String weight) {
+    return 'Price of $weight';
+  }
+
+  @override
+  String get noProductsYet => 'No product yet. Tap + to add the first one.';
+
+  @override
+  String get searchProducts => 'Search for a product';
+
+  @override
+  String get categoryHidden => 'Hidden from customers';
+
+  @override
+  String get itemUnavailable => 'Unavailable';
 }

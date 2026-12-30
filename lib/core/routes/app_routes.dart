@@ -126,6 +126,25 @@ class AppRoutes {
   // The restaurants and stores hidden from customers or shown again
   static const String places = '/places';
 
+  // A restaurant's menu, on its categories (argument: the Place), and its
+  // options (argument: the restaurant's id). A category's dishes (arguments:
+  // ({int restaurantId, MenuCategory category})) and its form (arguments:
+  // ({int restaurantId, MenuCategory? category}), no category for a new one),
+  // which pops ({MenuCategory? category}): the one saved, none once deleted.
+  // A dish's form (arguments: ({int restaurantId, MenuCategory category,
+  // MenuItem? dish}), no dish for a new one)
+  static const String placeMenu = '/place-menu';
+  static const String menuOptions = '/menu-options';
+  static const String categoryDishes = '/category-dishes';
+  static const String menuCategory = '/menu-category';
+  static const String dish = '/dish';
+
+  // A store's products (argument: the Place), and the form of one (arguments:
+  // ({Place place, MenuItem? product}), no product for a new one), which pops
+  // ({MenuItem? product}): the one saved, none once deleted
+  static const String placeProducts = '/place-products';
+  static const String placeProduct = '/place-product';
+
   // User management routes
   static const String users = '/users';
 

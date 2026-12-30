@@ -3593,4 +3593,245 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get storeCategoryRequired => 'Choisissez une catégorie';
+
+  @override
+  String get placeMenu => 'Menu';
+
+  @override
+  String get menuOrderHint => 'Les clients les voient dans cet ordre : faites glisser par la poignée.';
+
+  @override
+  String get menuEmpty => 'Aucune catégorie pour l\'instant. Touchez + pour ajouter la première.';
+
+  @override
+  String categoryDishes(int count, int available) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plats · disponibles : $available',
+      one: '1 plat · disponibles : $available',
+      zero: 'Aucun plat pour l\'instant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryName => 'Nom de la catégorie';
+
+  @override
+  String get categoryNameRequired => 'Écrivez le nom de la catégorie';
+
+  @override
+  String get categoryShown => 'Visible par les clients';
+
+  @override
+  String get categoryEmpty => 'Aucun plat pour l\'instant. Touchez + pour ajouter le premier.';
+
+  @override
+  String get addDish => 'Ajouter un plat';
+
+  @override
+  String get editDish => 'Modifier le plat';
+
+  @override
+  String get deleteDish => 'Supprimer le plat';
+
+  @override
+  String get dishSaved => 'Plat enregistré';
+
+  @override
+  String get dishDeleted => 'Plat supprimé';
+
+  @override
+  String deleteItemQuestion(String name) {
+    return 'Supprimer « $name » ? Les clients ne le verront plus. Les commandes passées le gardent.';
+  }
+
+  @override
+  String get dishName => 'Nom du plat';
+
+  @override
+  String get dishNameRequired => 'Écrivez le nom du plat';
+
+  @override
+  String get wholePriceRequired => 'Écrivez un prix entier, de 1 à 99999';
+
+  @override
+  String get preparationMinutes => 'Temps de préparation (minutes)';
+
+  @override
+  String get preparationMinutesRequired => 'Écrivez les minutes, de 1 à 300';
+
+  @override
+  String get searchWords => 'Mots de recherche';
+
+  @override
+  String get searchWordsHint => 'Autres façons de l\'écrire : « pitza » pour pizza';
+
+  @override
+  String get addSearchWord => 'Ajouter le mot';
+
+  @override
+  String get ingredients => 'Ingrédients';
+
+  @override
+  String get addIngredient => 'Ajouter l\'ingrédient';
+
+  @override
+  String get itemAvailable => 'Disponible';
+
+  @override
+  String get saveAndAddAnother => 'Enregistrer et en ajouter un autre';
+
+  @override
+  String get menuOptions => 'Options';
+
+  @override
+  String get chooseDishOptions => 'Choisir les options de ce plat';
+
+  @override
+  String get dishOptionsCaption => 'Comment le plat est servi avec chaque option';
+
+  @override
+  String get manageOptions => 'Gérer les options';
+
+  @override
+  String get noOptionsYet => 'Aucune option pour l\'instant : ajoutez-les sur la page Options';
+
+  @override
+  String get optionNo => 'Non';
+
+  @override
+  String get optionNormal => 'Normal';
+
+  @override
+  String get optionExtra => 'Extra';
+
+  @override
+  String get optionsEmpty => 'Aucune option pour l\'instant. Ajoutez celles que les plats peuvent avoir, comme Oignons ou Olives, puis cochez-les sur chaque plat.';
+
+  @override
+  String optionUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sur $count plats',
+      one: 'Sur 1 plat',
+      zero: 'Sur aucun plat pour l\'instant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteOption => 'Supprimer l\'option';
+
+  @override
+  String deleteOptionQuestion(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Supprimer $name ? Elle quitte les $count plats qui l\'ont.',
+      one: 'Supprimer $name ? Elle quitte le plat qui l\'a.',
+      zero: 'Supprimer $name ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get renameOption => 'Renommer l\'option';
+
+  @override
+  String get optionName => 'Nom de l\'option';
+
+  @override
+  String get addOption => 'Ajouter l\'option';
+
+  @override
+  String get ownerMessage => 'Message au propriétaire';
+
+  @override
+  String get ownerMessageRequired => 'Écrivez le message';
+
+  @override
+  String get sendMessage => 'Envoyer';
+
+  @override
+  String get ownerTold => 'Message envoyé au propriétaire';
+
+  @override
+  String get otherProducts => 'Autres produits';
+
+  @override
+  String get weightSold => 'Poids vendu';
+
+  @override
+  String get otherWeight => 'Autre';
+
+  @override
+  String get weightInGrams => 'Poids en grammes';
+
+  @override
+  String get weightInvalid => 'Écrivez un poids de 1 à 25000 grammes';
+
+  @override
+  String get weightSoldHint => 'Un client peut le prendre plusieurs fois : 3 × 500 g font 1,5 kg.';
+
+  @override
+  String get fromTheCatalog => 'Dans le catalogue';
+
+  @override
+  String get chosenFromCatalog => 'Choisi dans le catalogue';
+
+  @override
+  String get barcodeUnknown => 'Absent du catalogue. Écrivez son nom : le code-barres sera gardé avec le produit.';
+
+  @override
+  String get clearName => 'Effacer le nom';
+
+  @override
+  String get categoriesNotRead => 'Impossible de charger les catégories';
+
+  @override
+  String get deleteProduct => 'Supprimer le produit';
+
+  @override
+  String get productDeleted => 'Produit supprimé';
+
+  @override
+  String gramsAmount(int grams) {
+    return '$grams g';
+  }
+
+  @override
+  String kilogramsAmount(double kilograms) {
+    final intl.NumberFormat kilogramsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String kilogramsString = kilogramsNumberFormat.format(kilograms);
+
+    return '$kilogramsString kg';
+  }
+
+  @override
+  String pricePerKg(int price, String currency) {
+    return '$price $currency le kg';
+  }
+
+  @override
+  String get priceOfOnePiece => 'Prix de la pièce';
+
+  @override
+  String priceOfWeight(String weight) {
+    return 'Prix pour $weight';
+  }
+
+  @override
+  String get noProductsYet => 'Aucun produit pour l\'instant. Touchez + pour ajouter le premier.';
+
+  @override
+  String get searchProducts => 'Chercher un produit';
+
+  @override
+  String get categoryHidden => 'Masquée aux clients';
+
+  @override
+  String get itemUnavailable => 'Indisponible';
 }

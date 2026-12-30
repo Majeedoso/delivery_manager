@@ -7,6 +7,7 @@ class PlaceModel extends Place {
     required super.name,
     super.isStore,
     super.isHidden,
+    super.kindId,
   });
 
   factory PlaceModel.fromJson(Map<String, dynamic> json) => PlaceModel(
@@ -14,6 +15,7 @@ class PlaceModel extends Place {
     name: json['name'] as String? ?? '',
     isStore: json['store_type'] == 'store',
     isHidden: json['hidden_by_manager'] == true,
+    kindId: json['kind_id'] as int?,
   );
 }
 

@@ -10,15 +10,20 @@ class Place extends Equatable {
   final bool isStore;
   final bool isHidden;
 
+  /// Its kind on the customer's home: a store's products open on its
+  /// categories.
+  final int? kindId;
+
   const Place({
     required this.id,
     required this.name,
     this.isStore = false,
     this.isHidden = false,
+    this.kindId,
   });
 
   @override
-  List<Object?> get props => [id, name, isStore, isHidden];
+  List<Object?> get props => [id, name, isStore, isHidden, kindId];
 }
 
 /// A page of the places, the hidden ones first, then by name.
@@ -47,6 +52,9 @@ class PlacesQuery extends Equatable {
   @override
   List<Object?> get props => [page, search];
 }
+
+/// What the manager writes to a place's owner.
+typedef OwnerMessage = ({int id, String message});
 
 /// A place hidden or shown again, and whether its owner is told, with the
 /// manager's own words ([message], '' for none).

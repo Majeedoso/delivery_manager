@@ -145,6 +145,16 @@ import '../../features/places/data/repository/places_repository_impl.dart';
 import '../../features/places/domain/repository/base_places_repository.dart';
 import '../../features/places/domain/usecases/places_usecases.dart';
 import '../../features/places/presentation/controller/places_bloc.dart';
+import '../../features/menu/data/datasource/menu_remote_data_source.dart';
+import '../../features/menu/data/repository/menu_repository_impl.dart';
+import '../../features/menu/domain/entities/menu.dart';
+import '../../features/menu/domain/repository/base_menu_repository.dart';
+import '../../features/menu/domain/usecases/menu_usecases.dart';
+import '../../features/menu/presentation/controller/dishes_bloc.dart';
+import '../../features/menu/presentation/controller/menu_categories_bloc.dart';
+import '../../features/menu/presentation/controller/menu_options_bloc.dart';
+import '../../features/menu/presentation/controller/product_form_bloc.dart';
+import '../../features/menu/presentation/controller/store_products_bloc.dart';
 import '../../features/orders/data/datasource/orders_remote_data_source.dart';
 import '../../features/orders/data/repository/orders_repository_impl.dart';
 import '../../features/orders/domain/repository/base_orders_repository.dart';
@@ -656,8 +666,70 @@ class ServicesLocator {
     );
     sl.registerLazySingleton(() => GetPlacesUseCase(sl()));
     sl.registerLazySingleton(() => SetPlaceVisibilityUseCase(sl()));
+    sl.registerLazySingleton(() => TellPlaceOwnerUseCase(sl()));
     sl.registerFactory(
       () => PlacesBloc(getPlaces: sl(), setVisibility: sl()),
+    );
+
+    // The menu of a restaurant, the products of a store: their lists' blocs are
+    // made for one place
+    sl.registerLazySingleton<BaseMenuRemoteDataSource>(
+      () => MenuRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseMenuRepository>(
+      () => MenuRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetMenuCategoriesUseCase(sl()));
+    sl.registerLazySingleton(() => SaveMenuCategoryUseCase(sl()));
+    sl.registerLazySingleton(() => DeleteMenuCategoryUseCase(sl()));
+    sl.registerLazySingleton(() => OrderMenuCategoriesUseCase(sl()));
+    sl.registerLazySingleton(() => GetDishesUseCase(sl()));
+    sl.registerLazySingleton(() => SaveMenuItemUseCase(sl()));
+    sl.registerLazySingleton(() => TickDishOptionsUseCase(sl()));
+    sl.registerLazySingleton(() => DeleteMenuItemUseCase(sl()));
+    sl.registerLazySingleton(() => OrderDishesUseCase(sl()));
+    sl.registerLazySingleton(() => GetMenuOptionsUseCase(sl()));
+    sl.registerLazySingleton(() => SaveMenuOptionUseCase(sl()));
+    sl.registerLazySingleton(() => DeleteMenuOptionUseCase(sl()));
+    sl.registerLazySingleton(() => OrderMenuOptionsUseCase(sl()));
+    sl.registerLazySingleton(() => GetProductsUseCase(sl()));
+    sl.registerFactoryParam<MenuCategoriesBloc, int, void>(
+      (restaurantId, _) => MenuCategoriesBloc(
+        restaurantId: restaurantId,
+        getCategories: sl(),
+        saveCategory: sl(),
+        deleteCategory: sl(),
+        orderCategories: sl(),
+      ),
+    );
+    sl.registerFactoryParam<DishesBloc, MenuRef, void>(
+      (category, _) => DishesBloc(
+        category: category,
+        getDishes: sl(),
+        saveItem: sl(),
+        tickOptions: sl(),
+        deleteItem: sl(),
+        orderDishes: sl(),
+      ),
+    );
+    sl.registerFactoryParam<MenuOptionsBloc, int, void>(
+      (restaurantId, _) => MenuOptionsBloc(
+        restaurantId: restaurantId,
+        getOptions: sl(),
+        saveOption: sl(),
+        deleteOption: sl(),
+        orderOptions: sl(),
+      ),
+    );
+    sl.registerFactoryParam<StoreProductsBloc, int, void>(
+      (restaurantId, _) => StoreProductsBloc(
+        restaurantId: restaurantId,
+        getProducts: sl(),
+        saveItem: sl(),
+      ),
+    );
+    sl.registerFactory(
+      () => ProductFormBloc(getCatalog: sl(), saveItem: sl(), deleteItem: sl()),
     );
 
     // Every order on the platform

@@ -6876,6 +6876,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a category'**
   String get storeCategoryRequired;
+
+  /// On a restaurant's card: a tap opens its menu
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get placeMenu;
+
+  /// Over a list of categories, dishes or options
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see them in this order: drag one by its handle.'**
+  String get menuOrderHint;
+
+  /// A restaurant's menu without a category
+  ///
+  /// In en, this message translates to:
+  /// **'No category yet. Tap + to add the first one.'**
+  String get menuEmpty;
+
+  /// Under a category's name: its dishes, and how many can be ordered
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No dish yet} =1{1 dish, {available} available} other{{count} dishes, {available} available}}'**
+  String categoryDishes(int count, int available);
+
+  /// A menu category's form
+  ///
+  /// In en, this message translates to:
+  /// **'Category name'**
+  String get categoryName;
+
+  /// Under an empty category name
+  ///
+  /// In en, this message translates to:
+  /// **'Write the category\'s name'**
+  String get categoryNameRequired;
+
+  /// The switch of a menu category
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to customers'**
+  String get categoryShown;
+
+  /// A category without a dish
+  ///
+  /// In en, this message translates to:
+  /// **'No dish yet. Tap + to add the first one.'**
+  String get categoryEmpty;
+
+  /// The title of a new dish's form
+  ///
+  /// In en, this message translates to:
+  /// **'Add a dish'**
+  String get addDish;
+
+  /// The title of a dish's form
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the dish'**
+  String get editDish;
+
+  /// The button that deletes a dish
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the dish'**
+  String get deleteDish;
+
+  /// Said once a dish is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Dish saved'**
+  String get dishSaved;
+
+  /// Said once a dish is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Dish deleted'**
+  String get dishDeleted;
+
+  /// Asked before a dish or a product is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”? Customers will no longer see it. Past orders keep it.'**
+  String deleteItemQuestion(String name);
+
+  /// A dish's form
+  ///
+  /// In en, this message translates to:
+  /// **'Dish name'**
+  String get dishName;
+
+  /// Under an empty dish name
+  ///
+  /// In en, this message translates to:
+  /// **'Write the dish\'s name'**
+  String get dishNameRequired;
+
+  /// Under the price of a dish or a product, empty or out of range
+  ///
+  /// In en, this message translates to:
+  /// **'Write a whole price, from 1 to 99999'**
+  String get wholePriceRequired;
+
+  /// A dish's form
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation time (minutes)'**
+  String get preparationMinutes;
+
+  /// Under a dish's preparation time, empty or out of range
+  ///
+  /// In en, this message translates to:
+  /// **'Write the minutes, from 1 to 300'**
+  String get preparationMinutesRequired;
+
+  /// Other words a customer finds a dish by
+  ///
+  /// In en, this message translates to:
+  /// **'Search words'**
+  String get searchWords;
+
+  /// Under the search words of a dish
+  ///
+  /// In en, this message translates to:
+  /// **'Other ways customers write it: “pitza” for pizza'**
+  String get searchWordsHint;
+
+  /// The + beside the search words
+  ///
+  /// In en, this message translates to:
+  /// **'Add the word'**
+  String get addSearchWord;
+
+  /// A dish's form
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get ingredients;
+
+  /// The + beside the ingredients
+  ///
+  /// In en, this message translates to:
+  /// **'Add the ingredient'**
+  String get addIngredient;
+
+  /// The switch of a dish or a product
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get itemAvailable;
+
+  /// Saves a new dish or product, then empties the form for the next one
+  ///
+  /// In en, this message translates to:
+  /// **'Save and add another'**
+  String get saveAndAddAnother;
+
+  /// A restaurant's options, the page and the field of a dish's form
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get menuOptions;
+
+  /// On the list the options are ticked in
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this dish\'s options'**
+  String get chooseDishOptions;
+
+  /// Over the ticked options
+  ///
+  /// In en, this message translates to:
+  /// **'How the dish comes with each option'**
+  String get dishOptionsCaption;
+
+  /// Opens the restaurant's options from a dish's form
+  ///
+  /// In en, this message translates to:
+  /// **'Manage options'**
+  String get manageOptions;
+
+  /// On a dish's form when the restaurant has no option
+  ///
+  /// In en, this message translates to:
+  /// **'No options yet: add them on the Options page'**
+  String get noOptionsYet;
+
+  /// The dish comes without this option
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get optionNo;
+
+  /// The dish comes with this option
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get optionNormal;
+
+  /// The dish comes with more of this option
+  ///
+  /// In en, this message translates to:
+  /// **'Extra'**
+  String get optionExtra;
+
+  /// The Options page without an option
+  ///
+  /// In en, this message translates to:
+  /// **'No options yet. Add the ones the dishes can take, like Onions or Olives, then tick them on each dish.'**
+  String get optionsEmpty;
+
+  /// Under an option's name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{On no dish yet} =1{On 1 dish} other{On {count} dishes}}'**
+  String optionUsedBy(int count);
+
+  /// The title of the question before an option is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the option'**
+  String get deleteOption;
+
+  /// Asked before an option is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Delete {name}?} =1{Delete {name}? It leaves the dish that has it.} other{Delete {name}? It leaves the {count} dishes that have it.}}'**
+  String deleteOptionQuestion(String name, int count);
+
+  /// The title of the dialog that renames an option
+  ///
+  /// In en, this message translates to:
+  /// **'Rename the option'**
+  String get renameOption;
+
+  /// The field that adds or renames an option
+  ///
+  /// In en, this message translates to:
+  /// **'Option name'**
+  String get optionName;
+
+  /// The + of the Options page
+  ///
+  /// In en, this message translates to:
+  /// **'Add the option'**
+  String get addOption;
+
+  /// What the manager writes to a place's owner
+  ///
+  /// In en, this message translates to:
+  /// **'Message to the owner'**
+  String get ownerMessage;
+
+  /// Under an empty message to the owner
+  ///
+  /// In en, this message translates to:
+  /// **'Write the message'**
+  String get ownerMessageRequired;
+
+  /// Sends the message to the owner
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendMessage;
+
+  /// Said once the owner's notification is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent to the owner'**
+  String get ownerTold;
+
+  /// The products of a store without a category
+  ///
+  /// In en, this message translates to:
+  /// **'Other products'**
+  String get otherProducts;
+
+  /// A product sold by weight: the weight its price pays for
+  ///
+  /// In en, this message translates to:
+  /// **'Weight sold'**
+  String get weightSold;
+
+  /// A weight that is not one of the buttons
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get otherWeight;
+
+  /// The field of any other weight
+  ///
+  /// In en, this message translates to:
+  /// **'Weight in grams'**
+  String get weightInGrams;
+
+  /// Under a weight out of range
+  ///
+  /// In en, this message translates to:
+  /// **'Write a weight from 1 to 25000 grams'**
+  String get weightInvalid;
+
+  /// Under the weights
+  ///
+  /// In en, this message translates to:
+  /// **'A customer can take it several times: 3 × 500 g is 1.5 kg.'**
+  String get weightSoldHint;
+
+  /// Over the catalog's products that match the name typed
+  ///
+  /// In en, this message translates to:
+  /// **'From the catalog'**
+  String get fromTheCatalog;
+
+  /// Under the name of a product taken from the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen from the catalog'**
+  String get chosenFromCatalog;
+
+  /// Under a barcode the catalog does not have
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the catalog. Write its name: the barcode is kept with the product.'**
+  String get barcodeUnknown;
+
+  /// The cross in a product's name
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the name'**
+  String get clearName;
+
+  /// On a product's form, with Retry
+  ///
+  /// In en, this message translates to:
+  /// **'The categories could not be loaded'**
+  String get categoriesNotRead;
+
+  /// The button that deletes a store's product
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the product'**
+  String get deleteProduct;
+
+  /// Said once a store's product is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Product deleted'**
+  String get productDeleted;
+
+  /// A weight under a kilogram
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g'**
+  String gramsAmount(int grams);
+
+  /// A weight in kilograms: 1, 1.5
+  ///
+  /// In en, this message translates to:
+  /// **'{kilograms} kg'**
+  String kilogramsAmount(double kilograms);
+
+  /// What a kilogram costs at the price of the weight sold
+  ///
+  /// In en, this message translates to:
+  /// **'{price} {currency} per kg'**
+  String pricePerKg(int price, String currency);
+
+  /// The price of a product sold by the piece
+  ///
+  /// In en, this message translates to:
+  /// **'Price of one piece'**
+  String get priceOfOnePiece;
+
+  /// The price of a product sold by weight
+  ///
+  /// In en, this message translates to:
+  /// **'Price of {weight}'**
+  String priceOfWeight(String weight);
+
+  /// A store without a product
+  ///
+  /// In en, this message translates to:
+  /// **'No product yet. Tap + to add the first one.'**
+  String get noProductsYet;
+
+  /// The search over a store's products
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a product'**
+  String get searchProducts;
+
+  /// On the card of a menu category customers do not see
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from customers'**
+  String get categoryHidden;
+
+  /// On the card of a dish or a product that cannot be ordered
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get itemUnavailable;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

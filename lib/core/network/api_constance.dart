@@ -114,8 +114,18 @@ class ApiConstance {
   static const String managerPlacesPath = "/manager/places";
   static String managerPlaceVisibilityPath(int id) =>
       "/manager/places/$id/visibility";
+  static String managerPlaceTellOwnerPath(int id) =>
+      "/manager/places/$id/tell-owner";
   static String managerRestaurantKindPath(int restaurantId) =>
       "/manager/restaurants/$restaurantId/kind";
+  // The menu of a restaurant, or the products of a store: under each list, a
+  // row's id, and /order for them all
+  static String managerMenuCategoriesPath(int restaurantId) =>
+      "/manager/restaurants/$restaurantId/categories";
+  static String managerMenuItemsPath(int restaurantId) =>
+      "/manager/restaurants/$restaurantId/menu-items";
+  static String managerMenuOptionsPath(int restaurantId) =>
+      "/manager/restaurants/$restaurantId/options";
   static const String managerCampaignsPath = "/manager/campaigns";
   static String managerCampaignPath(int id) => "/manager/campaigns/$id";
 

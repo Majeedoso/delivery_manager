@@ -36,6 +36,14 @@ import 'package:delivery_manager/features/store_categories/data/datasource/store
 import 'package:delivery_manager/features/store_categories/domain/repository/base_store_categories_repository.dart';
 import 'package:delivery_manager/features/store_categories/domain/usecases/store_categories_usecases.dart';
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
+import 'package:delivery_manager/features/menu/data/datasource/menu_remote_data_source.dart';
+import 'package:delivery_manager/features/menu/domain/repository/base_menu_repository.dart';
+import 'package:delivery_manager/features/menu/domain/usecases/menu_usecases.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/dishes_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/product_form_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/store_products_bloc.dart';
 import 'package:delivery_manager/features/places/data/datasource/places_remote_data_source.dart';
 import 'package:delivery_manager/features/places/domain/repository/base_places_repository.dart';
 import 'package:delivery_manager/features/places/domain/usecases/places_usecases.dart';
@@ -244,8 +252,8 @@ Future<void> useFakeGoogleSignIn() async {
   sl.registerLazySingleton<GoogleSignIn>(MockGoogleSignIn.new);
 }
 
-MapEntry<String, Object Function()> _entry<T extends Object>() =>
-    MapEntry('$T', () => sl<T>());
+MapEntry<String, Object Function()> _entry<T extends Object>([Object? param]) =>
+    MapEntry('$T', () => sl<T>(param1: param));
 
 /// Everything init() registers, by type name.
 final registrations = Map.fromEntries([
@@ -389,7 +397,30 @@ final registrations = Map.fromEntries([
   _entry<BasePlacesRepository>(),
   _entry<GetPlacesUseCase>(),
   _entry<SetPlaceVisibilityUseCase>(),
+  _entry<TellPlaceOwnerUseCase>(),
   _entry<PlacesBloc>(),
+  _entry<BaseMenuRemoteDataSource>(),
+  _entry<BaseMenuRepository>(),
+  _entry<GetMenuCategoriesUseCase>(),
+  _entry<SaveMenuCategoryUseCase>(),
+  _entry<DeleteMenuCategoryUseCase>(),
+  _entry<OrderMenuCategoriesUseCase>(),
+  _entry<GetDishesUseCase>(),
+  _entry<SaveMenuItemUseCase>(),
+  _entry<TickDishOptionsUseCase>(),
+  _entry<DeleteMenuItemUseCase>(),
+  _entry<OrderDishesUseCase>(),
+  _entry<GetMenuOptionsUseCase>(),
+  _entry<SaveMenuOptionUseCase>(),
+  _entry<DeleteMenuOptionUseCase>(),
+  _entry<OrderMenuOptionsUseCase>(),
+  _entry<GetProductsUseCase>(),
+  // Made for one place, or one of its categories
+  _entry<MenuCategoriesBloc>(4),
+  _entry<DishesBloc>((restaurantId: 4, id: 3)),
+  _entry<MenuOptionsBloc>(4),
+  _entry<StoreProductsBloc>(9),
+  _entry<ProductFormBloc>(),
   _entry<BaseAppsStatusRemoteDataSource>(),
   _entry<BaseAppsStatusRepository>(),
   _entry<GetAppsStatusUseCase>(),

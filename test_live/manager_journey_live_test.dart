@@ -1,4 +1,5 @@
 // ignore_for_file: avoid_print
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
@@ -24,7 +25,11 @@ import 'package:delivery_manager/features/dashboard/domain/repository/base_dashb
 import 'package:delivery_manager/features/delivery_areas/domain/entities/delivery_area.dart';
 import 'package:delivery_manager/features/delivery_areas/domain/repository/base_delivery_areas_repository.dart';
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
+import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
+import 'package:delivery_manager/features/menu/domain/repository/base_menu_repository.dart';
 import 'package:delivery_manager/features/orders/domain/repository/base_orders_repository.dart';
+import 'package:delivery_manager/features/places/domain/entities/place.dart';
+import 'package:delivery_manager/features/places/domain/repository/base_places_repository.dart';
 import 'package:delivery_manager/features/profile/domain/repository/base_profile_repository.dart';
 import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/features/store_categories/domain/repository/base_store_categories_repository.dart';
@@ -145,7 +150,8 @@ class Staff {
       'email': email,
       'password': password,
       'password_confirmation': password,
-      'role': role,
+      // A store is a restaurant to the server, signed up in the Store app
+      'role': role == 'store' ? 'restaurant' : role,
       'phone': phone,
       'app_type': _appType,
     });
@@ -222,6 +228,18 @@ Future<String> emailedCode(String email, {String kind = 'verification'}) async {
   return '${run.stdout}'.trim();
 }
 
+/// A photo, as the phone's gallery would give it: a small PNG file.
+File photo(String name) {
+  final file = File('${Directory.systemTemp.path}/$name.png');
+  file.writeAsBytesSync(
+    base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAGUlEQVR42mP8z8DwnwEP'
+      'YBxVSF+FjMMHAACWJwgBh0cJ1wAAAABJRU5ErkJggg==',
+    ),
+  );
+  return file;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   // flutter_test answers every HTTP request itself; this run needs the network
@@ -248,6 +266,11 @@ void main() {
   final newOperator = Staff(
     'operator',
     email: 'operator.$stamp@live.test',
+    password: newPassword,
+  );
+  final newStore = Staff(
+    'store',
+    email: 'store.$stamp@live.test',
     password: newPassword,
   );
   const managerEmail = 'manager@live.test';
@@ -810,6 +833,300 @@ void main() {
         left.map((category) => category.id),
         before.map((category) => category.id),
       );
+    });
+  });
+
+  // The owner's ask of 2026-12-30: the manager writes a place's menu for it
+  group('a place\'s menu, written by the manager', () {
+    BaseMenuRepository menu() => sl<BaseMenuRepository>();
+
+    /// The place as the Restaurants & Stores page finds it, by its name.
+    Future<Place> placeNamed(String name) async => ok(
+      await sl<BasePlacesRepository>().getPlaces(PlacesQuery(search: name)),
+      name,
+    ).items.single;
+
+    test('a restaurant\'s: a category, two dishes with a photo and options, '
+        'read by its own app and by the customer', () async {
+      final place = await placeNamed('Pizzeria Didouche');
+      expect((place.id, place.isStore), (restaurantId, false));
+
+      final options = ok(
+        await menu().saveOption((
+          restaurantId: restaurantId,
+          id: null,
+          name: 'Harissa',
+        )),
+        'an option',
+      );
+      final harissa = options.last;
+      expect((harissa.name, harissa.dishes), ('Harissa', 0));
+
+      final grill = ok(
+        await menu().saveCategory(
+          CategoryDraft(
+            restaurantId: restaurantId,
+            name: 'Grillades',
+            photo: photo('grillades'),
+          ),
+        ),
+        'a category',
+      );
+      expect(grill.photoUrl, startsWith('http'), reason: 'its photo');
+
+      Future<MenuItem> dish(String name, {File? picture}) async => ok(
+        await menu().saveItem(
+          MenuItemDraft(
+            restaurantId: restaurantId,
+            categoryId: grill.id,
+            name: name,
+            price: 850,
+            preparationMinutes: 20,
+            isAvailable: true,
+            ingredients: const ['Agneau', 'Oignon'],
+            searchKeywords: const ['méchoui', 'grill'],
+            photo: picture,
+          ),
+        ),
+        name,
+      );
+      final skewers = await dish('Brochettes', picture: photo('brochettes'));
+      final chops = await dish('Côtelettes');
+      ok(
+        await menu().tickOptions(
+          DishTicks(
+            restaurantId: restaurantId,
+            dishId: skewers.id,
+            ticks: {harissa.id: OptionState.extra},
+          ),
+        ),
+        'its option',
+      );
+
+      final here = (restaurantId: restaurantId, id: grill.id);
+      final written = ok(await menu().getDishes(here), 'its dishes');
+      expect(
+        written.map((dish) => dish.name),
+        ['Brochettes', 'Côtelettes'],
+        reason: 'in the order they were typed',
+      );
+      final read = written.first;
+      expect(read.photoUrl, startsWith('http'), reason: 'its photo');
+      expect(read.price, 850);
+      expect(read.preparationMinutes, 20);
+      expect(read.ingredients, ['Agneau', 'Oignon']);
+      expect(read.searchKeywords, ['méchoui', 'grill']);
+      expect(read.options, {harissa.id: OptionState.extra});
+
+      final shown = ok(
+        await menu().getCategories(restaurantId),
+        'the categories',
+      );
+      expect(shown.last.id, grill.id, reason: 'a new category goes last');
+      expect((shown.last.dishes, shown.last.availableDishes), (2, 2));
+
+      // Its own app, then the customer's
+      final own = await restaurantOwner.get('/restaurant/menu-items', {
+        'category_id': grill.id,
+      });
+      expect(
+        (own['data'] as List).map((dish) => dish['name']),
+        ['Brochettes', 'Côtelettes'],
+      );
+      final page = await customer.get('/customer/restaurants/$restaurantId');
+      final seen = (page['data']['categories'] as List).last;
+      expect(seen['name'], 'Grillades');
+      expect((seen['menu_items'] as List).map((dish) => dish['id']), [
+        skewers.id,
+        chops.id,
+      ]);
+    });
+
+    test('changed: its lists emptied with a new photo, its price, its place; '
+        'then deleted, and the menu is as before', () async {
+      final categories = ok(
+        await menu().getCategories(restaurantId),
+        'the categories',
+      );
+      final grill = categories.last;
+      final here = (restaurantId: restaurantId, id: grill.id);
+      final [skewers, chops] = ok(await menu().getDishes(here), 'its dishes');
+
+      // With a photo the lists travel in a form, where nothing is empty but a
+      // field: the server must read it as no words at all
+      ok(
+        await menu().saveItem(
+          MenuItemDraft(
+            restaurantId: restaurantId,
+            id: skewers.id,
+            price: 900,
+            isAvailable: false,
+            ingredients: const [],
+            searchKeywords: const [],
+            photo: photo('brochettes2'),
+          ),
+        ),
+        'the dish changed',
+      );
+      ok(
+        await menu().tickOptions(
+          DishTicks(
+            restaurantId: restaurantId,
+            dishId: skewers.id,
+            ticks: const {},
+          ),
+        ),
+        'no option',
+      );
+      ok(
+        await menu().orderDishes(
+          MenuOrder(
+            restaurantId: restaurantId,
+            categoryId: grill.id,
+            ids: [chops.id, skewers.id],
+          ),
+        ),
+        'the dishes turned round',
+      );
+
+      final [first, second] = ok(await menu().getDishes(here), 'again');
+      expect((first.id, second.id), (chops.id, skewers.id));
+      expect((second.name, second.price), ('Brochettes', 900));
+      expect(second.isAvailable, isFalse);
+      expect(second.ingredients, isEmpty);
+      expect(second.searchKeywords, isEmpty);
+      expect(second.options, isEmpty);
+      expect(second.photoUrl, isNot(skewers.photoUrl), reason: 'a new photo');
+
+      final reason = refused(
+        await menu().deleteCategory(here),
+        'delete a category that holds dishes',
+      );
+      print('  a category with dishes -> "$reason"');
+
+      for (final dish in [first, second]) {
+        ok(
+          await menu().deleteItem((restaurantId: restaurantId, id: dish.id)),
+          'delete ${dish.name}',
+        );
+      }
+      ok(await menu().deleteCategory(here), 'delete the category');
+      final harissa = ok(
+        await menu().getOptions(restaurantId),
+        'the options',
+      ).last;
+      ok(
+        await menu().deleteOption((restaurantId: restaurantId, id: harissa.id)),
+        'delete the option',
+      );
+      expect(
+        ok(
+          await menu().getCategories(restaurantId),
+          'the categories',
+        ).map((category) => category.name),
+        ['Pizzas', 'Boissons'],
+      );
+    });
+
+    test('the owner is told, in the manager\'s words; an empty message is '
+        'refused', () async {
+      Future<Either<Failure, void>> tell(String message) =>
+          sl<BasePlacesRepository>().tellOwner((
+            id: restaurantId,
+            message: message,
+          ));
+
+      ok(await tell('Vos prix ont été corrigés.'), 'tell the owner');
+      print('  nothing to say -> "${refused(await tell(''), 'no words')}"');
+    });
+
+    test('a store\'s: a product by weight, found by its name, changed and '
+        'deleted', () async {
+      final storeUser = await newStore.signUp('Superette Nour', '0661234574');
+      ok(await users().approveUser(storeUser), 'approve the store');
+      await newStore.signIn();
+      final store = await placeNamed('Superette Nour');
+      expect(store.isStore, isTrue);
+      expect(store.kindId, isNotNull);
+
+      final flour = ok(
+        await sl<BaseStoreCategoriesRepository>().getCategories(),
+        'the stores\' categories',
+      ).first;
+      final semolina = ok(
+        await menu().saveItem(
+          MenuItemDraft(
+            restaurantId: store.id,
+            name: 'Semoule fine',
+            price: 60,
+            unit: SaleUnit.kg,
+            portionGrams: 500,
+            storeCategoryId: flour.id,
+            barcode: '6130000000015',
+            photo: photo('semoule'),
+          ),
+        ),
+        'a product',
+      );
+      ok(
+        await menu().saveItem(
+          MenuItemDraft(
+            restaurantId: store.id,
+            name: 'Huile Elio 5 L',
+            price: 650,
+            unit: SaleUnit.piece,
+            storeCategoryId: MenuItemDraft.otherProducts,
+            barcode: '',
+          ),
+        ),
+        'another',
+      );
+
+      Future<List<MenuItem>> products([String search = '']) async => ok(
+        await menu().getProducts(
+          ProductsQuery(restaurantId: store.id, search: search),
+        ),
+        'its products',
+      ).products;
+      expect(
+        (await products()).map((product) => product.name),
+        ['Huile Elio 5 L', 'Semoule fine'],
+        reason: 'the newest first',
+      );
+      final read = (await products('semoule')).single;
+      expect(read.id, semolina.id);
+      expect((read.price, read.portionGrams), (60, 500));
+      expect(read.isAvailable, isTrue, reason: 'on sale at once');
+      expect((read.storeCategoryId, read.barcode), (flour.id, '6130000000015'));
+      expect(read.photoUrl, startsWith('http'), reason: 'its photo');
+
+      ok(
+        await menu().saveItem(
+          MenuItemDraft(
+            restaurantId: store.id,
+            id: read.id,
+            price: 130,
+            unit: SaleUnit.kg,
+            portionGrams: 1000,
+            storeCategoryId: MenuItemDraft.otherProducts,
+            isAvailable: false,
+          ),
+        ),
+        'the product changed',
+      );
+      final own = (await newStore.get('/restaurant/menu-items', {
+        'search': 'semoule',
+      }))['data'].single;
+      expect((own['price'], own['portion_grams']), (130, 1000));
+      expect((own['store_category_id'], own['is_available']), (null, false));
+
+      ok(
+        await menu().deleteItem((restaurantId: store.id, id: read.id)),
+        'delete it',
+      );
+      expect((await products()).map((product) => product.name), [
+        'Huile Elio 5 L',
+      ]);
     });
   });
 

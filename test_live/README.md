@@ -15,7 +15,10 @@ that zone takes 20 % off the customer's order; the zone switched off, the coupon
 that door → the delivery zone around the door switched off: the door can no longer be
 delivered; switched on again → another delivery zone made, widened and deleted → a category of
 the shops' catalog added, a product put in it, then moved, and the category deleted → the
-platform's share of the food raised to 15 %: an order delivered afterwards pays
+restaurant's menu written for it: an option, a category and two dishes with their photos, read by
+its own app and by the customer, changed, put in another order, then deleted; its owner is told, in
+the manager's words → a store signs up: a product sold by weight is added for it, found, changed
+and deleted → the platform's share of the food raised to 15 %: an order delivered afterwards pays
 15 %, then the share goes back → the customer rates it → today's orders, money, deliveries and
 ratings, as the statistics pages ask for them; the restaurant's stars are its customers'
 ratings → who owes the platform: the restaurant by its own id, the driver by theirs → the
@@ -45,8 +48,8 @@ It is not part of `flutter test`. Run it before a release, about a minute:
 
    It rebuilds `delivery_testing` (the database the backend tests use, never `delivery_db`)
    with a delivery zone, an open restaurant with its menu, and the accounts the journey needs:
-   a manager, an operator, a customer, a restaurant and its driver. The driver, the restaurant
-   and the operator who join the platform sign up by themselves.
+   a manager, an operator, a customer, a restaurant and its driver. The driver, the restaurant,
+   the operator and the store who join the platform sign up by themselves.
 
 2. Serve that database on its own port, in `delivery_backend`, in a terminal you close afterwards:
 

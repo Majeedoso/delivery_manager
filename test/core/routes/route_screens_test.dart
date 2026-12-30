@@ -68,6 +68,25 @@ import 'package:delivery_manager/features/store_categories/presentation/controll
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_state.dart';
 import 'package:delivery_manager/features/store_categories/presentation/screens/store_categories_screen.dart';
 import 'package:delivery_manager/features/store_categories/presentation/screens/store_category_screen.dart';
+import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/dishes_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_list_state.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/product_form_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/product_form_state.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/store_products_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/store_products_event.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/store_products_state.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/category_dishes_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/dish_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/menu_categories_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/menu_category_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/menu_options_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/store_product_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/store_products_screen.dart';
+import 'package:delivery_manager/features/places/domain/entities/place.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_state.dart';
@@ -209,6 +228,14 @@ void main() {
   late MockStoreCategoriesBloc storeCategories;
   late _MockPlacesBloc places;
   late _MockAppsStatusBloc appsStatus;
+  late MockMenuCategoriesBloc menuCategories;
+  late MockDishesBloc dishes;
+  late MockMenuOptionsBloc menuOptions;
+  late MockStoreProductsBloc storeProducts;
+  late MockProductFormBloc productForm;
+
+  /// Whose menu each of them was made for.
+  late Map<Type, Object> menuOf;
 
   setUp(() async {
     T stub<T extends BlocBase<S>, S>(T bloc, S state) {
@@ -335,6 +362,42 @@ void main() {
         const AppsStatusState(),
       ),
     );
+    menuOf = {};
+    menuCategories = stub(
+      MockMenuCategoriesBloc(),
+      const MenuListState<MenuCategory>(),
+    );
+    dishes = stub(MockDishesBloc(), const MenuListState<MenuItem>());
+    menuOptions = stub(
+      MockMenuOptionsBloc(),
+      const MenuListState<MenuOption>(),
+    );
+    sl.registerFactoryParam<MenuCategoriesBloc, int, void>((restaurantId, _) {
+      menuOf[MenuCategoriesBloc] = restaurantId;
+      return menuCategories;
+    });
+    sl.registerFactoryParam<DishesBloc, MenuRef, void>((category, _) {
+      menuOf[DishesBloc] = category;
+      return dishes;
+    });
+    sl.registerFactoryParam<MenuOptionsBloc, int, void>((restaurantId, _) {
+      menuOf[MenuOptionsBloc] = restaurantId;
+      return menuOptions;
+    });
+    storeProducts = stub(
+      MockStoreProductsBloc(),
+      const StoreProductsState(query: ProductsQuery(restaurantId: 9)),
+    );
+    sl.registerFactoryParam<StoreProductsBloc, int, void>((restaurantId, _) {
+      menuOf[StoreProductsBloc] = restaurantId;
+      return storeProducts;
+    });
+    registerBloc<ProductFormBloc>(
+      productForm = stub<MockProductFormBloc, ProductFormState>(
+        MockProductFormBloc(),
+        const ProductFormState(),
+      ),
+    );
     registerBloc<CatalogBloc>(
       catalog = stub<MockCatalogBloc, CatalogState>(
         MockCatalogBloc(),
@@ -429,6 +492,24 @@ void main() {
   ).restaurantCredits.single;
   const yacine = <String, dynamic>{'id': 25, 'name': 'Yacine Bouzid'};
   const lePhare = <String, dynamic>{'id': 4, 'name': 'Pizzeria Le Phare'};
+  const place = Place(id: 4, name: 'Pizzeria Le Phare');
+  const pizzas = MenuCategory(id: 3, name: 'Pizzas');
+  const margherita = MenuItem(
+    id: 21,
+    categoryId: 3,
+    name: 'Margherita',
+    price: 450,
+    preparationMinutes: 15,
+  );
+  const store = Place(id: 9, name: 'Superette Nour', isStore: true, kindId: 2);
+  const semolina = MenuItem(
+    id: 51,
+    categoryId: 31,
+    name: 'Semoule',
+    price: 60,
+    portionGrams: 500,
+    storeCategoryId: 7,
+  );
 
   /// Each route with the arguments the app pushes it with, and its screen.
   final routes = <String, (Object?, Type)>{
@@ -559,6 +640,25 @@ void main() {
     AppRoutes.kinds: (null, KindsScreen),
     AppRoutes.kind: (null, KindScreen),
     AppRoutes.places: (null, PlacesScreen),
+    AppRoutes.placeMenu: (place, MenuCategoriesScreen),
+    AppRoutes.menuOptions: (4, MenuOptionsScreen),
+    AppRoutes.categoryDishes: (
+      (restaurantId: 4, category: pizzas),
+      CategoryDishesScreen,
+    ),
+    AppRoutes.menuCategory: (
+      (restaurantId: 4, category: pizzas),
+      MenuCategoryScreen,
+    ),
+    AppRoutes.dish: (
+      (restaurantId: 4, category: pizzas, dish: margherita),
+      DishScreen,
+    ),
+    AppRoutes.placeProducts: (store, StoreProductsScreen),
+    AppRoutes.placeProduct: (
+      (place: store, product: semolina),
+      StoreProductScreen,
+    ),
     AppRoutes.appsStatus: (null, AppsStatusScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
@@ -900,6 +1000,107 @@ void main() {
       await asksOnce(tester, AppRoutes.places, places, const LoadPlacesEvent());
     });
 
+    testWidgets('a restaurant\'s menu, its options and a category\'s dishes', (
+      tester,
+    ) async {
+      const load = LoadMenuListEvent();
+      await asksOnce<MenuListEvent>(
+        tester,
+        AppRoutes.placeMenu,
+        menuCategories,
+        load,
+        place,
+      );
+      await asksOnce<MenuListEvent>(
+        tester,
+        AppRoutes.menuOptions,
+        menuOptions,
+        load,
+        4,
+      );
+      await asksOnce<MenuListEvent>(
+        tester,
+        AppRoutes.categoryDishes,
+        dishes,
+        load,
+        (restaurantId: 4, category: pizzas),
+      );
+      expect(menuOf, {
+        MenuCategoriesBloc: 4,
+        MenuOptionsBloc: 4,
+        DishesBloc: (restaurantId: 4, id: 3),
+      });
+    });
+
+    testWidgets('a new category\'s form: nothing', (tester) async {
+      await openRoute(tester, AppRoutes.menuCategory, (
+        restaurantId: 4,
+        category: null,
+      ));
+
+      expect(
+        tester
+            .widget<MenuCategoryScreen>(find.byType(MenuCategoryScreen))
+            .category,
+        isNull,
+      );
+      expect(menuOf, {MenuCategoriesBloc: 4});
+      verifyNever(() => menuCategories.add(any()));
+    });
+
+    testWidgets('a new dish\'s form: the restaurant\'s categories and its '
+        'options', (tester) async {
+      const newDish = (restaurantId: 4, category: pizzas, dish: null);
+      await asksOnce<MenuListEvent>(
+        tester,
+        AppRoutes.dish,
+        menuCategories,
+        const LoadMenuListEvent(),
+        newDish,
+      );
+      verify(() => menuOptions.add(const LoadMenuListEvent())).called(1);
+      verifyNever(() => dishes.add(any()));
+      expect(menuOf, {
+        MenuCategoriesBloc: 4,
+        MenuOptionsBloc: 4,
+        DishesBloc: (restaurantId: 4, id: 3),
+      });
+      expect(
+        tester.widget<DishScreen>(find.byType(DishScreen)).dish,
+        isNull,
+      );
+    });
+
+    testWidgets('a store\'s products', (tester) async {
+      await asksOnce<StoreProductsEvent>(
+        tester,
+        AppRoutes.placeProducts,
+        storeProducts,
+        const LoadProductsEvent(),
+        store,
+      );
+      expect(menuOf, {StoreProductsBloc: 9});
+    });
+
+    testWidgets('a new product\'s form: the stores\' categories', (
+      tester,
+    ) async {
+      await asksOnce<StoreCategoriesEvent>(
+        tester,
+        AppRoutes.placeProduct,
+        storeCategories,
+        const LoadStoreCategoriesEvent(),
+        (place: store, product: null),
+      );
+      verifyNever(() => productForm.add(any()));
+      expect(
+        tester
+            .widget<StoreProductScreen>(find.byType(StoreProductScreen))
+            .product,
+        isNull,
+      );
+    });
+
     testWidgets('the apps\' status', (tester) async {
       await asksOnce(
         tester,
@@ -986,6 +1187,28 @@ void main() {
       );
     });
   });
+
+  // As when a page is reloaded in a browser, which keeps its name alone
+  for (final route in [
+    AppRoutes.placeMenu,
+    AppRoutes.menuOptions,
+    AppRoutes.categoryDishes,
+    AppRoutes.menuCategory,
+    AppRoutes.dish,
+    AppRoutes.placeProducts,
+    AppRoutes.placeProduct,
+  ]) {
+    testWidgets('$route without whose menu it is says so', (tester) async {
+      await openRoute(tester, route);
+
+      expect(
+        find.text(
+          lookupAppLocalizations(const Locale('en')).invalidRouteArguments,
+        ),
+        findsOneWidget,
+      );
+    });
+  }
 
   test('every route the table knows is opened above', () {
     // Read from the sources: AppRoutes' names and values, and the names the

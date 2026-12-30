@@ -10,10 +10,13 @@ abstract class BasePlacesRemoteDataSource {
   Future<PlacesPageModel> getPlaces(PlacesQuery query);
 
   Future<PlaceModel> setVisibility(PlaceVisibilityChange change);
+
+  Future<void> tellOwner(OwnerMessage message);
 }
 
 /// The places on the server's `/manager/places`, hidden or shown at
-/// `/manager/places/{id}/visibility`.
+/// `/manager/places/{id}/visibility`; `/tell-owner` sends their owner a
+/// message.
 class PlacesRemoteDataSource implements BasePlacesRemoteDataSource {
   final Dio dio;
   final LoggingService _logger;
@@ -55,6 +58,18 @@ class PlacesRemoteDataSource implements BasePlacesRemoteDataSource {
       return PlaceModel.fromJson(response.data['data'] as Map<String, dynamic>);
     } catch (e) {
       throw _failure(e, 'set a place\'s visibility');
+    }
+  }
+
+  @override
+  Future<void> tellOwner(OwnerMessage message) async {
+    try {
+      await dio.post(
+        ApiConstance.managerPlaceTellOwnerPath(message.id),
+        data: {'message': message.message},
+      );
+    } catch (e) {
+      throw _failure(e, 'tell a place\'s owner');
     }
   }
 

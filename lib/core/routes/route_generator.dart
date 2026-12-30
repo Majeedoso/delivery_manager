@@ -89,8 +89,24 @@ import 'package:delivery_manager/features/kinds/presentation/screens/kind_screen
 import 'package:delivery_manager/features/kinds/presentation/screens/kinds_screen.dart';
 import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
+import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_event.dart';
 import 'package:delivery_manager/features/store_categories/presentation/screens/store_categories_screen.dart';
 import 'package:delivery_manager/features/store_categories/presentation/screens/store_category_screen.dart';
+import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/dishes_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/product_form_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/store_products_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/category_dishes_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/dish_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/menu_categories_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/menu_category_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/menu_options_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/store_product_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/screens/store_products_screen.dart';
+import 'package:delivery_manager/features/places/domain/entities/place.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
 import 'package:delivery_manager/features/places/presentation/screens/places_screen.dart';
@@ -123,6 +139,13 @@ class RouteGenerator {
       ),
     );
   }
+
+  /// A page opened without what it needs, as when it is reloaded in a browser.
+  static Widget _invalidArguments(BuildContext context) => Scaffold(
+    body: Center(
+      child: Text(AppLocalizations.of(context)!.invalidRouteArguments),
+    ),
+  );
 
   /// Generate routes for the MaterialApp
   ///
@@ -593,6 +616,108 @@ class RouteGenerator {
         create: (context) => sl<PlacesBloc>()..add(const LoadPlacesEvent()),
         child: const PlacesScreen(),
       ),
+      // A restaurant's menu: its categories, its options, a category's
+      // dishes, and the forms of a category and of a dish
+      AppRoutes.placeMenu: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            final Place place => BlocProvider(
+              create: (context) => sl<MenuCategoriesBloc>(param1: place.id),
+              child: MenuCategoriesScreen(place: place),
+            ),
+            _ => _invalidArguments(context),
+          },
+      AppRoutes.menuOptions: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            final int restaurantId => BlocProvider(
+              create: (context) => sl<MenuOptionsBloc>(param1: restaurantId),
+              child: const MenuOptionsScreen(),
+            ),
+            _ => _invalidArguments(context),
+          },
+      AppRoutes.categoryDishes: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            (:final int restaurantId, :final MenuCategory category) =>
+              BlocProvider(
+                create: (context) => sl<DishesBloc>(
+                  param1: (restaurantId: restaurantId, id: category.id),
+                ),
+                child: CategoryDishesScreen(
+                  restaurantId: restaurantId,
+                  category: category,
+                ),
+              ),
+            _ => _invalidArguments(context),
+          },
+      AppRoutes.menuCategory: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            (:final int restaurantId, :final MenuCategory? category) =>
+              BlocProvider(
+                create: (context) =>
+                    sl<MenuCategoriesBloc>(param1: restaurantId),
+                child: MenuCategoryScreen(
+                  restaurantId: restaurantId,
+                  category: category,
+                ),
+              ),
+            _ => _invalidArguments(context),
+          },
+      AppRoutes.dish: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            (
+              :final int restaurantId,
+              :final MenuCategory category,
+              :final MenuItem? dish,
+            ) =>
+              MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) => sl<DishesBloc>(
+                      param1: (restaurantId: restaurantId, id: category.id),
+                    ),
+                  ),
+                  BlocProvider(
+                    create: (context) =>
+                        sl<MenuCategoriesBloc>(param1: restaurantId)
+                          ..add(const LoadMenuListEvent()),
+                  ),
+                  BlocProvider(
+                    create: (context) =>
+                        sl<MenuOptionsBloc>(param1: restaurantId)
+                          ..add(const LoadMenuListEvent()),
+                  ),
+                ],
+                child: DishScreen(
+                  restaurantId: restaurantId,
+                  category: category,
+                  dish: dish,
+                ),
+              ),
+            _ => _invalidArguments(context),
+          },
+      // A store's products, and the form of one
+      AppRoutes.placeProducts: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            final Place place => BlocProvider(
+              create: (context) => sl<StoreProductsBloc>(param1: place.id),
+              child: StoreProductsScreen(place: place),
+            ),
+            _ => _invalidArguments(context),
+          },
+      AppRoutes.placeProduct: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            (:final Place place, :final MenuItem? product) => MultiBlocProvider(
+              providers: [
+                BlocProvider(create: (context) => sl<ProductFormBloc>()),
+                BlocProvider(
+                  create: (context) =>
+                      sl<StoreCategoriesBloc>()
+                        ..add(const LoadStoreCategoriesEvent()),
+                ),
+              ],
+              child: StoreProductScreen(place: place, product: product),
+            ),
+            _ => _invalidArguments(context),
+          },
       // User management routes
       AppRoutes.users: (context) => BlocProvider(
         create: (context) => sl<UsersBloc>()

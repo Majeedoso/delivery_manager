@@ -26,3 +26,14 @@ class SetPlaceVisibilityUseCase
   Future<Either<Failure, Place>> call(PlaceVisibilityChange parameters) =>
       repository.setVisibility(parameters);
 }
+
+/// The manager's words, sent once to a place's owner as a notification.
+class TellPlaceOwnerUseCase extends BaseUseCase<void, OwnerMessage> {
+  final BasePlacesRepository repository;
+
+  TellPlaceOwnerUseCase(this.repository);
+
+  @override
+  Future<Either<Failure, void>> call(OwnerMessage parameters) =>
+      repository.tellOwner(parameters);
+}

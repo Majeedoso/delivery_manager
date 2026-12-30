@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
 
-/// A product's photo in a square, whole; a basket when it has none.
+/// A product's photo in a square, whole; its [icon] when it has none.
 class ProductPhoto extends StatelessWidget {
   final String? url;
   final double size;
+  final IconData icon;
 
-  const ProductPhoto({super.key, required this.url, required this.size});
+  const ProductPhoto({
+    super.key,
+    required this.url,
+    required this.size,
+    this.icon = Icons.shopping_basket_outlined,
+  });
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final basket = Icon(
-      Icons.shopping_basket_outlined,
+    final noPhoto = Icon(
+      icon,
       size: size / 2,
       color: colors.outline,
     );
@@ -25,9 +31,9 @@ class ProductPhoto extends StatelessWidget {
           final url? => Image.network(
             url,
             fit: BoxFit.contain,
-            errorBuilder: (_, _, _) => basket,
+            errorBuilder: (_, _, _) => noPhoto,
           ),
-          null => basket,
+          null => noPhoto,
         },
       ),
     );

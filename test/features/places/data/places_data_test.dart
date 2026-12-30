@@ -36,13 +36,14 @@ void main() {
     test('a restaurant shown, a store hidden', () {
       final restaurant = PlaceModel.fromJson(placeJson());
       final store = PlaceModel.fromJson(
-        placeJson(id: 9, name: 'Superette Nour', storeType: 'store', hidden: true),
+        placeJson(id: 9, name: 'Superette Nour', storeType: 'store', kindId: 5, hidden: true),
       );
 
       expect(restaurant.isStore, isFalse);
       expect(restaurant.isHidden, isFalse);
       expect(store.isStore, isTrue);
       expect(store.isHidden, isTrue);
+      expect(store.kindId, 5);
     });
 
     test('one a server sends without the fields is a shown restaurant', () {
@@ -51,6 +52,7 @@ void main() {
       expect(bare.name, '');
       expect(bare.isStore, isFalse);
       expect(bare.isHidden, isFalse);
+      expect(bare.kindId, isNull);
     });
   });
 
@@ -136,6 +138,16 @@ void main() {
       );
     });
 
+    test('sends a message to a place\'s owner', () async {
+      backend.reply('POST', '/manager/places/4/tell-owner', body: ok(null));
+
+      await source.tellOwner((id: 4, message: 'We fixed your prices'));
+
+      expect(backend.last('POST', '/manager/places/4/tell-owner').json, {
+        'message': 'We fixed your prices',
+      });
+    });
+
     group('a failed request', () {
       test('offline: the network failed', () async {
         backend.fail('GET', '/manager/places', DioExceptionType.connectionError);
@@ -180,6 +192,14 @@ void main() {
       expect(await repository.setVisibility(hide), Right<Failure, Place>(place));
     });
 
+    test('passes a message to the owner through', () async {
+      const message = (id: 4, message: 'We fixed your prices');
+      when(() => source.tellOwner(message)).thenAnswer((_) async {});
+
+      expect((await repository.tellOwner(message)).isRight(), isTrue);
+      verify(() => source.tellOwner(message));
+    });
+
     test('a server\'s reason is a server failure, with its words', () async {
       when(() => source.setVisibility(any())).thenAnswer(
         (_) async => throw const ServerException(message: 'Restaurant not found.'),
@@ -217,6 +237,16 @@ void main() {
         run: () => GetPlacesUseCase(repository)(query),
         value: page,
         verifyForwarded: () => verify(() => repository.getPlaces(query)),
+      );
+    });
+
+    test('tell a place\'s owner', () async {
+      const message = (id: 4, message: 'We fixed your prices');
+      await expectPassThrough<void>(
+        stub: (answer) => when(() => repository.tellOwner(message)).thenAnswer((_) async => answer),
+        run: () => TellPlaceOwnerUseCase(repository)(message),
+        value: null,
+        verifyForwarded: () => verify(() => repository.tellOwner(message)),
       );
     });
 

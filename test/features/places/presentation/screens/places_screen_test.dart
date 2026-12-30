@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/features/places/domain/entities/place.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
@@ -14,6 +15,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
+import '../../../../helpers/routes.dart';
 
 class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState> implements PlacesBloc {}
 
@@ -45,6 +47,7 @@ void main() {
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
     bool settle = true,
+    RouteLog? routes,
   }) {
     whenListen(places, states.stream, initialState: state);
     return pumpPage(
@@ -54,6 +57,7 @@ void main() {
       themeMode: themeMode,
       settle: settle,
       blocs: [BlocProvider<PlacesBloc>.value(value: places)],
+      routes: routes,
     );
   }
 
@@ -87,6 +91,30 @@ void main() {
     expect(tester.widget<Switch>(switchOf(nour)).value, isFalse);
     expect(tester.widget<Switch>(switchOf(phare)).value, isTrue);
   });
+
+  // The owner's ask, 2026-12-30
+  for (final (place, name, said, route) in [
+    (phare, 'Pizzeria Le Phare', en.placeMenu, AppRoutes.placeMenu),
+    (
+      nour,
+      en.storeNamed('Superette Nour'),
+      en.orderProducts,
+      AppRoutes.placeProducts,
+    ),
+  ]) {
+    testWidgets('a tap on $name opens its ${said.toLowerCase()}', (tester) async {
+      final routes = RouteLog();
+      await pump(tester, routes: routes);
+
+      expect(find.text(said), findsOneWidget);
+      await tester.tap(find.text(name));
+      await tester.pumpAndSettle();
+
+      expect(routes.last.name, route);
+      expect(routes.last.arguments, place);
+      verifyNever(() => places.add(any()));
+    });
+  }
 
   group('hiding a place', () {
     testWidgets('asks first, and nothing is sent before the answer', (tester) async {

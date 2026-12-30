@@ -18,6 +18,10 @@ class PlacesRepositoryImpl implements BasePlacesRepository {
   Future<Either<Failure, Place>> setVisibility(PlaceVisibilityChange change) =>
       _guard(() => remoteDataSource.setVisibility(change));
 
+  @override
+  Future<Either<Failure, void>> tellOwner(OwnerMessage message) =>
+      _guard(() => remoteDataSource.tellOwner(message));
+
   static Future<Either<Failure, T>> _guard<T>(Future<T> Function() call) async {
     try {
       return Right(await call());

@@ -260,6 +260,11 @@ const _sameInFrench = {
   'statisticsPerformance',
   'minutesAbbr',
   'campaignCodes',
+  // A restaurant's menu and its options
+  'placeMenu',
+  'menuOptions',
+  'optionNormal',
+  'optionExtra',
   // Written the French way ("Note :")
   'paymentNote',
 };

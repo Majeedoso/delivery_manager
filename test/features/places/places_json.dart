@@ -3,11 +3,13 @@ Map<String, dynamic> placeJson({
   int id = 4,
   String name = 'Pizzeria Le Phare',
   String storeType = 'restaurant',
+  int kindId = 1,
   bool hidden = false,
 }) => {
   'id': id,
   'name': name,
   'store_type': storeType,
+  'kind_id': kindId,
   'hidden_by_manager': hidden,
 };
 

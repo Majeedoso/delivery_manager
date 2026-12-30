@@ -6,4 +6,6 @@ abstract class BasePlacesRepository {
   Future<Either<Failure, PlacesPage>> getPlaces(PlacesQuery query);
 
   Future<Either<Failure, Place>> setVisibility(PlaceVisibilityChange change);
+
+  Future<Either<Failure, void>> tellOwner(OwnerMessage message);
 }

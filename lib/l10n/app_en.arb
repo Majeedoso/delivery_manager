@@ -4529,5 +4529,323 @@
   "storeCategoryRequired": "Choose a category",
   "@storeCategoryRequired": {
     "description": "Under the category's field, left empty"
+  },
+  "placeMenu": "Menu",
+  "@placeMenu": {
+    "description": "On a restaurant's card: a tap opens its menu"
+  },
+  "menuOrderHint": "Customers see them in this order: drag one by its handle.",
+  "@menuOrderHint": {
+    "description": "Over a list of categories, dishes or options"
+  },
+  "menuEmpty": "No category yet. Tap + to add the first one.",
+  "@menuEmpty": {
+    "description": "A restaurant's menu without a category"
+  },
+  "categoryDishes": "{count, plural, =0{No dish yet} =1{1 dish, {available} available} other{{count} dishes, {available} available}}",
+  "@categoryDishes": {
+    "description": "Under a category's name: its dishes, and how many can be ordered",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "available": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryName": "Category name",
+  "@categoryName": {
+    "description": "A menu category's form"
+  },
+  "categoryNameRequired": "Write the category's name",
+  "@categoryNameRequired": {
+    "description": "Under an empty category name"
+  },
+  "categoryShown": "Shown to customers",
+  "@categoryShown": {
+    "description": "The switch of a menu category"
+  },
+  "categoryEmpty": "No dish yet. Tap + to add the first one.",
+  "@categoryEmpty": {
+    "description": "A category without a dish"
+  },
+  "addDish": "Add a dish",
+  "@addDish": {
+    "description": "The title of a new dish's form"
+  },
+  "editDish": "Edit the dish",
+  "@editDish": {
+    "description": "The title of a dish's form"
+  },
+  "deleteDish": "Delete the dish",
+  "@deleteDish": {
+    "description": "The button that deletes a dish"
+  },
+  "dishSaved": "Dish saved",
+  "@dishSaved": {
+    "description": "Said once a dish is saved"
+  },
+  "dishDeleted": "Dish deleted",
+  "@dishDeleted": {
+    "description": "Said once a dish is deleted"
+  },
+  "deleteItemQuestion": "Delete “{name}”? Customers will no longer see it. Past orders keep it.",
+  "@deleteItemQuestion": {
+    "description": "Asked before a dish or a product is deleted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dishName": "Dish name",
+  "@dishName": {
+    "description": "A dish's form"
+  },
+  "dishNameRequired": "Write the dish's name",
+  "@dishNameRequired": {
+    "description": "Under an empty dish name"
+  },
+  "wholePriceRequired": "Write a whole price, from 1 to 99999",
+  "@wholePriceRequired": {
+    "description": "Under the price of a dish or a product, empty or out of range"
+  },
+  "preparationMinutes": "Preparation time (minutes)",
+  "@preparationMinutes": {
+    "description": "A dish's form"
+  },
+  "preparationMinutesRequired": "Write the minutes, from 1 to 300",
+  "@preparationMinutesRequired": {
+    "description": "Under a dish's preparation time, empty or out of range"
+  },
+  "searchWords": "Search words",
+  "@searchWords": {
+    "description": "Other words a customer finds a dish by"
+  },
+  "searchWordsHint": "Other ways customers write it: “pitza” for pizza",
+  "@searchWordsHint": {
+    "description": "Under the search words of a dish"
+  },
+  "addSearchWord": "Add the word",
+  "@addSearchWord": {
+    "description": "The + beside the search words"
+  },
+  "ingredients": "Ingredients",
+  "@ingredients": {
+    "description": "A dish's form"
+  },
+  "addIngredient": "Add the ingredient",
+  "@addIngredient": {
+    "description": "The + beside the ingredients"
+  },
+  "itemAvailable": "Available",
+  "@itemAvailable": {
+    "description": "The switch of a dish or a product"
+  },
+  "saveAndAddAnother": "Save and add another",
+  "@saveAndAddAnother": {
+    "description": "Saves a new dish or product, then empties the form for the next one"
+  },
+  "menuOptions": "Options",
+  "@menuOptions": {
+    "description": "A restaurant's options, the page and the field of a dish's form"
+  },
+  "chooseDishOptions": "Choose this dish's options",
+  "@chooseDishOptions": {
+    "description": "On the list the options are ticked in"
+  },
+  "dishOptionsCaption": "How the dish comes with each option",
+  "@dishOptionsCaption": {
+    "description": "Over the ticked options"
+  },
+  "manageOptions": "Manage options",
+  "@manageOptions": {
+    "description": "Opens the restaurant's options from a dish's form"
+  },
+  "noOptionsYet": "No options yet: add them on the Options page",
+  "@noOptionsYet": {
+    "description": "On a dish's form when the restaurant has no option"
+  },
+  "optionNo": "No",
+  "@optionNo": {
+    "description": "The dish comes without this option"
+  },
+  "optionNormal": "Normal",
+  "@optionNormal": {
+    "description": "The dish comes with this option"
+  },
+  "optionExtra": "Extra",
+  "@optionExtra": {
+    "description": "The dish comes with more of this option"
+  },
+  "optionsEmpty": "No options yet. Add the ones the dishes can take, like Onions or Olives, then tick them on each dish.",
+  "@optionsEmpty": {
+    "description": "The Options page without an option"
+  },
+  "optionUsedBy": "{count, plural, =0{On no dish yet} =1{On 1 dish} other{On {count} dishes}}",
+  "@optionUsedBy": {
+    "description": "Under an option's name",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteOption": "Delete the option",
+  "@deleteOption": {
+    "description": "The title of the question before an option is deleted"
+  },
+  "deleteOptionQuestion": "{count, plural, =0{Delete {name}?} =1{Delete {name}? It leaves the dish that has it.} other{Delete {name}? It leaves the {count} dishes that have it.}}",
+  "@deleteOptionQuestion": {
+    "description": "Asked before an option is deleted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "renameOption": "Rename the option",
+  "@renameOption": {
+    "description": "The title of the dialog that renames an option"
+  },
+  "optionName": "Option name",
+  "@optionName": {
+    "description": "The field that adds or renames an option"
+  },
+  "addOption": "Add the option",
+  "@addOption": {
+    "description": "The + of the Options page"
+  },
+  "ownerMessage": "Message to the owner",
+  "@ownerMessage": {
+    "description": "What the manager writes to a place's owner"
+  },
+  "ownerMessageRequired": "Write the message",
+  "@ownerMessageRequired": {
+    "description": "Under an empty message to the owner"
+  },
+  "sendMessage": "Send",
+  "@sendMessage": {
+    "description": "Sends the message to the owner"
+  },
+  "ownerTold": "Message sent to the owner",
+  "@ownerTold": {
+    "description": "Said once the owner's notification is sent"
+  },
+  "otherProducts": "Other products",
+  "@otherProducts": {
+    "description": "The products of a store without a category"
+  },
+  "weightSold": "Weight sold",
+  "@weightSold": {
+    "description": "A product sold by weight: the weight its price pays for"
+  },
+  "otherWeight": "Other",
+  "@otherWeight": {
+    "description": "A weight that is not one of the buttons"
+  },
+  "weightInGrams": "Weight in grams",
+  "@weightInGrams": {
+    "description": "The field of any other weight"
+  },
+  "weightInvalid": "Write a weight from 1 to 25000 grams",
+  "@weightInvalid": {
+    "description": "Under a weight out of range"
+  },
+  "weightSoldHint": "A customer can take it several times: 3 × 500 g is 1.5 kg.",
+  "@weightSoldHint": {
+    "description": "Under the weights"
+  },
+  "fromTheCatalog": "From the catalog",
+  "@fromTheCatalog": {
+    "description": "Over the catalog's products that match the name typed"
+  },
+  "chosenFromCatalog": "Chosen from the catalog",
+  "@chosenFromCatalog": {
+    "description": "Under the name of a product taken from the catalog"
+  },
+  "barcodeUnknown": "Not in the catalog. Write its name: the barcode is kept with the product.",
+  "@barcodeUnknown": {
+    "description": "Under a barcode the catalog does not have"
+  },
+  "clearName": "Clear the name",
+  "@clearName": {
+    "description": "The cross in a product's name"
+  },
+  "categoriesNotRead": "The categories could not be loaded",
+  "@categoriesNotRead": {
+    "description": "On a product's form, with Retry"
+  },
+  "deleteProduct": "Delete the product",
+  "@deleteProduct": {
+    "description": "The button that deletes a store's product"
+  },
+  "productDeleted": "Product deleted",
+  "@productDeleted": {
+    "description": "Said once a store's product is deleted"
+  },
+  "gramsAmount": "{grams} g",
+  "@gramsAmount": {
+    "description": "A weight under a kilogram",
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "kilogramsAmount": "{kilograms} kg",
+  "@kilogramsAmount": {
+    "description": "A weight in kilograms: 1, 1.5",
+    "placeholders": {
+      "kilograms": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "pricePerKg": "{price} {currency} per kg",
+  "@pricePerKg": {
+    "description": "What a kilogram costs at the price of the weight sold",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "priceOfOnePiece": "Price of one piece",
+  "@priceOfOnePiece": {
+    "description": "The price of a product sold by the piece"
+  },
+  "priceOfWeight": "Price of {weight}",
+  "@priceOfWeight": {
+    "description": "The price of a product sold by weight",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "noProductsYet": "No product yet. Tap + to add the first one.",
+  "@noProductsYet": {
+    "description": "A store without a product"
+  },
+  "searchProducts": "Search for a product",
+  "@searchProducts": {
+    "description": "The search over a store's products"
+  },
+  "categoryHidden": "Hidden from customers",
+  "@categoryHidden": {
+    "description": "On the card of a menu category customers do not see"
+  },
+  "itemUnavailable": "Unavailable",
+  "@itemUnavailable": {
+    "description": "On the card of a dish or a product that cannot be ordered"
   }
 }

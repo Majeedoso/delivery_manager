@@ -58,6 +58,19 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/kinds/domain/usecases/kinds_usecases.dart';
+import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
+import 'package:delivery_manager/features/menu/domain/usecases/menu_usecases.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/dishes_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_list_state.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/product_form_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/product_form_event.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/product_form_state.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/store_products_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/store_products_event.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/store_products_state.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_event.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_state.dart';
@@ -82,6 +95,7 @@ import 'package:delivery_manager/features/countdown/presentation/controller/coun
 import 'package:delivery_manager/features/localization/presentation/controller/localization_bloc.dart';
 import 'package:delivery_manager/features/localization/presentation/controller/localization_event.dart';
 import 'package:delivery_manager/features/localization/presentation/controller/localization_state.dart';
+import 'package:delivery_manager/features/places/domain/usecases/places_usecases.dart';
 import 'package:delivery_manager/features/profile/presentation/controller/profile_bloc.dart';
 import 'package:delivery_manager/features/profile/presentation/controller/profile_event.dart';
 import 'package:delivery_manager/features/profile/presentation/controller/profile_state.dart';
@@ -311,6 +325,61 @@ class MockOrderStoreCategoriesUseCase extends Mock
 class MockDeleteStoreCategoryUseCase extends Mock
     implements DeleteStoreCategoryUseCase {}
 
+class MockTellPlaceOwnerUseCase extends Mock implements TellPlaceOwnerUseCase {}
+
+class MockMenuCategoriesBloc
+    extends MockBloc<MenuListEvent, MenuListState<MenuCategory>>
+    implements MenuCategoriesBloc {}
+
+class MockDishesBloc extends MockBloc<MenuListEvent, MenuListState<MenuItem>>
+    implements DishesBloc {}
+
+class MockMenuOptionsBloc
+    extends MockBloc<MenuListEvent, MenuListState<MenuOption>>
+    implements MenuOptionsBloc {}
+
+class MockStoreProductsBloc
+    extends MockBloc<StoreProductsEvent, StoreProductsState>
+    implements StoreProductsBloc {}
+
+class MockProductFormBloc extends MockBloc<ProductFormEvent, ProductFormState>
+    implements ProductFormBloc {}
+
+class MockGetMenuCategoriesUseCase extends Mock
+    implements GetMenuCategoriesUseCase {}
+
+class MockSaveMenuCategoryUseCase extends Mock
+    implements SaveMenuCategoryUseCase {}
+
+class MockDeleteMenuCategoryUseCase extends Mock
+    implements DeleteMenuCategoryUseCase {}
+
+class MockOrderMenuCategoriesUseCase extends Mock
+    implements OrderMenuCategoriesUseCase {}
+
+class MockGetDishesUseCase extends Mock implements GetDishesUseCase {}
+
+class MockGetProductsUseCase extends Mock implements GetProductsUseCase {}
+
+class MockSaveMenuItemUseCase extends Mock implements SaveMenuItemUseCase {}
+
+class MockTickDishOptionsUseCase extends Mock
+    implements TickDishOptionsUseCase {}
+
+class MockDeleteMenuItemUseCase extends Mock implements DeleteMenuItemUseCase {}
+
+class MockOrderDishesUseCase extends Mock implements OrderDishesUseCase {}
+
+class MockGetMenuOptionsUseCase extends Mock implements GetMenuOptionsUseCase {}
+
+class MockSaveMenuOptionUseCase extends Mock implements SaveMenuOptionUseCase {}
+
+class MockDeleteMenuOptionUseCase extends Mock
+    implements DeleteMenuOptionUseCase {}
+
+class MockOrderMenuOptionsUseCase extends Mock
+    implements OrderMenuOptionsUseCase {}
+
 class MockCampaignsBloc extends MockBloc<CampaignsEvent, CampaignsState>
     implements CampaignsBloc {}
 
@@ -440,6 +509,12 @@ class _AnyKindsEvent extends Fake implements KindsEvent {}
 
 class _AnyStoreCategoriesEvent extends Fake implements StoreCategoriesEvent {}
 
+class _AnyMenuListEvent extends Fake implements MenuListEvent {}
+
+class _AnyStoreProductsEvent extends Fake implements StoreProductsEvent {}
+
+class _AnyProductFormEvent extends Fake implements ProductFormEvent {}
+
 class _AnyCampaignsEvent extends Fake implements CampaignsEvent {}
 
 class _AnyCouponsEvent extends Fake implements CouponsEvent {}
@@ -517,6 +592,19 @@ void registerFallbacks() {
     const StoreCategoryDraft(nameAr: '', nameFr: '', nameEn: ''),
   );
   registerFallbackValue(const PlaceKind(restaurantId: 0, kindId: 0));
+  registerFallbackValue((id: 0, message: ''));
+  registerFallbackValue(_AnyMenuListEvent());
+  registerFallbackValue(_AnyStoreProductsEvent());
+  registerFallbackValue(_AnyProductFormEvent());
+  registerFallbackValue(const ProductsQuery(restaurantId: 0));
+  registerFallbackValue((restaurantId: 0, id: 0));
+  registerFallbackValue(const MenuOrder(restaurantId: 0, ids: []));
+  registerFallbackValue(const CategoryDraft(restaurantId: 0));
+  registerFallbackValue(const MenuItemDraft(restaurantId: 0));
+  registerFallbackValue(
+    const DishTicks(restaurantId: 0, dishId: 0, ticks: {}),
+  );
+  registerFallbackValue((restaurantId: 0, id: null as int?, name: ''));
   registerFallbackValue(_AnyCampaignsEvent());
   registerFallbackValue(const CampaignsQuery());
   registerFallbackValue(const CampaignDraft(name: ''));

@@ -3624,4 +3624,254 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get storeCategoryRequired => 'اختر فئة';
+
+  @override
+  String get placeMenu => 'القائمة';
+
+  @override
+  String get menuOrderHint => 'يراها العملاء بهذا الترتيب: اسحب من المقبض لتغييره.';
+
+  @override
+  String get menuEmpty => 'لا توجد فئات بعد. اضغط + لإضافة الأولى.';
+
+  @override
+  String categoryDishes(int count, int available) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طبق · المتاح: $available',
+      many: '$count طبقًا · المتاح: $available',
+      few: '$count أطباق · المتاح: $available',
+      two: 'طبقان · المتاح: $available',
+      one: 'طبق واحد · المتاح: $available',
+      zero: 'لا أطباق بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryName => 'اسم الفئة';
+
+  @override
+  String get categoryNameRequired => 'اكتب اسم الفئة';
+
+  @override
+  String get categoryShown => 'ظاهرة للعملاء';
+
+  @override
+  String get categoryEmpty => 'لا توجد أطباق بعد. اضغط + لإضافة الأول.';
+
+  @override
+  String get addDish => 'إضافة طبق';
+
+  @override
+  String get editDish => 'تعديل الطبق';
+
+  @override
+  String get deleteDish => 'حذف الطبق';
+
+  @override
+  String get dishSaved => 'تم حفظ الطبق';
+
+  @override
+  String get dishDeleted => 'تم حذف الطبق';
+
+  @override
+  String deleteItemQuestion(String name) {
+    return 'هل تريد حذف «$name»؟ لن يراه العملاء بعد الآن، وتحتفظ به الطلبات السابقة.';
+  }
+
+  @override
+  String get dishName => 'اسم الطبق';
+
+  @override
+  String get dishNameRequired => 'اكتب اسم الطبق';
+
+  @override
+  String get wholePriceRequired => 'اكتب سعرًا بلا فاصلة، من 1 إلى 99999';
+
+  @override
+  String get preparationMinutes => 'وقت التحضير (بالدقائق)';
+
+  @override
+  String get preparationMinutesRequired => 'اكتب عدد الدقائق، من 1 إلى 300';
+
+  @override
+  String get searchWords => 'كلمات البحث';
+
+  @override
+  String get searchWordsHint => 'طرق أخرى يكتبه بها العملاء: «بيدزا» بدل بيتزا';
+
+  @override
+  String get addSearchWord => 'إضافة الكلمة';
+
+  @override
+  String get ingredients => 'المكوّنات';
+
+  @override
+  String get addIngredient => 'إضافة المكوّن';
+
+  @override
+  String get itemAvailable => 'متاح';
+
+  @override
+  String get saveAndAddAnother => 'حفظ وإضافة آخر';
+
+  @override
+  String get menuOptions => 'الخيارات';
+
+  @override
+  String get chooseDishOptions => 'اختر خيارات هذا الطبق';
+
+  @override
+  String get dishOptionsCaption => 'كيف يُقدَّم الطبق مع كل خيار';
+
+  @override
+  String get manageOptions => 'إدارة الخيارات';
+
+  @override
+  String get noOptionsYet => 'لا توجد خيارات بعد: أضفها من صفحة الخيارات';
+
+  @override
+  String get optionNo => 'لا';
+
+  @override
+  String get optionNormal => 'عادي';
+
+  @override
+  String get optionExtra => 'إضافي';
+
+  @override
+  String get optionsEmpty => 'لا توجد خيارات بعد. أضف ما يمكن أن تحتويه الأطباق، مثل البصل أو الزيتون، ثم حدّدها في كل طبق.';
+
+  @override
+  String optionUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'في $count طبق',
+      many: 'في $count طبقًا',
+      few: 'في $count أطباق',
+      two: 'في طبقين',
+      one: 'في طبق واحد',
+      zero: 'ليس في أي طبق بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteOption => 'حذف الخيار';
+
+  @override
+  String deleteOptionQuestion(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حذف $name؟ سيُزال من $count طبق يحتويه.',
+      many: 'حذف $name؟ سيُزال من $count طبقًا يحتويه.',
+      few: 'حذف $name؟ سيُزال من $count أطباق تحتويه.',
+      two: 'حذف $name؟ سيُزال من الطبقين اللذين يحتويانه.',
+      one: 'حذف $name؟ سيُزال من الطبق الذي يحتويه.',
+      zero: 'حذف $name؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get renameOption => 'تغيير اسم الخيار';
+
+  @override
+  String get optionName => 'اسم الخيار';
+
+  @override
+  String get addOption => 'إضافة الخيار';
+
+  @override
+  String get ownerMessage => 'رسالة إلى صاحب المحل';
+
+  @override
+  String get ownerMessageRequired => 'اكتب الرسالة';
+
+  @override
+  String get sendMessage => 'إرسال';
+
+  @override
+  String get ownerTold => 'أُرسلت الرسالة إلى صاحب المحل';
+
+  @override
+  String get otherProducts => 'منتجات أخرى';
+
+  @override
+  String get weightSold => 'الوزن المباع';
+
+  @override
+  String get otherWeight => 'وزن آخر';
+
+  @override
+  String get weightInGrams => 'الوزن بالغرام';
+
+  @override
+  String get weightInvalid => 'اكتب وزنًا من 1 إلى 25000 غرام';
+
+  @override
+  String get weightSoldHint => 'يمكن للعميل طلبه عدة مرات: 3 × 500 غ تساوي 1.5 كغ.';
+
+  @override
+  String get fromTheCatalog => 'من الكتالوج';
+
+  @override
+  String get chosenFromCatalog => 'تم اختياره من الكتالوج';
+
+  @override
+  String get barcodeUnknown => 'غير موجود في الكتالوج. اكتب اسمه، وسيُحفظ الباركود مع المنتج.';
+
+  @override
+  String get clearName => 'مسح الاسم';
+
+  @override
+  String get categoriesNotRead => 'تعذّر تحميل الفئات';
+
+  @override
+  String get deleteProduct => 'حذف المنتج';
+
+  @override
+  String get productDeleted => 'تم حذف المنتج';
+
+  @override
+  String gramsAmount(int grams) {
+    return '$grams غ';
+  }
+
+  @override
+  String kilogramsAmount(double kilograms) {
+    final intl.NumberFormat kilogramsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String kilogramsString = kilogramsNumberFormat.format(kilograms);
+
+    return '$kilogramsString كغ';
+  }
+
+  @override
+  String pricePerKg(int price, String currency) {
+    return '$price $currency للكيلوغرام';
+  }
+
+  @override
+  String get priceOfOnePiece => 'سعر القطعة';
+
+  @override
+  String priceOfWeight(String weight) {
+    return 'سعر $weight';
+  }
+
+  @override
+  String get noProductsYet => 'لا توجد منتجات بعد. اضغط + لإضافة الأول.';
+
+  @override
+  String get searchProducts => 'ابحث عن منتج';
+
+  @override
+  String get categoryHidden => 'مخفية عن العملاء';
+
+  @override
+  String get itemUnavailable => 'غير متاح';
 }
