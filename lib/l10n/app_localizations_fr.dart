@@ -3897,4 +3897,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get itemUnavailable => 'Indisponible';
+
+  @override
+  String get settingMissingItemAnswerMinutesName => 'Plat manquant : minutes pour répondre';
+
+  @override
+  String get settingMissingItemAnswerMinutesRole => 'Le temps qu\'a le client pour répondre quand le restaurant n\'a pas un plat';
+
+  @override
+  String get settingMissingItemAnswerMinutesHelp => 'Quand un restaurant n\'a pas un plat, son client choisit : garder le reste, continuer ses achats ou annuler. Sans réponse après ce nombre de minutes, la commande est annulée et les deux sont prévenus. Un client qui continue ses achats a de nouveau ces minutes, au plus deux fois en tout. Le serveur vérifie toutes les cinq minutes : une annulation peut arriver jusqu\'à cinq minutes plus tard. Un magasin ne demande pas : son client a choisi en passant la commande.';
 }

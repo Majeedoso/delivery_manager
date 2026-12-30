@@ -7404,6 +7404,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unavailable'**
   String get itemUnavailable;
+
+  /// The platform setting missing_item_answer_minutes: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Missing dish: minutes to answer'**
+  String get settingMissingItemAnswerMinutesName;
+
+  /// The platform setting missing_item_answer_minutes: its what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How long a customer has to answer when the restaurant does not have a dish'**
+  String get settingMissingItemAnswerMinutesRole;
+
+  /// The platform setting missing_item_answer_minutes: its how it works
+  ///
+  /// In en, this message translates to:
+  /// **'When a restaurant does not have a dish, its customer is asked: keep the rest, keep shopping or cancel. With no answer after this many minutes, the order is cancelled and both are told. A customer who keeps shopping gets these minutes again, at most twice in all. The server checks every five minutes, so a cancellation can come up to five minutes later. A store does not ask: its customer chose at checkout.'**
+  String get settingMissingItemAnswerMinutesHelp;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

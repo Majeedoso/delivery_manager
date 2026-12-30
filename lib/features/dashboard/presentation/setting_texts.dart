@@ -183,6 +183,11 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingMaxQuantityPerShopItemRole,
     help: l10n.settingMaxQuantityPerShopItemHelp,
   ),
+  'missing_item_answer_minutes' => SettingTexts(
+    name: l10n.settingMissingItemAnswerMinutesName,
+    role: l10n.settingMissingItemAnswerMinutesRole,
+    help: l10n.settingMissingItemAnswerMinutesHelp,
+  ),
   'amount_rounding_step' => SettingTexts(
     name: l10n.settingAmountRoundingStepName,
     role: l10n.settingAmountRoundingStepRole,

@@ -792,6 +792,7 @@ void main() {
       'maximum_delivery_fee',
       'min_order_scheduling_minutes',
       'minimum_delivery_fee',
+      'missing_item_answer_minutes',
       'no_driver_alert_minutes',
       'no_driver_cancel_minutes',
       'no_driver_customer_minutes',

@@ -3937,4 +3937,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemUnavailable => 'غير متاح';
+
+  @override
+  String get settingMissingItemAnswerMinutesName => 'طبق غير متوفر: دقائق الرد';
+
+  @override
+  String get settingMissingItemAnswerMinutesRole => 'المدة المتاحة للعميل كي يردّ عندما لا يتوفر طبق لدى المطعم';
+
+  @override
+  String get settingMissingItemAnswerMinutesHelp => 'عندما لا يتوفر طبق لدى المطعم، يُسأل العميل: الاحتفاظ بالباقي أو متابعة التسوّق أو الإلغاء. وإذا لم يردّ بعد هذا العدد من الدقائق، يُلغى الطلب ويُبلَّغ الطرفان. ومن يتابع التسوّق يحصل على هذه الدقائق من جديد، مرتين على الأكثر في المجموع. يتحقق الخادم كل خمس دقائق، فقد يأتي الإلغاء متأخرًا بخمس دقائق على الأكثر. أما المتجر فلا يسأل: يختار عميله ذلك عند إتمام الطلب.';
 }
