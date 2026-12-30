@@ -243,6 +243,31 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingNoDriverCancelMinutesRole,
     help: l10n.settingNoDriverCancelMinutesHelp,
   ),
+  'stuck_order_reminder_minutes' => SettingTexts(
+    name: l10n.settingStuckOrderReminderMinutesName,
+    role: l10n.settingStuckOrderReminderMinutesRole,
+    help: l10n.settingStuckOrderReminderMinutesHelp,
+  ),
+  'stuck_order_max_reminders' => SettingTexts(
+    name: l10n.settingStuckOrderMaxRemindersName,
+    role: l10n.settingStuckOrderMaxRemindersRole,
+    help: l10n.settingStuckOrderMaxRemindersHelp,
+  ),
+  'stuck_order_operator_minutes' => SettingTexts(
+    name: l10n.settingStuckOrderOperatorMinutesName,
+    role: l10n.settingStuckOrderOperatorMinutesRole,
+    help: l10n.settingStuckOrderOperatorMinutesHelp,
+  ),
+  'stuck_order_max_operator_alerts' => SettingTexts(
+    name: l10n.settingStuckOrderMaxOperatorAlertsName,
+    role: l10n.settingStuckOrderMaxOperatorAlertsRole,
+    help: l10n.settingStuckOrderMaxOperatorAlertsHelp,
+  ),
+  'stuck_order_cancel_minutes' => SettingTexts(
+    name: l10n.settingStuckOrderCancelMinutesName,
+    role: l10n.settingStuckOrderCancelMinutesRole,
+    help: l10n.settingStuckOrderCancelMinutesHelp,
+  ),
   'restaurant_adds_for_driver' => SettingTexts(
     name: l10n.settingRestaurantAddsForDriverName,
     role: l10n.settingRestaurantAddsForDriverRole,

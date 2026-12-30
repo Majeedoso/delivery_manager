@@ -3428,6 +3428,51 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingNoDriverCancelMinutesHelp => 'Une commande qu\'aucun livreur n\'a acceptée pendant ce délai, et donc pas préparée, est annulée automatiquement : sinon un livreur pourrait l\'accepter le lendemain matin, et elle serait préparée pour personne. Le client et le restaurant ou le magasin en reçoivent la raison. Une commande déjà préparée n\'est jamais annulée automatiquement. Les minutes repartent quand un opérateur la propose de nouveau, ou quand un livreur se désiste. 0 n\'annule jamais.';
 
   @override
+  String get settingStuckOrderReminderMinutesName => 'Commande en retard : minutes entre les rappels';
+
+  @override
+  String get settingStuckOrderReminderMinutesRole => 'À quelle fréquence la personne qui a une commande en retard reçoit un rappel';
+
+  @override
+  String get settingStuckOrderReminderMinutesHelp => 'Quand un restaurant, un magasin ou un livreur tarde (pas de réponse, préparation non commencée, pas marquée prête, pas livrée), il reçoit un rappel après ce nombre de minutes, puis à chaque fois que ce délai repasse. Les opérateurs sont rappelés de la même façon d\'une commande qui attend d\'être vérifiée. Le serveur vérifie toutes les cinq minutes : un rappel peut arriver jusqu\'à cinq minutes plus tard.';
+
+  @override
+  String get settingStuckOrderMaxRemindersName => 'Commande en retard : nombre de rappels';
+
+  @override
+  String get settingStuckOrderMaxRemindersRole => 'Combien de rappels avant d\'alerter les opérateurs';
+
+  @override
+  String get settingStuckOrderMaxRemindersHelp => 'Après ce nombre de rappels sans réaction, les opérateurs sont alertés et la commande apparaît parmi leurs commandes à problème. 0 passe aux opérateurs sans rappel.';
+
+  @override
+  String get settingStuckOrderOperatorMinutesName => 'Commande en retard : minutes entre les alertes aux opérateurs';
+
+  @override
+  String get settingStuckOrderOperatorMinutesRole => 'Au bout de combien de temps les opérateurs sont alertés, puis alertés de nouveau';
+
+  @override
+  String get settingStuckOrderOperatorMinutesHelp => 'Une fois les rappels passés, les opérateurs sont alertés après ce nombre de minutes, puis à chaque fois que ce délai repasse, pour appeler ou annuler la commande.';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsName => 'Commande en retard : nombre d\'alertes aux opérateurs';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsRole => 'Combien de fois les opérateurs sont alertés d\'une commande en retard';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsHelp => 'Après la dernière alerte, une commande que personne n\'a vérifiée ou à laquelle personne n\'a répondu est annulée automatiquement. Une commande acceptée par le restaurant ou le magasin ne l\'est jamais : elle reste parmi les commandes à problème jusqu\'à ce que quelqu\'un la termine. Avec 0, aucune alerte : les opérateurs ne voient pas la commande en retard.';
+
+  @override
+  String get settingStuckOrderCancelMinutesName => 'Commande en retard : minutes avant l\'annulation';
+
+  @override
+  String get settingStuckOrderCancelMinutesRole => 'Combien de temps après la dernière alerte une commande restée sans réponse est annulée';
+
+  @override
+  String get settingStuckOrderCancelMinutesHelp => 'Seule une commande pas vérifiée ou restée sans réponse est annulée automatiquement. Le client en reçoit la raison, et le restaurant ou le magasin est prévenu si la commande lui était parvenue. Une fois acceptée, une commande n\'est jamais annulée automatiquement : c\'est l\'opérateur qui décide. 0 n\'annule jamais.';
+
+  @override
   String get settingRestaurantAddsForDriverName => 'Part du restaurant ou du magasin pour le livreur';
 
   @override

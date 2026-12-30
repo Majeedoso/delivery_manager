@@ -6580,6 +6580,96 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
+  /// **'Late order: minutes between reminders'**
+  String get settingStuckOrderReminderMinutesName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How often whoever has a late order is reminded of it'**
+  String get settingStuckOrderReminderMinutesRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'When a restaurant, a store or a driver takes too long (no answer, not started, not marked ready, not delivered), they are reminded after this many minutes, then each time the same minutes pass. Operators are reminded the same way of an order waiting to be verified. The server checks every five minutes, so a reminder can come up to five minutes later.'**
+  String get settingStuckOrderReminderMinutesHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Late order: number of reminders'**
+  String get settingStuckOrderMaxRemindersName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How many reminders before the operators are alerted'**
+  String get settingStuckOrderMaxRemindersRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'After this many reminders with nothing done, the operators are alerted and the order shows among their problem orders. 0 goes to the operators without reminding first.'**
+  String get settingStuckOrderMaxRemindersHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Late order: minutes between operator alerts'**
+  String get settingStuckOrderOperatorMinutesName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How long before the operators are alerted, and alerted again'**
+  String get settingStuckOrderOperatorMinutesRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'Once the reminders are over, the operators are alerted after this many minutes, then each time they pass, so they can call or cancel the order.'**
+  String get settingStuckOrderOperatorMinutesHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Late order: number of operator alerts'**
+  String get settingStuckOrderMaxOperatorAlertsName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How many times the operators are alerted of a late order'**
+  String get settingStuckOrderMaxOperatorAlertsRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'After the last alert, an order nobody verified or answered is cancelled by itself. Once a restaurant or store has accepted an order, it never is: it stays among the problem orders until someone ends it. With 0, no alert is sent and the operators do not see the late order.'**
+  String get settingStuckOrderMaxOperatorAlertsHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Late order: minutes before cancelling'**
+  String get settingStuckOrderCancelMinutesName;
+
+  /// Setting: what it is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'How long after the last alert an unanswered order is cancelled'**
+  String get settingStuckOrderCancelMinutesRole;
+
+  /// Setting: how it works
+  ///
+  /// In en, this message translates to:
+  /// **'Only an order nobody verified or answered is cancelled by itself. The customer is told why, and the restaurant or store is told if the order had reached it. Once accepted, an order is never cancelled by itself: an operator decides. 0 never cancels.'**
+  String get settingStuckOrderCancelMinutesHelp;
+
+  /// Setting: its name
+  ///
+  /// In en, this message translates to:
   /// **'Restaurants and stores add for the driver'**
   String get settingRestaurantAddsForDriverName;
 

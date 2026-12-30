@@ -3428,6 +3428,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingNoDriverCancelMinutesHelp => 'An order no driver has accepted for this long, and so not prepared, is cancelled by itself: otherwise a driver could accept it the next morning, and it would be prepared for nobody. The customer and the restaurant or the store are told why. An order already prepared is never cancelled by itself. The minutes start again when an operator offers it again, or when a driver gives it back. 0 never cancels.';
 
   @override
+  String get settingStuckOrderReminderMinutesName => 'Late order: minutes between reminders';
+
+  @override
+  String get settingStuckOrderReminderMinutesRole => 'How often whoever has a late order is reminded of it';
+
+  @override
+  String get settingStuckOrderReminderMinutesHelp => 'When a restaurant, a store or a driver takes too long (no answer, not started, not marked ready, not delivered), they are reminded after this many minutes, then each time the same minutes pass. Operators are reminded the same way of an order waiting to be verified. The server checks every five minutes, so a reminder can come up to five minutes later.';
+
+  @override
+  String get settingStuckOrderMaxRemindersName => 'Late order: number of reminders';
+
+  @override
+  String get settingStuckOrderMaxRemindersRole => 'How many reminders before the operators are alerted';
+
+  @override
+  String get settingStuckOrderMaxRemindersHelp => 'After this many reminders with nothing done, the operators are alerted and the order shows among their problem orders. 0 goes to the operators without reminding first.';
+
+  @override
+  String get settingStuckOrderOperatorMinutesName => 'Late order: minutes between operator alerts';
+
+  @override
+  String get settingStuckOrderOperatorMinutesRole => 'How long before the operators are alerted, and alerted again';
+
+  @override
+  String get settingStuckOrderOperatorMinutesHelp => 'Once the reminders are over, the operators are alerted after this many minutes, then each time they pass, so they can call or cancel the order.';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsName => 'Late order: number of operator alerts';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsRole => 'How many times the operators are alerted of a late order';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsHelp => 'After the last alert, an order nobody verified or answered is cancelled by itself. Once a restaurant or store has accepted an order, it never is: it stays among the problem orders until someone ends it. With 0, no alert is sent and the operators do not see the late order.';
+
+  @override
+  String get settingStuckOrderCancelMinutesName => 'Late order: minutes before cancelling';
+
+  @override
+  String get settingStuckOrderCancelMinutesRole => 'How long after the last alert an unanswered order is cancelled';
+
+  @override
+  String get settingStuckOrderCancelMinutesHelp => 'Only an order nobody verified or answered is cancelled by itself. The customer is told why, and the restaurant or store is told if the order had reached it. Once accepted, an order is never cancelled by itself: an operator decides. 0 never cancels.';
+
+  @override
   String get settingRestaurantAddsForDriverName => 'Restaurants and stores add for the driver';
 
   @override

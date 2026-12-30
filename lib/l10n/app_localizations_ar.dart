@@ -3456,6 +3456,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingNoDriverCancelMinutesHelp => 'الطلب الذي لم يقبله أي سائق طوال هذه المدة، ولم يُحضَّر بعد، يُلغى تلقائيًا، وإلا فقد يقبله سائق صباح اليوم التالي فيُحضَّر دون أن ينتظره أحد. ويُبلَّغ العميل والمطعم أو المتجر بالسبب. أما الطلب الذي حُضِّر فلا يُلغى تلقائيًا أبدًا. وتُحسب المدة من جديد حين يعيد موظف التحقق عرض الطلب، أو حين يتخلى عنه سائق. القيمة 0 تعني عدم الإلغاء أبدًا.';
 
   @override
+  String get settingStuckOrderReminderMinutesName => 'طلب متأخر: الدقائق بين التذكيرات';
+
+  @override
+  String get settingStuckOrderReminderMinutesRole => 'كل كم دقيقة يُذكَّر من بيده طلب متأخر';
+
+  @override
+  String get settingStuckOrderReminderMinutesHelp => 'عندما يتأخر مطعم أو متجر أو سائق (لا يردّ، أو لا يبدأ التحضير، أو لا يعلن أن الطلب جاهز، أو لا يوصله)، يُذكَّر بعد هذا العدد من الدقائق، ثم كلما مضت المدة نفسها. ويُذكَّر موظفو التحقق بالطريقة نفسها بالطلب الذي ينتظر التحقق. يتحقق الخادم كل خمس دقائق، فقد يصل التذكير متأخرًا بخمس دقائق على الأكثر.';
+
+  @override
+  String get settingStuckOrderMaxRemindersName => 'طلب متأخر: عدد التذكيرات';
+
+  @override
+  String get settingStuckOrderMaxRemindersRole => 'عدد التذكيرات قبل تنبيه موظفي التحقق';
+
+  @override
+  String get settingStuckOrderMaxRemindersHelp => 'بعد هذا العدد من التذكيرات دون أي إجراء، يُنبَّه موظفو التحقق ويظهر الطلب ضمن طلباتهم المتعثرة. القيمة 0 تعني الانتقال إلى موظفي التحقق دون تذكير.';
+
+  @override
+  String get settingStuckOrderOperatorMinutesName => 'طلب متأخر: الدقائق بين تنبيهات موظفي التحقق';
+
+  @override
+  String get settingStuckOrderOperatorMinutesRole => 'بعد كم من الوقت يُنبَّه موظفو التحقق ثم يُنبَّهون من جديد';
+
+  @override
+  String get settingStuckOrderOperatorMinutesHelp => 'بعد انتهاء التذكيرات، يُنبَّه موظفو التحقق بعد هذا العدد من الدقائق، ثم كلما مضت المدة نفسها، ليتصلوا أو يلغوا الطلب.';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsName => 'طلب متأخر: عدد تنبيهات موظفي التحقق';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsRole => 'عدد المرات التي يُنبَّه فيها موظفو التحقق بطلب متأخر';
+
+  @override
+  String get settingStuckOrderMaxOperatorAlertsHelp => 'بعد التنبيه الأخير، يُلغى تلقائيًا الطلب الذي لم يُتحقَّق منه أو لم يُرَدَّ عليه. أما الطلب الذي قبله المطعم أو المتجر فلا يُلغى تلقائيًا أبدًا: يبقى ضمن الطلبات المتعثرة حتى ينهيه أحد. القيمة 0 تعني عدم إرسال أي تنبيه، فلا يرى موظفو التحقق الطلب المتأخر.';
+
+  @override
+  String get settingStuckOrderCancelMinutesName => 'طلب متأخر: الدقائق قبل الإلغاء';
+
+  @override
+  String get settingStuckOrderCancelMinutesRole => 'المدة بعد التنبيه الأخير قبل إلغاء الطلب الذي بقي دون رد';
+
+  @override
+  String get settingStuckOrderCancelMinutesHelp => 'لا يُلغى تلقائيًا إلا الطلب الذي لم يُتحقَّق منه أو لم يُرَدَّ عليه. يُبلَّغ العميل بالسبب، ويُخطَر المطعم أو المتجر إذا كان الطلب قد وصل إليه. أما الطلب المقبول فلا يُلغى تلقائيًا أبدًا: القرار لموظف التحقق. القيمة 0 تعني عدم الإلغاء أبدًا.';
+
+  @override
   String get settingRestaurantAddsForDriverName => 'ما يضيفه المطعم أو المتجر للسائق';
 
   @override

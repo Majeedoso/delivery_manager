@@ -4305,6 +4305,66 @@
   "@settingNoDriverCancelMinutesHelp": {
     "description": "Setting: how it works"
   },
+  "settingStuckOrderReminderMinutesName": "Late order: minutes between reminders",
+  "@settingStuckOrderReminderMinutesName": {
+    "description": "Setting: its name"
+  },
+  "settingStuckOrderReminderMinutesRole": "How often whoever has a late order is reminded of it",
+  "@settingStuckOrderReminderMinutesRole": {
+    "description": "Setting: what it is for, in a line"
+  },
+  "settingStuckOrderReminderMinutesHelp": "When a restaurant, a store or a driver takes too long (no answer, not started, not marked ready, not delivered), they are reminded after this many minutes, then each time the same minutes pass. Operators are reminded the same way of an order waiting to be verified. The server checks every five minutes, so a reminder can come up to five minutes later.",
+  "@settingStuckOrderReminderMinutesHelp": {
+    "description": "Setting: how it works"
+  },
+  "settingStuckOrderMaxRemindersName": "Late order: number of reminders",
+  "@settingStuckOrderMaxRemindersName": {
+    "description": "Setting: its name"
+  },
+  "settingStuckOrderMaxRemindersRole": "How many reminders before the operators are alerted",
+  "@settingStuckOrderMaxRemindersRole": {
+    "description": "Setting: what it is for, in a line"
+  },
+  "settingStuckOrderMaxRemindersHelp": "After this many reminders with nothing done, the operators are alerted and the order shows among their problem orders. 0 goes to the operators without reminding first.",
+  "@settingStuckOrderMaxRemindersHelp": {
+    "description": "Setting: how it works"
+  },
+  "settingStuckOrderOperatorMinutesName": "Late order: minutes between operator alerts",
+  "@settingStuckOrderOperatorMinutesName": {
+    "description": "Setting: its name"
+  },
+  "settingStuckOrderOperatorMinutesRole": "How long before the operators are alerted, and alerted again",
+  "@settingStuckOrderOperatorMinutesRole": {
+    "description": "Setting: what it is for, in a line"
+  },
+  "settingStuckOrderOperatorMinutesHelp": "Once the reminders are over, the operators are alerted after this many minutes, then each time they pass, so they can call or cancel the order.",
+  "@settingStuckOrderOperatorMinutesHelp": {
+    "description": "Setting: how it works"
+  },
+  "settingStuckOrderMaxOperatorAlertsName": "Late order: number of operator alerts",
+  "@settingStuckOrderMaxOperatorAlertsName": {
+    "description": "Setting: its name"
+  },
+  "settingStuckOrderMaxOperatorAlertsRole": "How many times the operators are alerted of a late order",
+  "@settingStuckOrderMaxOperatorAlertsRole": {
+    "description": "Setting: what it is for, in a line"
+  },
+  "settingStuckOrderMaxOperatorAlertsHelp": "After the last alert, an order nobody verified or answered is cancelled by itself. Once a restaurant or store has accepted an order, it never is: it stays among the problem orders until someone ends it. With 0, no alert is sent and the operators do not see the late order.",
+  "@settingStuckOrderMaxOperatorAlertsHelp": {
+    "description": "Setting: how it works"
+  },
+  "settingStuckOrderCancelMinutesName": "Late order: minutes before cancelling",
+  "@settingStuckOrderCancelMinutesName": {
+    "description": "Setting: its name"
+  },
+  "settingStuckOrderCancelMinutesRole": "How long after the last alert an unanswered order is cancelled",
+  "@settingStuckOrderCancelMinutesRole": {
+    "description": "Setting: what it is for, in a line"
+  },
+  "settingStuckOrderCancelMinutesHelp": "Only an order nobody verified or answered is cancelled by itself. The customer is told why, and the restaurant or store is told if the order had reached it. Once accepted, an order is never cancelled by itself: an operator decides. 0 never cancels.",
+  "@settingStuckOrderCancelMinutesHelp": {
+    "description": "Setting: how it works"
+  },
   "settingRestaurantAddsForDriverName": "Restaurants and stores add for the driver",
   "@settingRestaurantAddsForDriverName": {
     "description": "Setting: its name"
