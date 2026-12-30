@@ -282,6 +282,11 @@ void main() {
       navigatorKey.currentState!.pop();
       await tester.pumpAndSettle();
       expect(added(), [const LoadProductsEvent('sem')]);
+      expect(
+        tester.testTextInput.isVisible,
+        isFalse,
+        reason: 'the search took the focus back, its keyboard over the list',
+      );
     });
 
     for (final (what, result, expected)

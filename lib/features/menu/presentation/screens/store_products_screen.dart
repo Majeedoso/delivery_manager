@@ -61,6 +61,8 @@ class _StoreProductsScreenState extends State<StoreProductsScreen> {
   }
 
   Future<void> _open([MenuItem? product]) async {
+    // The search would get the focus back on return, and its keyboard
+    FocusManager.instance.primaryFocus?.unfocus();
     final changed = await Navigator.of(context).pushNamed(
       AppRoutes.placeProduct,
       arguments: (place: widget.place, product: product),

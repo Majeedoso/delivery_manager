@@ -370,7 +370,10 @@ void main() {
     dishes = stub(MockDishesBloc(), const MenuListState<MenuItem>());
     menuOptions = stub(
       MockMenuOptionsBloc(),
-      const MenuListState<MenuOption>(),
+      const MenuListState<MenuOption>(
+        status: MenuListStatus.loaded,
+        rows: [MenuOption(id: 1, name: 'Olives')],
+      ),
     );
     sl.registerFactoryParam<MenuCategoriesBloc, int, void>((restaurantId, _) {
       menuOf[MenuCategoriesBloc] = restaurantId;
@@ -732,6 +735,15 @@ void main() {
             isFalse,
             reason: text.text.toPlainText(),
           );
+          // Nor at its foot, in a box lower than its letters (an icon's line
+          // is rounded up, by less than a pixel)
+          if (text.overflow != TextOverflow.visible) {
+            expect(
+              text.getMaxIntrinsicHeight(text.size.width) - text.size.height,
+              lessThan(1),
+              reason: text.text.toPlainText(),
+            );
+          }
         }
         await tester.pump(const Duration(seconds: 3));
       });

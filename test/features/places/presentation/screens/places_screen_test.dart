@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
+import 'package:delivery_manager/core/utils/app_navigator.dart';
 import 'package:delivery_manager/features/places/domain/entities/place.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
@@ -115,6 +116,25 @@ void main() {
       verifyNever(() => places.add(any()));
     });
   }
+
+  testWidgets('back from a menu, no keyboard over the places found', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.enterText(find.byType(TextField), 'phare');
+    expect(tester.testTextInput.isVisible, isTrue);
+
+    await tester.tap(find.text('Pizzeria Le Phare'));
+    await tester.pumpAndSettle();
+    navigatorKey.currentState!.pop();
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.testTextInput.isVisible,
+      isFalse,
+      reason: 'the search took the focus back (seen on the emulator)',
+    );
+  });
 
   group('hiding a place', () {
     testWidgets('asks first, and nothing is sent before the answer', (tester) async {

@@ -100,7 +100,12 @@ class DishOptionsPicker extends StatelessWidget {
           floatingLabelBehavior: FloatingLabelBehavior.always,
           border: const OutlineInputBorder(),
         ),
-        hint: Text(l10n.chooseDishOptions),
+        // The field's line is 24 px high whatever the letters: they shrink
+        // into it, or their foot is cut
+        hint: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(l10n.chooseDishOptions),
+        ),
         selectedItemBuilder: (_) => [for (final _ in options) const SizedBox()],
         onChanged: (_) {},
         items: [

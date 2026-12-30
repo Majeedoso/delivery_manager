@@ -203,10 +203,14 @@ class _PlaceTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => Navigator.of(context).pushNamed(
-          place.isStore ? AppRoutes.placeProducts : AppRoutes.placeMenu,
-          arguments: place,
-        ),
+        onTap: () {
+          // The search would get the focus back on return, and its keyboard
+          FocusManager.instance.primaryFocus?.unfocus();
+          Navigator.of(context).pushNamed(
+            place.isStore ? AppRoutes.placeProducts : AppRoutes.placeMenu,
+            arguments: place,
+          );
+        },
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
