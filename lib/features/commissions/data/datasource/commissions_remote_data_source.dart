@@ -15,7 +15,8 @@ abstract class BaseCommissionsRemoteDataSource {
 /// Each restaurant's and each driver's commission, on the server's
 /// `/manager/restaurant-commissions` and `/manager/driver-commissions`, set
 /// at `/manager/restaurants/{id}/commission` and
-/// `/manager/drivers/{id}/commission`.
+/// `/manager/drivers/{id}/commission`; the drivers' weight limits on
+/// `/manager/driver-weight-limits`, set at `/manager/drivers/{id}/weight-limit`.
 class CommissionsRemoteDataSource implements BaseCommissionsRemoteDataSource {
   final Dio dio;
   final LoggingService _logger;
@@ -31,6 +32,8 @@ class CommissionsRemoteDataSource implements BaseCommissionsRemoteDataSource {
           CommissionParty.restaurants =>
             ApiConstance.managerRestaurantCommissionsPath,
           CommissionParty.drivers => ApiConstance.managerDriverCommissionsPath,
+          CommissionParty.driverWeights =>
+            ApiConstance.managerDriverWeightLimitsPath,
         },
         queryParameters: {
           'page': query.page,
@@ -57,6 +60,8 @@ class CommissionsRemoteDataSource implements BaseCommissionsRemoteDataSource {
           CommissionParty.drivers => ApiConstance.managerDriverCommissionPath(
             change.id,
           ),
+          CommissionParty.driverWeights =>
+            ApiConstance.managerDriverWeightLimitPath(change.id),
         },
         data: {change.party.rateKey: change.percentage},
       );

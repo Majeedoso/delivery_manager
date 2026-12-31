@@ -647,6 +647,7 @@ void main() {
     AppRoutes.rainFee: (null, RainFeeScreen),
     AppRoutes.restaurantCommissions: (null, CommissionsScreen),
     AppRoutes.driverCommissions: (null, CommissionsScreen),
+    AppRoutes.driverWeightLimits: (null, CommissionsScreen),
     AppRoutes.orders: (null, OrdersScreen),
     AppRoutes.orderDetails: (<String, dynamic>{'id': 41}, OrderDetailsScreen),
     AppRoutes.campaigns: (null, CampaignsScreen),
@@ -908,6 +909,19 @@ void main() {
       expect(
         tester.widget<CommissionsScreen>(find.byType(CommissionsScreen)).party,
         CommissionParty.drivers,
+      );
+    });
+
+    testWidgets('the most each driver carries', (tester) async {
+      await asksOnce(
+        tester,
+        AppRoutes.driverWeightLimits,
+        commissions,
+        const LoadCommissionsEvent(party: CommissionParty.driverWeights),
+      );
+      expect(
+        tester.widget<CommissionsScreen>(find.byType(CommissionsScreen)).party,
+        CommissionParty.driverWeights,
       );
     });
 

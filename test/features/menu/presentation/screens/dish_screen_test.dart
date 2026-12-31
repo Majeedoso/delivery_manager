@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/locator.dart';
 import '../../../../helpers/platform.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
@@ -43,6 +44,7 @@ void main() {
     price: 450,
     photoUrl: 'http://test.local/storage/menu_items/margherita.jpg',
     preparationMinutes: 15,
+    weightGrams: 380,
     ingredients: ['Tomato', 'Mozzarella'],
     searchKeywords: ['pitza'],
     options: {1: OptionState.extra},
@@ -151,7 +153,8 @@ void main() {
     await tester.enterText(field('name'), name);
     await tester.enterText(field('price'), price);
     if (minutes != null) await tester.enterText(field('minutes'), minutes);
-    await tester.pump();
+    // The page has done scrolling to the field typed in
+    await tester.pumpAndSettle();
   }
 
   group('a new dish', () {
@@ -173,12 +176,27 @@ void main() {
             name: 'Margherita',
             price: 450,
             preparationMinutes: 15,
+            weightGrams: MenuItemDraft.notWeighed,
             isAvailable: true,
             ingredients: [],
             searchKeywords: [],
           ),
         ),
       );
+    });
+
+    testWidgets('what it weighs is asked for once a driver\'s load is '
+        'limited', (tester) async {
+      publicSettings.values['weight_limit_enabled'] = true;
+      await open(tester);
+      await fillIn(tester);
+      await tapText(tester, en.save);
+      expect(find.text(en.itemWeightInvalid), findsOneWidget);
+      verifyNever(() => dishes.add(any()));
+
+      await tester.enterText(field('weight'), '380');
+      await tapText(tester, en.save);
+      expect((sent() as SaveDishEvent).draft.weightGrams, 380);
     });
 
     testWidgets('with everything it can have', (tester) async {
@@ -281,10 +299,11 @@ void main() {
       await tester.tap(find.text(en.takePhoto));
       await settleFiles(tester);
       await fillIn(tester);
+      await tester.enterText(field('weight'), '380');
       await tester.enterText(field('ingredient'), 'Tomato');
       await tick(tester, ['Olives']);
       await tapText(tester, en.saveAndAddAnother);
-      sent();
+      expect((sent() as SaveDishEvent).draft.weightGrams, 380);
 
       states.add(const MenuListState(saved: margherita));
       await tester.pumpAndSettle();
@@ -313,6 +332,7 @@ void main() {
             name: 'Four cheeses',
             price: 700,
             preparationMinutes: 15,
+            weightGrams: MenuItemDraft.notWeighed,
             isAvailable: true,
             ingredients: [],
             searchKeywords: [],
@@ -353,6 +373,7 @@ void main() {
         'Margherita',
         '450',
         '15',
+        '380',
         'Tomato',
         'Mozzarella',
         'pitza',
@@ -374,6 +395,7 @@ void main() {
             name: 'Margherita',
             price: 500,
             preparationMinutes: 15,
+            weightGrams: 380,
             isAvailable: true,
             ingredients: ['Tomato', 'Mozzarella'],
             searchKeywords: ['pitza'],
@@ -704,6 +726,10 @@ void main() {
         await tester.enterText(field('ingredient'), 'Bas');
         await tester.pump();
       }),
+      ('another weight', (tester) async {
+        await tester.enterText(field('weight'), '');
+        await tester.pump();
+      }),
       ('an option ticked', (tester) => tick(tester, ['Onions'])),
       ('a dish off sale', (tester) => tapText(tester, en.itemAvailable)),
     ]) {
@@ -730,6 +756,7 @@ void main() {
   for (final locale in const [Locale('fr'), Locale('ar')]) {
     testWidgets('fits a phone in ${locale.languageCode}', (tester) async {
       final l10n = lookupAppLocalizations(locale);
+      publicSettings.values['weight_limit_enabled'] = true;
       await open(tester, locale: locale);
       await tapText(tester, l10n.saveAndAddAnother);
 
@@ -737,6 +764,7 @@ void main() {
         l10n.dishNameRequired,
         l10n.wholePriceRequired,
         l10n.preparationMinutesRequired,
+        l10n.itemWeightInvalid,
         l10n.searchWordsHint,
       ]) {
         expect(find.text(text), findsOneWidget, reason: text);

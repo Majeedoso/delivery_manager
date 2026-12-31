@@ -19,6 +19,9 @@ class CatalogProduct extends Equatable {
   final int id;
   final String name;
   final SaleUnit unit;
+
+  /// What one weighs, in grams, by the piece; null for one not weighed yet.
+  final int? weightGrams;
   final String? barcode;
   final String? imageUrl;
 
@@ -29,6 +32,7 @@ class CatalogProduct extends Equatable {
     required this.id,
     required this.name,
     required this.unit,
+    this.weightGrams,
     this.barcode,
     this.imageUrl,
     this.storeCategoryId,
@@ -39,6 +43,7 @@ class CatalogProduct extends Equatable {
     id,
     name,
     unit,
+    weightGrams,
     barcode,
     imageUrl,
     storeCategoryId,
@@ -100,6 +105,9 @@ class CatalogDraft extends Equatable {
   final String name;
   final SaleUnit unit;
 
+  /// Null for a product by weight, or not weighed yet.
+  final int? weightGrams;
+
   /// Empty for a product without one.
   final String barcode;
   final int storeCategoryId;
@@ -114,6 +122,7 @@ class CatalogDraft extends Equatable {
     this.id,
     required this.name,
     required this.unit,
+    this.weightGrams,
     this.barcode = '',
     required this.storeCategoryId,
     this.photo,
@@ -125,6 +134,7 @@ class CatalogDraft extends Equatable {
     id,
     name,
     unit,
+    weightGrams,
     barcode,
     storeCategoryId,
     photo?.path,

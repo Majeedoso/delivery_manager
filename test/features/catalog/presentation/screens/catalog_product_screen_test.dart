@@ -20,6 +20,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/api_json.dart';
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/locator.dart';
 import '../../../../helpers/platform.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
@@ -131,6 +132,7 @@ void main() {
 
   final name = find.byKey(const ValueKey('catalogProduct.name'));
   final barcode = find.byKey(const ValueKey('catalogProduct.barcode'));
+  final weight = find.byKey(const ValueKey('catalogProduct.weight'));
 
   Future<void> tapText(WidgetTester tester, String text) async {
     await tester.ensureVisible(find.text(text));
@@ -186,6 +188,27 @@ void main() {
           storeCategoryId: 14,
         ),
       );
+    });
+
+    testWidgets('by the piece, with what it weighs: asked for once a driver\'s '
+        'load is limited', (tester) async {
+      publicSettings.values['weight_limit_enabled'] = true;
+      await open(tester);
+      await tester.enterText(name, 'Levure');
+      await chooseCategory(tester, 'Pasta, rice & pulses');
+      await tapText(tester, en.save);
+      expect(find.text(en.itemWeightInvalid), findsOneWidget);
+      verifyNever(() => catalog.add(any()));
+
+      await tester.enterText(weight, '500');
+      await tapText(tester, en.save);
+      expect(sent().weightGrams, 500);
+
+      // Each shop chooses the portion of one sold by weight
+      await tapText(tester, en.soldByWeight);
+      expect(weight, findsNothing);
+      await tapText(tester, en.save);
+      expect(sent().weightGrams, isNull);
     });
 
     testWidgets('sold by weight, with its barcode: digits only', (
@@ -447,6 +470,32 @@ void main() {
           storeCategoryId: 1,
         ),
       );
+    });
+
+    testWidgets('by the piece opens with its weight, and is left at once '
+        'untouched', (tester) async {
+      const yeast = CatalogProduct(
+        id: 5,
+        name: 'Levure',
+        unit: SaleUnit.piece,
+        weightGrams: 500,
+        storeCategoryId: 1,
+      );
+      final closed = await open(tester, product: yeast);
+      expect(find.text('500'), findsOneWidget);
+      await tester.enterText(weight, '480');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text(en.unsavedChanges), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(weight, '500');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(await closed, isNull);
     });
 
     testWidgets('one without a category yet is given one', (tester) async {

@@ -78,6 +78,16 @@ class PublicSettingsService {
     return value is num ? value.toDouble() : fallback;
   }
 
+  /// A yes-or-no setting, [fallback] when the server has not given it.
+  bool flag(String key, {required bool fallback}) {
+    final value = _values[key];
+    return value is bool ? value : fallback;
+  }
+
+  /// Whether the manager limits what a driver carries: a dish or a product is
+  /// not saved without its weight.
+  bool get limitsWeight => flag('weight_limit_enabled', fallback: false);
+
   /// The Mapbox public token of the maps ('' until the server gave one).
   String get mapToken => text('app_mapbox_access_token');
 

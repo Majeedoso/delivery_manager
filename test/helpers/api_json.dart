@@ -311,6 +311,7 @@ Map<String, dynamic> catalogProductJson({
   int id = 4,
   String name = 'Semoule fine',
   String unit = 'kg',
+  int? weightGrams,
   String? barcode = '6130012345676',
   String? imageUrl = 'http://test.local/storage/catalog/semoule.jpg',
   int? storeCategoryId = 1,
@@ -318,6 +319,7 @@ Map<String, dynamic> catalogProductJson({
   'id': id,
   'name': name,
   'unit': unit,
+  'weight_grams': weightGrams,
   'barcode': barcode,
   'image_url': imageUrl,
   'store_category_id': storeCategoryId,
@@ -809,6 +811,20 @@ Map<String, dynamic> commissionJson({
     'system_manager_order_percentage': own,
     'effective_order_percentage': effective,
   },
+};
+
+/// The most a driver carries in one order as `/manager/driver-weight-limits`
+/// sends it: their own limit (null: the general one) and the one that counts.
+Map<String, dynamic> weightLimitJson({
+  int id = 12,
+  String name = 'Karim',
+  int? own,
+  int effective = 15,
+}) => {
+  'id': id,
+  'name': name,
+  'max_weight_kg': own,
+  'effective_max_weight_kg': effective,
 };
 
 /// GET /manager/restaurant-commissions (or /manager/driver-commissions,

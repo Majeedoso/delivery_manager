@@ -24,7 +24,11 @@ void main() {
           'key': entry.key,
           'value': entry.value,
           'description': 'A setting',
-          'type': entry.value is String ? 'string' : 'integer',
+          'type': switch (entry.value) {
+            String() => 'string',
+            bool() => 'boolean',
+            _ => 'integer',
+          },
         },
     ],
     'count': values.length,
@@ -72,6 +76,22 @@ void main() {
     expect(settings.otpResendWaitSeconds, 120);
     expect(settings.mapDefaultLatitude, closeTo(36.2475, 0.0001));
     expect(settings.mapDefaultLongitude, closeTo(0.9211, 0.0001));
+  });
+
+  test('no weight is asked until the server says it limits it', () async {
+    final settings = service();
+    expect(settings.limitsWeight, isFalse);
+
+    for (final (given, isLimited) in [
+      (true, true),
+      (false, false),
+      ('1', false),
+    ]) {
+      serverGives({'weight_limit_enabled': given});
+      await settings.refresh();
+
+      expect(settings.limitsWeight, isLimited, reason: 'given $given');
+    }
   });
 
   test('remembers the last values for the next start', () async {

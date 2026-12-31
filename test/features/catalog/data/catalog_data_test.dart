@@ -49,6 +49,15 @@ void main() {
       expect(product.storeCategoryId, 1);
     });
 
+    test('one by the piece says what it weighs, once it is weighed', () {
+      CatalogProduct weighing(int? grams) => CatalogProductModel.fromJson(
+        catalogProductJson(unit: 'piece', weightGrams: grams),
+      );
+
+      expect(weighing(500).weightGrams, 500);
+      expect(weighing(null).weightGrams, isNull);
+    });
+
     test('has no barcode, photo or category until it is given them', () {
       final product = CatalogProductModel.fromJson(
         catalogProductJson(
@@ -156,6 +165,7 @@ void main() {
         const CatalogDraft(
           name: 'Levure',
           unit: SaleUnit.piece,
+          weightGrams: 500,
           barcode: '6130012345676',
           storeCategoryId: 3,
         ),
@@ -164,13 +174,15 @@ void main() {
       expect(backend.last('POST', path).data, {
         'name': 'Levure',
         'unit': 'piece',
+        'weight_grams': 500,
         'barcode': '6130012345676',
         'store_category_id': 3,
       });
       expect(saved.id, 30);
     });
 
-    test('edits one: no barcode and no photo any more are sent empty', () async {
+    test('edits one: no weight, no barcode and no photo any more are sent '
+        'empty', () async {
       backend.reply('PUT', '$path/4', body: ok(catalogProductJson()));
 
       await source.saveProduct(
@@ -186,6 +198,7 @@ void main() {
       expect(backend.last('PUT', '$path/4').data, {
         'name': 'Semoule fine',
         'unit': 'kg',
+        'weight_grams': '',
         'barcode': '',
         'store_category_id': 1,
         'image': '',
@@ -229,6 +242,7 @@ void main() {
         {
           'name': 'Semoule',
           'unit': 'kg',
+          'weight_grams': '',
           'barcode': '',
           'store_category_id': '1',
         },
@@ -239,6 +253,7 @@ void main() {
       expect(sent!.extra['originalData'], {
         'name': 'Semoule',
         'unit': 'kg',
+        'weight_grams': '',
         'barcode': '',
         'store_category_id': 1,
         'image': photo,
@@ -259,6 +274,7 @@ void main() {
         {
           'name': 'Semoule',
           'unit': 'kg',
+          'weight_grams': '',
           'barcode': '',
           'store_category_id': '1',
           '_method': 'PUT',

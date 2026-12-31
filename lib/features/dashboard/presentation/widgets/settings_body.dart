@@ -1,3 +1,5 @@
+import 'package:delivery_manager/core/services/public_settings_service.dart';
+import 'package:delivery_manager/core/services/services_locator.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
@@ -62,6 +64,9 @@ class _SettingsPageBodyState extends State<SettingsPageBody> {
                 context,
                 l10n.settingUpdatedSuccessfully,
               );
+              // This app follows some of them too: whether a dish needs its
+              // weight, the maps
+              sl<PublicSettingsService>().refresh();
             } else if (state.updateStatus == DashboardUpdateStatus.error &&
                 state.updateErrorMessage != null) {
               ErrorSnackBar.show(context, state.updateErrorMessage!);

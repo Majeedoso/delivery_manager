@@ -21,6 +21,8 @@ import 'package:delivery_manager/features/campaigns/domain/entities/campaign.dar
 import 'package:delivery_manager/features/campaigns/domain/repository/base_campaigns_repository.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/domain/repository/base_catalog_repository.dart';
+import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
+import 'package:delivery_manager/features/commissions/domain/repository/base_commissions_repository.dart';
 import 'package:delivery_manager/features/coupons/domain/entities/coupon.dart';
 import 'package:delivery_manager/features/coupons/domain/repository/base_coupons_repository.dart';
 import 'package:delivery_manager/features/dashboard/domain/entities/app_dashboard.dart';
@@ -962,6 +964,7 @@ void main() {
             name: name,
             price: 850,
             preparationMinutes: 20,
+            weightGrams: 450,
             isAvailable: true,
             ingredients: const ['Agneau', 'Oignon'],
             searchKeywords: const ['méchoui', 'grill'],
@@ -994,6 +997,7 @@ void main() {
       expect(read.photoUrl, startsWith('http'), reason: 'its photo');
       expect(read.price, 850);
       expect(read.preparationMinutes, 20);
+      expect(read.weightGrams, 450);
       expect(read.ingredients, ['Agneau', 'Oignon']);
       expect(read.searchKeywords, ['méchoui', 'grill']);
       expect(read.options, {harissa.id: OptionState.extra});
@@ -1155,6 +1159,7 @@ void main() {
             name: 'Huile Elio 5 L',
             price: 650,
             unit: SaleUnit.piece,
+            weightGrams: 4600,
             storeCategoryId: MenuItemDraft.otherProducts,
             barcode: '',
           ),
@@ -1173,6 +1178,7 @@ void main() {
         ['Huile Elio 5 L', 'Semoule fine'],
         reason: 'the newest first',
       );
+      expect((await products('huile')).single.weightGrams, 4600);
       final read = (await products('semoule')).single;
       expect(read.id, semolina.id);
       expect((read.price, read.portionGrams), (60, 500));
@@ -1555,6 +1561,76 @@ void main() {
       );
 
       ok(await settings.updateSetting(most.id, most.value), 'put it back');
+    }, timeout: const Timeout(Duration(minutes: 2)));
+  });
+
+  // The owner's ask, 2026-12-31: a limit of weight, each driver's own
+  group('what a driver can carry', () {
+    test('limited: an order too heavy for every driver is not placed, and goes '
+        'once the manager gives one of them a higher limit', () async {
+      final settings = sl<BaseDashboardRepository>();
+      final weights = sl<BaseCommissionsRepository>();
+      const party = CommissionParty.driverWeights;
+      Future<Commission> carries(double? kilograms) async => ok(
+        await weights.setCommission(
+          CommissionChange(party: party, id: driver.id, percentage: kilograms),
+        ),
+        "the driver's limit",
+      );
+      final limit = (ok(
+        await settings.getSettings(search: 'weight_limit_enabled'),
+        'the switch',
+      )['settings'] as List<AppDashboard>).singleWhere(
+        (s) => s.key == 'weight_limit_enabled',
+      );
+
+      // Two Margheritas of 8 kg: 1 kg more than the general limit
+      ok(
+        await sl<BaseMenuRepository>().saveItem(
+          MenuItemDraft(
+            restaurantId: restaurantId,
+            id: margheritaId,
+            weightGrams: 8000,
+          ),
+        ),
+        'its weight',
+      );
+      ok(await settings.updateSetting(limit.id, '1'), 'switch it on');
+      await sl<PublicSettingsService>().refresh();
+      expect(sl<PublicSettingsService>().limitsWeight, isTrue);
+
+      final drivers = ok(
+        await weights.getCommissions(
+          const CommissionsQuery(party: party, search: 'Driver Live'),
+        ),
+        'the drivers',
+      );
+      expect(drivers.globalPercentage, 15);
+      expect(
+        drivers.items.map((d) => (d.id, d.ownPercentage, d.percentage)),
+        [(driver.id, null, 15)],
+      );
+      final (status, refusal) = await customer.attempt(
+        'POST',
+        '/customer/orders',
+        orderWith(null),
+      );
+      expect((status, refusal['error_code']), (400, 'ORDER_TOO_HEAVY'));
+
+      expect((await carries(20)).percentage, 20);
+      final placed = await customerOrders();
+      final id = placed['id'] as int;
+      if (placed['status'] == 'pending_verification') {
+        await operator.post('/operator/orders/$id/confirm', operatorChecks);
+      }
+      await restaurantOwner.patch('/restaurant/orders/$id/status', {
+        'status': 'restaurant_confirmed',
+      });
+      await carry(id);
+
+      final general = await carries(null);
+      expect((general.ownPercentage, general.percentage), (null, 15));
+      ok(await settings.updateSetting(limit.id, '0'), 'switch it off');
     }, timeout: const Timeout(Duration(minutes: 2)));
   });
 

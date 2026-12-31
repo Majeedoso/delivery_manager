@@ -18,7 +18,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Each restaurant's commission on its dishes, or each driver's on the
 /// delivery fee (the owner's ask, 2026-12-06): the global rate (Settings →
 /// Financials), or one agreed with them, 0 for none. A change applies to the
-/// orders placed (a restaurant) or taken (a driver) after it.
+/// orders placed (a restaurant) or taken (a driver) after it. Or the most each
+/// driver carries in one order, the general limit or their own.
 class CommissionsScreen extends StatefulWidget {
   final CommissionParty party;
 
@@ -64,6 +65,7 @@ class _CommissionsScreenState extends State<CommissionsScreen> {
           child: Text(switch (widget.party) {
             CommissionParty.restaurants => l10n.restaurantCommissions,
             CommissionParty.drivers => l10n.driverCommissions,
+            CommissionParty.driverWeights => l10n.driverWeightLimits,
           }),
         ),
         backgroundColor: isDark ? Colors.black : CommissionsScreen._orange,
@@ -95,7 +97,8 @@ class _CommissionsScreenState extends State<CommissionsScreen> {
                     hintText: switch (widget.party) {
                       CommissionParty.restaurants =>
                         l10n.searchRestaurantsByName,
-                      CommissionParty.drivers => l10n.searchDriversByName,
+                      CommissionParty.drivers ||
+                      CommissionParty.driverWeights => l10n.searchDriversByName,
                     },
                     prefixIcon: const Icon(Icons.search),
                     border: OutlineInputBorder(
@@ -132,7 +135,8 @@ class _CommissionsScreenState extends State<CommissionsScreen> {
       return Center(
         child: Text(switch (widget.party) {
           CommissionParty.restaurants => l10n.noRestaurantsFound,
-          CommissionParty.drivers => l10n.noDriversFound,
+          CommissionParty.drivers ||
+          CommissionParty.driverWeights => l10n.noDriversFound,
         }),
       );
     }
@@ -158,6 +162,7 @@ class _CommissionsScreenState extends State<CommissionsScreen> {
                 child: Text(switch (widget.party) {
                   CommissionParty.restaurants => l10n.restaurantCommissionsHelp,
                   CommissionParty.drivers => l10n.driverCommissionsHelp,
+                  CommissionParty.driverWeights => l10n.driverWeightLimitsHelp,
                 }, style: Theme.of(context).textTheme.bodyMedium),
               );
             }
@@ -173,6 +178,7 @@ class _CommissionsScreenState extends State<CommissionsScreen> {
             }
             final item = state.items[index - 1];
             return _CommissionTile(
+              party: widget.party,
               item: item,
               busy: state.busyId == item.id,
               onTap: () => _edit(context, item, state.globalPercentage),
@@ -188,6 +194,7 @@ class _CommissionsScreenState extends State<CommissionsScreen> {
     showDialog<void>(
       context: context,
       builder: (_) => _CommissionDialog(
+        party: widget.party,
         item: item,
         globalPercentage: globalPercentage ?? item.percentage,
         onSave: (percentage) => bloc.add(
@@ -203,11 +210,13 @@ class _CommissionsScreenState extends State<CommissionsScreen> {
 }
 
 class _CommissionTile extends StatelessWidget {
+  final CommissionParty party;
   final Commission item;
   final bool busy;
   final VoidCallback onTap;
 
   const _CommissionTile({
+    required this.party,
     required this.item,
     required this.busy,
     required this.onTap,
@@ -218,6 +227,7 @@ class _CommissionTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final own = item.ownPercentage;
+    final rate = percentText(own ?? item.percentage);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
@@ -251,11 +261,16 @@ class _CommissionTile extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        own == null
-                            ? l10n.commissionGlobalRate(
-                                percentText(item.percentage),
-                              )
-                            : l10n.commissionOwnRate(percentText(own)),
+                        switch (party) {
+                          CommissionParty.driverWeights =>
+                            own == null
+                                ? l10n.weightLimitGeneral(rate)
+                                : l10n.weightLimitOwn(rate),
+                          _ =>
+                            own == null
+                                ? l10n.commissionGlobalRate(rate)
+                                : l10n.commissionOwnRate(rate),
+                        },
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: own == null
                               ? scheme.onSecondaryContainer
@@ -286,8 +301,10 @@ class _CommissionTile extends StatelessWidget {
   }
 }
 
-/// A rate: the global one, or their own from 0 to 100.
+/// A rate: the global one, or their own from 0 to 100; a driver's weight limit,
+/// from 1 to 1000 kg.
 class _CommissionDialog extends StatefulWidget {
+  final CommissionParty party;
   final Commission item;
   final double globalPercentage;
 
@@ -295,6 +312,7 @@ class _CommissionDialog extends StatefulWidget {
   final ValueChanged<double?> onSave;
 
   const _CommissionDialog({
+    required this.party,
     required this.item,
     required this.globalPercentage,
     required this.onSave,
@@ -313,6 +331,8 @@ class _CommissionDialogState extends State<_CommissionDialog> {
   );
   bool _invalid = false;
 
+  bool get _isWeight => widget.party == CommissionParty.driverWeights;
+
   @override
   void dispose() {
     _rate.dispose();
@@ -326,7 +346,10 @@ class _CommissionDialogState extends State<_CommissionDialog> {
       return;
     }
     final rate = parseTypedAmount(_rate.text);
-    if (rate == null || rate < 0 || rate > 100) {
+    if (rate == null ||
+        (_isWeight
+            ? rate < 1 || rate > 1000 || rate % 1 != 0
+            : rate < 0 || rate > 100)) {
       setState(() => _invalid = true);
       return;
     }
@@ -337,6 +360,7 @@ class _CommissionDialogState extends State<_CommissionDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final global = percentText(widget.globalPercentage);
     return AlertDialog(
       title: Text(
         restaurantLabel(l10n, widget.item.name, widget.item.isStore),
@@ -350,7 +374,9 @@ class _CommissionDialogState extends State<_CommissionDialog> {
             child: SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(
-                l10n.useGlobalCommission(percentText(widget.globalPercentage)),
+                _isWeight
+                    ? l10n.useGeneralWeightLimit(global)
+                    : l10n.useGlobalCommission(global),
               ),
               value: _global,
               onChanged: (on) => setState(() {
@@ -367,15 +393,21 @@ class _CommissionDialogState extends State<_CommissionDialog> {
               child: TextField(
                 controller: _rate,
                 autofocus: true,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
+                keyboardType: TextInputType.numberWithOptions(
+                  decimal: !_isWeight,
                 ),
                 onChanged: (_) {
                   if (_invalid) setState(() => _invalid = false);
                 },
                 decoration: InputDecoration(
-                  labelText: l10n.commissionPercentLabel,
-                  errorText: _invalid ? l10n.commissionPercentInvalid : null,
+                  labelText: _isWeight
+                      ? l10n.weightLimitLabel
+                      : l10n.commissionPercentLabel,
+                  errorText: !_invalid
+                      ? null
+                      : _isWeight
+                      ? l10n.weightLimitInvalid
+                      : l10n.commissionPercentInvalid,
                   border: const OutlineInputBorder(),
                 ),
               ),

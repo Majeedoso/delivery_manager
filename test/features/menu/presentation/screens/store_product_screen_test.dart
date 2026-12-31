@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/locator.dart';
 import '../../../../helpers/platform.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
@@ -58,6 +59,14 @@ void main() {
     id: 9,
     name: 'Sucre blanc',
     unit: SaleUnit.kg,
+    storeCategoryId: 2,
+    barcode: code,
+  );
+  const yeast = CatalogProduct(
+    id: 7,
+    name: 'Levure',
+    unit: SaleUnit.piece,
+    weightGrams: 500,
     storeCategoryId: 2,
     barcode: code,
   );
@@ -156,6 +165,7 @@ void main() {
   final price = field('price');
   final barcode = field('barcode');
   final grams = field('grams');
+  final weight = field('weight');
 
   String typedIn(WidgetTester tester, Finder field) => tester
       .widget<EditableText>(
@@ -242,10 +252,30 @@ void main() {
           name: 'Levure',
           price: 25,
           unit: SaleUnit.piece,
+          weightGrams: MenuItemDraft.notWeighed,
           storeCategoryId: 2,
           barcode: '',
         ),
       );
+    });
+
+    testWidgets('what a piece weighs is asked for once a driver\'s load is '
+        'limited; what is sold by weight says it already', (tester) async {
+      publicSettings.values['weight_limit_enabled'] = true;
+      await open(tester);
+      await fillIn(tester);
+      await tapText(tester, en.save);
+      expect(find.text(en.itemWeightInvalid), findsOneWidget);
+      verifyNever(() => form.add(any(that: isA<SaveProductEvent>())));
+
+      await tester.enterText(weight, '500');
+      await tapText(tester, en.save);
+      expect(sent().weightGrams, 500);
+
+      await tapText(tester, en.soldByWeight);
+      expect(weight, findsNothing);
+      await tapText(tester, en.save);
+      expect(sent().weightGrams, isNull);
     });
 
     testWidgets('by weight: the weight, its price, and the kilogram\'s', (
@@ -393,6 +423,7 @@ void main() {
           name: 'Kefta',
           price: 80,
           unit: SaleUnit.piece,
+          weightGrams: MenuItemDraft.notWeighed,
           storeCategoryId: 5,
           barcode: '',
         ),
@@ -630,6 +661,26 @@ void main() {
       expect(sent().storeCategoryId, 2);
     });
 
+    testWidgets('one by the piece comes with its weight, which goes with it; '
+        'one typed here stays', (tester) async {
+      await open(tester);
+      await suggest(tester, const [yeast]);
+      await tapText(tester, 'Levure');
+      expect(typedIn(tester, weight), '500');
+
+      await tap(tester, find.byTooltip(en.clearName));
+      expect(typedIn(tester, weight), isEmpty);
+
+      await tester.enterText(weight, '480');
+      await suggest(tester, const [
+        CatalogProduct(id: 9, name: 'Bougies', unit: SaleUnit.piece),
+      ]);
+      await tapText(tester, 'Bougies');
+      expect(typedIn(tester, weight), '480', reason: 'the catalog has none');
+      await tap(tester, find.byTooltip(en.clearName));
+      expect(typedIn(tester, weight), '480');
+    });
+
     testWidgets('its name can be completed; emptied, the product is no longer '
         'the catalog\'s', (tester) async {
       await open(tester);
@@ -732,12 +783,14 @@ void main() {
         'the first stays', (tester) async {
       await open(tester);
       await scan(tester, code);
-      await answer(tester, const ProductFormState(found: sugar));
+      await answer(tester, const ProductFormState(found: yeast));
+      expect(typedIn(tester, weight), '500');
 
       await scan(tester, '96385074');
       await answer(tester, const ProductFormState(isUnknownBarcode: true));
 
       expect(typedIn(tester, name), isEmpty);
+      expect(typedIn(tester, weight), isEmpty);
       expect(find.text(en.chosenFromCatalog), findsNothing);
       expect(find.text(en.barcodeUnknown), findsOneWidget);
     });
@@ -815,7 +868,9 @@ void main() {
       expect(await closed, (product: semolina));
     });
 
-    testWidgets('loses its photo and its barcode', (tester) async {
+    testWidgets('loses its photo and its barcode, and keeps its weight', (
+      tester,
+    ) async {
       await open(
         tester,
         product: const MenuItem(
@@ -823,6 +878,7 @@ void main() {
           categoryId: 31,
           name: 'Semoule',
           price: 60,
+          weightGrams: 500,
           photoUrl: 'http://test.local/storage/menu_items/semoule.jpg',
           barcode: code,
         ),
@@ -833,6 +889,7 @@ void main() {
 
       final draft = sent();
       expect((draft.withoutPhoto, draft.barcode), (true, ''));
+      expect(draft.weightGrams, 500);
     });
 
     testWidgets('is deleted only once confirmed: it closes with none', (

@@ -91,6 +91,8 @@ class AppRoutes {
   // Each restaurant's and each driver's own commission (Platform settings → Commissions)
   static const String restaurantCommissions = '/restaurant-commissions';
   static const String driverCommissions = '/driver-commissions';
+  // The most each driver carries in one order (Platform settings → Drivers)
+  static const String driverWeightLimits = '/driver-weight-limits';
 
   // Every order, and one whole with its timeline (arguments {'id': int});
   // the orders of a code or a campaign: {'couponId' or 'campaignId': int,

@@ -24,10 +24,13 @@ class _MockRepository extends Mock implements BaseCommissionsRepository {}
 /// 2026-12-06), as the server lists them (`/manager/restaurant-commissions`,
 /// `/manager/driver-commissions`) and sets them
 /// (`/manager/restaurants/{id}/commission`, `/manager/drivers/{id}/commission`):
-/// their own rate, or null for the global one; 0 is a rate.
+/// their own rate, or null for the global one; 0 is a rate. And the most each
+/// driver carries in one order (2026-12-31), on `/manager/driver-weight-limits`
+/// and `/manager/drivers/{id}/weight-limit`.
 void main() {
   const restaurants = CommissionParty.restaurants;
   const drivers = CommissionParty.drivers;
+  const weights = CommissionParty.driverWeights;
   const change = CommissionChange(party: restaurants, id: 4, percentage: 7.5);
 
   setUpAll(() {
@@ -170,6 +173,48 @@ void main() {
         backend.last('GET', '/manager/driver-commissions').query['search'],
         'kar',
       );
+    });
+
+    test('lists what each driver carries, with the general limit', () async {
+      backend.reply(
+        'GET',
+        '/manager/driver-weight-limits',
+        body: {
+          ...commissionsJson([
+            weightLimitJson(own: 60, effective: 60),
+            weightLimitJson(id: 13, name: 'Samir'),
+          ]),
+          'global_max_weight_kg': 15,
+        },
+      );
+
+      final page = await source.getCommissions(
+        const CommissionsQuery(party: weights),
+      );
+
+      expect(
+        [for (final driver in page.items) (driver.ownPercentage, driver.percentage)],
+        [(60, 60), (null, 15)],
+      );
+      expect(page.globalPercentage, 15);
+    });
+
+    test('sets the most a driver carries, by their user id', () async {
+      const path = '/manager/drivers/12/weight-limit';
+      backend.reply(
+        'PUT',
+        path,
+        body: ok(weightLimitJson(own: 60, effective: 60)),
+      );
+
+      final driver = await source.setCommission(
+        const CommissionChange(party: weights, id: 12, percentage: 60),
+      );
+      expect(driver.ownPercentage, 60);
+      expect(backend.last('PUT', path).json, {'max_weight_kg': 60});
+
+      await source.setCommission(const CommissionChange(party: weights, id: 12));
+      expect(backend.last('PUT', path).json, {'max_weight_kg': null});
     });
 
     test('sets a restaurant\'s own rate', () async {

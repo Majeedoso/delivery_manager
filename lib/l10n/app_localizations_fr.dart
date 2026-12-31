@@ -1729,7 +1729,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxItemsPerOrderRole => 'Plats différents dans une commande';
 
   @override
-  String get settingMaxItemsPerOrderHelp => 'Une commande avec plus de plats différents que ce nombre est refusée. Cela garde une commande à ce qu\'une cuisine et un livreur peuvent gérer à la fois.';
+  String get settingMaxItemsPerOrderHelp => 'Une commande avec plus de plats différents que ce nombre est refusée. Cela garde une commande à ce qu\'une cuisine et un livreur peuvent gérer à la fois. Tant que le poids d\'une commande est limité, cela ne vaut que pour les commandes à emporter et sur place.';
 
   @override
   String get settingMaxItemsPerShopOrderName => 'Produits par commande (magasins)';
@@ -1738,7 +1738,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxItemsPerShopOrderRole => 'Produits différents dans une commande à un magasin';
 
   @override
-  String get settingMaxItemsPerShopOrderHelp => 'Une commande à un magasin avec plus de produits différents que ce nombre est refusée. Les magasins ont leur propre limite, car les courses comptent plus de lignes qu\'un repas.';
+  String get settingMaxItemsPerShopOrderHelp => 'Une commande à un magasin avec plus de produits différents que ce nombre est refusée. Les magasins ont leur propre limite, car les courses comptent plus de lignes qu\'un repas. Tant que le poids d\'une commande est limité, cela ne vaut que pour les retraits en magasin.';
 
   @override
   String get settingMaxQuantityPerItemName => 'Portions par plat';
@@ -1747,7 +1747,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxQuantityPerItemRole => 'Portions d\'un même plat dans une commande';
 
   @override
-  String get settingMaxQuantityPerItemHelp => 'La plus grande quantité d\'un même plat qu\'un client peut commander. Une quantité plus grande est refusée avec un message.';
+  String get settingMaxQuantityPerItemHelp => 'La plus grande quantité d\'un même plat qu\'un client peut commander. Une quantité plus grande est refusée avec un message. Tant que le poids d\'une commande est limité, cela ne vaut que pour les commandes à emporter et sur place.';
 
   @override
   String get settingMaxQuantityPerShopItemName => 'Quantité par produit (magasins)';
@@ -1756,7 +1756,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxQuantityPerShopItemRole => 'Quantité d\'un même produit dans une commande à un magasin';
 
   @override
-  String get settingMaxQuantityPerShopItemHelp => 'La plus grande quantité d\'un même produit qu\'un client peut commander à un magasin. Pour un produit vendu au poids, elle compte les portions : 50 × 500 g font 25 kg. Une quantité plus grande est refusée avec un message.';
+  String get settingMaxQuantityPerShopItemHelp => 'La plus grande quantité d\'un même produit qu\'un client peut commander à un magasin. Pour un produit vendu au poids, elle compte les portions : 50 × 500 g font 25 kg. Une quantité plus grande est refusée avec un message. Tant que le poids d\'une commande est limité, cela ne vaut que pour les retraits en magasin.';
 
   @override
   String get settingAmountRoundingStepName => 'Pas d\'arrondi';
@@ -4163,4 +4163,79 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeMyApp => 'Mon application';
+
+  @override
+  String get weightInGramsOptional => 'Poids en grammes (facultatif)';
+
+  @override
+  String get itemWeightHint => 'Avec son emballage : il indique quels livreurs peuvent porter la commande';
+
+  @override
+  String get itemWeightInvalid => 'Écrivez un poids de 1 à 100000 grammes';
+
+  @override
+  String get kilogramsAbbr => 'kg';
+
+  @override
+  String get gramsAbbr => 'g';
+
+  @override
+  String get settingsSectionWeight => 'Poids d\'une commande';
+
+  @override
+  String get settingWeightLimitEnabledName => 'Limiter ce que porte un livreur';
+
+  @override
+  String get settingWeightLimitEnabledRole => 'Une livraison ne va qu\'aux livreurs qui peuvent porter son poids';
+
+  @override
+  String get settingWeightLimitEnabledHelp => 'Chaque plat et chaque produit a un poids, et chaque livreur un maximum qu\'il peut porter dans une commande. Seuls les livreurs qui peuvent porter une commande en sont avertis, la voient et peuvent l\'accepter. Une commande trop lourde pour tous les livreurs disponibles n\'est pas passée, et le client lit pourquoi. Un plat ou un produit nouveau ou modifié doit alors avoir son poids : une application Restaurant ou Store pas encore mise à jour ne peut pas en ajouter. Les limites du nombre de plats et de produits ne valent plus que pour les commandes à emporter et sur place. Désactivé, chaque commande est proposée à tous les livreurs.';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgName => 'Le plus que porte un livreur';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgRole => 'Dans une commande, pour un livreur sans limite propre';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgHelp => 'La commande la plus lourde proposée à un livreur à qui vous n\'avez donné aucune limite propre, en kilogrammes. Ceux qui ont une voiture peuvent avoir plus : écrivez-le pour chacun dans les limites de poids des livreurs. Chaque commande compte seule : un livreur qui en a trois peut porter trois fois plus.';
+
+  @override
+  String get settingDefaultItemWeightGramsName => 'Poids d\'un article sans poids';
+
+  @override
+  String get settingDefaultItemWeightGramsRole => 'Ce que compte un plat ou un produit tant que son poids n\'est pas écrit';
+
+  @override
+  String get settingDefaultItemWeightGramsHelp => 'Les plats et les produits ajoutés avant les poids n\'en ont pas. Chacun compte pour ce nombre de grammes tant que son restaurant, son magasin ou vous n\'avez pas écrit le sien. Un produit vendu au poids compte toujours pour le poids auquel il est vendu.';
+
+  @override
+  String get driverWeightLimits => 'Limites de poids des livreurs';
+
+  @override
+  String get driverWeightLimitsEntryHint => 'Ce que chacun peut porter : en scooter, en voiture…';
+
+  @override
+  String get driverWeightLimitsHelp => 'Une commande plus lourde que la limite d\'un livreur ne lui est pas proposée. Un livreur sans limite propre a la limite générale. Les limites comptent tant que « Limiter ce que porte un livreur » est activé.';
+
+  @override
+  String weightLimitGeneral(String kg) {
+    return 'Limite générale · $kg kg';
+  }
+
+  @override
+  String weightLimitOwn(String kg) {
+    return 'Limite propre · $kg kg';
+  }
+
+  @override
+  String useGeneralWeightLimit(String kg) {
+    return 'Appliquer la limite générale ($kg kg)';
+  }
+
+  @override
+  String get weightLimitLabel => 'Maximum par commande (kg)';
+
+  @override
+  String get weightLimitInvalid => 'Saisissez des kilogrammes entiers, de 1 à 1000';
 }

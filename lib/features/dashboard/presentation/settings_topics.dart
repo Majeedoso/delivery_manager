@@ -140,6 +140,22 @@ List<SettingsTopic> settingsTopics(
           'max_driver_concurrent_orders',
           'max_arrival_notices',
         ]),
+        section(
+          l10n.settingsSectionWeight,
+          [
+            'weight_limit_enabled',
+            'default_driver_max_weight_kg',
+            'default_item_weight_grams',
+          ],
+          [
+            (
+              icon: Icons.scale_outlined,
+              title: l10n.driverWeightLimits,
+              hint: l10n.driverWeightLimitsEntryHint,
+              route: AppRoutes.driverWeightLimits,
+            ),
+          ],
+        ),
         section(l10n.settingsSectionFindingDriver, [
           'wait_for_driver_before_preparing',
           'no_driver_customer_minutes',

@@ -6,17 +6,20 @@ extension CommissionPartyJson on CommissionParty {
   String get rateKey => switch (this) {
     CommissionParty.restaurants => 'system_manager_order_percentage',
     CommissionParty.drivers => 'system_manager_delivery_fee_percentage',
+    CommissionParty.driverWeights => 'max_weight_kg',
   };
 
   /// The rate charged: its own, or the global one.
   String get effectiveKey => switch (this) {
     CommissionParty.restaurants => 'effective_order_percentage',
     CommissionParty.drivers => 'effective_delivery_fee_percentage',
+    CommissionParty.driverWeights => 'effective_max_weight_kg',
   };
 
   String get globalKey => switch (this) {
     CommissionParty.restaurants => 'global_order_percentage',
     CommissionParty.drivers => 'global_delivery_fee_percentage',
+    CommissionParty.driverWeights => 'global_max_weight_kg',
   };
 }
 

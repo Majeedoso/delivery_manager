@@ -29,7 +29,8 @@ manager confirms it, and a second answer is refused in the app's language → th
 order delivered: the platform owes the restaurant the 20 % it took off; paying more is refused,
 in the app's language; paid, it owes nothing more, and the restaurant's archive lists the
 payment → the most a customer may add to the delivery fee, raised: it counts at once, and the
-order's page says who added what → the account's name and phone corrected → sign out → a forgotten password reset by emailed code, and signed
+order's page says who added what → a limit of weight, each driver's own: an order too heavy for
+all of them is not placed, and goes once one of them has a higher limit → the account's name and phone corrected → sign out → a forgotten password reset by emailed code, and signed
 in with the new one.
 
 The customer, the restaurant, the drivers and the operators play their part through the API

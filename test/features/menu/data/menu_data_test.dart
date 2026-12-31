@@ -68,12 +68,15 @@ void main() {
       final dish = MenuItemModel.fromJson(
         dishJson(
           photo: 'https://api.example.dz/storage/menu-items/3/m.jpg',
+          weight: 380,
           options: {1: 'no', 2: 'extra', 5: 'normal'},
         ),
       );
 
       expect(dish.categoryId, 3);
       expect((dish.price, dish.preparationMinutes), (450, 15));
+      expect(dish.weightGrams, 380);
+      expect(dish.withAvailable(false).weightGrams, 380);
       expect(dish.photoUrl, endsWith('/3/m.jpg'));
       expect(dish.ingredients, ['Tomate', 'Mozzarella']);
       expect(dish.searchKeywords, ['pizza']);
@@ -111,6 +114,7 @@ void main() {
       );
 
       expect(yeast.portionGrams, isNull);
+      expect(yeast.weightGrams, isNull, reason: 'not weighed yet');
       expect(yeast.storeCategoryId, isNull);
       expect(yeast.barcode, isNull);
     });
@@ -267,6 +271,7 @@ void main() {
             name: 'Margherita',
             price: 450,
             preparationMinutes: 15,
+            weightGrams: 380,
             isAvailable: true,
             ingredients: ['Tomate'],
             searchKeywords: [],
@@ -281,6 +286,7 @@ void main() {
         'name': 'Margherita',
         'price': 450,
         'preparation_time_minutes': 15,
+        'weight_grams': 380,
         'is_available': true,
         'ingredients': ['Tomate'],
         'search_keywords': <String>[],
@@ -323,6 +329,7 @@ void main() {
           restaurantId: 4,
           id: 21,
           name: 'Margherita',
+          weightGrams: MenuItemDraft.notWeighed,
           isAvailable: false,
           ingredients: const ['Tomate', 'Basilic'],
           searchKeywords: const [],
@@ -337,6 +344,7 @@ void main() {
         'ingredients[0]': 'Tomate',
         'ingredients[1]': 'Basilic',
         'search_keywords': '',
+        'weight_grams': '',
       };
       final form = backend.last('POST', '$items/21').data as FormData;
       expect(
@@ -456,6 +464,7 @@ void main() {
           restaurantId: 4,
           id: 51,
           unit: SaleUnit.piece,
+          weightGrams: MenuItemDraft.notWeighed,
           storeCategoryId: MenuItemDraft.otherProducts,
           barcode: '',
         ),
@@ -463,6 +472,7 @@ void main() {
 
       expect(backend.last('PUT', '$items/51').json, {
         'unit': 'piece',
+        'weight_grams': null,
         'store_category_id': null,
         'barcode': '',
       });

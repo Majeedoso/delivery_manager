@@ -4,7 +4,11 @@ import 'package:equatable/equatable.dart';
 /// ask, 2026-12-06): a restaurant on its dishes (the global rate is
 /// system_manager_order_percentage), a driver on each delivery fee
 /// (system_manager_delivery_fee_percentage).
-enum CommissionParty { restaurants, drivers }
+///
+/// [driverWeights] is the most each driver carries in one order (the owner's
+/// ask, 2026-12-31), general or agreed with them just the same: its numbers
+/// are whole kilograms, not percentages.
+enum CommissionParty { restaurants, drivers, driverWeights }
 
 /// A restaurant's or a driver's commission. Its own rate is agreed with the
 /// manager; without one it pays the global rate (Platform settings → Commissions). 0 is

@@ -165,6 +165,11 @@ class ApiConstance {
       "/manager/driver-commissions";
   static String managerDriverCommissionPath(int id) =>
       "/manager/drivers/$id/commission";
+  // The most each driver carries in one order (null: the general limit)
+  static const String managerDriverWeightLimitsPath =
+      "/manager/driver-weight-limits";
+  static String managerDriverWeightLimitPath(int id) =>
+      "/manager/drivers/$id/weight-limit";
   // Every order, of a group and some days; one whole, with its timeline
   static const String managerOrdersPath = "/manager/orders";
   static String managerOrderPath(int id) => "/manager/orders/$id";

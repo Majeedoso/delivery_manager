@@ -64,6 +64,21 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingMaxDriverConcurrentOrdersRole,
     help: l10n.settingMaxDriverConcurrentOrdersHelp,
   ),
+  'weight_limit_enabled' => SettingTexts(
+    name: l10n.settingWeightLimitEnabledName,
+    role: l10n.settingWeightLimitEnabledRole,
+    help: l10n.settingWeightLimitEnabledHelp,
+  ),
+  'default_driver_max_weight_kg' => SettingTexts(
+    name: l10n.settingDefaultDriverMaxWeightKgName,
+    role: l10n.settingDefaultDriverMaxWeightKgRole,
+    help: l10n.settingDefaultDriverMaxWeightKgHelp,
+  ),
+  'default_item_weight_grams' => SettingTexts(
+    name: l10n.settingDefaultItemWeightGramsName,
+    role: l10n.settingDefaultItemWeightGramsRole,
+    help: l10n.settingDefaultItemWeightGramsHelp,
+  ),
   'fixed_delivery_fee' => SettingTexts(
     name: l10n.settingFixedDeliveryFeeName,
     role: l10n.settingFixedDeliveryFeeRole,
@@ -436,6 +451,8 @@ String? settingUnit(AppLocalizations l10n, String key, num count) =>
       'driver_bonus_max_per_day' => l10n.currency,
       _ when key.endsWith('_percentage') => '%',
       _ when key.endsWith('_km') => l10n.km,
+      _ when key.endsWith('_kg') => l10n.kilogramsAbbr,
+      _ when key.endsWith('_grams') => l10n.gramsAbbr,
       _ when key.endsWith('_kmh') => l10n.kmPerHourAbbr,
       _ when key.endsWith('_minutes') => l10n.minutesAbbr,
       _ when key.endsWith('_seconds') => l10n.secondsAbbr,

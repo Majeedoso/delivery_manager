@@ -68,6 +68,15 @@ class FakePublicSettings implements PublicSettingsService {
   }
 
   @override
+  bool flag(String key, {required bool fallback}) {
+    final value = values[key];
+    return value is bool ? value : fallback;
+  }
+
+  @override
+  bool get limitsWeight => flag('weight_limit_enabled', fallback: false);
+
+  @override
   String get mapToken => text('app_mapbox_access_token');
 
   @override

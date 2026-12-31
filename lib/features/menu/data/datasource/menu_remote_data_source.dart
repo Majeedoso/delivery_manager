@@ -139,6 +139,8 @@ class MenuRemoteDataSource implements BaseMenuRemoteDataSource {
             'search_keywords': ?draft.searchKeywords,
             'unit': ?draft.unit?.name,
             'portion_grams': ?draft.portionGrams,
+            if (draft.weightGrams case final grams?)
+              'weight_grams': grams == MenuItemDraft.notWeighed ? null : grams,
             if (draft.storeCategoryId case final id?)
               'store_category_id': id == MenuItemDraft.otherProducts
                   ? null

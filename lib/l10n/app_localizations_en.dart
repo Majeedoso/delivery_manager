@@ -1729,7 +1729,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxItemsPerOrderRole => 'Different dishes in one order';
 
   @override
-  String get settingMaxItemsPerOrderHelp => 'An order with more different dishes than this is refused. It keeps one order to what a kitchen and a driver can handle at once.';
+  String get settingMaxItemsPerOrderHelp => 'An order with more different dishes than this is refused. It keeps one order to what a kitchen and a driver can handle at once. While the weight of an order is limited, this counts for pickup and dine-in only.';
 
   @override
   String get settingMaxItemsPerShopOrderName => 'Products per store order';
@@ -1738,7 +1738,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxItemsPerShopOrderRole => 'Different products in one order from a store';
 
   @override
-  String get settingMaxItemsPerShopOrderHelp => 'An order from a store with more different products than this is refused. Stores have their own limit because shopping has more lines than a meal.';
+  String get settingMaxItemsPerShopOrderHelp => 'An order from a store with more different products than this is refused. Stores have their own limit because shopping has more lines than a meal. While the weight of an order is limited, this counts for pickup only.';
 
   @override
   String get settingMaxQuantityPerItemName => 'Portions per dish';
@@ -1747,7 +1747,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxQuantityPerItemRole => 'Portions of one dish in one order';
 
   @override
-  String get settingMaxQuantityPerItemHelp => 'The largest quantity of one dish a customer can order. A larger quantity is refused with a message.';
+  String get settingMaxQuantityPerItemHelp => 'The largest quantity of one dish a customer can order. A larger quantity is refused with a message. While the weight of an order is limited, this counts for pickup and dine-in only.';
 
   @override
   String get settingMaxQuantityPerShopItemName => 'Quantity per store product';
@@ -1756,7 +1756,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxQuantityPerShopItemRole => 'Quantity of one product in one order from a store';
 
   @override
-  String get settingMaxQuantityPerShopItemHelp => 'The largest quantity of one product a customer can order from a store. For a product sold by weight it counts portions: 50 × 500 g is 25 kg. A larger quantity is refused with a message.';
+  String get settingMaxQuantityPerShopItemHelp => 'The largest quantity of one product a customer can order from a store. For a product sold by weight it counts portions: 50 × 500 g is 25 kg. A larger quantity is refused with a message. While the weight of an order is limited, this counts for pickup only.';
 
   @override
   String get settingAmountRoundingStepName => 'Rounding step';
@@ -4163,4 +4163,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeMyApp => 'My app';
+
+  @override
+  String get weightInGramsOptional => 'Weight in grams (optional)';
+
+  @override
+  String get itemWeightHint => 'With its packaging: it tells which drivers can carry the order';
+
+  @override
+  String get itemWeightInvalid => 'Write a weight from 1 to 100000 grams';
+
+  @override
+  String get kilogramsAbbr => 'kg';
+
+  @override
+  String get gramsAbbr => 'g';
+
+  @override
+  String get settingsSectionWeight => 'Weight of an order';
+
+  @override
+  String get settingWeightLimitEnabledName => 'Limit what a driver carries';
+
+  @override
+  String get settingWeightLimitEnabledRole => 'A delivery goes only to the drivers who can carry its weight';
+
+  @override
+  String get settingWeightLimitEnabledHelp => 'Each dish and product has a weight, and each driver the most they can carry in one order. Only the drivers who can carry an order are notified of it, see it and can accept it. One too heavy for every driver available is not placed, and the customer is told why. A new or edited dish or product then needs its weight: a Restaurant or Store app not updated yet cannot add one. The limits on the number of dishes and products count for pickup and dine-in only. Switched off, every driver is offered every order.';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgName => 'The most a driver carries';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgRole => 'In one order, for a driver without a limit of their own';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgHelp => 'The heaviest order offered to a driver you gave no limit of their own, in kilograms. Those who drive a car can have more: write it for each of them in the drivers\' weight limits. Each order counts alone: a driver with three orders may carry three times as much.';
+
+  @override
+  String get settingDefaultItemWeightGramsName => 'Weight of an item without one';
+
+  @override
+  String get settingDefaultItemWeightGramsRole => 'What a dish or a product counts for until its weight is written';
+
+  @override
+  String get settingDefaultItemWeightGramsHelp => 'The dishes and products added before the weights have none. Each counts for this many grams until its restaurant, its store or you write its own. A product sold by weight always counts for the weight it is sold in.';
+
+  @override
+  String get driverWeightLimits => 'Drivers\' weight limits';
+
+  @override
+  String get driverWeightLimitsEntryHint => 'What each one can carry: on a scooter, in a car…';
+
+  @override
+  String get driverWeightLimitsHelp => 'An order heavier than a driver\'s limit is not offered to them. A driver without a limit of their own has the general one. The limits count while \"Limit what a driver carries\" is on.';
+
+  @override
+  String weightLimitGeneral(String kg) {
+    return 'General limit · $kg kg';
+  }
+
+  @override
+  String weightLimitOwn(String kg) {
+    return 'Own limit · $kg kg';
+  }
+
+  @override
+  String useGeneralWeightLimit(String kg) {
+    return 'Use the general limit ($kg kg)';
+  }
+
+  @override
+  String get weightLimitLabel => 'Most in one order (kg)';
+
+  @override
+  String get weightLimitInvalid => 'Enter whole kilograms, from 1 to 1000';
 }

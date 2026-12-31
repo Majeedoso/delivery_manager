@@ -75,6 +75,10 @@ class MenuItem extends MenuRow {
   /// piece.
   final int? portionGrams;
 
+  /// What one weighs, for a dish or a product by the piece; null for one not
+  /// weighed yet.
+  final int? weightGrams;
+
   /// A product's category among the stores' own; null for the other products.
   final int? storeCategoryId;
   final String? barcode;
@@ -91,6 +95,7 @@ class MenuItem extends MenuRow {
     this.searchKeywords = const [],
     this.options = const {},
     this.portionGrams,
+    this.weightGrams,
     this.storeCategoryId,
     this.barcode,
   });
@@ -107,6 +112,7 @@ class MenuItem extends MenuRow {
     searchKeywords: searchKeywords,
     options: options,
     portionGrams: portionGrams,
+    weightGrams: weightGrams,
     storeCategoryId: storeCategoryId,
     barcode: barcode,
   );
@@ -124,6 +130,7 @@ class MenuItem extends MenuRow {
     searchKeywords,
     options,
     portionGrams,
+    weightGrams,
     storeCategoryId,
     barcode,
   ];
@@ -251,6 +258,9 @@ class MenuItemDraft extends Equatable {
   /// The [storeCategoryId] of a product that is in none of them.
   static const otherProducts = 0;
 
+  /// The [weightGrams] of one not weighed yet.
+  static const notWeighed = 0;
+
   final int restaurantId;
   final int? id;
 
@@ -267,6 +277,9 @@ class MenuItemDraft extends Equatable {
   /// weight.
   final SaleUnit? unit;
   final int? portionGrams;
+
+  /// What one weighs, for a dish or a product by the piece.
+  final int? weightGrams;
   final int? storeCategoryId;
 
   /// '' for a product without one.
@@ -293,6 +306,7 @@ class MenuItemDraft extends Equatable {
     this.searchKeywords,
     this.unit,
     this.portionGrams,
+    this.weightGrams,
     this.storeCategoryId,
     this.barcode,
     this.catalogProductId,
@@ -313,6 +327,7 @@ class MenuItemDraft extends Equatable {
     searchKeywords,
     unit,
     portionGrams,
+    weightGrams,
     storeCategoryId,
     barcode,
     catalogProductId,

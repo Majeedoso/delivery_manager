@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/widgets/scan_barcode_button.dart';
+import 'package:delivery_manager/core/widgets/weight_field.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/presentation/widgets/product_photo_field.dart';
 import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
@@ -64,6 +65,11 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
     text: _weight == null ? '${widget.product?.portionGrams}' : null,
   );
 
+  /// What one weighs, sold by the piece.
+  late final _pieceWeight = TextEditingController(
+    text: widget.product?.weightGrams?.toString(),
+  );
+
   /// The kind of shops whose categories are listed; null for all of them.
   late int? _kindId = widget.place.kindId;
 
@@ -87,7 +93,13 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
   bool _another = false;
   int _round = 0;
 
-  List<TextEditingController> get _typed => [_barcode, _name, _price, _grams];
+  List<TextEditingController> get _typed => [
+    _barcode,
+    _name,
+    _price,
+    _grams,
+    _pieceWeight,
+  ];
 
   /// The grams the price pays for: null by the piece, 0 until it is written.
   int? get _portionGrams => switch (_unit) {
@@ -105,6 +117,9 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
     price: int.tryParse(_price.text),
     unit: _unit,
     portionGrams: _portionGrams,
+    weightGrams: _unit == SaleUnit.piece
+        ? int.tryParse(_pieceWeight.text) ?? MenuItemDraft.notWeighed
+        : null,
     storeCategoryId: _categoryId,
     barcode: _barcode.text,
     catalogProductId: _fromCatalog?.id,
@@ -160,9 +175,18 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
       :final barcode?,
     ) when barcode != _barcode.text) {
       if (_name.text == name) _name.clear();
-      setState(() => _fromCatalog = null);
+      _leaveCatalog();
     }
     _add(FindBarcodeEvent(_barcode.text));
+  }
+
+  /// Another product than the one chosen in the catalog: its weight goes with
+  /// it.
+  void _leaveCatalog() {
+    if (_pieceWeight.text == '${_fromCatalog!.weightGrams}') {
+      _pieceWeight.clear();
+    }
+    setState(() => _fromCatalog = null);
   }
 
   /// A name emptied leaves the catalog's product it came from, and its
@@ -170,7 +194,7 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
   void _onName(String typed) {
     if (typed.isEmpty && _fromCatalog != null) {
       if (_barcode.text == _fromCatalog!.barcode) _barcode.clear();
-      setState(() => _fromCatalog = null);
+      _leaveCatalog();
     }
     if (_fromCatalog == null) {
       _afterTyping(() => _add(SearchCatalogEvent(typed.trim())));
@@ -185,6 +209,7 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
       _name.text = product.name;
       if (_barcode.text.isEmpty) _barcode.text = product.barcode ?? '';
       _unit = product.unit;
+      if (product.weightGrams case final grams?) _pieceWeight.text = '$grams';
       _categoryId = product.storeCategoryId ?? _categoryId;
     });
     _add(const SearchCatalogEvent(''));
@@ -371,6 +396,13 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
         selected: {_unit},
         onSelectionChanged: (chosen) => setState(() => _unit = chosen.single),
       ),
+      if (_unit == SaleUnit.piece) ...[
+        const SizedBox(height: 16),
+        WeightField(
+          key: const ValueKey('product.weight'),
+          controller: _pieceWeight,
+        ),
+      ],
       if (_unit == SaleUnit.kg) ...[
         const SizedBox(height: 16),
         Text(l10n.weightSold, style: theme.textTheme.titleSmall),

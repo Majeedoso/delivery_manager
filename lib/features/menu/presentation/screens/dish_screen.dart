@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/widgets/search_dropdown.dart';
+import 'package:delivery_manager/core/widgets/weight_field.dart';
 import 'package:delivery_manager/features/catalog/presentation/widgets/product_photo_field.dart';
 import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/dishes_bloc.dart';
@@ -49,6 +50,9 @@ class _DishScreenState extends State<DishScreen> {
   late final _minutes = TextEditingController(
     text: widget.dish?.preparationMinutes.toString(),
   );
+  late final _weight = TextEditingController(
+    text: widget.dish?.weightGrams?.toString(),
+  );
   final _searchWord = TextEditingController();
   final _ingredient = TextEditingController();
   late List<String> _searchWords = widget.dish?.searchKeywords ?? const [];
@@ -79,6 +83,7 @@ class _DishScreenState extends State<DishScreen> {
     _name,
     _price,
     _minutes,
+    _weight,
     _searchWord,
     _ingredient,
   ];
@@ -94,6 +99,7 @@ class _DishScreenState extends State<DishScreen> {
     name: _name.text.trim(),
     price: int.tryParse(_price.text),
     preparationMinutes: int.tryParse(_minutes.text),
+    weightGrams: int.tryParse(_weight.text) ?? MenuItemDraft.notWeighed,
     isAvailable: _isAvailable,
     ingredients: WordsField.withTyped(_ingredients, _ingredient),
     searchKeywords: WordsField.withTyped(_searchWords, _searchWord),
@@ -161,7 +167,7 @@ class _DishScreenState extends State<DishScreen> {
   /// options.
   void _startAnother() {
     _id = null;
-    for (final typed in [_name, _price, _searchWord, _ingredient]) {
+    for (final typed in [_name, _price, _weight, _searchWord, _ingredient]) {
       typed.clear();
     }
     _searchWords = const [];
@@ -293,6 +299,8 @@ class _DishScreenState extends State<DishScreen> {
         max: 300,
         refusal: l10n.preparationMinutesRequired,
       ),
+      gap,
+      WeightField(key: const ValueKey('dish.weight'), controller: _weight),
       gap,
       WordsField(
         identifier: 'dish.ingredient',

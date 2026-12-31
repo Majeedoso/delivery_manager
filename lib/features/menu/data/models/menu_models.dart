@@ -35,6 +35,7 @@ class MenuItemModel extends MenuItem {
     super.searchKeywords,
     super.options,
     super.portionGrams,
+    super.weightGrams,
     super.storeCategoryId,
     super.barcode,
   });
@@ -57,6 +58,7 @@ class MenuItemModel extends MenuItem {
             OptionState.normal,
     },
     portionGrams: json['portion_grams'] as int?,
+    weightGrams: json['weight_grams'] as int?,
     storeCategoryId: json['store_category_id'] as int?,
     barcode: json['barcode'] as String?,
   );

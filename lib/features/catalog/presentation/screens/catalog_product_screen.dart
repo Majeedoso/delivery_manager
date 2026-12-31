@@ -6,6 +6,7 @@ import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/widgets/scan_barcode_button.dart';
 import 'package:delivery_manager/core/widgets/search_dropdown.dart';
 import 'package:delivery_manager/core/widgets/unsaved_changes_dialog.dart';
+import 'package:delivery_manager/core/widgets/weight_field.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
@@ -19,8 +20,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Adds a product to the shops' catalog, or edits one: a photo, a name, how
-/// it is sold, its category and its barcode; never a price, each shop sets
-/// its own. It closes with the product saved.
+/// it is sold, its weight, its category and its barcode; never a price, each
+/// shop sets its own. It closes with the product saved.
 class CatalogProductScreen extends StatefulWidget {
   /// The product to edit; null for a new one.
   final CatalogProduct? product;
@@ -48,6 +49,9 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.product?.name);
   late final _barcode = TextEditingController(text: widget.product?.barcode);
+  late final _weight = TextEditingController(
+    text: widget.product?.weightGrams?.toString(),
+  );
   late SaleUnit _unit = widget.product?.unit ?? SaleUnit.piece;
   late int? _categoryId = widget.product?.storeCategoryId;
   late int? _kindId = widget.kindId;
@@ -57,11 +61,16 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
   /// The photo the product has, until it is removed.
   String? get _photoUrl => _photoRemoved ? null : widget.product?.imageUrl;
 
+  /// What one weighs; the shops choose the portion of one sold by weight.
+  int? get _weightGrams =>
+      _unit == SaleUnit.piece ? int.tryParse(_weight.text) : null;
+
   bool get _hasChanges {
     final product = widget.product;
     return _name.text.trim() != (product?.name ?? '') ||
         _barcode.text != (product?.barcode ?? '') ||
         _unit != (product?.unit ?? SaleUnit.piece) ||
+        _weightGrams != product?.weightGrams ||
         _categoryId != product?.storeCategoryId ||
         _photo != null ||
         _photoUrl != product?.imageUrl;
@@ -73,12 +82,14 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
     // Leaving asks first as soon as something is typed
     _name.addListener(() => setState(() {}));
     _barcode.addListener(() => setState(() {}));
+    _weight.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
     _name.dispose();
     _barcode.dispose();
+    _weight.dispose();
     super.dispose();
   }
 
@@ -91,6 +102,7 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
           id: widget.product?.id,
           name: _name.text.trim(),
           unit: _unit,
+          weightGrams: _weightGrams,
           barcode: _barcode.text,
           storeCategoryId: _categoryId!,
           photo: _photo,
@@ -242,6 +254,13 @@ class _CatalogProductScreenState extends State<CatalogProductScreen> {
           selected: {_unit},
           onSelectionChanged: (chosen) => setState(() => _unit = chosen.single),
         ),
+        if (_unit == SaleUnit.piece) ...[
+          const SizedBox(height: 16),
+          WeightField(
+            key: const ValueKey('catalogProduct.weight'),
+            controller: _weight,
+          ),
+        ],
         const SizedBox(height: 24),
         TextFormField(
           key: const ValueKey('catalogProduct.barcode'),

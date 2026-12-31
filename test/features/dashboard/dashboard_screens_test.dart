@@ -19,6 +19,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/api_json.dart';
 import '../../helpers/fakes.dart';
+import '../../helpers/locator.dart';
 import '../../helpers/pump.dart';
 import '../../helpers/readable.dart';
 import '../../helpers/routes.dart';
@@ -44,6 +45,8 @@ const serverSettings = {
   'customer_restaurant_prefilter_radius_km': ('string', '600'),
   'customer_restaurant_radius_km': ('string', '20'),
   'default_delivery_time_minutes': ('integer', '30'),
+  'default_driver_max_weight_kg': ('integer', '15'),
+  'default_item_weight_grams': ('integer', '500'),
   'driver_bonus_enabled': ('boolean', '0'),
   'driver_bonus_max_per_day': ('integer', '600'),
   'driver_bonus_max_per_operator_per_day': ('integer', '300'),
@@ -101,6 +104,7 @@ const serverSettings = {
   'system_manager_order_percentage': ('decimal', '10'),
   'terms_of_service_url': ('string', 'https://example.com/terms-of-service'),
   'wait_for_driver_before_preparing': ('boolean', '1'),
+  'weight_limit_enabled': ('boolean', '0'),
 };
 
 /// The platform's settings, arranged by topic (the owner's ask, 2026-12-24):
@@ -219,7 +223,7 @@ void main() {
 
     test('each setting of the server is in one place, and has its texts in the '
         'three languages', () {
-      expect(serverSettings, hasLength(76));
+      expect(serverSettings, hasLength(79));
       for (final language in ['en', 'fr', 'ar']) {
         final l10n = lookupAppLocalizations(Locale(language));
         for (final key in serverSettings.keys) {
@@ -285,6 +289,8 @@ void main() {
       expect(shown('max_delivery_distance_km', '15'), '15 km');
       // A text to the server
       expect(shown('customer_restaurant_radius_km', '20'), '20 km');
+      expect(shown('default_driver_max_weight_kg', '15'), '15 kg');
+      expect(shown('default_item_weight_grams', '500'), '500 g');
       expect(shown('average_city_speed_kmh', '30'), '30 km/h');
       expect(shown('otp_validity_minutes', '10'), '10 min');
       expect(shown('otp_resend_wait_seconds', '120'), '120 s');
@@ -520,6 +526,7 @@ void main() {
     for (final (id, title, route) in [
       ('delivery_fee', en.deliveryFeeSessions, AppRoutes.deliveryFeeSessions),
       ('delivery_fee', en.rainFee, AppRoutes.rainFee),
+      ('drivers', en.driverWeightLimits, AppRoutes.driverWeightLimits),
       ('distances', en.deliveryAreas, AppRoutes.deliveryAreas),
     ]) {
       testWidgets('$id leads to "$title"', (tester) async {
@@ -582,6 +589,17 @@ void main() {
       expect(find.text(help), findsOneWidget);
       expect(help, contains('owed by the restaurant to the platform'));
       expect(help, isNot(contains('deducted')));
+    });
+
+    test('the page of the drivers\' limits names the switch that starts '
+        'them', () {
+      for (final language in ['en', 'fr', 'ar']) {
+        final l10n = lookupAppLocalizations(Locale(language));
+        expect(
+          l10n.driverWeightLimitsHelp,
+          contains(l10n.settingWeightLimitEnabledName),
+        );
+      }
     });
 
     test('the price per metre\'s help says the sessions come first', () {
@@ -859,7 +877,9 @@ void main() {
       expect(find.byType(AlertDialog), findsNothing);
     });
 
-    testWidgets('saved: said once', (tester) async {
+    testWidgets('saved: said once, and followed by this app at once', (
+      tester,
+    ) async {
       await pump(tester, topic('delivery_fee'));
 
       states.add(
@@ -873,6 +893,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(en.settingUpdatedSuccessfully), findsOneWidget);
+      expect(publicSettings.refreshes, 1);
     });
 
     testWidgets('refused: the server\'s reason', (tester) async {

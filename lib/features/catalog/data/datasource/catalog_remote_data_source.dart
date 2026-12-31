@@ -53,6 +53,7 @@ class CatalogRemoteDataSource implements BaseCatalogRemoteDataSource {
     final fields = <String, dynamic>{
       'name': draft.name,
       'unit': draft.unit.name,
+      'weight_grams': draft.weightGrams ?? '',
       'barcode': draft.barcode,
       'store_category_id': draft.storeCategoryId,
       if (draft.withoutPhoto) 'image': '',

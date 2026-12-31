@@ -3484,7 +3484,7 @@ abstract class AppLocalizations {
   /// The platform setting max_items_per_order: its how it works
   ///
   /// In en, this message translates to:
-  /// **'An order with more different dishes than this is refused. It keeps one order to what a kitchen and a driver can handle at once.'**
+  /// **'An order with more different dishes than this is refused. It keeps one order to what a kitchen and a driver can handle at once. While the weight of an order is limited, this counts for pickup and dine-in only.'**
   String get settingMaxItemsPerOrderHelp;
 
   /// The platform setting max_items_per_shop_order: its name
@@ -3502,7 +3502,7 @@ abstract class AppLocalizations {
   /// The platform setting max_items_per_shop_order: its how it works
   ///
   /// In en, this message translates to:
-  /// **'An order from a store with more different products than this is refused. Stores have their own limit because shopping has more lines than a meal.'**
+  /// **'An order from a store with more different products than this is refused. Stores have their own limit because shopping has more lines than a meal. While the weight of an order is limited, this counts for pickup only.'**
   String get settingMaxItemsPerShopOrderHelp;
 
   /// The platform setting max_quantity_per_item: its name
@@ -3520,7 +3520,7 @@ abstract class AppLocalizations {
   /// The platform setting max_quantity_per_item: its how it works
   ///
   /// In en, this message translates to:
-  /// **'The largest quantity of one dish a customer can order. A larger quantity is refused with a message.'**
+  /// **'The largest quantity of one dish a customer can order. A larger quantity is refused with a message. While the weight of an order is limited, this counts for pickup and dine-in only.'**
   String get settingMaxQuantityPerItemHelp;
 
   /// The platform setting max_quantity_per_shop_item: its name
@@ -3538,7 +3538,7 @@ abstract class AppLocalizations {
   /// The platform setting max_quantity_per_shop_item: its how it works
   ///
   /// In en, this message translates to:
-  /// **'The largest quantity of one product a customer can order from a store. For a product sold by weight it counts portions: 50 × 500 g is 25 kg. A larger quantity is refused with a message.'**
+  /// **'The largest quantity of one product a customer can order from a store. For a product sold by weight it counts portions: 50 × 500 g is 25 kg. A larger quantity is refused with a message. While the weight of an order is limited, this counts for pickup only.'**
   String get settingMaxQuantityPerShopItemHelp;
 
   /// The platform setting amount_rounding_step: its name
@@ -7836,6 +7836,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My app'**
   String get homeMyApp;
+
+  /// The form of a dish or a product: what one weighs, while the manager does not limit what a driver carries
+  ///
+  /// In en, this message translates to:
+  /// **'Weight in grams (optional)'**
+  String get weightInGramsOptional;
+
+  /// Under the weight of a dish or a product
+  ///
+  /// In en, this message translates to:
+  /// **'With its packaging: it tells which drivers can carry the order'**
+  String get itemWeightHint;
+
+  /// The form of a dish or a product: the weight is missing or out of bounds
+  ///
+  /// In en, this message translates to:
+  /// **'Write a weight from 1 to 100000 grams'**
+  String get itemWeightInvalid;
+
+  /// The unit after a number of kilograms
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get kilogramsAbbr;
+
+  /// The unit after a number of grams
+  ///
+  /// In en, this message translates to:
+  /// **'g'**
+  String get gramsAbbr;
+
+  /// A section of a topic of the platform settings: what a driver can carry in one order
+  ///
+  /// In en, this message translates to:
+  /// **'Weight of an order'**
+  String get settingsSectionWeight;
+
+  /// A platform setting's name
+  ///
+  /// In en, this message translates to:
+  /// **'Limit what a driver carries'**
+  String get settingWeightLimitEnabledName;
+
+  /// What the setting is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'A delivery goes only to the drivers who can carry its weight'**
+  String get settingWeightLimitEnabledRole;
+
+  /// How the setting works
+  ///
+  /// In en, this message translates to:
+  /// **'Each dish and product has a weight, and each driver the most they can carry in one order. Only the drivers who can carry an order are notified of it, see it and can accept it. One too heavy for every driver available is not placed, and the customer is told why. A new or edited dish or product then needs its weight: a Restaurant or Store app not updated yet cannot add one. The limits on the number of dishes and products count for pickup and dine-in only. Switched off, every driver is offered every order.'**
+  String get settingWeightLimitEnabledHelp;
+
+  /// A platform setting's name
+  ///
+  /// In en, this message translates to:
+  /// **'The most a driver carries'**
+  String get settingDefaultDriverMaxWeightKgName;
+
+  /// What the setting is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'In one order, for a driver without a limit of their own'**
+  String get settingDefaultDriverMaxWeightKgRole;
+
+  /// How the setting works
+  ///
+  /// In en, this message translates to:
+  /// **'The heaviest order offered to a driver you gave no limit of their own, in kilograms. Those who drive a car can have more: write it for each of them in the drivers\' weight limits. Each order counts alone: a driver with three orders may carry three times as much.'**
+  String get settingDefaultDriverMaxWeightKgHelp;
+
+  /// A platform setting's name
+  ///
+  /// In en, this message translates to:
+  /// **'Weight of an item without one'**
+  String get settingDefaultItemWeightGramsName;
+
+  /// What the setting is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'What a dish or a product counts for until its weight is written'**
+  String get settingDefaultItemWeightGramsRole;
+
+  /// How the setting works
+  ///
+  /// In en, this message translates to:
+  /// **'The dishes and products added before the weights have none. Each counts for this many grams until its restaurant, its store or you write its own. A product sold by weight always counts for the weight it is sold in.'**
+  String get settingDefaultItemWeightGramsHelp;
+
+  /// The page of the most each driver can carry in one order, and its door in the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers\' weight limits'**
+  String get driverWeightLimits;
+
+  /// Under the door of the drivers' weight limits
+  ///
+  /// In en, this message translates to:
+  /// **'What each one can carry: on a scooter, in a car…'**
+  String get driverWeightLimitsEntryHint;
+
+  /// At the top of the drivers' weight limits
+  ///
+  /// In en, this message translates to:
+  /// **'An order heavier than a driver\'s limit is not offered to them. A driver without a limit of their own has the general one. The limits count while \"Limit what a driver carries\" is on.'**
+  String get driverWeightLimitsHelp;
+
+  /// Drivers' weight limits: the driver has the general one
+  ///
+  /// In en, this message translates to:
+  /// **'General limit · {kg} kg'**
+  String weightLimitGeneral(String kg);
+
+  /// Drivers' weight limits: the one the manager gave the driver
+  ///
+  /// In en, this message translates to:
+  /// **'Own limit · {kg} kg'**
+  String weightLimitOwn(String kg);
+
+  /// A driver's weight limit: the switch that gives them the general one
+  ///
+  /// In en, this message translates to:
+  /// **'Use the general limit ({kg} kg)'**
+  String useGeneralWeightLimit(String kg);
+
+  /// A driver's weight limit: the field
+  ///
+  /// In en, this message translates to:
+  /// **'Most in one order (kg)'**
+  String get weightLimitLabel;
+
+  /// A driver's weight limit: what was typed is refused
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole kilograms, from 1 to 1000'**
+  String get weightLimitInvalid;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

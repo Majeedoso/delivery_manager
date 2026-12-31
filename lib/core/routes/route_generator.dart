@@ -485,6 +485,14 @@ class RouteGenerator {
               ..add(const LoadCommissionsEvent(party: CommissionParty.drivers)),
         child: const CommissionsScreen(party: CommissionParty.drivers),
       ),
+      // The most each driver carries in one order
+      AppRoutes.driverWeightLimits: (context) => BlocProvider(
+        create: (context) =>
+            sl<CommissionsBloc>()..add(
+              const LoadCommissionsEvent(party: CommissionParty.driverWeights),
+            ),
+        child: const CommissionsScreen(party: CommissionParty.driverWeights),
+      ),
       // Every order, or a code's or a campaign's; one whole, with its timeline
       AppRoutes.orders: (context) {
         final (couponId, campaignId, label) =

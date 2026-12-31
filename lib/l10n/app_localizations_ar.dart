@@ -1739,7 +1739,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxItemsPerOrderRole => 'أطباق مختلفة في طلب واحد';
 
   @override
-  String get settingMaxItemsPerOrderHelp => 'يُرفض الطلب الذي يضم أطباقًا مختلفة تتجاوز هذا العدد. وبذلك يبقى الطلب الواحد في حدود ما يستطيع المطبخ والسائق التعامل معه دفعة واحدة.';
+  String get settingMaxItemsPerOrderHelp => 'يُرفض الطلب الذي يضم أطباقًا مختلفة تتجاوز هذا العدد. وبذلك يبقى الطلب الواحد في حدود ما يستطيع المطبخ والسائق التعامل معه دفعة واحدة. وعند وضع حد لوزن الطلب، لا يسري هذا إلا على طلبات الاستلام والتناول في المطعم.';
 
   @override
   String get settingMaxItemsPerShopOrderName => 'المنتجات في طلب المتجر';
@@ -1748,7 +1748,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxItemsPerShopOrderRole => 'منتجات مختلفة في طلب واحد من متجر';
 
   @override
-  String get settingMaxItemsPerShopOrderHelp => 'يُرفض الطلب من متجر إذا ضم منتجات مختلفة تتجاوز هذا العدد. وللمتاجر حد خاص بها لأن المشتريات تضم أصنافًا أكثر من الوجبة.';
+  String get settingMaxItemsPerShopOrderHelp => 'يُرفض الطلب من متجر إذا ضم منتجات مختلفة تتجاوز هذا العدد. وللمتاجر حد خاص بها لأن المشتريات تضم أصنافًا أكثر من الوجبة. وعند وضع حد لوزن الطلب، لا يسري هذا إلا على طلبات الاستلام من المتجر.';
 
   @override
   String get settingMaxQuantityPerItemName => 'الحصص من الطبق الواحد';
@@ -1757,7 +1757,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxQuantityPerItemRole => 'حصص الطبق الواحد في طلب واحد';
 
   @override
-  String get settingMaxQuantityPerItemHelp => 'أكبر كمية من طبق واحد يمكن للعميل طلبها، وتُرفض الكمية الأكبر مع رسالة توضيحية.';
+  String get settingMaxQuantityPerItemHelp => 'أكبر كمية من طبق واحد يمكن للعميل طلبها، وتُرفض الكمية الأكبر مع رسالة توضيحية. وعند وضع حد لوزن الطلب، لا يسري هذا إلا على طلبات الاستلام والتناول في المطعم.';
 
   @override
   String get settingMaxQuantityPerShopItemName => 'الكمية من منتج المتجر';
@@ -1766,7 +1766,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxQuantityPerShopItemRole => 'كمية المنتج الواحد في طلب واحد من متجر';
 
   @override
-  String get settingMaxQuantityPerShopItemHelp => 'أكبر كمية من منتج واحد يمكن للعميل طلبها من متجر. وللمنتج المبيع بالوزن تُحسب بالحصص: 50 × 500 غ تساوي 25 كغ. وتُرفض الكمية الأكبر مع رسالة توضيحية.';
+  String get settingMaxQuantityPerShopItemHelp => 'أكبر كمية من منتج واحد يمكن للعميل طلبها من متجر. وللمنتج المبيع بالوزن تُحسب بالحصص: 50 × 500 غ تساوي 25 كغ. وتُرفض الكمية الأكبر مع رسالة توضيحية. وعند وضع حد لوزن الطلب، لا يسري هذا إلا على طلبات الاستلام من المتجر.';
 
   @override
   String get settingAmountRoundingStepName => 'وحدة التقريب';
@@ -4213,4 +4213,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeMyApp => 'تطبيقي';
+
+  @override
+  String get weightInGramsOptional => 'الوزن بالغرام (اختياري)';
+
+  @override
+  String get itemWeightHint => 'مع التغليف: به يُعرف السائقون القادرون على حمل الطلب';
+
+  @override
+  String get itemWeightInvalid => 'اكتب وزنًا من 1 إلى 100000 غرام';
+
+  @override
+  String get kilogramsAbbr => 'كغ';
+
+  @override
+  String get gramsAbbr => 'غ';
+
+  @override
+  String get settingsSectionWeight => 'وزن الطلب';
+
+  @override
+  String get settingWeightLimitEnabledName => 'وضع حد لما يحمله السائق';
+
+  @override
+  String get settingWeightLimitEnabledRole => 'لا يُعرض طلب التوصيل إلا على السائقين القادرين على حمل وزنه';
+
+  @override
+  String get settingWeightLimitEnabledHelp => 'لكل طبق ومنتج وزن، ولكل سائق أقصى وزن يستطيع حمله في الطلب الواحد. ولا يُشعَر بالطلب ولا يراه ولا يقبله إلا السائقون القادرون على حمله. أما الطلب الأثقل مما يحمله أي سائق متاح فلا يُسجَّل، ويُبيَّن السبب للعميل. وعندئذ لا يُحفظ طبق أو منتج جديد أو معدَّل دون وزنه، فلا يمكن إضافته من تطبيق مطعم أو متجر لم يُحدَّث بعد. ولا يسري حد عدد الأطباق والمنتجات إلا على طلبات الاستلام والتناول في المطعم. وحين يكون الإعداد متوقفًا يُعرض كل طلب على جميع السائقين.';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgName => 'أقصى ما يحمله السائق';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgRole => 'في الطلب الواحد، للسائق الذي ليس له حد خاص';
+
+  @override
+  String get settingDefaultDriverMaxWeightKgHelp => 'أثقل طلب يُعرض على سائق لم تحدد له حدًا خاصًا، بالكيلوغرام. ومن يقود سيارة يستطيع حمل أكثر: اكتب ذلك لكل واحد في حدود الوزن للسائقين. ويُحسب كل طلب وحده، فالسائق الذي لديه ثلاثة طلبات قد يحمل ثلاثة أضعاف هذا الوزن.';
+
+  @override
+  String get settingDefaultItemWeightGramsName => 'وزن الصنف الذي لم يُكتب وزنه';
+
+  @override
+  String get settingDefaultItemWeightGramsRole => 'ما يُحسب للطبق أو المنتج إلى أن يُكتب وزنه';
+
+  @override
+  String get settingDefaultItemWeightGramsHelp => 'الأطباق والمنتجات المضافة قبل اعتماد الأوزان ليس لها وزن مكتوب. ويُحسب لكل منها هذا العدد من الغرامات إلى أن يكتب المطعم أو المتجر أو أنت وزنه. أما المنتج المبيع بالوزن فيُحسب دائمًا بالوزن الذي يُباع به.';
+
+  @override
+  String get driverWeightLimits => 'حدود الوزن للسائقين';
+
+  @override
+  String get driverWeightLimitsEntryHint => 'ما يستطيع كل واحد حمله: على دراجة نارية، في سيارة…';
+
+  @override
+  String get driverWeightLimitsHelp => 'لا يُعرض على السائق طلب أثقل من حده. والسائق الذي ليس له حد خاص يسري عليه الحد العام. وتسري الحدود ما دام إعداد «وضع حد لما يحمله السائق» مفعّلًا.';
+
+  @override
+  String weightLimitGeneral(String kg) {
+    return 'الحد العام · $kg كغ';
+  }
+
+  @override
+  String weightLimitOwn(String kg) {
+    return 'حد خاص · $kg كغ';
+  }
+
+  @override
+  String useGeneralWeightLimit(String kg) {
+    return 'تطبيق الحد العام ($kg كغ)';
+  }
+
+  @override
+  String get weightLimitLabel => 'الأقصى في الطلب الواحد (كغ)';
+
+  @override
+  String get weightLimitInvalid => 'أدخل عددًا صحيحًا من الكيلوغرامات، من 1 إلى 1000';
 }

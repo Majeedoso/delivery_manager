@@ -20,7 +20,8 @@ import '../../../../helpers/readable.dart';
 
 /// "Restaurant and store commissions" and "Driver commissions" (Settings →
 /// Financials): each pays the global rate, or one the manager agreed with
-/// them, 0 for none (the owner's ask, 2026-12-06).
+/// them, 0 for none (the owner's ask, 2026-12-06). "Drivers' weight limits"
+/// (Drivers → Weight) is the same page in kilograms (2026-12-31).
 void main() {
   late MockCommissionsBloc commissions;
   late StreamController<CommissionsState> states;
@@ -191,6 +192,94 @@ void main() {
       );
 
       expect(find.text(en.noDriversFound), findsOneWidget);
+    });
+  });
+
+  group('the drivers\' weight limits', () {
+    const weights = CommissionParty.driverWeights;
+    final scooter = CommissionModel.fromJson(weightLimitJson(), weights);
+    final car = CommissionModel.fromJson(
+      weightLimitJson(id: 13, name: 'Samir', own: 60, effective: 60),
+      weights,
+    );
+
+    Future<void> pumpWeights(WidgetTester tester) => pump(
+      tester,
+      party: weights,
+      state: CommissionsState(
+        status: CommissionsStatus.loaded,
+        items: [scooter, car],
+        globalPercentage: 15,
+      ),
+    );
+
+    testWidgets('each driver: the general limit or their own, in kilograms', (
+      tester,
+    ) async {
+      await pumpWeights(tester);
+
+      expect(find.text(en.driverWeightLimits), findsOneWidget);
+      expect(find.text(en.driverWeightLimitsHelp), findsOneWidget);
+      expect(find.text(en.searchDriversByName), findsOneWidget);
+      expect(find.text(en.weightLimitGeneral('15')), findsOneWidget);
+      expect(find.text(en.weightLimitOwn('60')), findsOneWidget);
+      expect(find.textContaining('%'), findsNothing);
+    });
+
+    testWidgets('one of their own is set, then the general one again', (
+      tester,
+    ) async {
+      await pumpWeights(tester);
+      await open(tester, 'Karim');
+      expect(
+        inDialog(find.text(en.useGeneralWeightLimit('15'))),
+        findsOneWidget,
+      );
+      await tester.tap(inDialog(find.byType(Switch)));
+      await tester.pumpAndSettle();
+      expect(inDialog(find.text(en.weightLimitLabel)), findsOneWidget);
+      await tester.enterText(inDialog(find.byType(TextField)), '40');
+      await save(tester);
+
+      await open(tester, 'Samir');
+      await tester.tap(inDialog(find.byType(Switch)));
+      await tester.pumpAndSettle();
+      await save(tester);
+
+      expect(added(), [
+        const SetCommissionEvent(party: weights, id: 12, percentage: 40),
+        const SetCommissionEvent(party: weights, id: 13),
+      ]);
+    });
+
+    testWidgets('takes whole kilograms, from 1 to 1000', (tester) async {
+      await pumpWeights(tester);
+      for (final (typed, isTaken) in [
+        ('', false),
+        ('0', false),
+        ('2,5', false),
+        ('1001', false),
+        ('1', true),
+        ('1000', true),
+      ]) {
+        await open(tester, 'Samir');
+        await tester.enterText(inDialog(find.byType(TextField)), typed);
+        await save(tester);
+
+        expect(
+          find.text(en.weightLimitInvalid),
+          isTaken ? findsNothing : findsOneWidget,
+          reason: '"$typed"',
+        );
+        if (!isTaken) {
+          await tester.tap(inDialog(find.text(en.cancel)));
+          await tester.pumpAndSettle();
+        }
+      }
+      expect(added(), [
+        const SetCommissionEvent(party: weights, id: 13, percentage: 1),
+        const SetCommissionEvent(party: weights, id: 13, percentage: 1000),
+      ]);
     });
   });
 
