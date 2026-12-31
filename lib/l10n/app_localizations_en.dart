@@ -4010,5 +4010,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMissingItemAnswerMinutesRole => 'How long a customer has to answer when the restaurant does not have a dish';
 
   @override
-  String get settingMissingItemAnswerMinutesHelp => 'When a restaurant does not have a dish, its customer is asked: keep the rest, keep shopping or cancel. With no answer after this many minutes, the order is cancelled and both are told. A customer who keeps shopping gets these minutes again, at most twice in all. The server checks every five minutes, so a cancellation can come up to five minutes later. A store does not ask: its customer chose at checkout.';
+  String get settingMissingItemAnswerMinutesHelp => 'When a restaurant does not have a dish, its customer is asked: continue without the unavailable items, choose items again or cancel. With no answer after this many minutes, the order is cancelled and both are told. A customer who chooses items again gets these minutes again, at most twice in all. The server checks every five minutes, so a cancellation can come up to five minutes later. A store does not ask: its customer chose at checkout.';
 }
