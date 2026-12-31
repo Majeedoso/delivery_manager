@@ -288,6 +288,60 @@ void main() {
       ).called(1),
     );
 
+    // Several codes for a campaign, made up or typed (2026-12-30)
+    for (final (how, codes, count, prefix) in const [
+      ('made up', null, 50, 'HANYA'),
+      ('typed', ['FB10', 'INSTA10'], null, null),
+    ]) {
+      blocTest<CouponsBloc, CouponsState>(
+        'several $how are asked for in one request',
+        setUp: () => when(
+          () => repository.createCoupon(
+            code: null,
+            codes: codes,
+            count: count,
+            prefix: prefix,
+            type: 'percentage',
+            value: 10,
+            status: 'active',
+            startDate: DateTime(2026, 10, 1),
+            endDate: DateTime(2026, 10, 31),
+            restaurantId: null,
+            discountTarget: 'subtotal',
+            maxUsesTotal: 1,
+            maxUsesPerCustomer: null,
+            minOrderValue: null,
+            maxDiscountAmount: null,
+            description: null,
+            deliveryZoneIds: null,
+            maxDishes: null,
+            maxOrderValue: null,
+            isStackable: false,
+            isFirstOrderOnly: false,
+            customerId: null,
+            campaignId: 8,
+          ),
+        ).thenAnswer((_) async => Right(midi)),
+        build: build,
+        act: (bloc) => bloc.add(
+          CreateCouponEvent(
+            codes: codes,
+            count: count,
+            prefix: prefix,
+            type: 'percentage',
+            value: 10,
+            status: 'active',
+            startDate: DateTime(2026, 10, 1),
+            endDate: DateTime(2026, 10, 31),
+            maxUsesTotal: 1,
+            campaignId: 8,
+          ),
+        ),
+        verify: (bloc) =>
+            expect(bloc.state.operationStatus, CouponOperationStatus.success),
+      );
+    }
+
     blocTest<CouponsBloc, CouponsState>(
       'a changed one replaces its old self',
       setUp: () =>

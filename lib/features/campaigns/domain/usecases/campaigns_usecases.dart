@@ -26,15 +26,18 @@ class SaveCampaignUseCase extends BaseUseCase<Campaign, CampaignDraft> {
       repository.saveCampaign(parameters);
 }
 
-/// A campaign, what its codes brought together, and a line per code.
-class GetCampaignDetailsUseCase extends BaseUseCase<CampaignDetails, int> {
+/// A campaign, what its codes brought together, and a line per code of the
+/// page asked for.
+class GetCampaignDetailsUseCase
+    extends BaseUseCase<CampaignDetails, ({int id, int page})> {
   final BaseCampaignsRepository repository;
 
   GetCampaignDetailsUseCase(this.repository);
 
   @override
-  Future<Either<Failure, CampaignDetails>> call(int parameters) =>
-      repository.getCampaign(parameters);
+  Future<Either<Failure, CampaignDetails>> call(
+    ({int id, int page}) parameters,
+  ) => repository.getCampaign(parameters.id, page: parameters.page);
 }
 
 /// What one code brought.

@@ -2989,7 +2989,118 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignCodes => 'الرموز';
 
   @override
-  String get noCodesInCampaign => 'لا رموز بعد: أضف رمزًا بزر «رمز جديد»، أو اختر هذه الحملة في قسيمة';
+  String get noCodesInCampaign => 'لا رموز بعد: أضف رمزًا بزر «رمز جديد»، أو عدة رموز معًا بزر «عدة رموز»، أو اختر هذه الحملة في قسيمة';
+
+  @override
+  String get severalCodes => 'عدة رموز';
+
+  @override
+  String get oncePerCustomer => 'مرة واحدة لكل عميل';
+
+  @override
+  String get oncePerCustomerHint => 'يمكن لكل عميل استخدام رمز واحد من رموز الحملة، مرة واحدة فقط';
+
+  @override
+  String get howManyCodes => 'عدد الرموز';
+
+  @override
+  String fromOneTo(int max) {
+    return 'من 1 إلى $max';
+  }
+
+  @override
+  String get codesStart => 'بداية الرموز (اختياري)';
+
+  @override
+  String get codesStartHelp => 'تليها 8 أحرف وأرقام، مثل HANYA7K4RWX2F';
+
+  @override
+  String get typeCodesMyself => 'كتابة الرموز بنفسي';
+
+  @override
+  String get typeCodesMyselfHint => 'مثلًا رمز لكل قناة: FB10 أو INSTA10';
+
+  @override
+  String get oneCodePerLine => 'رمز واحد في كل سطر';
+
+  @override
+  String codesWrong(String codes) {
+    return 'من 3 إلى 50 حرفًا لاتينيًا أو رقمًا، لا غير: $codes';
+  }
+
+  @override
+  String codesRepeated(String codes) {
+    return 'مكتوب أكثر من مرة: $codes';
+  }
+
+  @override
+  String codesAtMost(int max) {
+    return '$max رمز كحد أقصى في المرة الواحدة';
+  }
+
+  @override
+  String get usesOfEachCode => 'عدد استخدامات كل رمز';
+
+  @override
+  String get emptyNoLimit => 'فارغ: بلا حد';
+
+  @override
+  String usesOfEachCodeAre(String uses) {
+    return 'عدد استخدامات كل رمز: $uses';
+  }
+
+  @override
+  String get noLimit => 'بلا حد';
+
+  @override
+  String createCodesQuestion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'إنشاء $count رمز؟',
+      many: 'إنشاء $count رمزًا؟',
+      few: 'إنشاء $count رموز؟',
+      two: 'إنشاء رمزين؟',
+      one: 'إنشاء رمز واحد؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String codesMadeOn(String date) {
+    return 'تاريخ الإنشاء: $date';
+  }
+
+  @override
+  String get copyAll => 'نسخ الكل';
+
+  @override
+  String get fileForExcel => 'ملف Excel';
+
+  @override
+  String get copyCode => 'نسخ الرمز';
+
+  @override
+  String codeCopied(String code) {
+    return 'تم نسخ $code';
+  }
+
+  @override
+  String codesCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم نسخ $count رمز',
+      many: 'تم نسخ $count رمزًا',
+      few: 'تم نسخ $count رموز',
+      two: 'تم نسخ رمزين',
+      one: 'تم نسخ رمز واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileNotShared => 'تعذّرت مشاركة الملف';
 
   @override
   String resultsOf(String code) {

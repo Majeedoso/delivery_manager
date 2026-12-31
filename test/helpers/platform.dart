@@ -14,6 +14,7 @@ import 'package:image_picker_platform_interface/image_picker_platform_interface.
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler_platform_interface/permission_handler_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:share_plus_platform_interface/share_plus_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
@@ -41,6 +42,10 @@ late FakeClipboard clipboard;
 late FakeImagePicker imagePicker;
 late FakeImageCropper imageCropper;
 
+/// The share sheet: one for all the tests of a file, emptied before each,
+/// since `SharePlus.instance` keeps the first it finds.
+final shareSheet = FakeShareSheet();
+
 /// Where the photos picked during the current test are written; deleted after
 /// it.
 late Directory testTempFolder;
@@ -65,6 +70,9 @@ Future<void> installPlatformFakes() async {
   clipboard = FakeClipboard()..install();
   ImagePickerPlatform.instance = imagePicker = FakeImagePicker();
   ImageCropperPlatform.instance = imageCropper = FakeImageCropper();
+  SharePlatform.instance = shareSheet
+    ..shared.clear()
+    ..error = null;
   final folder = testTempFolder = Directory.systemTemp.createTempSync(
     'manager_test_',
   );
@@ -217,6 +225,21 @@ class FakeClipboard {
           }
           return null;
         });
+  }
+}
+
+/// The phone's share sheet: opens nothing, remembers what the app shared.
+class FakeShareSheet extends SharePlatform with MockPlatformInterfaceMixin {
+  final shared = <ShareParams>[];
+
+  /// Thrown by [share] when set: the phone refusing it.
+  Object? error;
+
+  @override
+  Future<ShareResult> share(ShareParams params) async {
+    if (error != null) throw error!;
+    shared.add(params);
+    return const ShareResult('', ShareResultStatus.success);
   }
 }
 

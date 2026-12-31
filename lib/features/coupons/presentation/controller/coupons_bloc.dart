@@ -281,6 +281,9 @@ class CouponsBloc extends Bloc<CouponsEvent, CouponsState> {
 
     final result = await repository.createCoupon(
       code: event.code,
+      codes: event.codes,
+      count: event.count,
+      prefix: event.prefix,
       type: event.type,
       value: event.value,
       status: event.status,

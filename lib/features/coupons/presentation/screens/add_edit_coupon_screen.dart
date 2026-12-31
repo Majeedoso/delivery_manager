@@ -17,6 +17,7 @@ import 'package:delivery_manager/features/coupons/presentation/controller/coupon
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_state.dart';
 import 'package:delivery_manager/features/coupons/presentation/screens/customer_picker_screen.dart';
 import 'package:delivery_manager/features/campaigns/presentation/screens/campaigns_screen.dart';
+import 'package:delivery_manager/features/campaigns/presentation/widgets/campaign_labels.dart';
 import 'package:delivery_manager/features/coupons/presentation/widgets/coupon_rules_fields.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
@@ -29,12 +30,17 @@ class AddEditCouponScreen extends StatefulWidget {
   final int? campaignId;
   final String? campaignName;
 
+  /// Several codes at once for that campaign (the owner's ask, 2026-12-30),
+  /// alike but for their code, and active from their first day
+  final bool several;
+
   const AddEditCouponScreen({
     super.key,
     this.coupon,
     this.discountTarget = 'subtotal',
     this.campaignId,
     this.campaignName,
+    this.several = false,
   });
 
   bool get isEditing => coupon != null;
@@ -55,6 +61,14 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
   late final TextEditingController _maxDiscountAmountController;
   late final TextEditingController _maxOrderValueController;
   late final TextEditingController _maxDishesController;
+
+  // Several codes: how many the server makes up and their start, or those
+  // typed here
+  static const _mostCodes = 500;
+  final _countController = TextEditingController();
+  final _prefixController = TextEditingController();
+  final _typedCodesController = TextEditingController();
+  bool _typesCodes = false;
 
   String _selectedType = 'percentage';
   String _selectedStatus = 'draft';
@@ -88,7 +102,10 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
       text: widget.coupon?.description ?? '',
     );
     _maxUsesTotalController = TextEditingController(
-      text: widget.coupon?.maxUsesTotal?.toString() ?? '',
+      // A made-up code is for one person
+      text: widget.several
+          ? '1'
+          : widget.coupon?.maxUsesTotal?.toString() ?? '',
     );
     _maxUsesPerCustomerController = TextEditingController(
       text: widget.coupon?.maxUsesPerCustomer?.toString() ?? '',
@@ -137,6 +154,7 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
       _isFirstOrderOnly = widget.coupon!.isFirstOrderOnly;
     } else {
       _discountTarget = widget.discountTarget;
+      if (widget.several) _selectedStatus = 'active';
     }
 
     // Add listeners to track changes
@@ -149,6 +167,9 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     _maxDiscountAmountController.addListener(_onFieldChanged);
     _maxOrderValueController.addListener(_onFieldChanged);
     _maxDishesController.addListener(_onFieldChanged);
+    _countController.addListener(_onFieldChanged);
+    _prefixController.addListener(_onFieldChanged);
+    _typedCodesController.addListener(_onFieldChanged);
 
     // Load coupon zones and restaurants
     context.read<CouponsBloc>().add(const LoadDeliveryZonesEvent());
@@ -172,6 +193,9 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     _maxDiscountAmountController.dispose();
     _maxOrderValueController.dispose();
     _maxDishesController.dispose();
+    _countController.dispose();
+    _prefixController.dispose();
+    _typedCodesController.dispose();
     super.dispose();
   }
 
@@ -252,7 +276,66 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     }
   }
 
-  void _onSave() {
+  /// The codes typed, one per line (or between spaces or commas).
+  List<String> get _typedCodes => _typedCodesController.text
+      .toUpperCase()
+      .split(RegExp(r'[\s,;،]+'))
+      .where((code) => code.isNotEmpty)
+      .toList();
+
+  /// What is wrong with the codes typed, naming them.
+  String? _typedCodesError(AppLocalizations localizations) {
+    final codes = _typedCodes;
+    if (codes.isEmpty) return localizations.pleaseEnterCouponCode;
+    final allowed = RegExp(r'^[A-Z0-9]{3,50}$');
+    final wrong = codes.where((code) => !allowed.hasMatch(code));
+    if (wrong.isNotEmpty) return localizations.codesWrong(wrong.join(', '));
+    final seen = <String>{};
+    final repeated = codes.where((code) => !seen.add(code)).toSet();
+    if (repeated.isNotEmpty) {
+      return localizations.codesRepeated(repeated.join(', '));
+    }
+    return codes.length > _mostCodes
+        ? localizations.codesAtMost(_mostCodes)
+        : null;
+  }
+
+  /// Asks once before several codes are made: there is no way to undo it but
+  /// one by one.
+  Future<bool> _confirmCodes(int count, int value, int? uses) async {
+    final localizations = AppLocalizations.of(context)!;
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(localizations.createCodesQuestion(count)),
+        content: Text(
+          [
+            '${codeDiscount(localizations, _selectedType, value)} · '
+                '${codeKind(localizations, _discountTarget)}',
+            localizations.usesOfEachCodeAre('${uses ?? localizations.noLimit}'),
+            campaignDays(context, _startDate, _endDate),
+          ].join('\n'),
+        ),
+        actions: [
+          EqualButtonRow(
+            children: [
+              ElevatedButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: Text(localizations.create),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: Text(localizations.cancel),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    return sure ?? false;
+  }
+
+  Future<void> _onSave() async {
     if (!_formKey.currentState!.validate()) return;
 
     final code = _codeController.text.trim().toUpperCase();
@@ -277,6 +360,19 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     final deliveryZoneIds = _selectedDeliveryZoneIds.isNotEmpty
         ? _selectedDeliveryZoneIds.toList()
         : <int>[];
+
+    final codes = widget.several && _typesCodes ? _typedCodes : null;
+    final count = widget.several && !_typesCodes
+        ? int.parse(_countController.text)
+        : null;
+    if (widget.several) {
+      final sure = await _confirmCodes(
+        codes?.length ?? count!,
+        value,
+        maxUsesTotal,
+      );
+      if (!sure || !mounted) return;
+    }
 
     if (widget.isEditing) {
       context.read<CouponsBloc>().add(
@@ -307,7 +403,12 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
     } else {
       context.read<CouponsBloc>().add(
         CreateCouponEvent(
-          code: code,
+          code: widget.several ? null : code,
+          codes: codes,
+          count: count,
+          prefix: count == null || _prefixController.text.isEmpty
+              ? null
+              : _prefixController.text.toUpperCase(),
           type: _selectedType,
           value: value,
           status: _selectedStatus,
@@ -386,7 +487,9 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
             title: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                widget.isEditing
+                widget.several
+                    ? localizations.severalCodes
+                    : widget.isEditing
                     ? localizations.editCoupon
                     : localizations.newCoupon,
               ),
@@ -438,29 +541,35 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Code field
-                  _buildSectionTitle(localizations.couponCode),
-                  TextFormField(
-                    controller: _codeController,
-                    textCapitalization: TextCapitalization.characters,
-                    decoration: _inputDecoration(
-                      hint: localizations.couponCodeHint,
-                      prefixIcon: Icons.local_offer,
+                  // Code field, or how several are made
+                  if (widget.several)
+                    ..._buildSeveralCodes()
+                  else ...[
+                    _buildSectionTitle(localizations.couponCode),
+                    TextFormField(
+                      controller: _codeController,
+                      textCapitalization: TextCapitalization.characters,
+                      decoration: _inputDecoration(
+                        hint: localizations.couponCodeHint,
+                        prefixIcon: Icons.local_offer,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'[A-Za-z0-9]'),
+                        ),
+                        LengthLimitingTextInputFormatter(50),
+                      ],
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return localizations.pleaseEnterCouponCode;
+                        }
+                        if (value.trim().length < 3) {
+                          return localizations.codeMinLength;
+                        }
+                        return null;
+                      },
                     ),
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')),
-                      LengthLimitingTextInputFormatter(50),
-                    ],
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return localizations.pleaseEnterCouponCode;
-                      }
-                      if (value.trim().length < 3) {
-                        return localizations.codeMinLength;
-                      }
-                      return null;
-                    },
-                  ),
+                  ],
                   SizedBox(height: 3.h),
 
                   // Discount type and value
@@ -577,68 +686,70 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                   SizedBox(height: 3.h),
 
                   // Status
-                  _buildSectionTitle(localizations.status),
-                  DropdownButtonFormField<String>(
-                    value: _selectedStatus,
-                    decoration: _inputDecoration(
-                      hint: localizations.status,
-                      prefixIcon: Icons.flag,
-                    ),
-                    items: [
-                      DropdownMenuItem(
-                        value: 'draft',
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.edit_note,
-                              color: Theme.of(context).colorScheme.primary,
-                              size: 18.sp,
-                            ),
-                            SizedBox(width: 2.w),
-                            Text(localizations.draft),
-                          ],
-                        ),
+                  if (!widget.several) ...[
+                    _buildSectionTitle(localizations.status),
+                    DropdownButtonFormField<String>(
+                      value: _selectedStatus,
+                      decoration: _inputDecoration(
+                        hint: localizations.status,
+                        prefixIcon: Icons.flag,
                       ),
-                      DropdownMenuItem(
-                        value: 'active',
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.check_circle,
-                              color: ThemeColors.success(context),
-                              size: 18.sp,
-                            ),
-                            SizedBox(width: 2.w),
-                            Text(localizations.active),
-                          ],
-                        ),
-                      ),
-                      if (widget.isEditing)
+                      items: [
                         DropdownMenuItem(
-                          value: 'disabled',
+                          value: 'draft',
                           child: Row(
                             children: [
                               Icon(
-                                Icons.pause_circle,
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                Icons.edit_note,
+                                color: Theme.of(context).colorScheme.primary,
                                 size: 18.sp,
                               ),
                               SizedBox(width: 2.w),
-                              Text(localizations.disabled),
+                              Text(localizations.draft),
                             ],
                           ),
                         ),
-                    ],
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() {
-                          _selectedStatus = value;
-                          _hasChanges = true;
-                        });
-                      }
-                    },
-                  ),
-                  SizedBox(height: 3.h),
+                        DropdownMenuItem(
+                          value: 'active',
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.check_circle,
+                                color: ThemeColors.success(context),
+                                size: 18.sp,
+                              ),
+                              SizedBox(width: 2.w),
+                              Text(localizations.active),
+                            ],
+                          ),
+                        ),
+                        if (widget.isEditing)
+                          DropdownMenuItem(
+                            value: 'disabled',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.pause_circle,
+                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                  size: 18.sp,
+                                ),
+                                SizedBox(width: 2.w),
+                                Text(localizations.disabled),
+                              ],
+                            ),
+                          ),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() {
+                            _selectedStatus = value;
+                            _hasChanges = true;
+                          });
+                        }
+                      },
+                    ),
+                    SizedBox(height: 3.h),
+                  ],
 
                   // Validity dates
                   _buildSectionTitle(localizations.validityPeriod),
@@ -690,10 +801,21 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                       TextFormField(
                         controller: _maxUsesTotalController,
                         keyboardType: TextInputType.number,
-                        decoration: _inputDecoration(
-                          hint: localizations.totalUses,
-                          prefixIcon: Icons.all_inclusive,
-                        ),
+                        decoration:
+                            _inputDecoration(
+                              hint: widget.several
+                                  ? null
+                                  : localizations.totalUses,
+                              prefixIcon: Icons.all_inclusive,
+                            ).copyWith(
+                              // Filled in already, so a hint would not show
+                              labelText: widget.several
+                                  ? localizations.usesOfEachCode
+                                  : null,
+                              helperText: widget.several
+                                  ? localizations.emptyNoLimit
+                                  : null,
+                            ),
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
@@ -810,15 +932,17 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
 
                   // Who may use it (the owner's ask, 2026-12-09)
                   _buildSectionTitle(localizations.whoCanUseIt),
-                  CouponCustomerChoice(
-                    customer: _customer,
-                    boxColour: _boxColour,
-                    onChanged: (customer) => setState(() {
-                      _customer = customer;
-                      _hasChanges = true;
-                    }),
-                  ),
-                  SizedBox(height: 2.h),
+                  if (!widget.several) ...[
+                    CouponCustomerChoice(
+                      customer: _customer,
+                      boxColour: _boxColour,
+                      onChanged: (customer) => setState(() {
+                        _customer = customer;
+                        _hasChanges = true;
+                      }),
+                    ),
+                    SizedBox(height: 2.h),
+                  ],
                   _buildRuleSwitch(
                     id: 'coupon.first_order_only',
                     title: localizations.firstOrderOnly,
@@ -837,16 +961,18 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
                   SizedBox(height: 3.h),
 
                   // The campaign whose results count it
-                  _buildSectionTitle(localizations.campaignOptional),
-                  CouponCampaignChoice(
-                    campaign: _campaign,
-                    boxColour: _boxColour,
-                    onChanged: (campaign) => setState(() {
-                      _campaign = campaign;
-                      _hasChanges = true;
-                    }),
-                  ),
-                  SizedBox(height: 3.h),
+                  if (!widget.several) ...[
+                    _buildSectionTitle(localizations.campaignOptional),
+                    CouponCampaignChoice(
+                      campaign: _campaign,
+                      boxColour: _boxColour,
+                      onChanged: (campaign) => setState(() {
+                        _campaign = campaign;
+                        _hasChanges = true;
+                      }),
+                    ),
+                    SizedBox(height: 3.h),
+                  ],
 
                   // Description
                   _buildSectionTitle(localizations.descriptionOptional),
@@ -866,6 +992,77 @@ class _AddEditCouponScreenState extends State<AddEditCouponScreen> {
         ),
       ),
     );
+  }
+
+  /// How several codes are made: made up by the server, or typed here.
+  List<Widget> _buildSeveralCodes() {
+    final localizations = AppLocalizations.of(context)!;
+    return [
+      if (_typesCodes) ...[
+        _buildSectionTitle(localizations.campaignCodes),
+        TextFormField(
+          key: const ValueKey('coupon.codes'),
+          controller: _typedCodesController,
+          minLines: 4,
+          maxLines: 8,
+          textCapitalization: TextCapitalization.characters,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: _inputDecoration(
+            hint: 'FB10\nINSTA10',
+          ).copyWith(helperText: localizations.oneCodePerLine),
+          validator: (_) => _typedCodesError(localizations),
+        ),
+      ] else ...[
+        _buildSectionTitle(localizations.howManyCodes),
+        TextFormField(
+          key: const ValueKey('coupon.count'),
+          controller: _countController,
+          keyboardType: TextInputType.number,
+          decoration: _inputDecoration(
+            hint: localizations.fromOneTo(_mostCodes),
+            prefixIcon: Icons.tag,
+          ),
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          validator: (value) {
+            final count = int.tryParse(value ?? '') ?? 0;
+            return count < 1 || count > _mostCodes
+                ? localizations.fromOneTo(_mostCodes)
+                : null;
+          },
+        ),
+        SizedBox(height: 2.h),
+        _buildSectionTitle(localizations.codesStart),
+        Semantics(
+          identifier: 'coupon.prefix',
+          container: true,
+          child: TextFormField(
+            key: const ValueKey('coupon.prefix'),
+            controller: _prefixController,
+            textCapitalization: TextCapitalization.characters,
+            decoration: _inputDecoration(
+              prefixIcon: Icons.local_offer,
+            ).copyWith(helperText: localizations.codesStartHelp),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')),
+              LengthLimitingTextInputFormatter(10),
+            ],
+          ),
+        ),
+      ],
+      SizedBox(height: 2.h),
+      _buildRuleSwitch(
+        id: 'coupon.type_codes',
+        title: localizations.typeCodesMyself,
+        hint: localizations.typeCodesMyselfHint,
+        value: _typesCodes,
+        onChanged: (value) {
+          _typesCodes = value;
+          // A typed code is for many people: those of a channel, of a flyer
+          _maxUsesTotalController.text = value ? '' : '1';
+        },
+      ),
+    ];
   }
 
   Widget _buildZonesSection() {

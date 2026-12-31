@@ -152,7 +152,10 @@ class CouponsRepository implements BaseCouponsRepository {
 
   @override
   Future<Either<Failure, Coupon>> createCoupon({
-    required String code,
+    String? code,
+    List<String>? codes,
+    int? count,
+    String? prefix,
     required String type,
     required int value,
     required String status,
@@ -175,7 +178,10 @@ class CouponsRepository implements BaseCouponsRepository {
   }) async {
     try {
       final data = <String, dynamic>{
-        'code': code,
+        if (code != null) 'code': code,
+        if (codes != null) 'codes': codes,
+        if (count != null) 'count': count,
+        if (prefix != null) 'prefix': prefix,
         'type': type,
         'value': value,
         'status': status,

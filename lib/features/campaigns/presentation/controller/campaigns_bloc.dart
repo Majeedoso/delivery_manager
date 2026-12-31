@@ -13,8 +13,9 @@ class CampaignsBloc extends Bloc<CampaignsEvent, CampaignsState> {
   final GetCampaignDetailsUseCase getCampaign;
   final GetCouponResultsUseCase getCouponResults;
 
-  /// Counts the first pages asked for: an answer to older words, arriving
-  /// late, is dropped.
+  /// Counts the first pages asked for: an answer to older words, or a
+  /// campaign's codes read before its page was read again, arriving late, is
+  /// dropped.
   int _listRequest = 0;
 
   CampaignsBloc({
@@ -27,6 +28,7 @@ class CampaignsBloc extends Bloc<CampaignsEvent, CampaignsState> {
     on<LoadMoreCampaignsEvent>(_onLoadMore);
     on<SaveCampaignEvent>(_onSave);
     on<LoadCampaignEvent>(_onLoadCampaign);
+    on<LoadMoreCodesEvent>(_onLoadMoreCodes);
     on<LoadCouponResultsEvent>(_onLoadCouponResults);
     on<ClearCampaignsFailureEvent>(
       (event, emit) => emit(state.copyWith(clearActionFailure: true)),
@@ -121,18 +123,11 @@ class CampaignsBloc extends Bloc<CampaignsEvent, CampaignsState> {
             state.copyWith(
               status: CampaignsStatus.loaded,
               campaigns: [saved, ...state.campaigns],
+              created: saved,
             ),
           );
         } else if (state.details case final details?) {
-          emit(
-            state.copyWith(
-              details: CampaignDetails(
-                campaign: saved,
-                results: details.results,
-                codes: details.codes,
-              ),
-            ),
-          );
+          emit(state.copyWith(details: details.copyWith(campaign: saved)));
         }
       },
     );
@@ -142,24 +137,96 @@ class CampaignsBloc extends Bloc<CampaignsEvent, CampaignsState> {
     LoadCampaignEvent event,
     Emitter<CampaignsState> emit,
   ) async {
+    final request = ++_listRequest;
     emit(
       state.copyWith(
         detailsStatus: CampaignsStatus.loading,
+        isLoadingMore: false,
         clearDetailsError: true,
       ),
     );
-    final result = await getCampaign(event.id);
+
+    var codes = event.codeId == null
+        ? const <CampaignCode>[]
+        : state.details?.codes ?? const <CampaignCode>[];
+    final at = codes.indexWhere((code) => code.id == event.codeId);
+    CampaignDetails? details;
+    // The first page has the results; the code's own may be further down
+    for (final page in {1, at ~/ CampaignDetails.pageSize + 1}) {
+      final result = await getCampaign((id: event.id, page: page));
+      if (request != _listRequest) return;
+
+      final read = result.fold((failure) {
+        emit(
+          state.copyWith(
+            detailsStatus: CampaignsStatus.error,
+            detailsError: failure.message,
+          ),
+        );
+        return null;
+      }, (read) => read);
+      if (read == null) return;
+      codes = _withPage(codes, page, read.codes);
+      details = (details ?? read).copyWith(
+        campaign: read.campaign,
+        codes: codes,
+      );
+    }
+    emit(
+      state.copyWith(detailsStatus: CampaignsStatus.loaded, details: details),
+    );
+  }
+
+  Future<void> _onLoadMoreCodes(
+    LoadMoreCodesEvent event,
+    Emitter<CampaignsState> emit,
+  ) async {
+    final details = state.details;
+    if (details == null ||
+        state.detailsStatus != CampaignsStatus.loaded ||
+        !details.hasMoreCodes ||
+        state.isLoadingMore) {
+      return;
+    }
+    final request = _listRequest;
+    final page = details.codes.length ~/ CampaignDetails.pageSize + 1;
+    emit(state.copyWith(isLoadingMore: true));
+
+    final result = await getCampaign((id: details.campaign.id, page: page));
+    // The page is being read again from its first codes
+    if (request != _listRequest) return;
+
     result.fold(
       (failure) => emit(
+        state.copyWith(isLoadingMore: false, actionFailure: failure.message),
+      ),
+      (next) => emit(
         state.copyWith(
-          detailsStatus: CampaignsStatus.error,
-          detailsError: failure.message,
+          isLoadingMore: false,
+          details: details.copyWith(
+            campaign: next.campaign,
+            codes: _withPage(details.codes, page, next.codes),
+          ),
         ),
       ),
-      (details) => emit(
-        state.copyWith(detailsStatus: CampaignsStatus.loaded, details: details),
-      ),
     );
+  }
+
+  /// [shown] with a page of codes read (again), each code once: one that left
+  /// the campaign moved the next ones up a place.
+  static List<CampaignCode> _withPage(
+    List<CampaignCode> shown,
+    int page,
+    List<CampaignCode> read,
+  ) {
+    final start = (page - 1) * CampaignDetails.pageSize;
+    final ids = {for (final code in read) code.id};
+    bool elsewhere(CampaignCode code) => !ids.contains(code.id);
+    return [
+      ...shown.take(start).where(elsewhere),
+      ...read,
+      ...shown.skip(start + CampaignDetails.pageSize).where(elsewhere),
+    ];
   }
 
   Future<void> _onLoadCouponResults(

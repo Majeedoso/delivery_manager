@@ -5764,8 +5764,158 @@ abstract class AppLocalizations {
   /// Campaign page: the campaign holds no code
   ///
   /// In en, this message translates to:
-  /// **'No codes yet: add one with \"New code\", or choose this campaign on a coupon'**
+  /// **'No codes yet: make one with \"New code\", many with \"Several codes\", or choose this campaign on a coupon'**
   String get noCodesInCampaign;
+
+  /// Campaign page: button, and the page it opens, to make many coupon codes at once
+  ///
+  /// In en, this message translates to:
+  /// **'Several codes'**
+  String get severalCodes;
+
+  /// Campaign dialog switch and campaign page: a customer uses one of its codes, once
+  ///
+  /// In en, this message translates to:
+  /// **'Once per customer'**
+  String get oncePerCustomer;
+
+  /// Campaign dialog: under the once-per-customer switch
+  ///
+  /// In en, this message translates to:
+  /// **'Each customer can use one code of the campaign, one time'**
+  String get oncePerCustomerHint;
+
+  /// Several codes: how many the app makes up
+  ///
+  /// In en, this message translates to:
+  /// **'How many codes'**
+  String get howManyCodes;
+
+  /// Several codes: how many can be made at once
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to {max}'**
+  String fromOneTo(int max);
+
+  /// Several codes: the letters and digits every made-up code starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Start of the codes (Optional)'**
+  String get codesStart;
+
+  /// Several codes: under the field of their start
+  ///
+  /// In en, this message translates to:
+  /// **'8 letters and digits follow, as in HANYA7K4RWX2F'**
+  String get codesStartHelp;
+
+  /// Several codes: switch between codes made up by the app and codes the manager types
+  ///
+  /// In en, this message translates to:
+  /// **'Type the codes myself'**
+  String get typeCodesMyself;
+
+  /// Several codes: under the type-them-myself switch (a channel: Facebook, Instagram, flyers)
+  ///
+  /// In en, this message translates to:
+  /// **'For example one per channel: FB10, INSTA10'**
+  String get typeCodesMyselfHint;
+
+  /// Several codes: under the box where the manager types them
+  ///
+  /// In en, this message translates to:
+  /// **'One code per line'**
+  String get oneCodePerLine;
+
+  /// Several codes: the typed codes that cannot be codes
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 50 letters or digits, nothing else: {codes}'**
+  String codesWrong(String codes);
+
+  /// Several codes: the codes typed twice
+  ///
+  /// In en, this message translates to:
+  /// **'Typed more than once: {codes}'**
+  String codesRepeated(String codes);
+
+  /// Several codes: too many were typed (max: 500)
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} codes at a time'**
+  String codesAtMost(int max);
+
+  /// Several codes: the most uses of each one, all customers together
+  ///
+  /// In en, this message translates to:
+  /// **'Uses of each code'**
+  String get usesOfEachCode;
+
+  /// Several codes: under the uses of each code
+  ///
+  /// In en, this message translates to:
+  /// **'Empty: no limit'**
+  String get emptyNoLimit;
+
+  /// Several codes, the question before they are made (uses: a number, or 'no limit')
+  ///
+  /// In en, this message translates to:
+  /// **'Uses of each code: {uses}'**
+  String usesOfEachCodeAre(String uses);
+
+  /// Several codes, the question before they are made: 'Uses of each code: no limit'
+  ///
+  /// In en, this message translates to:
+  /// **'no limit'**
+  String get noLimit;
+
+  /// Several codes: the question before they are made
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Create 1 code?} other{Create {count} codes?}}'**
+  String createCodesQuestion(int count);
+
+  /// Campaign page: when codes were made together
+  ///
+  /// In en, this message translates to:
+  /// **'Made on {date}'**
+  String codesMadeOn(String date);
+
+  /// Campaign page: button to copy the codes made together, one per line
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get copyAll;
+
+  /// Campaign page: button to share the codes made together as a file
+  ///
+  /// In en, this message translates to:
+  /// **'File for Excel'**
+  String get fileForExcel;
+
+  /// Campaign page: the copy icon of a code
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get copyCode;
+
+  /// Campaign page: a code was copied
+  ///
+  /// In en, this message translates to:
+  /// **'{code} copied'**
+  String codeCopied(String code);
+
+  /// Campaign page: the codes made together were copied
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 code copied} other{{count} codes copied}}'**
+  String codesCopied(int count);
+
+  /// Campaign page: the phone could not make or share the file
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be shared'**
+  String get fileNotShared;
 
   /// Coupon results page title
   ///

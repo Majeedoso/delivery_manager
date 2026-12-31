@@ -25,7 +25,8 @@ import '../../../../helpers/readable.dart';
 import '../../../../helpers/routes.dart';
 
 /// A coupon's form, new or to change: its code and discount, for which
-/// restaurant and zones, from when to when, how often and from what order.
+/// restaurant and zones, from when to when, how often and from what order; or
+/// several codes at once for a campaign, made up by the server or typed.
 void main() {
   late MockCouponsBloc coupons;
   late StreamController<CouponsState> states;
@@ -88,6 +89,7 @@ void main() {
     String discountTarget = 'subtotal',
     int? campaignId,
     String? campaignName,
+    bool several = false,
     CouponsState? state,
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
@@ -105,6 +107,7 @@ void main() {
               discountTarget: discountTarget,
               campaignId: campaignId,
               campaignName: campaignName,
+              several: several,
             ),
           ),
         ),
@@ -355,6 +358,357 @@ void main() {
       expect(find.text(fr.finalTotalGlobal), findsOneWidget);
       expect(find.text('Final Total (Global)'), findsNothing);
     });
+  });
+
+  // The owner's ask, 2026-12-30: not one by one
+  group('several codes for a campaign', () {
+    Future<Future<bool?>> openSeveral(
+      WidgetTester tester, {
+      String discountTarget = 'subtotal',
+      Locale locale = const Locale('en'),
+      ThemeMode themeMode = ThemeMode.light,
+    }) => open(
+      tester,
+      discountTarget: discountTarget,
+      campaignId: 8,
+      campaignName: 'Ramadan',
+      several: true,
+      locale: locale,
+      themeMode: themeMode,
+    );
+
+    final count = find.byKey(const ValueKey('coupon.count'));
+    final prefix = find.byKey(const ValueKey('coupon.prefix'));
+    final typed = find.byKey(const ValueKey('coupon.codes'));
+
+    /// The uses of each code, as the form holds them.
+    String uses(WidgetTester tester) => tester
+        .widget<TextFormField>(
+          find.widgetWithText(TextFormField, 'Uses of each code'),
+        )
+        .controller!
+        .text;
+
+    String? errorOf(WidgetTester tester, Finder field) =>
+        tester.state<FormFieldState<String>>(field).errorText;
+
+    /// Answers the question asked before they are made.
+    Future<void> answer(WidgetTester tester, String button) async {
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text(button),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> typeMyself(WidgetTester tester) async {
+      await tester.tap(find.text('Type the codes myself'));
+      await tester.pumpAndSettle();
+    }
+
+    testForm('made up: how many and their start, asked once, then sent; each '
+        'works once', (tester) async {
+      await openSeveral(tester);
+      added();
+      expect(find.widgetWithText(AppBar, 'Several codes'), findsOneWidget);
+
+      await tester.enterText(count, '50');
+      await tester.enterText(prefix, 'hanya');
+      await tester.enterText(field('Value'), '10');
+      await save(tester, 'Create');
+
+      expect(find.text('Create 50 codes?'), findsOneWidget);
+      expect(
+        find.text(
+          '10% · Order Subtotal\n'
+          'Uses of each code: 1\n'
+          'Sep 30, 2026 – Oct 30, 2026',
+        ),
+        findsOneWidget,
+      );
+      await answer(tester, 'Cancel');
+      verifyNever(() => coupons.add(any()));
+
+      await save(tester, 'Create');
+      await answer(tester, 'Create');
+      expect(added(), [
+        CreateCouponEvent(
+          count: 50,
+          prefix: 'HANYA',
+          type: 'percentage',
+          value: 10,
+          status: 'active',
+          startDate: testNow,
+          endDate: testNow.add(const Duration(days: 30)),
+          deliveryZoneIds: const [],
+          maxUsesTotal: 1,
+          campaignId: 8,
+        ),
+      ]);
+    });
+
+    testForm('typed: one per line, as many uses as wanted', (tester) async {
+      await openSeveral(tester, discountTarget: 'delivery_fee');
+      added();
+
+      await typeMyself(tester);
+      expect(count, findsNothing);
+      expect(prefix, findsNothing);
+      // Commas too, an Arabic keyboard's among them, and blank lines
+      await tester.enterText(typed, 'fb10\n INSTA10, flyer10،radio10\n\n');
+      await tester.enterText(field('Value'), '200');
+      await pick(tester, 'Percentage', 'Fixed Amount');
+      await save(tester, 'Create');
+
+      expect(find.text('Create 4 codes?'), findsOneWidget);
+      expect(
+        find.text(
+          '200 DZD · Delivery Fee\n'
+          'Uses of each code: no limit\n'
+          'Sep 30, 2026 – Oct 30, 2026',
+        ),
+        findsOneWidget,
+      );
+      await answer(tester, 'Create');
+      expect(added(), [
+        CreateCouponEvent(
+          codes: const ['FB10', 'INSTA10', 'FLYER10', 'RADIO10'],
+          type: 'fixed_amount',
+          value: 200,
+          status: 'active',
+          startDate: testNow,
+          endDate: testNow.add(const Duration(days: 30)),
+          discountTarget: 'delivery_fee',
+          deliveryZoneIds: const [],
+          campaignId: 8,
+        ),
+      ]);
+    });
+
+    testForm('the uses follow the choice, and can be changed', (tester) async {
+      await openSeveral(tester);
+      added();
+      expect(uses(tester), '1');
+
+      await typeMyself(tester);
+      expect(uses(tester), isEmpty);
+      await typeMyself(tester);
+      expect(uses(tester), '1');
+
+      await tester.enterText(count, '20');
+      await tester.enterText(field('Value'), '10');
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Uses of each code'),
+        '3',
+      );
+      await save(tester, 'Create');
+      expect(find.textContaining('Uses of each code: 3'), findsOneWidget);
+      await answer(tester, 'Create');
+
+      final sent = added().single as CreateCouponEvent;
+      expect((sent.count, sent.prefix, sent.maxUsesTotal), (20, null, 3));
+    });
+
+    testForm('they are alike: the restaurant, the zones and the rules are '
+        'theirs too', (tester) async {
+      await openSeveral(tester);
+      added();
+
+      await tester.enterText(count, '20');
+      await tester.enterText(field('Value'), '10');
+      await pick(tester, 'All Restaurants & Stores (Global)', 'Tacos Hydra');
+      await scrollTo(tester, find.text('Hydra'));
+      await tester.tap(find.text('Hydra'));
+      await tester.pump();
+      await tester.enterText(field('Per customer'), '1');
+      await tester.enterText(field('Min order (DZD)'), '1000');
+      await scrollTo(tester, find.text('First order only'));
+      await tester.tap(find.text('First order only'));
+      await tester.enterText(
+        field('Internal note about this coupon...'),
+        'For the fair',
+      );
+      await save(tester, 'Create');
+      await answer(tester, 'Create');
+
+      expect(added(), [
+        CreateCouponEvent(
+          count: 20,
+          type: 'percentage',
+          value: 10,
+          status: 'active',
+          startDate: testNow,
+          endDate: testNow.add(const Duration(days: 30)),
+          restaurantId: 9,
+          maxUsesTotal: 1,
+          maxUsesPerCustomer: 1,
+          minOrderValue: 1000,
+          description: 'For the fair',
+          deliveryZoneIds: const [5],
+          isFirstOrderOnly: true,
+          campaignId: 8,
+        ),
+      ]);
+    });
+
+    testForm('no status, no customer and no campaign to choose', (
+      tester,
+    ) async {
+      await openSeveral(tester);
+
+      expect(find.text('Draft'), findsNothing);
+      expect(find.text('e.g. SUMMER20'), findsNothing);
+      expect(find.text('Choose a customer'), findsNothing);
+      expect(find.text('Ramadan'), findsNothing);
+      expect(find.text('First order only'), findsOneWidget);
+    });
+
+    for (final wrong in ['', '0', '501']) {
+      testForm('"$wrong" is not how many', (tester) async {
+        await openSeveral(tester);
+        added();
+
+        await tester.enterText(count, wrong);
+        await tester.enterText(field('Value'), '10');
+        await save(tester, 'Create');
+
+        expect(errorOf(tester, count), 'From 1 to 500');
+        verifyNever(() => coupons.add(any()));
+      });
+    }
+
+    testForm('the start takes letters and digits only, 10 at most', (
+      tester,
+    ) async {
+      await openSeveral(tester);
+      added();
+
+      await tester.enterText(prefix, 'été-2026 promo spéciale');
+      await tester.enterText(count, '500');
+      await tester.enterText(field('Value'), '10');
+      await save(tester, 'Create');
+      await answer(tester, 'Create');
+
+      expect((added().single as CreateCouponEvent).prefix, 'T2026PROMO');
+    });
+
+    for (final (what, text, said) in [
+      ('none', ' \n', 'Please enter a coupon code'),
+      (
+        'a wrong one',
+        'FB10\nAB\nÉTÉ2026\nINSTA-10',
+        '3 to 50 letters or digits, nothing else: AB, ÉTÉ2026, INSTA-10',
+      ),
+      (
+        'one too long',
+        'FB10\n${'A' * 51}',
+        '3 to 50 letters or digits, nothing else: ${'A' * 51}',
+      ),
+      (
+        'one typed twice',
+        'FB10\nINSTA10\nfb10\nFB10',
+        'Typed more than once: FB10',
+      ),
+      (
+        'more than 500',
+        [for (var i = 0; i < 501; i++) 'CODE$i'].join('\n'),
+        'At most 500 codes at a time',
+      ),
+    ]) {
+      testForm('typed, $what: it is said', (tester) async {
+        await openSeveral(tester);
+        added();
+
+        await typeMyself(tester);
+        await tester.enterText(typed, text);
+        await tester.enterText(field('Value'), '10');
+        await save(tester, 'Create');
+
+        expect(errorOf(tester, typed), said);
+        expect(find.byType(AlertDialog), findsNothing);
+        verifyNever(() => coupons.add(any()));
+      });
+    }
+
+    // Each in the language the server answers in
+    for (final (language, said) in [
+      ('en', 'These codes already exist: FB10, FLYER10'),
+      ('fr', 'Ces codes existent déjà : FB10, FLYER10'),
+      ('ar', 'هذه الرموز موجودة من قبل: FB10, FLYER10'),
+    ]) {
+      testForm('codes already taken are named in $language, and what was typed '
+          'stays', (tester) async {
+        final l10n = lookupAppLocalizations(Locale(language));
+        await openSeveral(tester, locale: Locale(language));
+        await tester.tap(find.text(l10n.typeCodesMyself));
+        await tester.pumpAndSettle();
+        await tester.enterText(typed, 'FB10\nINSTA10\nFLYER10');
+
+        states.add(
+          ready.copyWith(
+            operationStatus: CouponOperationStatus.failure,
+            operationMessage: said,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text(said), findsOneWidget);
+        expect(find.text('FB10\nINSTA10\nFLYER10'), findsOneWidget);
+      });
+    }
+
+    testForm('left with codes typed: asks first', (tester) async {
+      await openSeveral(tester);
+      await typeMyself(tester);
+      await tester.enterText(typed, 'FB10');
+      await tester.pump();
+
+      await back(tester);
+
+      expect(find.text('Discard Changes?'), findsOneWidget);
+    });
+
+    for (final (language, themeMode) in const [
+      ('fr', ThemeMode.light),
+      ('ar', ThemeMode.light),
+      ('ar', ThemeMode.dark),
+    ]) {
+      testForm('fits a phone in $language and can be read in ${themeMode.name} '
+          'mode, its question too', (tester) async {
+        final l10n = lookupAppLocalizations(Locale(language));
+        await openSeveral(
+          tester,
+          discountTarget: 'final_total',
+          locale: Locale(language),
+          themeMode: themeMode,
+        );
+        void check() {
+          expect(tester.takeException(), isNull);
+          expectReadable(tester);
+        }
+
+        check();
+        await save(tester, l10n.create);
+        check();
+        await tester.tap(find.text(l10n.typeCodesMyself));
+        await tester.pumpAndSettle();
+        await tester.enterText(typed, 'AB\n${'RAMADAN2026' * 5}');
+        await tester.enterText(field(l10n.value), '15');
+        await save(tester, l10n.create);
+        check();
+
+        await tester.enterText(typed, 'RAMADAN2026FACEBOOK\nRAMADAN2026INSTA');
+        await save(tester, l10n.create);
+        expect(find.text(l10n.createCodesQuestion(2)), findsOneWidget);
+        check();
+        await answer(tester, l10n.cancel);
+
+        await scrollTo(tester, find.text(l10n.firstOrderOnly));
+        check();
+      });
+    }
   });
 
   group('a coupon to change', () {

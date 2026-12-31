@@ -11,7 +11,12 @@ class CampaignsState extends Equatable {
   /// The newest first, each once.
   final List<Campaign> campaigns;
   final bool hasMore;
+
+  /// The next campaigns, or a campaign's next codes, are on their way.
   final bool isLoadingMore;
+
+  /// The campaign just made: its page opens, where its codes are made.
+  final Campaign? created;
 
   /// Why the list could not be read.
   final String? errorMessage;
@@ -31,6 +36,7 @@ class CampaignsState extends Equatable {
     this.campaigns = const [],
     this.hasMore = false,
     this.isLoadingMore = false,
+    this.created,
     this.errorMessage,
     this.actionFailure,
     this.detailsStatus = CampaignsStatus.loading,
@@ -45,6 +51,7 @@ class CampaignsState extends Equatable {
     List<Campaign>? campaigns,
     bool? hasMore,
     bool? isLoadingMore,
+    Campaign? created,
     String? errorMessage,
     bool clearErrorMessage = false,
     String? actionFailure,
@@ -60,6 +67,7 @@ class CampaignsState extends Equatable {
     campaigns: campaigns ?? this.campaigns,
     hasMore: hasMore ?? this.hasMore,
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+    created: created ?? this.created,
     errorMessage: clearErrorMessage ? null : errorMessage ?? this.errorMessage,
     actionFailure: clearActionFailure
         ? null
@@ -77,6 +85,7 @@ class CampaignsState extends Equatable {
     campaigns,
     hasMore,
     isLoadingMore,
+    created,
     errorMessage,
     actionFailure,
     detailsStatus,

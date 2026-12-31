@@ -12,7 +12,9 @@ decided already cannot be decided again → the driver is suspended, their app c
 back in → the users list by role, by status and by name → a coupon zone around the customer's
 street, made wider → the coupon form offers every restaurant → a coupon for the restaurant in
 that zone takes 20 % off the customer's order; the zone switched off, the coupon is refused at
-that door → the delivery zone around the door switched off: the door can no longer be
+that door → twelve codes made at once for a campaign, a code already made refused by its name, in
+the app's language; the customer who used one is refused the others until that order is cancelled
+→ the delivery zone around the door switched off: the door can no longer be
 delivered; switched on again → another delivery zone made, widened and deleted → a category of
 the shops' catalog added, a product put in it, then moved, and the category deleted → the
 restaurant's menu written for it: an option, a category and two dishes with their photos, read by

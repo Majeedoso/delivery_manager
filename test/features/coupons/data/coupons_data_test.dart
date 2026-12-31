@@ -439,6 +439,30 @@ void main() {
         );
       });
 
+      test('codes already taken are named', () async {
+        backend.reply(
+          'POST',
+          couponsPath,
+          status: 422,
+          body: validationError({
+            'codes': ['These codes already exist: FB10, FLYER10'],
+          }),
+        );
+
+        await expectLater(
+          source.createCoupon({
+            'codes': ['FB10', 'INSTA10', 'FLYER10'],
+          }),
+          throwsA(
+            isA<ServerException>().having(
+              (e) => e.message,
+              'message',
+              'These codes already exist: FB10, FLYER10',
+            ),
+          ),
+        );
+      });
+
       test('offline, or too slow', () async {
         backend
           ..fail('GET', zonesPath, DioExceptionType.connectionError)
@@ -515,6 +539,51 @@ void main() {
         );
       },
     );
+
+    test('several at once: how many and their start, or their names, and no '
+        'code of its own', () async {
+      Future<Object?> sent({
+        List<String>? codes,
+        int? count,
+        String? prefix,
+      }) async {
+        await repository.createCoupon(
+          codes: codes,
+          count: count,
+          prefix: prefix,
+          type: 'percentage',
+          value: 10,
+          status: 'active',
+          startDate: DateTime(2026, 3, 1),
+          endDate: DateTime(2026, 3, 30),
+          discountTarget: 'subtotal',
+          maxUsesTotal: 1,
+          campaignId: 8,
+        );
+        return verify(() => remote.createCoupon(captureAny())).captured.single;
+      }
+
+      const alike = {
+        'type': 'percentage',
+        'value': 10,
+        'status': 'active',
+        'start_date': '2026-03-01',
+        'end_date': '2026-03-30',
+        'max_uses_total': 1,
+        'discount_target': 'subtotal',
+        'campaign_id': 8,
+      };
+      expect(await sent(count: 50, prefix: 'HANYA'), {
+        'count': 50,
+        'prefix': 'HANYA',
+        ...alike,
+      });
+      expect(await sent(count: 50), {'count': 50, ...alike});
+      expect(await sent(codes: ['FB10', 'INSTA10']), {
+        'codes': ['FB10', 'INSTA10'],
+        ...alike,
+      });
+    });
 
     test('a change sends the restaurant, the conditions, the customer and '
         'the campaign even when there are none: each is then cleared', () async {

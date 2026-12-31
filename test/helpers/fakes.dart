@@ -598,6 +598,7 @@ void registerFallbacks() {
   registerFallbackValue(_AnyProductFormEvent());
   registerFallbackValue(const ProductsQuery(restaurantId: 0));
   registerFallbackValue((restaurantId: 0, id: 0));
+  registerFallbackValue((id: 0, page: 1));
   registerFallbackValue(const MenuOrder(restaurantId: 0, ids: []));
   registerFallbackValue(const CategoryDraft(restaurantId: 0));
   registerFallbackValue(const MenuItemDraft(restaurantId: 0));
@@ -607,7 +608,7 @@ void registerFallbacks() {
   registerFallbackValue((restaurantId: 0, id: null as int?, name: ''));
   registerFallbackValue(_AnyCampaignsEvent());
   registerFallbackValue(const CampaignsQuery());
-  registerFallbackValue(const CampaignDraft(name: ''));
+  registerFallbackValue(const CampaignDraft(name: '', oncePerCustomer: true));
   registerFallbackValue(_AnyCouponsEvent());
   registerFallbackValue(_AnyDashboardEvent());
   registerFallbackValue(_AnyBankEvent());

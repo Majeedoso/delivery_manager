@@ -3680,9 +3680,154 @@
   "@campaignCodes": {
     "description": "Campaign page: the coupon codes in it"
   },
-  "noCodesInCampaign": "No codes yet: add one with \"New code\", or choose this campaign on a coupon",
+  "noCodesInCampaign": "No codes yet: make one with \"New code\", many with \"Several codes\", or choose this campaign on a coupon",
   "@noCodesInCampaign": {
     "description": "Campaign page: the campaign holds no code"
+  },
+  "severalCodes": "Several codes",
+  "@severalCodes": {
+    "description": "Campaign page: button, and the page it opens, to make many coupon codes at once"
+  },
+  "oncePerCustomer": "Once per customer",
+  "@oncePerCustomer": {
+    "description": "Campaign dialog switch and campaign page: a customer uses one of its codes, once"
+  },
+  "oncePerCustomerHint": "Each customer can use one code of the campaign, one time",
+  "@oncePerCustomerHint": {
+    "description": "Campaign dialog: under the once-per-customer switch"
+  },
+  "howManyCodes": "How many codes",
+  "@howManyCodes": {
+    "description": "Several codes: how many the app makes up"
+  },
+  "fromOneTo": "From 1 to {max}",
+  "@fromOneTo": {
+    "description": "Several codes: how many can be made at once",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "codesStart": "Start of the codes (Optional)",
+  "@codesStart": {
+    "description": "Several codes: the letters and digits every made-up code starts with"
+  },
+  "codesStartHelp": "8 letters and digits follow, as in HANYA7K4RWX2F",
+  "@codesStartHelp": {
+    "description": "Several codes: under the field of their start"
+  },
+  "typeCodesMyself": "Type the codes myself",
+  "@typeCodesMyself": {
+    "description": "Several codes: switch between codes made up by the app and codes the manager types"
+  },
+  "typeCodesMyselfHint": "For example one per channel: FB10, INSTA10",
+  "@typeCodesMyselfHint": {
+    "description": "Several codes: under the type-them-myself switch (a channel: Facebook, Instagram, flyers)"
+  },
+  "oneCodePerLine": "One code per line",
+  "@oneCodePerLine": {
+    "description": "Several codes: under the box where the manager types them"
+  },
+  "codesWrong": "3 to 50 letters or digits, nothing else: {codes}",
+  "@codesWrong": {
+    "description": "Several codes: the typed codes that cannot be codes",
+    "placeholders": {
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "codesRepeated": "Typed more than once: {codes}",
+  "@codesRepeated": {
+    "description": "Several codes: the codes typed twice",
+    "placeholders": {
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "codesAtMost": "At most {max} codes at a time",
+  "@codesAtMost": {
+    "description": "Several codes: too many were typed (max: 500)",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "usesOfEachCode": "Uses of each code",
+  "@usesOfEachCode": {
+    "description": "Several codes: the most uses of each one, all customers together"
+  },
+  "emptyNoLimit": "Empty: no limit",
+  "@emptyNoLimit": {
+    "description": "Several codes: under the uses of each code"
+  },
+  "usesOfEachCodeAre": "Uses of each code: {uses}",
+  "@usesOfEachCodeAre": {
+    "description": "Several codes, the question before they are made (uses: a number, or 'no limit')",
+    "placeholders": {
+      "uses": {
+        "type": "String"
+      }
+    }
+  },
+  "noLimit": "no limit",
+  "@noLimit": {
+    "description": "Several codes, the question before they are made: 'Uses of each code: no limit'"
+  },
+  "createCodesQuestion": "{count, plural, =1{Create 1 code?} other{Create {count} codes?}}",
+  "@createCodesQuestion": {
+    "description": "Several codes: the question before they are made",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "codesMadeOn": "Made on {date}",
+  "@codesMadeOn": {
+    "description": "Campaign page: when codes were made together",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "copyAll": "Copy all",
+  "@copyAll": {
+    "description": "Campaign page: button to copy the codes made together, one per line"
+  },
+  "fileForExcel": "File for Excel",
+  "@fileForExcel": {
+    "description": "Campaign page: button to share the codes made together as a file"
+  },
+  "copyCode": "Copy the code",
+  "@copyCode": {
+    "description": "Campaign page: the copy icon of a code"
+  },
+  "codeCopied": "{code} copied",
+  "@codeCopied": {
+    "description": "Campaign page: a code was copied",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "codesCopied": "{count, plural, =1{1 code copied} other{{count} codes copied}}",
+  "@codesCopied": {
+    "description": "Campaign page: the codes made together were copied",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fileNotShared": "The file could not be shared",
+  "@fileNotShared": {
+    "description": "Campaign page: the phone could not make or share the file"
   },
   "resultsOf": "Results of {code}",
   "@resultsOf": {

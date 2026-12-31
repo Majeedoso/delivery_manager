@@ -19,8 +19,10 @@ class CampaignsRepositoryImpl implements BaseCampaignsRepository {
       _guard(() => remoteDataSource.saveCampaign(draft));
 
   @override
-  Future<Either<Failure, CampaignDetails>> getCampaign(int id) =>
-      _guard(() => remoteDataSource.getCampaign(id));
+  Future<Either<Failure, CampaignDetails>> getCampaign(
+    int id, {
+    int page = 1,
+  }) => _guard(() => remoteDataSource.getCampaign(id, page: page));
 
   @override
   Future<Either<Failure, CouponResults>> getCouponResults(int couponId) =>

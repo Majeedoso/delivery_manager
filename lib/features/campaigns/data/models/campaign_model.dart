@@ -1,3 +1,4 @@
+import 'package:delivery_manager/core/utils/server_time.dart';
 import 'package:delivery_manager/features/campaigns/domain/entities/campaign.dart';
 import 'package:delivery_manager/features/coupons/data/models/coupon_model.dart';
 
@@ -14,6 +15,7 @@ class CampaignModel extends Campaign {
     required super.id,
     required super.name,
     super.description,
+    super.oncePerCustomer,
     super.codesCount,
     super.activeCodesCount,
     super.startsOn,
@@ -27,6 +29,7 @@ class CampaignModel extends Campaign {
     id: json['id'] as int,
     name: json['name'] as String? ?? '',
     description: json['description'] as String?,
+    oncePerCustomer: json['once_per_customer'] == true,
     codesCount: _int(json['codes_count']),
     activeCodesCount: _int(json['active_codes_count']),
     startsOn: _day(json['starts_on']),
@@ -124,11 +127,13 @@ class CampaignCodeModel extends CampaignCode {
       );
 }
 
-/// `/manager/campaigns/{id}`.
+/// `/manager/campaigns/{id}`: the results and the codes made together come
+/// with its first page of codes only.
 class CampaignDetailsModel extends CampaignDetails {
   const CampaignDetailsModel({
     required super.campaign,
     required super.results,
+    super.batches,
     required super.codes,
   });
 
@@ -140,6 +145,16 @@ class CampaignDetailsModel extends CampaignDetails {
         results: CampaignResultsModel.fromJson(
           json['results'] as Map<String, dynamic>? ?? const {},
         ),
+        batches: [
+          for (final batch in json['batches'] as List? ?? const [])
+            CodeBatch(
+              madeAt: tryParseServerTime(batch['made_at']),
+              type: batch['type'] as String? ?? 'percentage',
+              value: _int(batch['value']),
+              discountTarget: batch['discount_target'] as String? ?? 'subtotal',
+              codes: List<String>.from(batch['codes'] as List? ?? const []),
+            ),
+        ],
         codes: [
           for (final code in json['codes'] as List? ?? const [])
             CampaignCodeModel.fromJson(code as Map<String, dynamic>),

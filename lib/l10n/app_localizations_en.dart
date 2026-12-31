@@ -2967,7 +2967,112 @@ class AppLocalizationsEn extends AppLocalizations {
   String get campaignCodes => 'Codes';
 
   @override
-  String get noCodesInCampaign => 'No codes yet: add one with \"New code\", or choose this campaign on a coupon';
+  String get noCodesInCampaign => 'No codes yet: make one with \"New code\", many with \"Several codes\", or choose this campaign on a coupon';
+
+  @override
+  String get severalCodes => 'Several codes';
+
+  @override
+  String get oncePerCustomer => 'Once per customer';
+
+  @override
+  String get oncePerCustomerHint => 'Each customer can use one code of the campaign, one time';
+
+  @override
+  String get howManyCodes => 'How many codes';
+
+  @override
+  String fromOneTo(int max) {
+    return 'From 1 to $max';
+  }
+
+  @override
+  String get codesStart => 'Start of the codes (Optional)';
+
+  @override
+  String get codesStartHelp => '8 letters and digits follow, as in HANYA7K4RWX2F';
+
+  @override
+  String get typeCodesMyself => 'Type the codes myself';
+
+  @override
+  String get typeCodesMyselfHint => 'For example one per channel: FB10, INSTA10';
+
+  @override
+  String get oneCodePerLine => 'One code per line';
+
+  @override
+  String codesWrong(String codes) {
+    return '3 to 50 letters or digits, nothing else: $codes';
+  }
+
+  @override
+  String codesRepeated(String codes) {
+    return 'Typed more than once: $codes';
+  }
+
+  @override
+  String codesAtMost(int max) {
+    return 'At most $max codes at a time';
+  }
+
+  @override
+  String get usesOfEachCode => 'Uses of each code';
+
+  @override
+  String get emptyNoLimit => 'Empty: no limit';
+
+  @override
+  String usesOfEachCodeAre(String uses) {
+    return 'Uses of each code: $uses';
+  }
+
+  @override
+  String get noLimit => 'no limit';
+
+  @override
+  String createCodesQuestion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Create $count codes?',
+      one: 'Create 1 code?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String codesMadeOn(String date) {
+    return 'Made on $date';
+  }
+
+  @override
+  String get copyAll => 'Copy all';
+
+  @override
+  String get fileForExcel => 'File for Excel';
+
+  @override
+  String get copyCode => 'Copy the code';
+
+  @override
+  String codeCopied(String code) {
+    return '$code copied';
+  }
+
+  @override
+  String codesCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codes copied',
+      one: '1 code copied',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileNotShared => 'The file could not be shared';
 
   @override
   String resultsOf(String code) {

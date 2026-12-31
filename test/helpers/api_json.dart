@@ -412,6 +412,7 @@ Map<String, dynamic> campaignJson({
   int id = 8,
   String name = 'Ramadan',
   String? description = 'Facebook and the flyers',
+  bool oncePerCustomer = false,
   int codesCount = 3,
   int activeCodesCount = 2,
   String? startsOn = '2026-03-01',
@@ -424,6 +425,7 @@ Map<String, dynamic> campaignJson({
   'id': id,
   'name': name,
   'description': description,
+  'once_per_customer': oncePerCustomer,
   'codes_count': codesCount,
   'active_codes_count': activeCodesCount,
   'starts_on': startsOn,
@@ -534,17 +536,57 @@ Map<String, dynamic> campaignCodeJson({
       results ?? campaignResultsJson(byDay: null, restaurants: null),
 };
 
-/// GET /manager/campaigns/{id}: the campaign, what its codes brought
-/// together, and a line per code, oldest first.
+/// Codes made together: their moment, their discount, and all of them.
+Map<String, dynamic> campaignBatchJson({
+  String madeAt = '2026-02-28T09:05:00.000000Z',
+  String type = 'percentage',
+  int value = 10,
+  String discountTarget = 'subtotal',
+  List<String> codes = const ['HANYA7K4RWX2F', 'HANYA3RY9FHKW'],
+}) => {
+  'made_at': madeAt,
+  'type': type,
+  'value': value,
+  'discount_target': discountTarget,
+  'codes': codes,
+};
+
+/// GET /manager/campaigns/{id}: the campaign and a [page] of its codes, a line
+/// each, oldest first ([total] in all, those given unless told); with the
+/// first page, what they brought together and those made together.
 Map<String, dynamic> campaignDetailsJson({
   Map<String, dynamic>? campaign,
   Map<String, dynamic>? results,
+  List<Map<String, dynamic>> batches = const [],
   List<Map<String, dynamic>>? codes,
-}) => ok({
-  'campaign': campaign ?? campaignJson(brought: false),
-  'results': results ?? campaignResultsJson(),
-  'codes': codes ?? [campaignCodeJson()],
-}, message: 'Campaign retrieved successfully');
+  int page = 1,
+  int? total,
+}) {
+  final lines = codes ?? [campaignCodeJson()];
+  final count = total ?? lines.length;
+  final off = lines.where((code) => code['status'] != 'active').length;
+  return ok({
+    'campaign':
+        campaign ??
+        campaignJson(
+          codesCount: count,
+          activeCodesCount: count - off,
+          brought: false,
+        ),
+    'codes': lines,
+    'pagination': {
+      'current_page': page,
+      'last_page': count == 0 ? 1 : (count / 10).ceil(),
+      'per_page': 10,
+      'total': count,
+      'has_more_pages': page * 10 < count,
+    },
+    if (page == 1) ...{
+      'results': results ?? campaignResultsJson(),
+      'batches': batches,
+    },
+  }, message: 'Campaign retrieved successfully');
+}
 
 /// GET /manager/coupons/{id}: the coupon and what it brought.
 Map<String, dynamic> couponResultsJson({

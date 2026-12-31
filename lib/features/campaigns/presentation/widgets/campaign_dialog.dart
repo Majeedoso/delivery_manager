@@ -7,8 +7,9 @@ import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// A campaign's name and words: a new one, or [campaign] renamed. Saved, it
-/// closes; the page says if the server refused.
+/// A campaign's name, words and whether a customer may use only one of its
+/// codes: a new one, or [campaign] changed. Saved, it closes; the page says if
+/// the server refused.
 class CampaignDialog extends StatefulWidget {
   final Campaign? campaign;
   final ValueChanged<CampaignDraft> onSave;
@@ -37,6 +38,7 @@ class _CampaignDialogState extends State<CampaignDialog> {
   late final _description = TextEditingController(
     text: widget.campaign?.description,
   );
+  late bool _oncePerCustomer = widget.campaign?.oncePerCustomer ?? true;
 
   @override
   void dispose() {
@@ -53,6 +55,7 @@ class _CampaignDialogState extends State<CampaignDialog> {
         id: widget.campaign?.id,
         name: _name.text.trim(),
         description: description.isEmpty ? null : description,
+        oncePerCustomer: _oncePerCustomer,
       ),
     );
     Navigator.of(context).pop();
@@ -94,6 +97,17 @@ class _CampaignDialogState extends State<CampaignDialog> {
                   child: Text(l10n.descriptionOptional),
                 ),
                 border: const OutlineInputBorder(),
+              ),
+            ),
+            Semantics(
+              identifier: 'campaign.once_per_customer',
+              container: true,
+              child: SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.oncePerCustomer),
+                subtitle: Text(l10n.oncePerCustomerHint),
+                value: _oncePerCustomer,
+                onChanged: (value) => setState(() => _oncePerCustomer = value),
               ),
             ),
           ],

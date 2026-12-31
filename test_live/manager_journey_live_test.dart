@@ -17,8 +17,11 @@ import 'package:delivery_manager/features/auth/presentation/controller/auth_stat
 import 'package:delivery_manager/features/auth/presentation/helpers/auth_navigation_helper.dart';
 import 'package:delivery_manager/features/bank/domain/entities/restaurant_debt.dart';
 import 'package:delivery_manager/features/bank/domain/repositories/base_bank_repository.dart';
+import 'package:delivery_manager/features/campaigns/domain/entities/campaign.dart';
+import 'package:delivery_manager/features/campaigns/domain/repository/base_campaigns_repository.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/domain/repository/base_catalog_repository.dart';
+import 'package:delivery_manager/features/coupons/domain/entities/coupon.dart';
 import 'package:delivery_manager/features/coupons/domain/repository/base_coupons_repository.dart';
 import 'package:delivery_manager/features/dashboard/domain/entities/app_dashboard.dart';
 import 'package:delivery_manager/features/dashboard/domain/repository/base_dashboard_repository.dart';
@@ -298,23 +301,26 @@ void main() {
   /// Today, as the "Today" filter of the statistics and the bank counts it.
   final today = day(PeriodCalculator.calculatePeriodRange('day').startDate!);
 
+  /// What the customer app sends for a Margherita at the door.
+  Map<String, dynamic> orderWith(String? coupon) => {
+    'restaurant_id': restaurantId,
+    'items': [
+      {'menu_item_id': margheritaId, 'quantity': 2, 'options': []},
+    ],
+    'delivery_method': 'delivery',
+    'payment_method': 'cash',
+    'delivery_address': 'Rue Didouche Mourad, Alger',
+    'customer_name': 'Customer Live',
+    'customer_phone': '0550000003',
+    'delivery_latitude': doorLatitude,
+    'delivery_longitude': doorLongitude,
+    'coupon_code': ?coupon,
+  };
+
   /// The customer orders a Margherita at the door: a new customer's order
   /// waits for an operator, who lets it through.
   Future<Map<String, dynamic>> customerOrders({String? coupon}) async {
-    final placed = await customer.post('/customer/orders', {
-      'restaurant_id': restaurantId,
-      'items': [
-        {'menu_item_id': margheritaId, 'quantity': 2, 'options': []},
-      ],
-      'delivery_method': 'delivery',
-      'payment_method': 'cash',
-      'delivery_address': 'Rue Didouche Mourad, Alger',
-      'customer_name': 'Customer Live',
-      'customer_phone': '0550000003',
-      'delivery_latitude': doorLatitude,
-      'delivery_longitude': doorLongitude,
-      'coupon_code': ?coupon,
-    });
+    final placed = await customer.post('/customer/orders', orderWith(coupon));
     return placed['data'] as Map<String, dynamic>;
   }
 
@@ -685,6 +691,79 @@ void main() {
       expect(status, 400);
       expect(body['error_code'], 'INVALID_COUPON');
       print('  coupon outside its zones -> "${body['message']}"');
+    });
+
+    // The owner's ask, 2026-12-30
+    test('twelve codes made at once for a campaign: a customer who used one is '
+        'refused the others, until that order is cancelled', () async {
+      final campaigns = sl<BaseCampaignsRepository>();
+      final campaign = ok(
+        await campaigns.saveCampaign(
+          CampaignDraft(name: 'Flyers $stamp', oncePerCustomer: true),
+        ),
+        'a new campaign',
+      );
+      Future<Either<Failure, Coupon>> make({int? count, List<String>? codes}) {
+        final now = DateTime.now();
+        return coupons().createCoupon(
+          count: count,
+          prefix: count == null ? null : 'LIVE',
+          codes: codes,
+          type: 'percentage',
+          value: 10,
+          status: 'active',
+          startDate: now,
+          endDate: now.add(const Duration(days: 7)),
+          maxUsesTotal: 1,
+          discountTarget: 'subtotal',
+          campaignId: campaign.id,
+        );
+      }
+
+      ok(await make(count: 12), 'twelve codes');
+      final page = ok(await campaigns.getCampaign(campaign.id), 'its page');
+      final next = ok(
+        await campaigns.getCampaign(campaign.id, page: 2),
+        'its next codes',
+      );
+      final codes = page.batches.single.codes;
+      expect(page.campaign.oncePerCustomer, isTrue);
+      expect(codes, hasLength(12));
+      expect(codes, everyElement(matches(r'^LIVE[FHKRWXY2-9]{8}$')));
+      expect([...page.codes, ...next.codes].map((c) => c.code), codes);
+
+      final taken = refused(
+        await make(codes: ['NEW$stamp', codes.first]),
+        'a code already made',
+      );
+      expect(
+        taken,
+        said({
+          'en': 'These codes already exist: ${codes.first}',
+          'fr': 'Ces codes existent déjà : ${codes.first}',
+          'ar': 'هذه الرموز موجودة من قبل: ${codes.first}',
+        }),
+      );
+
+      final order = await customerOrders(coupon: codes.first);
+      final (status, body) = await customer.attempt(
+        'POST',
+        '/customer/orders',
+        orderWith(codes.last),
+      );
+      expect(
+        (status, body['error_code'], body['message']),
+        (
+          400,
+          'INVALID_COUPON',
+          'This offer can be used only once per customer.',
+        ),
+      );
+      print('  a second code of the campaign -> "${body['message']}"');
+
+      await customer.patch('/customer/orders/${order['id']}/cancel', {});
+      final again = await customerOrders(coupon: codes.last);
+      await customer.patch('/customer/orders/${again['id']}/cancel', {});
     });
   });
 

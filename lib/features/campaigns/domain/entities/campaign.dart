@@ -8,6 +8,9 @@ class Campaign extends Equatable {
   final int id;
   final String name;
   final String? description;
+
+  /// Whether a customer may use only one of its codes, once.
+  final bool oncePerCustomer;
   final int codesCount;
   final int activeCodesCount;
 
@@ -26,6 +29,7 @@ class Campaign extends Equatable {
     required this.id,
     required this.name,
     this.description,
+    this.oncePerCustomer = false,
     this.codesCount = 0,
     this.activeCodesCount = 0,
     this.startsOn,
@@ -40,6 +44,7 @@ class Campaign extends Equatable {
     id,
     name,
     description,
+    oncePerCustomer,
     codesCount,
     activeCodesCount,
     startsOn,
@@ -215,20 +220,59 @@ class CampaignCode extends Equatable {
   ];
 }
 
-/// A campaign's page: what its codes brought together, and a line per code.
+/// Codes made together (the owner's ask, 2026-12-30), alike but for their code:
+/// all of them, to hand them out.
+class CodeBatch extends Equatable {
+  final DateTime? madeAt;
+
+  /// As in [CampaignCode].
+  final String type;
+  final int value;
+  final String discountTarget;
+  final List<String> codes;
+
+  const CodeBatch({
+    this.madeAt,
+    required this.type,
+    required this.value,
+    required this.discountTarget,
+    required this.codes,
+  });
+
+  @override
+  List<Object?> get props => [madeAt, type, value, discountTarget, codes];
+}
+
+/// A campaign's page: what its codes brought together, those made together
+/// (the last made first), and a line per code, read as the page is scrolled.
 class CampaignDetails extends Equatable {
+  /// The lines that come at once.
+  static const pageSize = 10;
+
   final Campaign campaign;
   final CampaignResults results;
+  final List<CodeBatch> batches;
   final List<CampaignCode> codes;
 
   const CampaignDetails({
     required this.campaign,
     required this.results,
+    this.batches = const [],
     required this.codes,
   });
 
+  bool get hasMoreCodes => codes.length < campaign.codesCount;
+
+  CampaignDetails copyWith({Campaign? campaign, List<CampaignCode>? codes}) =>
+      CampaignDetails(
+        campaign: campaign ?? this.campaign,
+        results: results,
+        batches: batches,
+        codes: codes ?? this.codes,
+      );
+
   @override
-  List<Object?> get props => [campaign, results, codes];
+  List<Object?> get props => [campaign, results, batches, codes];
 }
 
 /// A code's own page: the coupon and what it brought.
@@ -276,9 +320,15 @@ class CampaignDraft extends Equatable {
   final int? id;
   final String name;
   final String? description;
+  final bool oncePerCustomer;
 
-  const CampaignDraft({this.id, required this.name, this.description});
+  const CampaignDraft({
+    this.id,
+    required this.name,
+    this.description,
+    required this.oncePerCustomer,
+  });
 
   @override
-  List<Object?> get props => [id, name, description];
+  List<Object?> get props => [id, name, description, oncePerCustomer];
 }

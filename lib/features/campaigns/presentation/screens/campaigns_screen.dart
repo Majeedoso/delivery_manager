@@ -23,7 +23,7 @@ typedef PickedCampaign = ({int id, String name});
 /// The advertising campaigns (the owner's ask, 2026-12-09), the newest first,
 /// 10 at a time as the list is scrolled, found by their name: each with its
 /// codes, their days and what they brought. A campaign is read again on the
-/// way back from its page, where codes come and go.
+/// way back from its page, where codes come and go; a new one opens it at once.
 ///
 /// [picking]: the coupon form's picker; a tap closes the page with that
 /// campaign (a PickedCampaign) instead of opening it.
@@ -104,11 +104,18 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
       ),
       body: BlocConsumer<CampaignsBloc, CampaignsState>(
         listenWhen: (previous, current) =>
+            previous.created != current.created ||
             current.actionFailure != null &&
-            previous.actionFailure != current.actionFailure,
+                previous.actionFailure != current.actionFailure,
         listener: (context, state) {
-          ErrorSnackBar.show(context, state.actionFailure);
-          context.read<CampaignsBloc>().add(const ClearCampaignsFailureEvent());
+          if (state.actionFailure case final failure?) {
+            ErrorSnackBar.show(context, failure);
+            context.read<CampaignsBloc>().add(
+              const ClearCampaignsFailureEvent(),
+            );
+          } else if (!widget.picking) {
+            _open(state.created!);
+          }
         },
         builder: (context, state) => Column(
           children: [

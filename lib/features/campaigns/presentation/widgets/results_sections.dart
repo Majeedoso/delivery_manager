@@ -115,6 +115,7 @@ class StatTiles extends StatelessWidget {
     final theme = Theme.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
       children: [
         for (final (value, label) in tiles)
           Expanded(

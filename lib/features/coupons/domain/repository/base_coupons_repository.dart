@@ -51,9 +51,14 @@ abstract class BaseCouponsRepository {
   /// Delete a delivery zone.
   Future<Either<Failure, void>> deleteDeliveryZone(int id);
 
-  /// Create a new coupon.
+  /// Create a new coupon, or several at once for a campaign: [codes], or
+  /// [count] made up by the server, each starting with [prefix]. The answer
+  /// is then the first of them.
   Future<Either<Failure, Coupon>> createCoupon({
-    required String code,
+    String? code,
+    List<String>? codes,
+    int? count,
+    String? prefix,
     required String type,
     required int value,
     required String status,

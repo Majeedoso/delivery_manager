@@ -7,7 +7,7 @@ abstract class BaseCampaignsRepository {
 
   Future<Either<Failure, Campaign>> saveCampaign(CampaignDraft draft);
 
-  Future<Either<Failure, CampaignDetails>> getCampaign(int id);
+  Future<Either<Failure, CampaignDetails>> getCampaign(int id, {int page});
 
   Future<Either<Failure, CouponResults>> getCouponResults(int couponId);
 }

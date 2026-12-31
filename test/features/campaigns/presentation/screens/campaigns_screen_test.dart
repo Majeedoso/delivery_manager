@@ -25,7 +25,7 @@ import '../../../../helpers/routes.dart';
 /// The manager's Campaigns page (the owner's ask, 2026-12-09): the
 /// campaigns, the newest first, 10 at a time as it is scrolled, found by
 /// their name; each with its codes, their days and what they brought; a new
-/// one named in a dialog.
+/// one named in a dialog, whose page then opens.
 void main() {
   late MockCampaignsBloc campaigns;
   late StreamController<CampaignsState> states;
@@ -280,10 +280,72 @@ void main() {
 
       expect(added(), [
         const SaveCampaignEvent(
-          CampaignDraft(name: 'Summer', description: 'Flyers at the university'),
+          CampaignDraft(
+            name: 'Summer',
+            description: 'Flyers at the university',
+            oncePerCustomer: true,
+          ),
         ),
       ]);
       expect(find.text(en.newCampaign), findsNothing);
+    });
+
+    testWidgets('is for one use by each customer, unless switched off', (
+      tester,
+    ) async {
+      await pump(tester);
+      added();
+
+      await tester.tap(find.byTooltip(en.newCampaign));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+      expect(find.text(en.oncePerCustomerHint), findsOneWidget);
+      await tester.tap(find.text(en.oncePerCustomer));
+      await tester.enterText(
+        find.widgetWithText(TextFormField, en.campaignName),
+        'Summer',
+      );
+      await tester.tap(find.text(en.save));
+      await tester.pumpAndSettle();
+
+      expect(added(), [
+        const SaveCampaignEvent(
+          CampaignDraft(name: 'Summer', oncePerCustomer: false),
+        ),
+      ]);
+    });
+
+    // Its codes are made there (the owner's ask, 2026-12-30)
+    testWidgets('once made, its page opens; a return reads them again', (
+      tester,
+    ) async {
+      final routes = RouteLog();
+      await pump(tester, routes: routes);
+      added();
+      final summer = campaign(campaignJson(id: 21, name: 'Summer'));
+      final made = listOf([summer, ramadan]).copyWith(created: summer);
+
+      states.add(made);
+      await tester.pumpAndSettle();
+      expect(routes.last.name, AppRoutes.campaign);
+      expect(routes.lastArguments, {'id': 21});
+
+      navigatorKey.currentState!.pop();
+      await tester.pumpAndSettle();
+      expect(added(), [const LoadCampaignsEvent()]);
+
+      // Said with the campaign still in the state: it does not open again
+      states.add(made.copyWith(actionFailure: 'Network connection error'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      states.add(made);
+      await tester.pump();
+
+      expect(find.text(en.errorConnectionError), findsOneWidget);
+      expect(
+        routes.names.where((name) => name == AppRoutes.campaign),
+        hasLength(1),
+      );
     });
 
     testWidgets('a name of spaces is no name', (tester) async {
@@ -321,7 +383,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(added(), [
-        const SaveCampaignEvent(CampaignDraft(name: 'Summer')),
+        const SaveCampaignEvent(
+          CampaignDraft(name: 'Summer', oncePerCustomer: true),
+        ),
       ]);
     });
 
@@ -380,6 +444,7 @@ void main() {
         final label = tester.renderObject<RenderParagraph>(find.text(name));
         expect(label.didExceedMaxLines, isFalse, reason: name);
       }
+      expect(find.text(l10n.oncePerCustomerHint), findsOneWidget);
       await tester.tap(find.text(l10n.save));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -431,6 +496,22 @@ void main() {
       expect(routes.names, isNot(contains(AppRoutes.campaign)));
       expect(find.byType(CampaignsScreen), findsNothing);
       expect(await result, (id: 8, name: 'Ramadan'));
+    });
+
+    testWidgets('one made there opens nothing: it waits in the list', (
+      tester,
+    ) async {
+      final routes = RouteLog();
+      final result = await choose(tester, routes: routes);
+      final summer = campaign(campaignJson(id: 21, name: 'Summer'));
+
+      states.add(listOf([summer, ramadan]).copyWith(created: summer));
+      await tester.pumpAndSettle();
+      expect(routes.names, isNot(contains(AppRoutes.campaign)));
+
+      await tester.tap(find.text('Summer'));
+      await tester.pumpAndSettle();
+      expect(await result, (id: 21, name: 'Summer'));
     });
 
     testWidgets('they are searched as on the page', (tester) async {

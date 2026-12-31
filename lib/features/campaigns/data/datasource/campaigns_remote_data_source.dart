@@ -11,7 +11,7 @@ abstract class BaseCampaignsRemoteDataSource {
 
   Future<CampaignModel> saveCampaign(CampaignDraft draft);
 
-  Future<CampaignDetailsModel> getCampaign(int id);
+  Future<CampaignDetailsModel> getCampaign(int id, {int page});
 
   Future<CouponResultsModel> getCouponResults(int couponId);
 }
@@ -46,7 +46,11 @@ class CampaignsRemoteDataSource implements BaseCampaignsRemoteDataSource {
 
   @override
   Future<CampaignModel> saveCampaign(CampaignDraft draft) async {
-    final body = {'name': draft.name, 'description': draft.description};
+    final body = {
+      'name': draft.name,
+      'description': draft.description,
+      'once_per_customer': draft.oncePerCustomer,
+    };
     try {
       final response = draft.id == null
           ? await dio.post(ApiConstance.managerCampaignsPath, data: body)
@@ -63,9 +67,12 @@ class CampaignsRemoteDataSource implements BaseCampaignsRemoteDataSource {
   }
 
   @override
-  Future<CampaignDetailsModel> getCampaign(int id) async {
+  Future<CampaignDetailsModel> getCampaign(int id, {int page = 1}) async {
     try {
-      final response = await dio.get(ApiConstance.managerCampaignPath(id));
+      final response = await dio.get(
+        ApiConstance.managerCampaignPath(id),
+        queryParameters: {'page': page, 'per_page': CampaignDetails.pageSize},
+      );
       return CampaignDetailsModel.fromJson(
         response.data['data'] as Map<String, dynamic>,
       );

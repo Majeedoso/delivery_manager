@@ -34,14 +34,21 @@ class SaveCampaignEvent extends CampaignsEvent {
   List<Object?> get props => [draft];
 }
 
-/// Reads a campaign's page.
+/// Reads a campaign's page from its first codes. On the way back from one of
+/// them ([codeId]), those scrolled to stay, and that one is read again.
 class LoadCampaignEvent extends CampaignsEvent {
   final int id;
+  final int? codeId;
 
-  const LoadCampaignEvent(this.id);
+  const LoadCampaignEvent(this.id, {this.codeId});
 
   @override
-  List<Object?> get props => [id];
+  List<Object?> get props => [id, codeId];
+}
+
+/// Reads the campaign's next codes as its page is scrolled.
+class LoadMoreCodesEvent extends CampaignsEvent {
+  const LoadMoreCodesEvent();
 }
 
 /// Reads a code's page.

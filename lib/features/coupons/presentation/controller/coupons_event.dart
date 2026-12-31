@@ -111,7 +111,12 @@ class DeleteDeliveryZoneEvent extends CouponsEvent {
 
 /// Event to create a new coupon.
 class CreateCouponEvent extends CouponsEvent {
-  final String code;
+  /// One code, or several at once for a campaign: those typed ([codes]), or
+  /// [count] made up by the server, each starting with [prefix].
+  final String? code;
+  final List<String>? codes;
+  final int? count;
+  final String? prefix;
   final String type;
   final int value;
   final String status;
@@ -133,7 +138,10 @@ class CreateCouponEvent extends CouponsEvent {
   final int? campaignId;
 
   const CreateCouponEvent({
-    required this.code,
+    this.code,
+    this.codes,
+    this.count,
+    this.prefix,
     required this.type,
     required this.value,
     required this.status,
@@ -158,6 +166,9 @@ class CreateCouponEvent extends CouponsEvent {
   @override
   List<Object?> get props => [
     code,
+    codes,
+    count,
+    prefix,
     type,
     value,
     status,

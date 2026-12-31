@@ -22,12 +22,13 @@ class _MockRepository extends Mock implements BaseCampaignsRepository {}
 
 /// The manager's advertising campaigns (the owner's ask, 2026-12-09): named
 /// groups of coupon codes, listed 10 at a time (`/manager/campaigns`), made
-/// and renamed there, and what their codes brought, together and code by code
-/// (`/manager/campaigns/{id}`), or one code alone (`/manager/coupons/{id}`).
+/// and renamed there, and what their codes brought, together and code by code,
+/// 10 at a time, with those made together (`/manager/campaigns/{id}`), or one
+/// code alone (`/manager/coupons/{id}`).
 void main() {
   setUpAll(() {
     registerFallbackValue(const CampaignsQuery());
-    registerFallbackValue(const CampaignDraft(name: ''));
+    registerFallbackValue(const CampaignDraft(name: '', oncePerCustomer: true));
   });
 
   group('a campaign on the list', () {
@@ -37,6 +38,7 @@ void main() {
       expect(campaign.id, 8);
       expect(campaign.name, 'Ramadan');
       expect(campaign.description, 'Facebook and the flyers');
+      expect(campaign.oncePerCustomer, isFalse);
       expect(campaign.codesCount, 3);
       expect(campaign.activeCodesCount, 2);
       expect(campaign.startsOn, DateTime(2026, 3, 1));
@@ -64,6 +66,14 @@ void main() {
       expect(campaign.endsOn, isNull);
       expect(campaign.orders, 0);
       expect(campaign.discount, 0);
+    });
+
+    test('one use for each customer, which an older server does not tell', () {
+      final json = campaignJson(oncePerCustomer: true);
+      expect(CampaignModel.fromJson(json).oncePerCustomer, isTrue);
+
+      json.remove('once_per_customer');
+      expect(CampaignModel.fromJson(json).oncePerCustomer, isFalse);
     });
   });
 
@@ -218,6 +228,62 @@ void main() {
       expect(freeDelivery.results.orders, 3);
     });
 
+    test('its codes made together, all of them, the last made first', () {
+      final details = CampaignDetailsModel.fromJson(
+        campaignDetailsJson(
+              total: 27,
+              batches: [
+                campaignBatchJson(
+                  madeAt: '2026-03-05T18:30:00.000000Z',
+                  type: 'fixed_amount',
+                  value: 200,
+                  discountTarget: 'delivery_fee',
+                  codes: ['FB10', 'INSTA10', 'FLYER10'],
+                ),
+                campaignBatchJson(),
+              ],
+            )['data']
+            as Map<String, dynamic>,
+      );
+
+      expect(details.batches, [
+        CodeBatch(
+          madeAt: DateTime.utc(2026, 3, 5, 18, 30).toLocal(),
+          type: 'fixed_amount',
+          value: 200,
+          discountTarget: 'delivery_fee',
+          codes: const ['FB10', 'INSTA10', 'FLYER10'],
+        ),
+        CodeBatch(
+          madeAt: DateTime.utc(2026, 2, 28, 9, 5).toLocal(),
+          type: 'percentage',
+          value: 10,
+          discountTarget: 'subtotal',
+          codes: const ['HANYA7K4RWX2F', 'HANYA3RY9FHKW'],
+        ),
+      ]);
+      expect(details.hasMoreCodes, isTrue, reason: '1 line of 27');
+    });
+
+    test('its next codes come without the results', () {
+      final details = CampaignDetailsModel.fromJson(
+        campaignDetailsJson(page: 2, total: 11)['data'] as Map<String, dynamic>,
+      );
+
+      expect(details.campaign.codesCount, 11);
+      expect(details.codes.single.code, 'FB10');
+      expect(details.batches, isEmpty);
+      expect(details.results.orders, 0);
+    });
+
+    test('no more codes once every line is there', () {
+      final details = CampaignDetailsModel.fromJson(
+        campaignDetailsJson()['data'] as Map<String, dynamic>,
+      );
+
+      expect(details.hasMoreCodes, isFalse);
+    });
+
     test('a code\'s page reads the coupon and what it brought', () {
       final page = CouponResultsModel.fromJson(
         couponResultsJson(
@@ -294,7 +360,7 @@ void main() {
       );
 
       final campaign = await source.saveCampaign(
-        const CampaignDraft(name: 'Summer'),
+        const CampaignDraft(name: 'Summer', oncePerCustomer: true),
       );
 
       expect(campaign.id, 12);
@@ -302,6 +368,7 @@ void main() {
       expect(backend.last('POST', '/manager/campaigns').json, {
         'name': 'Summer',
         'description': null,
+        'once_per_customer': true,
       });
     });
 
@@ -313,13 +380,18 @@ void main() {
       );
 
       final campaign = await source.saveCampaign(
-        const CampaignDraft(id: 8, name: 'Ramadan 2026'),
+        const CampaignDraft(
+          id: 8,
+          name: 'Ramadan 2026',
+          oncePerCustomer: false,
+        ),
       );
 
       expect(campaign.name, 'Ramadan 2026');
       expect(backend.last('PUT', '/manager/campaigns/8').json, {
         'name': 'Ramadan 2026',
         'description': null,
+        'once_per_customer': false,
       });
     });
 
@@ -330,6 +402,25 @@ void main() {
 
       expect(details.campaign.id, 8);
       expect(details.codes.single.code, 'FB10');
+      expect(backend.last('GET', '/manager/campaigns/8').query, {
+        'page': 1,
+        'per_page': 10,
+      });
+    });
+
+    test('reads a campaign\'s next codes', () async {
+      backend.reply(
+        'GET',
+        '/manager/campaigns/8',
+        body: campaignDetailsJson(page: 3, total: 21),
+      );
+
+      await source.getCampaign(8, page: 3);
+
+      expect(backend.last('GET', '/manager/campaigns/8').query, {
+        'page': 3,
+        'per_page': 10,
+      });
     });
 
     test('reads what one code brought', () async {
@@ -389,10 +480,12 @@ void main() {
     });
 
     test('passes a campaign\'s page through', () async {
-      when(() => source.getCampaign(8)).thenAnswer((_) async => details);
+      when(
+        () => source.getCampaign(8, page: 2),
+      ).thenAnswer((_) async => details);
 
       expect(
-        await repository.getCampaign(8),
+        await repository.getCampaign(8, page: 2),
         Right<Failure, CampaignDetails>(details),
       );
     });
@@ -403,7 +496,9 @@ void main() {
       );
 
       expect(
-        await repository.saveCampaign(const CampaignDraft(name: 'Ramadan')),
+        await repository.saveCampaign(
+          const CampaignDraft(name: 'Ramadan', oncePerCustomer: true),
+        ),
         const Left<Failure, Campaign>(ServerFailure('Name is too long')),
       );
     });
@@ -426,7 +521,7 @@ void main() {
   group('the use cases', () {
     late _MockRepository repository;
     const query = CampaignsQuery(search: 'Ra', page: 2);
-    const draft = CampaignDraft(id: 8, name: 'Ramadan');
+    const draft = CampaignDraft(id: 8, name: 'Ramadan', oncePerCustomer: false);
     final details = CampaignDetailsModel.fromJson(
       campaignDetailsJson()['data'] as Map<String, dynamic>,
     );
@@ -462,11 +557,11 @@ void main() {
     test('get a campaign\'s page', () async {
       await expectPassThrough<CampaignDetails>(
         stub: (answer) => when(
-          () => repository.getCampaign(8),
+          () => repository.getCampaign(8, page: 2),
         ).thenAnswer((_) async => answer),
-        run: () => GetCampaignDetailsUseCase(repository)(8),
+        run: () => GetCampaignDetailsUseCase(repository)((id: 8, page: 2)),
         value: details,
-        verifyForwarded: () => verify(() => repository.getCampaign(8)),
+        verifyForwarded: () => verify(() => repository.getCampaign(8, page: 2)),
       );
     });
 
