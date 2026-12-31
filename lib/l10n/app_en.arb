@@ -4836,11 +4836,11 @@
   "@dishOptionsCaption": {
     "description": "Over the ticked options"
   },
-  "manageOptions": "Manage options",
-  "@manageOptions": {
-    "description": "Opens the restaurant's options from a dish's form"
+  "selectAll": "Select all",
+  "@selectAll": {
+    "description": "The first box of a dish's list of options: ticks them all, or none"
   },
-  "noOptionsYet": "No options yet: add them on the Options page",
+  "noOptionsYet": "No options yet: add them from the menu page, with the options icon at the top",
   "@noOptionsYet": {
     "description": "On a dish's form when the restaurant has no option"
   },

@@ -935,6 +935,7 @@ void main() {
           restaurantId: restaurantId,
           id: null,
           name: 'Harissa',
+          isAvailable: null,
         )),
         'an option',
       );

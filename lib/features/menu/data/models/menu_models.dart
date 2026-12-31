@@ -71,6 +71,7 @@ class MenuOptionModel extends MenuOption {
     required super.id,
     required super.name,
     super.dishes,
+    super.isAvailable,
   });
 
   factory MenuOptionModel.fromJson(Map<String, dynamic> json) =>
@@ -78,6 +79,8 @@ class MenuOptionModel extends MenuOption {
         id: json['id'] as int,
         name: json['name'] as String,
         dishes: json['dishes_count'] as int,
+        // Not sent by a server from before the switch
+        isAvailable: json['is_available'] as bool? ?? true,
       );
 }
 

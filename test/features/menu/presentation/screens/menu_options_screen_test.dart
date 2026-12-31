@@ -135,6 +135,33 @@ void main() {
     });
   });
 
+  group('its switch', () {
+    testWidgets('is on, and switches one off for every dish', (tester) async {
+      await pump(tester);
+      added();
+      expect(find.text(en.itemUnavailable), findsNothing);
+
+      await tester.tap(find.byType(Switch).first);
+      expect(added(), const [SwitchMenuRowEvent(1, false)]);
+    });
+
+    testWidgets('off, says so under the name, its dishes kept, and back on', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: options.copyWith(rows: [olives.withAvailable(false), onions]),
+      );
+      added();
+      expect(find.text('On 2 dishes'), findsOneWidget);
+      expect(find.text(en.itemUnavailable), findsOneWidget);
+      expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
+
+      await tester.tap(find.byType(Switch).first);
+      expect(added(), const [SwitchMenuRowEvent(1, true)]);
+    });
+  });
+
   testWidgets('a tap renames one; the same name sends nothing', (tester) async {
     await pump(tester);
     added();
@@ -194,6 +221,7 @@ void main() {
     await tester.enterText(newName, 'Cheese');
     await tester.tap(find.byTooltip(en.addOption));
     await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.tap(find.byType(Switch).first);
     await tester.tap(find.text('Olives'));
     await dragFirstRowDown(tester);
 
@@ -225,7 +253,11 @@ void main() {
   });
 
   testWidgets('can be read in dark mode', (tester) async {
-    await pump(tester, themeMode: ThemeMode.dark);
+    await pump(
+      tester,
+      state: options.copyWith(rows: [olives.withAvailable(false), onions]),
+      themeMode: ThemeMode.dark,
+    );
 
     expectReadable(tester);
   });
@@ -237,13 +269,23 @@ void main() {
         tester,
         state: options.copyWith(
           rows: const [
-            MenuOption(id: 4, name: 'Sauce algérienne maison, piquante', dishes: 34),
+            MenuOption(
+              id: 4,
+              name: 'Sauce algérienne maison, piquante',
+              dishes: 34,
+              isAvailable: false,
+            ),
             onions,
           ],
         ),
         locale: locale,
       );
       expect(find.text(l10n.optionUsedBy(34)), findsOneWidget);
+      expect(find.text(l10n.itemUnavailable), findsOneWidget);
+      expectWholeWords(tester);
+      usePhoneScreen(tester, size: const Size(320, 640));
+      await tester.pumpAndSettle();
+      expectWholeWords(tester);
 
       await tester.tap(find.byIcon(Icons.delete_outline).first);
       await tester.pumpAndSettle();

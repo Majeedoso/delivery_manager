@@ -464,16 +464,32 @@ void main() {
       isDeleted: isDeleted,
     );
 
+    setUp(() {
+      getOptions = MockGetMenuOptionsUseCase();
+      saveOption = MockSaveMenuOptionUseCase();
+      deleteOption = MockDeleteMenuOptionUseCase();
+      orderOptions = MockOrderMenuOptionsUseCase();
+      when(() => getOptions(4)).thenAnswer((_) async => Right([olives]));
+    });
+
+    MenuOptionsBloc build() => MenuOptionsBloc(
+      restaurantId: 4,
+      getOptions: getOptions,
+      saveOption: saveOption,
+      deleteOption: deleteOption,
+      orderOptions: orderOptions,
+    );
+
     blocTest<MenuOptionsBloc, MenuListState<MenuOption>>(
       'are after each change what the server answers',
       setUp: () {
-        getOptions = MockGetMenuOptionsUseCase();
-        saveOption = MockSaveMenuOptionUseCase();
-        deleteOption = MockDeleteMenuOptionUseCase();
-        orderOptions = MockOrderMenuOptionsUseCase();
-        when(() => getOptions(4)).thenAnswer((_) async => Right([olives]));
         when(
-          () => saveOption((restaurantId: 4, id: null, name: 'Fromage')),
+          () => saveOption((
+            restaurantId: 4,
+            id: null,
+            name: 'Fromage',
+            isAvailable: null,
+          )),
         ).thenAnswer((_) async => Right([olives, cheese]));
         when(
           () => orderOptions(const MenuOrder(restaurantId: 4, ids: [2, 1])),
@@ -482,13 +498,7 @@ void main() {
           () => deleteOption((restaurantId: 4, id: 1)),
         ).thenAnswer((_) async => Right([cheese]));
       },
-      build: () => MenuOptionsBloc(
-        restaurantId: 4,
-        getOptions: getOptions,
-        saveOption: saveOption,
-        deleteOption: deleteOption,
-        orderOptions: orderOptions,
-      ),
+      build: build,
       act: (bloc) async {
         for (final event in const [
           LoadMenuListEvent(),
@@ -511,5 +521,37 @@ void main() {
         listOf([cheese], isDeleted: true),
       ],
     );
+
+    for (final (what, answer, after) in [
+      (
+        'switched off, one shows so at once, and stays in the list',
+        Right<Failure, List<MenuOption>>([olives.withAvailable(false)]),
+        listOf([olives.withAvailable(false)]),
+      ),
+      (
+        'a switch refused is put back, with the reason',
+        const Left<Failure, List<MenuOption>>(ServerFailure('Refusé')),
+        listOf([olives]).copyWith(actionFailure: 'Refusé'),
+      ),
+    ]) {
+      blocTest<MenuOptionsBloc, MenuListState<MenuOption>>(
+        what,
+        setUp: () => when(
+          () => saveOption((
+            restaurantId: 4,
+            id: 1,
+            name: null,
+            isAvailable: false,
+          )),
+        ).thenAnswer((_) async => answer),
+        build: build,
+        seed: () => listOf([olives]),
+        act: (bloc) => bloc.add(const SwitchMenuRowEvent(1, false)),
+        expect: () => [
+          listOf([olives.withAvailable(false)], isSaving: true),
+          after,
+        ],
+      );
+    }
   });
 }

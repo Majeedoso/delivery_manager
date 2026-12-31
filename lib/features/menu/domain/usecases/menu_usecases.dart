@@ -125,7 +125,7 @@ class GetMenuOptionsUseCase extends BaseUseCase<List<MenuOption>, int> {
       repository.getOptions(parameters);
 }
 
-/// An option added or renamed.
+/// An option added, renamed or switched.
 class SaveMenuOptionUseCase extends BaseUseCase<List<MenuOption>, OptionDraft> {
   final BaseMenuRepository repository;
 

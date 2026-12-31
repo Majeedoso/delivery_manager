@@ -7231,16 +7231,16 @@ abstract class AppLocalizations {
   /// **'How the dish comes with each option'**
   String get dishOptionsCaption;
 
-  /// Opens the restaurant's options from a dish's form
+  /// The first box of a dish's list of options: ticks them all, or none
   ///
   /// In en, this message translates to:
-  /// **'Manage options'**
-  String get manageOptions;
+  /// **'Select all'**
+  String get selectAll;
 
   /// On a dish's form when the restaurant has no option
   ///
   /// In en, this message translates to:
-  /// **'No options yet: add them on the Options page'**
+  /// **'No options yet: add them from the menu page, with the options icon at the top'**
   String get noOptionsYet;
 
   /// The dish comes without this option

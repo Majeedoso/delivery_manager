@@ -119,6 +119,20 @@ void main() {
       final olives = MenuOptionModel.fromJson(menuOptionJson());
 
       expect((olives.id, olives.name, olives.dishes), (1, 'Olives', 2));
+      expect(olives.isAvailable, isTrue);
+    });
+
+    test('an option switched off; one of an older server is on', () {
+      expect(
+        MenuOptionModel.fromJson(menuOptionJson(isAvailable: false)).isAvailable,
+        isFalse,
+      );
+      expect(
+        MenuOptionModel.fromJson(
+          menuOptionJson()..remove('is_available'),
+        ).isAvailable,
+        isTrue,
+      );
     });
   });
 
@@ -505,8 +519,18 @@ void main() {
 
       for (final change in [
         () => source.getOptions(4),
-        () => source.saveOption((restaurantId: 4, id: null, name: 'Fromage')),
-        () => source.saveOption((restaurantId: 4, id: 2, name: 'Fromage')),
+        () => source.saveOption((
+          restaurantId: 4,
+          id: null,
+          name: 'Fromage',
+          isAvailable: null,
+        )),
+        () => source.saveOption((
+          restaurantId: 4,
+          id: 2,
+          name: 'Fromage',
+          isAvailable: null,
+        )),
         () => source.deleteOption((restaurantId: 4, id: 3)),
         () => source.orderOptions(const MenuOrder(restaurantId: 4, ids: [1, 2])),
       ]) {
@@ -521,6 +545,19 @@ void main() {
       expect(backend.last('PUT', '$options/order').json, {
         'ids': [1, 2],
       });
+    });
+
+    test('switches an option without a word of its name', () async {
+      backend.reply('PUT', '$options/2', body: menuOptionsJson([]));
+
+      await source.saveOption((
+        restaurantId: 4,
+        id: 2,
+        name: null,
+        isAvailable: false,
+      ));
+
+      expect(backend.last('PUT', '$options/2').json, {'is_available': false});
     });
 
     test('says why it refuses', () async {
@@ -564,7 +601,12 @@ void main() {
     );
     const row = (restaurantId: 4, id: 3);
     const query = ProductsQuery(restaurantId: 4);
-    const option = (restaurantId: 4, id: null, name: 'Olives');
+    const option = (
+      restaurantId: 4,
+      id: null,
+      name: 'Olives',
+      isAvailable: null,
+    );
     final pizzas = MenuCategoryModel.fromJson(menuCategoryJson());
     final margherita = MenuItemModel.fromJson(dishJson());
     final page = ProductsPage(

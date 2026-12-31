@@ -3813,10 +3813,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dishOptionsCaption => 'How the dish comes with each option';
 
   @override
-  String get manageOptions => 'Manage options';
+  String get selectAll => 'Select all';
 
   @override
-  String get noOptionsYet => 'No options yet: add them on the Options page';
+  String get noOptionsYet => 'No options yet: add them from the menu page, with the options icon at the top';
 
   @override
   String get optionNo => 'No';

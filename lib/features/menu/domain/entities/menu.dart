@@ -137,10 +137,25 @@ class MenuOption extends MenuRow {
   /// How many dishes have it.
   final int dishes;
 
-  const MenuOption({required super.id, required this.name, this.dishes = 0});
+  /// Switched off while the restaurant is out of it: the dishes keep it.
+  final bool isAvailable;
+
+  const MenuOption({
+    required super.id,
+    required this.name,
+    this.dishes = 0,
+    this.isAvailable = true,
+  });
+
+  MenuOption withAvailable(bool isAvailable) => MenuOption(
+    id: id,
+    name: name,
+    dishes: dishes,
+    isAvailable: isAvailable,
+  );
 
   @override
-  List<Object?> get props => [id, name, dishes];
+  List<Object?> get props => [id, name, dishes, isAvailable];
 }
 
 /// A row of a restaurant's menu, by its id.
@@ -322,5 +337,11 @@ class DishTicks extends Equatable {
   List<Object?> get props => [restaurantId, dishId, ticks];
 }
 
-/// An option to add ([id] null) or to rename.
-typedef OptionDraft = ({int restaurantId, int? id, String name});
+/// An option to add ([id] null), to rename or to switch; what is null stays as
+/// it is.
+typedef OptionDraft = ({
+  int restaurantId,
+  int? id,
+  String? name,
+  bool? isAvailable,
+});

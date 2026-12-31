@@ -37,8 +37,8 @@ class DeleteMenuRowEvent extends MenuListEvent {
   List<Object?> get props => [id];
 }
 
-/// The switch of a card: a category shown to customers or hidden, a dish
-/// available or not.
+/// The switch of a card: a category shown to customers or hidden, a dish or an
+/// option available or not.
 class SwitchMenuRowEvent extends MenuListEvent {
   final int id;
   final bool isOn;

@@ -23,9 +23,27 @@ class MenuOptionsBloc extends MenuListBloc<MenuOption> {
     on<SaveOptionEvent>(
       (event, emit) => change(
         emit,
-        () => saveOption(
-          (restaurantId: restaurantId, id: event.id, name: event.name),
-        ),
+        () => saveOption((
+          restaurantId: restaurantId,
+          id: event.id,
+          name: event.name,
+          isAvailable: null,
+        )),
+      ),
+    );
+    on<SwitchMenuRowEvent>(
+      (event, emit) => change(
+        emit,
+        () => saveOption((
+          restaurantId: restaurantId,
+          id: event.id,
+          name: null,
+          isAvailable: event.isOn,
+        )),
+        meanwhile: [
+          for (final option in state.rows)
+            option.id == event.id ? option.withAvailable(event.isOn) : option,
+        ],
       ),
     );
   }

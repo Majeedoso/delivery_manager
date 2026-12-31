@@ -3853,10 +3853,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dishOptionsCaption => 'كيف يُقدَّم الطبق مع كل خيار';
 
   @override
-  String get manageOptions => 'إدارة الخيارات';
+  String get selectAll => 'تحديد الكل';
 
   @override
-  String get noOptionsYet => 'لا توجد خيارات بعد: أضفها من صفحة الخيارات';
+  String get noOptionsYet => 'لا توجد خيارات بعد: أضفها من صفحة القائمة، عبر أيقونة الخيارات في الأعلى';
 
   @override
   String get optionNo => 'لا';

@@ -192,7 +192,10 @@ class MenuRemoteDataSource implements BaseMenuRemoteDataSource {
   @override
   Future<List<MenuOptionModel>> saveOption(OptionDraft draft) {
     final path = ApiConstance.managerMenuOptionsPath(draft.restaurantId);
-    final fields = {'name': draft.name};
+    final fields = {
+      'name': ?draft.name,
+      'is_available': ?draft.isAvailable,
+    };
     return _options(
       'save option ${draft.id ?? 'new'}',
       () => draft.id == null

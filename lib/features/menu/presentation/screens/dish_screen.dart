@@ -175,7 +175,7 @@ class _DishScreenState extends State<DishScreen> {
     _round++;
   }
 
-  /// An option deleted on the options' page has left the dish already.
+  /// An option deleted since the dish was read has left it already.
   void _forgetDeletedOptions(
     BuildContext context,
     MenuListState<MenuOption> state,
@@ -304,7 +304,6 @@ class _DishScreenState extends State<DishScreen> {
       ),
       gap,
       DishOptionsPicker(
-        restaurantId: widget.restaurantId,
         ticks: _ticks,
         onTicked: (id, state) => setState(
           () => state == null ? _ticks.remove(id) : _ticks[id] = state,

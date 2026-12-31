@@ -131,7 +131,14 @@ Map<String, dynamic> menuOptionJson({
   int id = 1,
   String name = 'Olives',
   int dishes = 2,
-}) => {'id': id, 'name': name, 'sort_order': id, 'dishes_count': dishes};
+  bool isAvailable = true,
+}) => {
+  'id': id,
+  'name': name,
+  'is_available': isAvailable,
+  'sort_order': id,
+  'dishes_count': dishes,
+};
 
 /// The restaurant's whole list of options: what every change answers too.
 Map<String, dynamic> menuOptionsJson(List<Map<String, dynamic>> options) => ok({

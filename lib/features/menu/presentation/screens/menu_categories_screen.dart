@@ -49,10 +49,14 @@ class _MenuCategoriesScreenState extends State<MenuCategoriesScreen> {
         context,
         widget.place.name,
         actions: [
-          IconButton(
-            tooltip: l10n.menuOptions,
-            icon: const Icon(Icons.tune),
-            onPressed: () => _open(AppRoutes.menuOptions, restaurantId),
+          Semantics(
+            identifier: 'menu.options',
+            container: true,
+            child: IconButton(
+              tooltip: l10n.menuOptions,
+              icon: const Icon(Icons.tune),
+              onPressed: () => _open(AppRoutes.menuOptions, restaurantId),
+            ),
           ),
           TellOwnerButton(placeId: restaurantId),
         ],

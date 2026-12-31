@@ -13,7 +13,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// A restaurant's options in one place, as its own app has them (the owner's
 /// ask, 2026-12-30): each written once, then ticked on the dishes that take
 /// it. A rename reaches every dish, a deletion takes the option off them all,
-/// and the order here is the order on every dish.
+/// and the order here is the order on every dish. One switched off is offered
+/// on none of them until it is switched on again, its ticks kept (the owner's
+/// ask, 2026-12-31).
 class MenuOptionsScreen extends StatefulWidget {
   const MenuOptionsScreen({super.key});
 
@@ -90,6 +92,7 @@ class _MenuOptionsScreenState extends State<MenuOptionsScreen> {
                 option: option,
                 index: index,
                 isSaving: isSaving,
+                onSwitched: (isOn) => _add(SwitchMenuRowEvent(option.id, isOn)),
                 onRename: () => _rename(option),
                 onDelete: () => _delete(option),
               ),
@@ -139,6 +142,7 @@ class _OptionTile extends StatelessWidget {
   final MenuOption option;
   final int index;
   final bool isSaving;
+  final ValueChanged<bool> onSwitched;
   final VoidCallback onRename;
   final VoidCallback onDelete;
 
@@ -146,6 +150,7 @@ class _OptionTile extends StatelessWidget {
     required this.option,
     required this.index,
     required this.isSaving,
+    required this.onSwitched,
     required this.onRename,
     required this.onDelete,
   });
@@ -153,11 +158,14 @@ class _OptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final error = Theme.of(context).colorScheme.error;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
         contentPadding: const EdgeInsetsDirectional.only(start: 4, end: 4),
+        // The handle has its own room around it
+        horizontalTitleGap: 0,
         leading: ReorderableDragStartListener(
           index: index,
           enabled: !isSaving,
@@ -167,15 +175,40 @@ class _OptionTile extends StatelessWidget {
           ),
         ),
         title: Text(option.name),
-        subtitle: Text(l10n.optionUsedBy(option.dishes)),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.optionUsedBy(option.dishes)),
+            if (!option.isAvailable)
+              // One word, never broken in two on a small phone
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  l10n.itemUnavailable,
+                  style: TextStyle(color: error, fontWeight: FontWeight.w600),
+                ),
+              ),
+          ],
+        ),
         onTap: isSaving ? null : onRename,
-        trailing: IconButton(
-          tooltip: l10n.deleteOption,
-          icon: Icon(
-            Icons.delete_outline,
-            color: Theme.of(context).colorScheme.error,
-          ),
-          onPressed: isSaving ? null : onDelete,
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              identifier: 'menuOptions.on.${option.id}',
+              container: true,
+              label: l10n.itemAvailable,
+              child: Switch(
+                value: option.isAvailable,
+                onChanged: isSaving ? null : onSwitched,
+              ),
+            ),
+            IconButton(
+              tooltip: l10n.deleteOption,
+              icon: Icon(Icons.delete_outline, color: error),
+              onPressed: isSaving ? null : onDelete,
+            ),
+          ],
         ),
       ),
     );

@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:delivery_manager/core/routes/app_routes.dart';
-import 'package:delivery_manager/core/utils/app_navigator.dart';
 import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/dishes_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
@@ -22,7 +20,6 @@ import '../../../../helpers/fakes.dart';
 import '../../../../helpers/platform.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
-import '../../../../helpers/routes.dart';
 
 /// The form of a dish in the manager's hands (the owner's ask, 2026-12-30):
 /// all the restaurant's own app has, and its category. A new dish can be
@@ -90,7 +87,6 @@ void main() {
     MenuListState<MenuOption> optionsState = listed,
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
-    RouteLog? routes,
   }) {
     whenListen(options, optionStates.stream, initialState: optionsState);
     return pumpOpener<Object?>(
@@ -109,7 +105,6 @@ void main() {
       ),
       locale: locale,
       themeMode: themeMode,
-      routes: routes,
     );
   }
 
@@ -472,17 +467,134 @@ void main() {
       );
     });
 
-    testWidgets('are written on their own page, then read again: one deleted '
-        'there leaves the dish', (tester) async {
-      final routes = RouteLog();
-      await open(tester, dish: margherita, routes: routes);
+    /// The box of the row of this [name], in the open list.
+    IconData box(WidgetTester tester, String name) => tester
+        .widget<Icon>(
+          find.descendant(
+            of: find.ancestor(
+              of: find.descendant(
+                of: find.byType(DropdownMenuItem<int>),
+                matching: find.text(name),
+              ),
+              matching: find.byType(Row),
+            ),
+            matching: find.byType(Icon),
+          ),
+        )
+        .icon!;
 
-      await tapText(tester, en.manageOptions);
-      expect(routes.last.name, AppRoutes.menuOptions);
-      expect(routes.last.arguments, 5);
-      navigatorKey.currentState!.pop();
+    testWidgets('are ticked all at once, those already ticked as they come, '
+        'then unticked all at once', (tester) async {
+      await open(tester, dish: margherita);
+      await tap(tester, optionsList);
+      expect(box(tester, en.selectAll), Icons.indeterminate_check_box);
+
+      await tester.tap(find.text(en.selectAll));
       await tester.pumpAndSettle();
-      verify(() => options.add(const LoadMenuListEvent())).called(1);
+      for (final name in [en.selectAll, 'Olives', 'Onions']) {
+        expect(box(tester, name), Icons.check_box, reason: name);
+      }
+      expect(
+        tester
+            .widgetList<SegmentedButton<OptionState>>(
+              find.byType(SegmentedButton<OptionState>, skipOffstage: false),
+            )
+            .map((button) => button.selected.single),
+        [OptionState.extra, OptionState.normal],
+      );
+
+      await tester.tap(find.text(en.selectAll));
+      await tester.pumpAndSettle();
+      for (final name in [en.selectAll, 'Olives', 'Onions']) {
+        expect(box(tester, name), Icons.check_box_outline_blank, reason: name);
+      }
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      await tapText(tester, en.save);
+      expect((sent() as SaveDishEvent).ticks, isEmpty);
+    });
+
+    testWidgets('ticked one by one, the box of them all follows', (
+      tester,
+    ) async {
+      await open(tester);
+      await tap(tester, optionsList);
+      expect(box(tester, en.selectAll), Icons.check_box_outline_blank);
+
+      await tester.tap(find.text('Olives'));
+      await tester.pumpAndSettle();
+      expect(box(tester, en.selectAll), Icons.indeterminate_check_box);
+
+      await tester.tap(find.text('Onions'));
+      await tester.pumpAndSettle();
+      expect(box(tester, en.selectAll), Icons.check_box);
+    });
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      // Two at least, and more on a larger screen
+      for (final (width, perRow) in const [
+        (320.0, 2),
+        (360.0, 2),
+        (600.0, 3),
+      ]) {
+        testWidgets('$perRow ticked ones stand on a row of a ${width.toInt()} '
+            'px screen in ${locale.languageCode}, their words whole', (
+          tester,
+        ) async {
+          const long = 'Sauce algérienne maison, piquante';
+          await open(
+            tester,
+            dish: margherita,
+            locale: locale,
+            optionsState: const MenuListState(
+              status: MenuListStatus.loaded,
+              rows: [olives, onions, MenuOption(id: 3, name: long)],
+            ),
+          );
+          usePhoneScreen(tester, size: Size(width, 780));
+          await tester.pumpAndSettle();
+          await tick(tester, [lookupAppLocalizations(locale).selectAll]);
+
+          final boxes = find.byType(
+            SegmentedButton<OptionState>,
+            skipOffstage: false,
+          );
+          expect(boxes, findsNWidgets(3));
+          final columns = {
+            for (final button in boxes.evaluate())
+              (button.renderObject! as RenderBox).localToGlobal(Offset.zero).dx,
+          };
+          expect(columns, hasLength(perRow));
+          expect(find.text(long, skipOffstage: false), findsOneWidget);
+          for (final label in tester.renderObjectList<RenderFittedBox>(
+            find.descendant(
+              of: boxes,
+              matching: find.byType(FittedBox, skipOffstage: false),
+              skipOffstage: false,
+            ),
+          )) {
+            expect(
+              label.size.width / label.child!.size.width,
+              greaterThan(0.9),
+              reason: 'hardly shrunk: the three read the same size',
+            );
+          }
+        });
+      }
+    }
+
+    testWidgets('are not written from here: the menu\'s page does it', (
+      tester,
+    ) async {
+      await open(tester, dish: margherita);
+
+      expect(find.byIcon(Icons.tune, skipOffstage: false), findsNothing);
+    });
+
+    testWidgets('one deleted since the dish was read leaves it', (
+      tester,
+    ) async {
+      await open(tester, dish: margherita);
 
       optionStates.add(listed.copyWith(rows: const [onions]));
       await tester.pumpAndSettle();
@@ -503,7 +615,6 @@ void main() {
 
       expect(find.text(en.noOptionsYet), findsOneWidget);
       expect(find.text(en.chooseDishOptions), findsNothing);
-      expect(find.text(en.manageOptions), findsOneWidget);
     });
 
     testWidgets('not read: why, and Retry; those of the dish stay', (
@@ -627,7 +738,6 @@ void main() {
         l10n.wholePriceRequired,
         l10n.preparationMinutesRequired,
         l10n.searchWordsHint,
-        l10n.manageOptions,
       ]) {
         expect(find.text(text), findsOneWidget, reason: text);
       }
