@@ -9,6 +9,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:image_cropper_platform_interface/image_cropper_platform_interface.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -40,6 +41,7 @@ late FakePermissions permissions;
 late FakeUrlLauncher urlLauncher;
 late FakeClipboard clipboard;
 late FakeImagePicker imagePicker;
+late FakeLocalNotifications localNotifications;
 late FakeImageCropper imageCropper;
 
 /// The share sheet: one for all the tests of a file, emptied before each,
@@ -68,6 +70,8 @@ Future<void> installPlatformFakes() async {
   PermissionHandlerPlatform.instance = permissions = FakePermissions();
   UrlLauncherPlatform.instance = urlLauncher = FakeUrlLauncher();
   clipboard = FakeClipboard()..install();
+  FlutterLocalNotificationsPlatform.instance = localNotifications =
+      FakeLocalNotifications();
   ImagePickerPlatform.instance = imagePicker = FakeImagePicker();
   ImageCropperPlatform.instance = imageCropper = FakeImageCropper();
   SharePlatform.instance = shareSheet
@@ -226,6 +230,142 @@ class FakeClipboard {
           return null;
         });
   }
+}
+
+/// Whether the Android app packs this picture (`@drawable/name`) in every
+/// density.
+bool packsDrawable(String icon) =>
+    ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'].every(
+      (density) => File(
+        'android/app/src/main/res/drawable-$density/'
+        '${icon.split('/').last}.png',
+      ).existsSync(),
+    );
+
+/// The notifications the app shows itself (in the foreground, FCM shows none),
+/// remembered instead of shown, with the channel and the sound of each; and
+/// the channels the app creates on the phone.
+class FakeLocalNotifications extends AndroidFlutterLocalNotificationsPlugin {
+  final shown =
+      <
+        ({
+          int id,
+          String? title,
+          String? body,
+          String? payload,
+          String? channel,
+          String? channelName,
+          String? sound,
+          String? tag,
+          String? bigText,
+          List<String> buttons,
+        })
+      >[];
+
+  /// The rows the app took off the phone.
+  final cancelled = <({int id, String? tag})>[];
+
+  /// The channels created, by id.
+  final channels = <String, AndroidNotificationChannel>{};
+
+  /// What the app asked to be told of a tap on a notification it showed.
+  DidReceiveNotificationResponseCallback? onTap;
+
+  /// An icon the app does not pack: the plugin refuses it ("invalid_icon").
+  void _refuseIconNotPacked(String? icon) {
+    if (icon != null && !packsDrawable(icon)) {
+      throw PlatformException(
+        code: 'invalid_icon',
+        message: 'The resource $icon could not be found.',
+      );
+    }
+  }
+
+  @override
+  Future<bool> initialize(
+    AndroidInitializationSettings initializationSettings, {
+    DidReceiveNotificationResponseCallback? onDidReceiveNotificationResponse,
+    DidReceiveBackgroundNotificationResponseCallback?
+    onDidReceiveBackgroundNotificationResponse,
+  }) async {
+    _refuseIconNotPacked(initializationSettings.defaultIcon);
+    onTap = onDidReceiveNotificationResponse;
+    return true;
+  }
+
+  @override
+  Future<void> show(
+    int id,
+    String? title,
+    String? body, {
+    AndroidNotificationDetails? notificationDetails,
+    String? payload,
+  }) async {
+    // Android's ids are 32-bit; the plugin throws for any other
+    if (id < -0x80000000 || id > 0x7FFFFFFF) {
+      throw ArgumentError.value(id, 'id', 'must fit in 32 bits');
+    }
+    // Without a color, the phone paints the circle behind the logo its own way
+    if (notificationDetails?.color == null) {
+      throw ArgumentError('A notification needs the logo color.');
+    }
+    _refuseIconNotPacked(notificationDetails?.icon);
+    // A sound the app does not pack: the plugin refuses the notification
+    // ("invalid_sound"), and nothing is shown
+    final sound = notificationDetails?.sound;
+    if (sound is RawResourceAndroidNotificationSound &&
+        !packedSounds().contains(sound.sound)) {
+      throw PlatformException(
+        code: 'invalid_sound',
+        message: 'The resource $sound could not be found.',
+      );
+    }
+    shown.add((
+      id: id,
+      title: title,
+      body: body,
+      payload: payload,
+      channel: notificationDetails?.channelId,
+      // Android takes a channel's name from each notification shown
+      channelName: notificationDetails?.channelName,
+      sound: notificationDetails?.sound?.sound,
+      tag: notificationDetails?.tag,
+      // Every line of the body, when drawn as big text
+      bigText: switch (notificationDetails?.styleInformation) {
+        BigTextStyleInformation(:final bigText) => bigText,
+        _ => null,
+      },
+      buttons: [
+        for (final action
+            in notificationDetails?.actions ?? const <AndroidNotificationAction>[])
+          action.id,
+      ],
+    ));
+  }
+
+  @override
+  Future<void> cancel(int id, {String? tag}) async =>
+      cancelled.add((id: id, tag: tag));
+
+  @override
+  Future<void> createNotificationChannel(
+    AndroidNotificationChannel notificationChannel,
+  ) async {
+    channels[notificationChannel.id] = notificationChannel;
+  }
+
+  @override
+  Future<void> deleteNotificationChannel(String channelId) async {
+    channels.remove(channelId);
+  }
+
+  @override
+  Future<List<AndroidNotificationChannel>> getNotificationChannels() async =>
+      channels.values.toList();
+
+  @override
+  Future<NotificationAppLaunchDetails?>
+  getNotificationAppLaunchDetails() async => null;
 }
 
 /// The phone's share sheet: opens nothing, remembers what the app shared.

@@ -1,13 +1,19 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:delivery_manager/core/error/exceptions.dart';
 import 'package:delivery_manager/core/error/failure.dart';
+import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/services/notification_service.dart';
+import 'package:delivery_manager/core/utils/app_navigator.dart';
 import 'package:delivery_manager/features/auth/data/datasource/auth_remote_data_source.dart';
 import 'package:delivery_manager/features/auth/domain/repository/base_token_repository.dart';
+import 'package:delivery_manager/features/localization/domain/entities/language.dart';
+import 'package:delivery_manager/features/localization/domain/repository/base_localization_repository.dart';
 import 'package:fake_async/fake_async.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:permission_handler_platform_interface/permission_handler_platform_interface.dart';
@@ -15,11 +21,13 @@ import 'package:permission_handler_platform_interface/permission_handler_platfor
 import '../../helpers/fakes.dart';
 import '../../helpers/locator.dart';
 import '../../helpers/platform.dart';
+import '../../helpers/pump.dart';
+import '../../helpers/routes.dart';
 
-/// The server sends a manager no notification, so all this app does with
-/// Firebase is keep the phone's FCM token known to the server: sent after a
-/// sign-in, on every return to the app and when Firebase changes it. The
-/// service throttles itself: one send at a time, at most one every 30
+/// The manager is told of the payments to confirm, and of nothing else. The
+/// phone's FCM token is kept known to the server: sent after a sign-in, on
+/// every return to the app and when Firebase changes it. The service
+/// throttles itself: one send at a time, at most one every 30
 /// seconds, three tries when the network fails.
 void main() {
   late MockTokenRepository tokens;
@@ -206,9 +214,8 @@ void main() {
   });
 
   group('the start of the service', () {
-    // The app's start runs it when the manager allowed notifications in the
-    // phone's settings: the app never asks (decision 1 of
-    // manager_suite_report.md)
+    // The app's start runs it when the manager has allowed notifications;
+    // the home asks, once
     late int attached;
 
     setUp(() {
@@ -231,7 +238,7 @@ void main() {
       verifyNever(() => api.updateFcmToken(any()));
     });
 
-    test('never allowed (the app never asks): nothing starts', () async {
+    test('not allowed: nothing starts', () async {
       permissions.statuses[Permission.notification] = PermissionStatus.denied;
 
       await NotificationService.initialize();
@@ -242,38 +249,241 @@ void main() {
     });
   });
 
-  // M7: the app created "New Orders", "Order Alerts" and "Urgent Orders" on
-  // the phone, with sounds it does not pack, for alerts the server never
-  // sends a manager. The rule: an app creates the channels the server names
-  // for it, and no other. The server names none here (its side is pinned by
-  // tests/Feature/Manager/ManagerIsNotNotifiedTest.php).
-  group('the alert categories on the phone', () {
-    final pubspec = File('pubspec.yaml').readAsStringSync();
+  // FirebaseNotificationService::notifyPaymentToConfirm (the owner's choice,
+  // 2026-12-31: the manager was told nothing). The server's side is pinned by
+  // tests/Feature/Manager/ManagerIsNotNotifiedTest.php
+  RemoteMessage payment(
+    int id, {
+    String title = '💵 Payment to confirm',
+    String body = '500.00 DZD\nFrom: Karim Benali\nConfirm it in the bank',
+    String type = 'payment_to_confirm',
+  }) => RemoteMessage(
+    messageId: 'msg-$type-$id',
+    notification: RemoteNotification(
+      title: title,
+      body: body,
+      android: AndroidNotification(tag: 'payment_$id'),
+    ),
+    data: {
+      'transaction_id': '$id',
+      'action': 'open_bank',
+      'type': type,
+      'notification_type': type,
+    },
+  );
+  const other = RemoteMessage(messageId: 'other', data: {'type': 'promo'});
 
-    test('the app creates none and shows no notification itself: the plugin '
-        'that does both is not among its packages', () {
-      expect(pubspec, isNot(contains('flutter_local_notifications')));
+  // M7: an app creates the channels the server names for it, and no other
+  test('the phone gets one alert category, in the app\'s language, with the '
+      'phone\'s own sound', () async {
+    final localization = _MockLocalization();
+    when(localization.getCurrentLanguage).thenAnswer(
+      (_) async => Right(
+        Language.supportedLanguages.firstWhere((one) => one.code == 'fr'),
+      ),
+    );
+    registerService<BaseLocalizationRepository>(localization);
 
-      final using = [
-        for (final file in Directory(
-          'lib',
-        ).listSync(recursive: true).whereType<File>())
-          if (file.path.endsWith('.dart') &&
-              RegExp(
-                r'AndroidNotificationChannel|createNotificationChannel|'
-                r'FlutterLocalNotificationsPlugin',
-              ).hasMatch(file.readAsStringSync()))
-            file.path.replaceAll('\\', '/'),
-      ];
-      expect(using, isEmpty);
+    await NotificationService.initialize();
+
+    final channel = localNotifications.channels.values.single;
+    expect((channel.id, channel.name), ('payments', 'Paiements'));
+    expect(channel.importance, Importance.high);
+    expect((channel.playSound, channel.sound), (true, null));
+    expect(packedSounds(), isEmpty);
+  });
+
+  group('a payment\'s message while the app is open', () {
+    late StreamController<RemoteMessage> messages;
+    late int told;
+
+    setUp(() async {
+      told = 0;
+      messages = StreamController<RemoteMessage>.broadcast();
+      final heard = NotificationService.paymentMessages.listen((_) => told++);
+      addTearDown(heard.cancel);
+      addTearDown(messages.close);
+      await NotificationService.listenForeground(messages.stream);
     });
 
-    test('so it packs no sound', () {
-      expect(packedSounds(), isEmpty);
+    test('is shown, its first line alone until it is opened, and told to the '
+        'page on top', () async {
+      messages.add(payment(5));
+      await pumpEventQueue();
+
+      final shown = localNotifications.shown.single;
+      expect(shown.title, '💵 Payment to confirm');
+      expect(shown.body, '500.00 DZD');
       expect(
-        File('android/app/src/main/res/raw/keep.xml').existsSync(),
-        isFalse,
+        shown.bigText,
+        '500.00 DZD\nFrom: Karim Benali\nConfirm it in the bank',
       );
+      expect((shown.channel, shown.sound), ('payments', null));
+      expect(told, 1);
+    });
+
+    test('taken back, it takes the place of its request, one Android drew '
+        'too', () async {
+      messages
+        ..add(payment(5))
+        ..add(
+          payment(5, title: '↩️ Payment taken back', type: 'payment_withdrawn'),
+        )
+        ..add(payment(6));
+      await pumpEventQueue();
+
+      final [asked, takenBack, another] = localNotifications.shown;
+      expect((takenBack.tag, takenBack.id), (asked.tag, asked.id));
+      expect(another.id, isNot(asked.id));
+      // Firebase gives its own rows the number 0
+      expect(
+        localNotifications.cancelled,
+        contains((id: 0, tag: 'payment_5')),
+      );
+      expect(told, 3);
+    });
+
+    test('about anything else is left alone', () async {
+      messages.add(other);
+      await pumpEventQueue();
+
+      expect(localNotifications.shown, isEmpty);
+      expect(told, 0);
     });
   });
+
+  group('a tap opens the payments that wait', () {
+    late RouteLog routes;
+    late StreamController<RemoteMessage> taps;
+
+    Future<void> openApp(WidgetTester tester, {String? on}) async {
+      routes = RouteLog();
+      taps = StreamController<RemoteMessage>.broadcast();
+      addTearDown(taps.close);
+      await pumpPage(tester, const SizedBox(), routes: routes);
+      if (on != null) {
+        navigatorKey.currentState!.pushNamed(on);
+        await tester.pumpAndSettle();
+      }
+      await NotificationService.listenForTaps(taps.stream);
+    }
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    void expectPaymentsOverTheHome() {
+      expect(
+        routes.names,
+        containsAllInOrder([AppRoutes.main, AppRoutes.bankArchive]),
+      );
+      expect(routes.last.arguments, 'pending');
+    }
+
+    testWidgets('on one the phone showed', (tester) async {
+      await openApp(tester, on: AppRoutes.statistics);
+
+      taps
+        ..add(payment(5))
+        ..add(payment(5));
+      await settle(tester);
+
+      expectPaymentsOverTheHome();
+      expect(
+        routes.names.where((name) => name == AppRoutes.bankArchive),
+        hasLength(1),
+      );
+    });
+
+    testWidgets('on one the app showed', (tester) async {
+      await openApp(tester, on: AppRoutes.main);
+      await NotificationService.initialize();
+
+      localNotifications.onTap!(
+        const NotificationResponse(
+          notificationResponseType:
+              NotificationResponseType.selectedNotification,
+        ),
+      );
+      await settle(tester);
+
+      expectPaymentsOverTheHome();
+    });
+
+    testWidgets('while the app starts: once the home is there', (
+      tester,
+    ) async {
+      await openApp(tester, on: AppRoutes.splash);
+
+      taps.add(payment(5));
+      await settle(tester);
+      expect(routes.names, isNot(contains(AppRoutes.bankArchive)));
+
+      navigatorKey.currentState!.pushReplacementNamed(AppRoutes.main);
+      await settle(tester);
+      expectPaymentsOverTheHome();
+    });
+
+    testWidgets('not on anything else', (tester) async {
+      await openApp(tester, on: AppRoutes.main);
+
+      taps.add(other);
+      await settle(tester);
+
+      expect(routes.names.last, AppRoutes.main);
+    });
+  });
+
+  group('the question', () {
+    setUp(
+      () => permissions.statuses[Permission.notification] =
+          PermissionStatus.denied,
+    );
+
+    test('allowed, the alerts start at once, and it is not asked again', () async {
+      permissions.dialogAnswers[Permission.notification] =
+          PermissionStatus.granted;
+
+      await NotificationService.askOnce();
+      await NotificationService.askOnce();
+
+      expect(permissions.requested, [Permission.notification]);
+      expect(NotificationService.isStarted, isTrue);
+    });
+
+    test('refused, it is not asked again, even after a restart', () async {
+      await NotificationService.askOnce();
+      await NotificationService.resetForTest();
+      await NotificationService.askOnce();
+
+      expect(permissions.requested, [Permission.notification]);
+      expect(NotificationService.isStarted, isFalse);
+    });
+
+    test('nothing to ask when the phone allows it already', () async {
+      permissions.statuses[Permission.notification] = PermissionStatus.granted;
+      await NotificationService.initialize();
+
+      await NotificationService.askOnce();
+
+      expect(permissions.requested, isEmpty);
+    });
+  });
+
+  // Found in the other apps by X01 on 2026-12-26
+  test('Google does not answer at the start: the app listens all the same', () async {
+    var attached = 0;
+    NotificationService.attachToFirebase = () async => attached++;
+    NotificationService.fetchFcmToken = () async =>
+        throw StateError('no network');
+
+    await NotificationService.initialize();
+
+    expect(attached, 1);
+    expect(NotificationService.isStarted, isTrue);
+  });
 }
+
+class _MockLocalization extends Mock implements BaseLocalizationRepository {}

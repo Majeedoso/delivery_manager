@@ -40,7 +40,7 @@ server themselves, have one file per family: `statistics_money_test.dart`,
 | Screens and widgets | `MockBloc` + `whenListen` + `pumpPage`; blocs, use cases and services the screen looks up go into `sl` with the locator helpers. |
 | Statistics pages | No bloc: the page asks `sl<Dio>()`. Register `testDio(backend)` with `registerService<Dio>` and script each path the page asks for. |
 | Startup and DI | `startApp` with fake `StartupSteps`; the real `ServicesLocator().init()`; every route built through the real table (`test/core/routes/route_screens_test.dart`), and every argument a route can be given (`route_generator_test.dart`). |
-| Notifications | `NotificationService` on fake plugins: the server sends a manager nothing, so the service only keeps the phone's token known to the server. The app creates no alert category, packs no sound and never asks for notifications (`test/core/services/notification_service_test.dart`, `test/app/android_manifest_test.dart`, `test/features/auth/presentation/controller/splash_bloc_test.dart`). |
+| Notifications | `NotificationService` on fake plugins: the server tells a manager of the payments to confirm and of nothing else. One alert category, `payments`, with the phone's own sound (the app packs none); the home asks for notifications once; a tap opens the payments that wait (`test/core/services/notification_service_test.dart`, `test/app/android_manifest_test.dart`, `test/features/auth/presentation/controller/splash_bloc_test.dart`). |
 
 ## Helpers (`test/helpers/`)
 

@@ -391,6 +391,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                           return MaterialApp(
                             locale: Locale(state.currentLanguage.code),
                             navigatorKey: navigatorKey,
+                            navigatorObservers: [routeObserver],
                             debugShowCheckedModeBanner: false,
                             // The title of the recent-apps screen: the app's name in its language
                             onGenerateTitle: (context) => AppLocalizations.of(context)!.appName,

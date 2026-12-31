@@ -32,6 +32,8 @@ import 'package:delivery_manager/features/auth/presentation/screens/login_screen
 import 'package:delivery_manager/features/auth/presentation/screens/reset_password_unauthenticated_screen.dart';
 import 'package:delivery_manager/features/auth/presentation/screens/verify_email_otp_screen.dart';
 import 'package:delivery_manager/features/bank/data/models/driver_balance_model.dart';
+import 'package:delivery_manager/features/bank/domain/repositories/base_bank_repository.dart';
+import 'package:delivery_manager/features/bank/domain/usecases/get_transactions_usecase.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_bloc.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_event.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_state.dart';
@@ -422,6 +424,20 @@ void main() {
     registerBloc<BankBloc>(
       bank = stub<MockBankBloc, BankState>(MockBankBloc(), const BankInitial()),
     );
+
+    final payments = MockGetTransactionsUseCase();
+    when(() => payments(any())).thenAnswer(
+      (_) async => Right(
+        PaginatedTransactions(
+          transactions: const [],
+          currentPage: 1,
+          totalPages: 1,
+          hasMore: false,
+          total: 12,
+        ),
+      ),
+    );
+    registerUseCase<GetTransactionsUseCase>(payments);
 
     final legalUrls = _MockGetLegalUrlsUseCase();
     when(() => legalUrls(any())).thenAnswer(
@@ -1198,6 +1214,17 @@ void main() {
         const GetTransactionsEvent(),
       );
     });
+  });
+
+  // A tap on the notification of a payment to confirm
+  testWidgets('the history of payments opens on those that wait', (
+    tester,
+  ) async {
+    await openRoute(tester, AppRoutes.bankArchive, 'pending');
+
+    verify(
+      () => bank.add(const GetTransactionsEvent(status: 'pending')),
+    ).called(1);
   });
 
   // As when a page is reloaded in a browser, which keeps its name alone

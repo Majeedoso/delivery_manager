@@ -152,6 +152,7 @@ class BankRepositoryImpl implements BaseBankRepository {
           totalPages: result.totalPages,
           hasMore: result.hasMore,
           summary: result.summary,
+          total: result.total,
         ),
       );
     } catch (e) {

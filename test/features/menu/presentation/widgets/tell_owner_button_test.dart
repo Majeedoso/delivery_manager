@@ -63,6 +63,17 @@ void main() {
     expect(find.text(en.ownerTold), findsOneWidget);
   });
 
+  // The owner reads it in its notification alone, where Android cuts a longer
+  // text (2026-12-31)
+  testWidgets('it takes 300 letters', (tester) async {
+    await open(tester);
+
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).maxLength,
+      300,
+    );
+  });
+
   testWidgets('without a word nothing is sent', (tester) async {
     await open(tester);
 

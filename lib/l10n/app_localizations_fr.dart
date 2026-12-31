@@ -4011,4 +4011,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingMissingItemAnswerMinutesHelp => 'Quand un restaurant n\'a pas un plat, son client a le choix : continuer sans les articles non disponibles, choisir à nouveau les articles ou annuler. Sans réponse après ce nombre de minutes, la commande est annulée et les deux sont prévenus. Un client qui choisit à nouveau les articles dispose encore de ces minutes, au plus deux fois en tout. Le serveur vérifie toutes les cinq minutes : une annulation peut arriver jusqu\'à cinq minutes plus tard. Un magasin ne demande pas : son client a choisi en passant la commande.';
+
+  @override
+  String paidToDeletedPlace(String place) {
+    return 'Payé à $place, dont le compte est supprimé';
+  }
+
+  @override
+  String confirmPaymentToDeletedPlace(String place, String amount, String payer) {
+    return '$place a supprimé son compte. Le paiement de $amount par $payer a-t-il bien été reçu ?';
+  }
+
+  @override
+  String paymentsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements à confirmer',
+      one: '1 paiement à confirmer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alertCategoryPayments => 'Paiements';
+
+  @override
+  String get alertCategoryPaymentsDescription => 'Paiements à confirmer';
 }

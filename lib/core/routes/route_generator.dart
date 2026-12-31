@@ -276,7 +276,12 @@ class RouteGenerator {
       ),
       AppRoutes.bankArchive: (context) => BlocProvider(
         create: (context) => sl<BankBloc>(),
-        child: const BankArchiveScreen(),
+        child: BankArchiveScreen(
+          status: switch (ModalRoute.of(context)?.settings.arguments) {
+            final String status => status,
+            _ => null,
+          },
+        ),
       ),
       AppRoutes.driverDebtDetails: (context) {
         final args = ModalRoute.of(context)?.settings.arguments;

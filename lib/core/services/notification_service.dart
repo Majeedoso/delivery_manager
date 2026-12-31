@@ -1,22 +1,55 @@
 import 'dart:async';
 import 'package:clock/clock.dart';
-import 'package:flutter/foundation.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_it/get_it.dart';
 import 'package:delivery_manager/features/auth/data/datasource/auth_remote_data_source.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:delivery_manager/core/routes/app_routes.dart';
+import 'package:delivery_manager/core/utils/app_navigator.dart';
+import 'package:delivery_manager/features/localization/domain/repository/base_localization_repository.dart';
+import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:delivery_manager/core/services/services_locator.dart' show sl;
 import 'package:delivery_manager/core/services/logging_service.dart';
 import 'package:delivery_manager/features/auth/domain/repository/base_token_repository.dart';
 
 /// The manager app's link to Firebase Cloud Messaging (FCM).
 ///
-/// The server sends a manager no notification, so this app creates no
-/// Android channel and shows no notification itself (an app creates the
-/// channels the server names for it, and no other). It keeps this phone's
-/// FCM token known to the server: read at start, sent after a sign-in and
-/// again whenever Firebase changes it.
+/// The server tells a manager of the payments to confirm, and of one taken
+/// back (the owner's choice, 2026-12-31), and of nothing else: one Android
+/// channel, `payments`, with the phone's own sound. A tap opens the payments
+/// that wait. It keeps this phone's FCM token known to the server: read at
+/// start, sent after a sign-in and again whenever Firebase changes it.
 class NotificationService {
+  static final FlutterLocalNotificationsPlugin _localNotifications =
+      FlutterLocalNotificationsPlugin();
+
+  /// The channel the server names (FirebaseNotificationService::notifyOfPayment)
+  static const String _channelId = 'payments';
+  static const String _askedKey = 'alerts_asked';
+
+  /// The channel's name and description, in the app's language
+  static AppLocalizations _texts = lookupAppLocalizations(const Locale('en'));
+
+  static final StreamController<void> _paymentMessages =
+      StreamController<void>.broadcast();
+
+  /// A payment's message while the app is open: the number of those that
+  /// wait is read again (ReadAgain).
+  static Stream<void> get paymentMessages => _paymentMessages.stream;
+
+  /// A payment's message, as one arriving while the app is open.
+  @visibleForTesting
+  static void announcePaymentMessage() => _paymentMessages.add(null);
+
+  static StreamSubscription<RemoteMessage>? _messagesSubscription;
+  static StreamSubscription<RemoteMessage>? _tapsSubscription;
+
+  /// The last tap dealt with: Firebase may tell of one twice
+  static String? _lastTapId;
+
   // Firebase Cloud Messaging instance for push notifications
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
 
@@ -40,8 +73,9 @@ class NotificationService {
   @visibleForTesting
   static bool get isStarted => _started;
 
-  /// Attaches the service to Firebase: a token that changes. Tests replace
-  /// it (Firebase needs a phone); the app never does.
+  /// Attaches the service to Firebase: the messages while the app is open,
+  /// the taps, a token that changes. Tests replace it (Firebase needs a
+  /// phone); the app never does.
   @visibleForTesting
   static Future<void> Function() attachToFirebase = _attachToFirebase;
 
@@ -62,6 +96,12 @@ class NotificationService {
     _started = false;
     await _tokenRefreshSubscription?.cancel();
     _tokenRefreshSubscription = null;
+    await _messagesSubscription?.cancel();
+    _messagesSubscription = null;
+    await _tapsSubscription?.cancel();
+    _tapsSubscription = null;
+    _lastTapId = null;
+    _texts = lookupAppLocalizations(const Locale('en'));
   }
 
   /// Get logging service instance
@@ -76,16 +116,14 @@ class NotificationService {
 
   /// Initialize Firebase messaging
   ///
-  /// 1. Checks notification permissions (assumes already granted by splash screen)
-  /// 2. Gets FCM token for server communication
-  /// 3. Configures token refresh listener
+  /// 1. Checks notification permissions ([askOnce] asks for them, on the home)
+  /// 2. Creates the alert category and gets the FCM token
+  /// 3. Listens for the messages, the taps and a token that changes
   static Future<void> initialize() async {
     try {
       _logger.debug('NotificationService: Starting initialization...');
 
-      // Step 1: Check notification permissions. The app never asks for them
-      // (the server sends a manager nothing): the service starts only when
-      // the manager allowed them in the phone's settings
+      // Step 1: Check notification permissions
       final permissionStatus = await Permission.notification.status;
       _logger.debug(
         'NotificationService: Permission status: $permissionStatus',
@@ -96,15 +134,23 @@ class NotificationService {
           'NotificationService: Permissions granted, getting FCM token...',
         );
 
+        await _startLocalNotifications();
+
         // Step 2: Get FCM token for server communication
-        // This token is sent to the backend to identify this device
-        _fcmToken = await fetchFcmToken();
-        _logger.info('NotificationService: FCM token obtained');
+        // This token is sent to the backend to identify this device.
+        // Google may not give it now (a weak network): the app listens all
+        // the same, and [sendTokenToServer] asks for it again
+        try {
+          _fcmToken = await fetchFcmToken();
+          _logger.info('NotificationService: FCM token obtained');
+        } catch (e) {
+          _logger.error('NotificationService: No FCM token yet', error: e);
+        }
 
         // Note: FCM token is not sent to server here - wait for user login
         // This prevents sending tokens for unauthenticated users
 
-        // Step 3: a token that changes
+        // Step 3: the messages, the taps and a token that changes
         await attachToFirebase();
         _started = true;
 
@@ -133,7 +179,164 @@ class NotificationService {
     }
   }
 
+  /// Asks once, on the home, whether the phone may show the payments to
+  /// confirm; allowed, the alerts start at once. Refused, the number on the
+  /// Bank button still tells.
+  static Future<void> askOnce() async {
+    if (_started) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(_askedKey) ?? false) return;
+      await prefs.setBool(_askedKey, true);
+      if ((await Permission.notification.request()).isGranted) {
+        await initialize();
+      }
+    } catch (e) {
+      _logger.error('NotificationService: Error asking', error: e);
+    }
+  }
+
+  /// The alert category on the phone, and a tap on a notification the app
+  /// showed itself, one that started the app too.
+  /// shortcut: the category takes the language of the app's start, not one
+  /// chosen since; rename it at the change if a manager minds.
+  static Future<void> _startLocalNotifications() async {
+    try {
+      final language = await sl<BaseLocalizationRepository>()
+          .getCurrentLanguage();
+      _texts = lookupAppLocalizations(
+        Locale(language.fold((_) => 'en', (language) => language.code)),
+      );
+    } catch (_) {
+      // No language to read yet: in English
+    }
+    try {
+      await _localNotifications.initialize(
+        const InitializationSettings(
+          android: AndroidInitializationSettings('@drawable/ic_notification'),
+        ),
+        onDidReceiveNotificationResponse: (_) => _openPayments(),
+      );
+      await _localNotifications
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.createNotificationChannel(
+            AndroidNotificationChannel(
+              _channelId,
+              _texts.alertCategoryPayments,
+              description: _texts.alertCategoryPaymentsDescription,
+              importance: Importance.high,
+            ),
+          );
+      final launch = await _localNotifications
+          .getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp ?? false) {
+        _openPayments(delay: 1500);
+      }
+    } catch (e) {
+      _logger.error('NotificationService: No alert category', error: e);
+    }
+  }
+
+  static bool _isPayment(RemoteMessage message) =>
+      message.data['action'] == 'open_bank';
+
+  /// The messages while the app is open: Android shows none of them itself.
+  @visibleForTesting
+  static Future<void> listenForeground(Stream<RemoteMessage> messages) async {
+    await _messagesSubscription?.cancel();
+    _messagesSubscription = messages.where(_isPayment).listen((message) {
+      _paymentMessages.add(null);
+      _show(message).catchError((error) {
+        _logger.error('NotificationService: Error showing', error: error);
+      });
+    });
+  }
+
+  /// The taps on the notifications the phone showed.
+  @visibleForTesting
+  static Future<void> listenForTaps(Stream<RemoteMessage> taps) async {
+    await _tapsSubscription?.cancel();
+    _tapsSubscription = taps.listen(_onTap);
+  }
+
+  static void _onTap(RemoteMessage message, {int delay = 300}) {
+    final id = message.messageId;
+    if (!_isPayment(message) || (id != null && id == _lastTapId)) return;
+    _lastTapId = id;
+    _openPayments(delay: delay);
+  }
+
+  static Future<void> _show(RemoteMessage message) async {
+    final body = message.notification?.body ?? '';
+    // One row per payment: one taken back replaces its request
+    final tag = message.notification?.android?.tag;
+    await _localNotifications.show(
+      (tag ?? message).hashCode,
+      message.notification?.title,
+      // Until it is opened Android runs the lines together and cuts them: the first one alone
+      body.split('\n').first,
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelId,
+          _texts.alertCategoryPayments,
+          channelDescription: _texts.alertCategoryPaymentsDescription,
+          importance: Importance.high,
+          priority: Priority.high,
+          icon: '@drawable/ic_notification',
+          // The circle behind the logo (notification_color)
+          color: const Color(0xFFFF8A33),
+          tag: tag,
+          styleInformation: BigTextStyleInformation(body),
+        ),
+      ),
+    );
+    // The one Android drew about it while the app was closed (Firebase numbers its rows 0)
+    if (tag != null) await _localNotifications.cancel(0, tag: tag);
+  }
+
+  /// The payments that wait, over the home (for the back button), once the
+  /// app has started and the manager is signed in.
+  static void _openPayments({int delay = 300, int attempt = 1}) {
+    Future.delayed(Duration(milliseconds: delay), () {
+      final navigator = navigatorKey.currentState;
+      String? shown;
+      navigator?.popUntil((route) {
+        shown = route.settings.name;
+        return true; // look only; pop nothing
+      });
+      if (navigator == null ||
+          const {
+            AppRoutes.splash,
+            AppRoutes.login,
+            AppRoutes.loginEmail,
+          }.contains(shown)) {
+        if (attempt < 5) {
+          _openPayments(delay: 1000 * attempt, attempt: attempt + 1);
+        }
+        return;
+      }
+      if (shown != AppRoutes.main) {
+        navigator.pushNamedAndRemoveUntil(AppRoutes.main, (route) => false);
+      }
+      navigator.pushNamed(AppRoutes.bankArchive, arguments: 'pending');
+    });
+  }
+
   static Future<void> _attachToFirebase() async {
+    await listenForeground(FirebaseMessaging.onMessage);
+    await listenForTaps(FirebaseMessaging.onMessageOpenedApp);
+    // The app was closed: a tap started it
+    _messaging
+        .getInitialMessage()
+        .then((message) {
+          if (message != null) _onTap(message, delay: 1000);
+        })
+        .catchError((error) {
+          _logger.error('NotificationService: No first message', error: error);
+        });
+
     // Listen for FCM token refresh
     // FCM tokens can change, so we need to update the server
     // Added null safety and error handling to ensure token refresh always works

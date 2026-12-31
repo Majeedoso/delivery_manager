@@ -8,6 +8,8 @@ import 'package:delivery_manager/features/auth/presentation/controller/auth_stat
 import 'package:delivery_manager/features/auth/presentation/screens/login_screen.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
+import 'package:delivery_manager/core/services/notification_service.dart';
+import 'package:delivery_manager/features/bank/presentation/widgets/waiting_payments_badge.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class MainScreen extends StatefulWidget {
@@ -23,6 +25,7 @@ class _MainScreenState extends State<MainScreen> {
   @override
   void initState() {
     super.initState();
+    NotificationService.askOnce();
   }
 
   @override
@@ -201,8 +204,10 @@ class _MainScreenState extends State<MainScreen> {
     required String title,
     String iconPath = '',
     IconData? iconData,
+    bool countsPayments = false,
     required VoidCallback onTap,
   }) {
+    final icon = _buildIcon(context, iconPath, iconData: iconData);
     return SizedBox(
       width: MaterialTheme.getSpacing('containerWidthLarge').w,
       height: MaterialTheme.getSpacing('containerWidthLarge').w,
@@ -223,7 +228,11 @@ class _MainScreenState extends State<MainScreen> {
                 SizedBox(
                   height:
                       MaterialTheme.getSpacing('containerWidthMedium').w * 1.05,
-                  child: Center(child: _buildIcon(context, iconPath, iconData: iconData)),
+                  child: Center(
+                    child: countsPayments
+                        ? WaitingPaymentsBadge(child: icon)
+                        : icon,
+                  ),
                 ),
                 SizedBox(height: 0.1.h),
                 // Fixed height for text area to ensure first line alignment
@@ -278,6 +287,7 @@ class _MainScreenState extends State<MainScreen> {
       context,
       title: AppLocalizations.of(context)!.bank,
       iconPath: 'assets/images/bank.ico',
+      countsPayments: true,
       onTap: () => _navigateToBank(context),
     );
   }

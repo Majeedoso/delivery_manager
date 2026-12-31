@@ -30,12 +30,16 @@ class PaginatedTransactions {
   /// What the payments of these days and this kind moved (null: not said)
   final TransactionsSummary? summary;
 
+  /// How many there are, on every page
+  final int total;
+
   PaginatedTransactions({
     required this.transactions,
     required this.currentPage,
     required this.totalPages,
     required this.hasMore,
     this.summary,
+    this.total = 0,
   });
 }
 

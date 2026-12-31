@@ -14,12 +14,16 @@ class GetTransactionsResult {
   final bool hasMore;
   final TransactionsSummary? summary;
 
+  /// How many there are, on every page
+  final int total;
+
   GetTransactionsResult({
     required this.transactions,
     required this.currentPage,
     required this.totalPages,
     required this.hasMore,
     this.summary,
+    this.total = 0,
   });
 }
 
@@ -459,7 +463,13 @@ class BankRemoteDataSourceImpl implements BankRemoteDataSource {
     logger.debug('BankRemoteDataSource: Getting transactions with filters');
 
     try {
-      final queryParams = <String, dynamic>{'page': page, 'per_page': perPage};
+      final queryParams = <String, dynamic>{
+        'page': page,
+        'per_page': perPage,
+        // What drivers pay a place whose account is deleted too: only a
+        // manager can answer it
+        'deleted_places': 1,
+      };
 
       if (status != null && status.isNotEmpty) {
         queryParams['status'] = status;
@@ -515,6 +525,7 @@ class BankRemoteDataSourceImpl implements BankRemoteDataSource {
           currentPage: pagination['current_page'] as int,
           totalPages: pagination['last_page'] as int,
           hasMore: pagination['has_more_pages'] as bool? ?? false,
+          total: pagination['total'] as int? ?? 0,
           summary: summary is Map
               ? TransactionsSummary(
                   paid: sum('paid'),

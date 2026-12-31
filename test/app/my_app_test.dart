@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
+import 'package:delivery_manager/core/error/failure.dart';
 import 'package:delivery_manager/core/services/notification_service.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
 import 'package:delivery_manager/core/utils/app_navigator.dart';
@@ -19,6 +20,7 @@ import 'package:delivery_manager/features/auth/presentation/controller/auth_stat
 import 'package:delivery_manager/features/auth/presentation/screens/account_status_screen.dart';
 import 'package:delivery_manager/features/auth/presentation/screens/login_screen.dart';
 import 'package:delivery_manager/features/auth/presentation/screens/splash_screen.dart';
+import 'package:delivery_manager/features/bank/domain/usecases/get_transactions_usecase.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_bloc.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_state.dart';
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
@@ -379,6 +381,12 @@ void main() {
 
     testWidgets('goes from the splash to the main screen', (tester) async {
       ignoreOverflowFromTestFont();
+      // The number of payments that wait, not read: the home opens all the same
+      final payments = MockGetTransactionsUseCase();
+      when(() => payments(any())).thenAnswer(
+        (_) async => const Left(ServerFailure('Server unavailable')),
+      );
+      registerUseCase<GetTransactionsUseCase>(payments);
       await startTheDay(tester, account);
 
       verify(() => auth.add(any(that: isA<CheckAuthStatusEvent>()))).called(1);

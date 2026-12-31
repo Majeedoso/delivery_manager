@@ -107,7 +107,7 @@ class _TellOwnerDialogState extends State<_TellOwnerDialog> {
                   child: TextFormField(
                     controller: _message,
                     enabled: !_isSending,
-                    maxLength: 500,
+                    maxLength: 300,
                     minLines: 2,
                     maxLines: 4,
                     decoration: InputDecoration(

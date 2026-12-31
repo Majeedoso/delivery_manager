@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
+import 'package:delivery_manager/features/bank/presentation/widgets/waiting_payments_badge.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class BankMainScreen extends StatelessWidget {
@@ -58,6 +59,7 @@ class BankMainScreen extends StatelessWidget {
                           )!.transactionsHistory,
                           iconPath:
                               'assets/images/bank_transactions_history.png',
+                          countsPayments: true,
                           onTap: () => Navigator.of(
                             context,
                           ).pushNamed(AppRoutes.bankArchive),
@@ -78,9 +80,21 @@ class BankMainScreen extends StatelessWidget {
     BuildContext context, {
     required String title,
     required String iconPath,
+    bool countsPayments = false,
     required VoidCallback onTap,
   }) {
     final iconSize = MaterialTheme.getSpacing('containerWidthMedium').w * 1.05;
+    final icon = Image.asset(
+      iconPath,
+      width: iconSize,
+      height: iconSize,
+      fit: BoxFit.contain,
+      errorBuilder: (context, error, stackTrace) => Icon(
+        Icons.error_outline,
+        size: iconSize,
+        color: Theme.of(context).colorScheme.onSurface,
+      ),
+    );
 
     return SizedBox(
       width: MaterialTheme.getSpacing('containerWidthLarge').w,
@@ -101,17 +115,9 @@ class BankMainScreen extends StatelessWidget {
                 SizedBox(
                   height: iconSize,
                   child: Center(
-                    child: Image.asset(
-                      iconPath,
-                      width: iconSize,
-                      height: iconSize,
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) => Icon(
-                        Icons.error_outline,
-                        size: iconSize,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
+                    child: countsPayments
+                        ? WaitingPaymentsBadge(child: icon)
+                        : icon,
                   ),
                 ),
                 SizedBox(height: 0.1.h),

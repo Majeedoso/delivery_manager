@@ -362,7 +362,7 @@ class _VisibilityDialogState extends State<_VisibilityDialog> {
                 container: true,
                 child: TextField(
                   controller: _message,
-                  maxLength: 500,
+                  maxLength: 300,
                   minLines: 2,
                   maxLines: 4,
                   decoration: InputDecoration(

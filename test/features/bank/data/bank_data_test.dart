@@ -491,6 +491,7 @@ void main() {
         'type': 'set_off',
         'start_date': '2026-09-27',
         'end_date': '2026-09-30',
+        'deleted_places': 1,
       });
       expect(
         page.summary,
@@ -513,6 +514,7 @@ void main() {
           'per_page': 10,
           'type': 'restaurant_to_system_payment',
           'store_type': storeType,
+          'deleted_places': 1,
         });
       }
     });
@@ -521,16 +523,24 @@ void main() {
       backend.reply(
         'GET',
         paymentsPath,
-        body: systemPaymentsPageJson([systemPaymentJson()], lastPage: 2),
+        body: systemPaymentsPageJson(
+          [systemPaymentJson()],
+          lastPage: 2,
+          total: 14,
+        ),
       );
 
       final page = await source.getTransactions(status: 'pending');
 
+      // `deleted_places`: a manager answers what a driver paid a place whose
+      // account is deleted (the owner's choice, 2026-12-31)
       expect(backend.last('GET', paymentsPath).query, {
         'page': 1,
         'per_page': 10,
         'status': 'pending',
+        'deleted_places': 1,
       });
+      expect(page.total, 14, reason: 'of every page: the number on the Bank');
       expect(page.transactions.single.id, 70);
       expect((page.currentPage, page.totalPages, page.hasMore), (1, 2, true));
       expect(page.summary, isNull, reason: 'a server that does not say it');

@@ -14,10 +14,39 @@ import 'routes.dart';
 /// `.sp` are computed from this size.
 const phoneSize = Size(360, 780);
 
+/// The app sent to the background (another app, the phone asleep), each
+/// step as the phone reports it; [bringBack] ends it.
+void sendToBackground(WidgetTester tester) {
+  for (final state in const [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(state);
+  }
+}
+
+/// The app back from the background, each step as the phone reports it.
+void bringBack(WidgetTester tester) {
+  for (final state in const [
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(state);
+  }
+}
+
+/// The app sent to the background and brought back at once.
+void leaveAndComeBack(WidgetTester tester) {
+  sendToBackground(tester);
+  bringBack(tester);
+}
+
 /// Pumps [page] inside the shell main.dart builds: Sizer (its `Device` fields
 /// are `static late`, so any `.w` throws without it), then a MaterialApp with
-/// the app's theme (drawn with a phone's fonts, see [withPhoneFonts]), l10n
-/// and navigator key.
+/// the app's theme (drawn with a phone's fonts, see [withPhoneFonts]), l10n,
+/// navigator key and route observer.
 ///
 /// [blocs] are the app-level blocs main.dart provides above the MaterialApp
 /// (Localization, Theme, Auth, Countdown), so pushed routes see them too.
@@ -78,7 +107,7 @@ Widget testApp({
         ...AppLocalizations.localizationsDelegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      navigatorObservers: [?routes],
+      navigatorObservers: [routeObserver, ?routes],
       onGenerateRoute: onGenerateRoute ?? stubRoute,
       home: home,
     ),

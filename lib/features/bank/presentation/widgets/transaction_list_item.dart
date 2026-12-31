@@ -30,11 +30,19 @@ class TransactionListItem extends StatelessWidget {
   /// who received it
   static String payerOf(Transaction transaction) => isFromPlatform(transaction)
       ? transaction.restaurantName ?? transaction.toUserName ?? ''
+      : isToDeletedPlace(transaction)
+      ? transaction.fromUserName ?? ''
       : transaction.restaurantName ?? transaction.fromUserName ?? '';
 
   /// A payment the platform made (decision 6 of manager_suite_report.md)
   static bool isFromPlatform(Transaction transaction) =>
       transaction.transactionType.startsWith('system_to_');
+
+  /// What a driver paid a restaurant or a store: the server sends a manager
+  /// only those whose account is deleted, which nobody else can answer (the
+  /// owner's choice, 2026-12-31)
+  static bool isToDeletedPlace(Transaction transaction) =>
+      transaction.transactionType == 'driver_to_restaurant_payment';
 
   @override
   Widget build(BuildContext context) {
@@ -107,6 +115,15 @@ class TransactionListItem extends StatelessWidget {
                       ),
                       SizedBox(height: 0.5.h),
                       Text(payerKind, style: theme.textTheme.bodySmall),
+                      if (isToDeletedPlace(transaction)) ...[
+                        SizedBox(height: 0.5.h),
+                        Text(
+                          l10n.paidToDeletedPlace(
+                            transaction.restaurantName ?? '',
+                          ),
+                          style: faded,
+                        ),
+                      ],
                       // What a set-off was: it read only "Set-off"
                       if (transaction.isSetOff) ...[
                         SizedBox(height: 0.5.h),

@@ -26,7 +26,10 @@ import 'package:delivery_manager/core/utils/currency.dart';
 class BankArchiveScreen extends StatefulWidget {
   static const String route = '/bank-archive';
 
-  const BankArchiveScreen({super.key});
+  /// The status it opens on: 'pending' from a payment's notification
+  final String? status;
+
+  const BankArchiveScreen({super.key, this.status});
 
   @override
   State<BankArchiveScreen> createState() => _BankArchiveScreenState();
@@ -34,7 +37,7 @@ class BankArchiveScreen extends StatefulWidget {
 
 class _BankArchiveScreenState extends State<BankArchiveScreen> {
   /// The payments shown: of one status, or all (null)
-  String? _status;
+  late String? _status = widget.status;
 
   /// Of some local days (the owner's ask, 2026-11-14), as the bank's other
   /// pages choose them
@@ -117,10 +120,16 @@ class _BankArchiveScreenState extends State<BankArchiveScreen> {
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.confirmPaymentReceivedTitle),
         content: Text(
-          l10n.confirmPaymentReceived(
-            l10n.dinars(payment.formattedAmount),
-            TransactionListItem.payerOf(payment),
-          ),
+          TransactionListItem.isToDeletedPlace(payment)
+              ? l10n.confirmPaymentToDeletedPlace(
+                  payment.restaurantName ?? '',
+                  l10n.dinars(payment.formattedAmount),
+                  TransactionListItem.payerOf(payment),
+                )
+              : l10n.confirmPaymentReceived(
+                  l10n.dinars(payment.formattedAmount),
+                  TransactionListItem.payerOf(payment),
+                ),
         ),
         actions: [
           EqualButtonRow(

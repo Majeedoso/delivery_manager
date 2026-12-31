@@ -166,6 +166,11 @@ void main() {
 
       await tester.tap(inDialog(find.text(en.tellPlaceOwner)));
       await tester.pumpAndSettle();
+      // Read in its notification alone, where Android cuts a longer text
+      expect(
+        tester.widget<TextField>(inDialog(find.byType(TextField))).maxLength,
+        300,
+      );
       await tester.enterText(inDialog(find.byType(TextField)), 'Photos to redo');
       await tester.tap(inDialog(find.text(en.hidePlace)));
       await tester.pumpAndSettle();

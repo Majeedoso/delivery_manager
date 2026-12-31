@@ -988,7 +988,10 @@ Map<String, dynamic> systemPaymentJson({
   final restaurant = type == 'restaurant_to_system_payment';
   // What the platform paid a restaurant or a driver (decision 6)
   final fromPlatform = type.startsWith('system_to_');
-  final toRestaurant = type == 'system_to_restaurant_payment';
+  // What a driver paid a restaurant whose account is deleted: only a manager
+  // can answer it (`deleted_places`, 2026-12-31)
+  final toDeleted = type == 'driver_to_restaurant_payment';
+  final toRestaurant = type == 'system_to_restaurant_payment' || toDeleted;
   return {
     'id': id,
     'transaction_type': type,
@@ -1002,6 +1005,8 @@ Map<String, dynamic> systemPaymentJson({
         ? toRestaurant
               ? {'id': 21, 'name': 'Samir Benali', 'role': 'restaurant'}
               : {'id': 25, 'name': 'Yacine Bouzid', 'role': 'driver'}
+        : toDeleted
+        ? {'id': 21, 'name': 'Deleted account', 'role': 'restaurant'}
         : confirmedBy != null && restaurant
         ? {'id': 1, 'name': confirmedBy, 'role': 'manager'}
         : {'id': null, 'name': 'Unknown', 'role': null},
@@ -1032,6 +1037,7 @@ Map<String, dynamic> systemPaymentsPageJson(
   int currentPage = 1,
   int lastPage = 1,
   Map<String, dynamic>? summary,
+  int? total,
 }) => {
   'success': true,
   'message': 'System payments retrieved successfully',
@@ -1042,7 +1048,7 @@ Map<String, dynamic> systemPaymentsPageJson(
     'current_page': currentPage,
     'last_page': lastPage,
     'per_page': 15,
-    'total': payments.length,
+    'total': total ?? payments.length,
     'from': payments.isEmpty ? null : 1,
     'to': payments.length,
     'has_more_pages': currentPage < lastPage,

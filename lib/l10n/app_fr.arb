@@ -1270,5 +1270,10 @@
   "itemUnavailable": "Indisponible",
   "settingMissingItemAnswerMinutesName": "Plat manquant : minutes pour répondre",
   "settingMissingItemAnswerMinutesRole": "Le temps qu'a le client pour répondre quand le restaurant n'a pas un plat",
-  "settingMissingItemAnswerMinutesHelp": "Quand un restaurant n'a pas un plat, son client a le choix : continuer sans les articles non disponibles, choisir à nouveau les articles ou annuler. Sans réponse après ce nombre de minutes, la commande est annulée et les deux sont prévenus. Un client qui choisit à nouveau les articles dispose encore de ces minutes, au plus deux fois en tout. Le serveur vérifie toutes les cinq minutes : une annulation peut arriver jusqu'à cinq minutes plus tard. Un magasin ne demande pas : son client a choisi en passant la commande."
+  "settingMissingItemAnswerMinutesHelp": "Quand un restaurant n'a pas un plat, son client a le choix : continuer sans les articles non disponibles, choisir à nouveau les articles ou annuler. Sans réponse après ce nombre de minutes, la commande est annulée et les deux sont prévenus. Un client qui choisit à nouveau les articles dispose encore de ces minutes, au plus deux fois en tout. Le serveur vérifie toutes les cinq minutes : une annulation peut arriver jusqu'à cinq minutes plus tard. Un magasin ne demande pas : son client a choisi en passant la commande.",
+  "paidToDeletedPlace": "Payé à {place}, dont le compte est supprimé",
+  "confirmPaymentToDeletedPlace": "{place} a supprimé son compte. Le paiement de {amount} par {payer} a-t-il bien été reçu ?",
+  "paymentsWaiting": "{count, plural, =1{1 paiement à confirmer} other{{count} paiements à confirmer}}",
+  "alertCategoryPayments": "Paiements",
+  "alertCategoryPaymentsDescription": "Paiements à confirmer"
 }

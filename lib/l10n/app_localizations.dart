@@ -7572,6 +7572,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When a restaurant does not have a dish, its customer is asked: continue without the unavailable items, choose items again or cancel. With no answer after this many minutes, the order is cancelled and both are told. A customer who chooses items again gets these minutes again, at most twice in all. The server checks every five minutes, so a cancellation can come up to five minutes later. A store does not ask: its customer chose at checkout.'**
   String get settingMissingItemAnswerMinutesHelp;
+
+  /// The bank's history: a driver's payment to a restaurant or a store whose account is deleted; the manager answers it
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to {place}, whose account is deleted'**
+  String paidToDeletedPlace(String place);
+
+  /// Question before the manager confirms a driver's payment to a restaurant or a store whose account is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'{place} deleted its account. Did it receive {amount} from {payer}?'**
+  String confirmPaymentToDeletedPlace(String place, String amount, String payer);
+
+  /// Said by a screen reader for the number on the Bank button
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment to confirm} other{{count} payments to confirm}}'**
+  String paymentsWaiting(int count);
+
+  /// The name of the app's alerts in the phone's settings
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get alertCategoryPayments;
+
+  /// What the app's alerts are, in the phone's settings
+  ///
+  /// In en, this message translates to:
+  /// **'Payments to confirm'**
+  String get alertCategoryPaymentsDescription;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

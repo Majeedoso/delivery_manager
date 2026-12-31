@@ -4057,4 +4057,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingMissingItemAnswerMinutesHelp => 'عندما لا يتوفر طبق لدى المطعم، يُسأل العميل: مواصلة الطلبية بدون العناصر غير المتوفرة أو اختيار العناصر من جديد أو الإلغاء. وإذا لم يردّ بعد هذا العدد من الدقائق، يُلغى الطلب ويُبلَّغ الطرفان. ومن يختار العناصر من جديد يحصل على هذه الدقائق مرة أخرى، مرتين على الأكثر في المجموع. يتحقق الخادم كل خمس دقائق، فقد يأتي الإلغاء متأخرًا بخمس دقائق على الأكثر. أما المتجر فلا يسأل: يختار عميله ذلك عند إتمام الطلب.';
+
+  @override
+  String paidToDeletedPlace(String place) {
+    return 'دُفع إلى $place، وحسابه محذوف';
+  }
+
+  @override
+  String confirmPaymentToDeletedPlace(String place, String amount, String payer) {
+    return 'حُذف حساب $place. هل استلم $amount من $payer؟';
+  }
+
+  @override
+  String paymentsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة تنتظر التأكيد',
+      many: '$count دفعة تنتظر التأكيد',
+      few: '$count دفعات تنتظر التأكيد',
+      two: 'دفعتان تنتظران التأكيد',
+      one: 'دفعة واحدة تنتظر التأكيد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alertCategoryPayments => 'المدفوعات';
+
+  @override
+  String get alertCategoryPaymentsDescription => 'مدفوعات تنتظر التأكيد';
 }

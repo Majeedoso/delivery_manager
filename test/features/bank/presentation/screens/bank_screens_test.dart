@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:clock/clock.dart';
+import 'package:dartz/dartz.dart' show Right;
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/utils/app_navigator.dart';
 import 'package:delivery_manager/features/bank/data/models/driver_balance_model.dart';
@@ -10,6 +11,7 @@ import 'package:delivery_manager/features/bank/domain/entities/driver_balance.da
 import 'package:delivery_manager/features/bank/domain/entities/restaurant_debt.dart';
 import 'package:delivery_manager/features/bank/domain/entities/transaction.dart';
 import 'package:delivery_manager/features/bank/domain/repositories/base_bank_repository.dart';
+import 'package:delivery_manager/features/bank/domain/usecases/get_transactions_usecase.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_bloc.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_event.dart';
 import 'package:delivery_manager/features/bank/presentation/controller/bank_state.dart';
@@ -30,6 +32,7 @@ import 'package:mocktail/mocktail.dart';
 import '../../../../helpers/api_json.dart';
 import '../../../../helpers/fakes.dart';
 import '../../../../helpers/fixtures.dart';
+import '../../../../helpers/locator.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
 import '../../../../helpers/routes.dart';
@@ -157,6 +160,55 @@ void main() {
   }
 
   group('the bank', () {
+    late MockGetTransactionsUseCase payments;
+
+    void waiting(int number) => when(() => payments(any())).thenAnswer(
+      (_) async => Right(
+        PaginatedTransactions(
+          transactions: const [],
+          currentPage: 1,
+          totalPages: 1,
+          hasMore: false,
+          total: number,
+        ),
+      ),
+    );
+
+    setUp(() {
+      registerUseCase<GetTransactionsUseCase>(
+        payments = MockGetTransactionsUseCase(),
+      );
+      waiting(0);
+    });
+
+    // The owner's choice, 2026-12-31: nothing told the manager of them
+    testWidgets('its history says how many payments wait, read again on '
+        'return', (tester) async {
+      waiting(3);
+      await pumpPage(tester, const BankMainScreen());
+
+      final asked = verify(() => payments(captureAny())).captured.single;
+      expect(
+        (asked as GetTransactionsParams).status,
+        'pending',
+        reason: 'the ones to answer alone',
+      );
+      final number = find.descendant(
+        of: find.byType(Badge),
+        matching: find.text('3'),
+      );
+      expect(number, findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(en.paymentsWaiting(3))), findsWidgets);
+
+      await tester.tap(find.text(en.transactionsHistory));
+      await tester.pumpAndSettle();
+      waiting(0);
+      navigatorKey.currentState!.pop();
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<Badge>(find.byType(Badge)).isLabelVisible, isFalse);
+    });
+
     testWidgets('each door opens its page', (tester) async {
       final routes = RouteLog();
       await pumpPage(tester, const BankMainScreen(), routes: routes);
@@ -950,6 +1002,66 @@ void main() {
       await pump(tester, const BankArchiveScreen());
 
       expect(sent(), [const GetTransactionsEvent()]);
+    });
+
+    // From the notification of a payment to confirm
+    testWidgets('opened on those that wait, asks for them alone', (
+      tester,
+    ) async {
+      await pump(tester, const BankArchiveScreen(status: 'pending'));
+
+      expect(sent(), [const GetTransactionsEvent(status: 'pending')]);
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, en.pending))
+            .selected,
+        isTrue,
+      );
+    });
+
+    // The owner's question, 2026-12-31: nobody could answer it
+    testWidgets('a driver\'s payment to a deleted restaurant: who paid whom, '
+        'and the manager is asked whether the restaurant got it', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const BankArchiveScreen(),
+        initial: listOf([
+          TransactionModel.fromJson(
+            systemPaymentJson(id: 90, type: 'driver_to_restaurant_payment'),
+          ),
+        ]),
+      );
+
+      expect(find.text('Yacine Bouzid'), findsOneWidget);
+      expect(find.text(en.driver), findsOneWidget);
+      expect(
+        find.text(en.paidToDeletedPlace('Pizzeria Le Phare')),
+        findsOneWidget,
+      );
+
+      await tapOn(tester, find.widgetWithText(ElevatedButton, en.confirm));
+      expect(
+        inDialog(
+          find.text(
+            en.confirmPaymentToDeletedPlace(
+              'Pizzeria Le Phare',
+              '500.00 DZD',
+              'Yacine Bouzid',
+            ),
+          ),
+        ),
+        findsOneWidget,
+      );
+      await tapOn(
+        tester,
+        inDialog(find.widgetWithText(ElevatedButton, en.confirm)),
+      );
+      expect(
+        sent().last,
+        const AnswerPaymentEvent(transactionId: 90, confirm: true),
+      );
     });
 
     testWidgets('each: who sent it, how much, when, what they wrote', (

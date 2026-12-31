@@ -1,19 +1,28 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:dartz/dartz.dart' show Left, Right;
+import 'package:delivery_manager/core/error/failure.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
+import 'package:delivery_manager/core/services/notification_service.dart';
 import 'package:delivery_manager/core/utils/app_navigator.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/features/auth/domain/entities/user.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_state.dart';
+import 'package:delivery_manager/features/bank/domain/repositories/base_bank_repository.dart';
+import 'package:delivery_manager/features/bank/domain/usecases/get_transactions_usecase.dart';
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:permission_handler_platform_interface/permission_handler_platform_interface.dart';
 
 import '../../helpers/fakes.dart';
+import '../../helpers/locator.dart';
+import '../../helpers/platform.dart';
 import '../../helpers/pump.dart';
 import '../../helpers/readable.dart';
 import '../../helpers/routes.dart';
@@ -37,9 +46,29 @@ void main() {
     isAuthenticated: true,
   );
 
+  late MockGetTransactionsUseCase payments;
+
+  void waiting(int number) => when(() => payments(any())).thenAnswer(
+    (_) async => Right(
+      PaginatedTransactions(
+        transactions: const [],
+        currentPage: 1,
+        totalPages: 1,
+        hasMore: false,
+        total: number,
+      ),
+    ),
+  );
+
+  setUpAll(registerFallbacks);
+
   setUp(() {
     auth = MockAuthBloc();
     states = StreamController<AuthState>.broadcast();
+    registerUseCase<GetTransactionsUseCase>(
+      payments = MockGetTransactionsUseCase(),
+    );
+    waiting(0);
   });
 
   tearDown(() => states.close());
@@ -99,6 +128,71 @@ void main() {
       navigatorKey.currentState!.pop();
       await tester.pumpAndSettle();
     }
+  });
+
+  // The owner's choice, 2026-12-31: nothing told the manager that a payment
+  // waited for an answer
+  group('the payments that wait', () {
+    Finder number(String text) =>
+        find.descendant(of: find.byType(Badge), matching: find.text(text));
+
+    testWidgets('are counted on the Bank button', (tester) async {
+      waiting(2);
+      await pump(tester);
+
+      expect(number('2'), findsOneWidget);
+    });
+
+    testWidgets('none: no number', (tester) async {
+      await pump(tester);
+
+      expect(number('0'), findsNothing);
+    });
+
+    testWidgets('are counted again on return, on a message, and when the app '
+        'comes back', (tester) async {
+      await pump(tester);
+
+      waiting(1);
+      NotificationService.announcePaymentMessage();
+      await tester.pumpAndSettle();
+      expect(number('1'), findsOneWidget);
+
+      waiting(120);
+      leaveAndComeBack(tester);
+      await tester.pumpAndSettle();
+      expect(number('99+'), findsOneWidget);
+
+      await tester.tap(find.text(en.bank));
+      await tester.pumpAndSettle();
+      waiting(0);
+      navigatorKey.currentState!.pop();
+      await tester.pumpAndSettle();
+      expect(tester.widget<Badge>(find.byType(Badge)).isLabelVisible, isFalse);
+    });
+
+    testWidgets('not read: the last number stays', (tester) async {
+      waiting(2);
+      await pump(tester);
+
+      when(
+        () => payments(any()),
+      ).thenAnswer((_) async => const Left(ServerFailure('down')));
+      leaveAndComeBack(tester);
+      await tester.pumpAndSettle();
+
+      expect(number('2'), findsOneWidget);
+    });
+  });
+
+  testWidgets('asks once to show the alerts, the first time', (tester) async {
+    permissions.statuses[Permission.notification] = PermissionStatus.denied;
+    await pump(tester);
+    expect(permissions.requested, [Permission.notification]);
+
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester);
+    expect(permissions.requested, hasLength(1), reason: 'refused is refused');
   });
 
   // M45: three doors were named in English whatever the language
