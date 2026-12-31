@@ -27,7 +27,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       category: event.category,
       search: event.search,
       page: event.page,
-      perPage: 50,
+      perPage: 100,
     );
 
     result.fold(
@@ -54,9 +54,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           clearErrorMessage: true,
         ));
 
-        // The server gives 50 settings a page: the groups came from the
-        // first page only, and the next settings would have hidden the
-        // last groups. Every page is read
+        // The server gives 100 settings a page at most: every page is read,
+        // or the settings past the first would be missing from their topics
         if (currentPage < lastPage) {
           add(LoadSettingsEvent(
             category: event.category,

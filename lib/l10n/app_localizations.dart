@@ -2740,7 +2740,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashboard.
   ///
   /// In en, this message translates to:
-  /// **'Dashboard'**
+  /// **'Platform settings'**
   String get dashboard;
 
   /// No description provided for @failedToLoadSettings.
@@ -2755,12 +2755,6 @@ abstract class AppLocalizations {
   /// **'No settings found'**
   String get noSettingsFound;
 
-  /// No description provided for @noSettingsInThisCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'No settings in this category'**
-  String get noSettingsInThisCategory;
-
   /// No description provided for @settingUpdatedSuccessfully.
   ///
   /// In en, this message translates to:
@@ -2772,24 +2766,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'(empty)'**
   String get emptyInParentheses;
-
-  /// No description provided for @currentValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value'**
-  String get currentValue;
-
-  /// No description provided for @keyLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Key'**
-  String get keyLabel;
-
-  /// No description provided for @editValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit value'**
-  String get editValue;
 
   /// No description provided for @newValue.
   ///
@@ -2953,82 +2929,10 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 zone selected} other{{count} zones selected}}'**
   String zonesSelected(int count);
 
-  /// A group of platform settings on the manager's dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Delivery'**
-  String get settingsCategoryDelivery;
-
-  /// A group of platform settings on the manager's dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Financials'**
-  String get settingsCategoryFinancials;
-
-  /// A group of platform settings on the manager's dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Customers & Orders'**
-  String get settingsCategoryCustomersOrders;
-
-  /// A group of platform settings on the manager's dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Loyalty & Promotions'**
-  String get settingsCategoryLoyaltyPromotions;
-
-  /// A group of platform settings on the manager's dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Accounts & Security'**
-  String get settingsCategoryAccountsSecurity;
-
-  /// A group of platform settings on the manager's dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'API & Integrations'**
-  String get settingsCategoryApiIntegrations;
-
-  /// A group of platform settings on the manager's dashboard
-  ///
-  /// In en, this message translates to:
-  /// **'Legal & Contact'**
-  String get settingsCategoryLegalContact;
-
-  /// The kind of value a platform setting holds
-  ///
-  /// In en, this message translates to:
-  /// **'Text'**
-  String get settingTypeText;
-
-  /// The kind of value a platform setting holds
-  ///
-  /// In en, this message translates to:
-  /// **'Whole number'**
-  String get settingTypeWhole;
-
-  /// The kind of value a platform setting holds
-  ///
-  /// In en, this message translates to:
-  /// **'Number'**
-  String get settingTypeNumber;
-
-  /// The kind of value a platform setting holds
-  ///
-  /// In en, this message translates to:
-  /// **'Yes or no'**
-  String get settingTypeYesNo;
-
-  /// The kind of value a platform setting holds
-  ///
-  /// In en, this message translates to:
-  /// **'List (JSON)'**
-  String get settingTypeList;
-
   /// The platform setting system_manager_order_percentage: its name
   ///
   /// In en, this message translates to:
-  /// **'Commission on orders (%)'**
+  /// **'Commission on orders'**
   String get settingSystemManagerOrderPercentageName;
 
   /// The platform setting system_manager_order_percentage: its what it is for, in a line
@@ -3046,7 +2950,7 @@ abstract class AppLocalizations {
   /// The platform setting system_manager_delivery_fee_percentage: its name
   ///
   /// In en, this message translates to:
-  /// **'Share of the delivery fee (%)'**
+  /// **'Share of the delivery fee'**
   String get settingSystemManagerDeliveryFeePercentageName;
 
   /// The platform setting system_manager_delivery_fee_percentage: its what it is for, in a line
@@ -3226,7 +3130,7 @@ abstract class AppLocalizations {
   /// The platform setting max_delivery_distance_km: its name
   ///
   /// In en, this message translates to:
-  /// **'Maximum delivery distance (km)'**
+  /// **'Maximum delivery distance'**
   String get settingMaxDeliveryDistanceKmName;
 
   /// The platform setting max_delivery_distance_km: its what it is for, in a line
@@ -3244,7 +3148,7 @@ abstract class AppLocalizations {
   /// The platform setting average_city_speed_kmh: its name
   ///
   /// In en, this message translates to:
-  /// **'City speed (km/h)'**
+  /// **'City speed'**
   String get settingAverageCitySpeedKmhName;
 
   /// The platform setting average_city_speed_kmh: its what it is for, in a line
@@ -3262,7 +3166,7 @@ abstract class AppLocalizations {
   /// The platform setting average_highway_speed_kmh: its name
   ///
   /// In en, this message translates to:
-  /// **'Highway speed (km/h)'**
+  /// **'Highway speed'**
   String get settingAverageHighwaySpeedKmhName;
 
   /// The platform setting average_highway_speed_kmh: its what it is for, in a line
@@ -3280,7 +3184,7 @@ abstract class AppLocalizations {
   /// The platform setting city_highway_transition_km: its name
   ///
   /// In en, this message translates to:
-  /// **'City-to-highway distance (km)'**
+  /// **'City-to-highway distance'**
   String get settingCityHighwayTransitionKmName;
 
   /// The platform setting city_highway_transition_km: its what it is for, in a line
@@ -3316,13 +3220,13 @@ abstract class AppLocalizations {
   /// The platform setting birthday_gift_enabled: its name
   ///
   /// In en, this message translates to:
-  /// **'Birthday gift'**
+  /// **'Offer the birthday order'**
   String get settingBirthdayGiftEnabledName;
 
   /// The platform setting birthday_gift_enabled: its what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'On or off'**
+  /// **'Once a year, up to the cap'**
   String get settingBirthdayGiftEnabledRole;
 
   /// The platform setting birthday_gift_enabled: its how it works
@@ -3334,7 +3238,7 @@ abstract class AppLocalizations {
   /// The platform setting birthday_gift_cap: its name
   ///
   /// In en, this message translates to:
-  /// **'Birthday gift cap (DZD)'**
+  /// **'Cap of the gift'**
   String get settingBirthdayGiftCapName;
 
   /// The platform setting birthday_gift_cap: its what it is for, in a line
@@ -3352,7 +3256,7 @@ abstract class AppLocalizations {
   /// The platform setting customer_restaurant_radius_km: its name
   ///
   /// In en, this message translates to:
-  /// **'Restaurant and store search radius (km)'**
+  /// **'Restaurant and store search radius'**
   String get settingCustomerRestaurantRadiusKmName;
 
   /// The platform setting customer_restaurant_radius_km: its what it is for, in a line
@@ -3370,7 +3274,7 @@ abstract class AppLocalizations {
   /// The platform setting customer_restaurant_prefilter_radius_km: its name
   ///
   /// In en, this message translates to:
-  /// **'Search pre-filter radius (km)'**
+  /// **'Search pre-filter radius'**
   String get settingCustomerRestaurantPrefilterRadiusKmName;
 
   /// The platform setting customer_restaurant_prefilter_radius_km: its what it is for, in a line
@@ -3424,7 +3328,7 @@ abstract class AppLocalizations {
   /// The platform setting min_order_scheduling_minutes: its name
   ///
   /// In en, this message translates to:
-  /// **'Scheduling notice (minutes)'**
+  /// **'Scheduling notice'**
   String get settingMinOrderSchedulingMinutesName;
 
   /// The platform setting min_order_scheduling_minutes: its what it is for, in a line
@@ -3514,7 +3418,7 @@ abstract class AppLocalizations {
   /// The platform setting otp_validity_minutes: its name
   ///
   /// In en, this message translates to:
-  /// **'Code validity (minutes)'**
+  /// **'Code validity'**
   String get settingOtpValidityMinutesName;
 
   /// The platform setting otp_validity_minutes: its what it is for, in a line
@@ -3532,7 +3436,7 @@ abstract class AppLocalizations {
   /// The platform setting otp_resend_wait_seconds: its name
   ///
   /// In en, this message translates to:
-  /// **'Wait before a new code (seconds)'**
+  /// **'Wait before a new code'**
   String get settingOtpResendWaitSecondsName;
 
   /// The platform setting otp_resend_wait_seconds: its what it is for, in a line
@@ -3640,7 +3544,7 @@ abstract class AppLocalizations {
   /// The platform setting amount_rounding_step: its name
   ///
   /// In en, this message translates to:
-  /// **'Rounding step (DZD)'**
+  /// **'Rounding step'**
   String get settingAmountRoundingStepName;
 
   /// The platform setting amount_rounding_step: its what it is for, in a line
@@ -3658,7 +3562,7 @@ abstract class AppLocalizations {
   /// The platform setting loyalty_coupon_validity_days: its name
   ///
   /// In en, this message translates to:
-  /// **'Loyalty coupon validity (days)'**
+  /// **'Loyalty coupon validity'**
   String get settingLoyaltyCouponValidityDaysName;
 
   /// The platform setting loyalty_coupon_validity_days: its what it is for, in a line
@@ -3676,7 +3580,7 @@ abstract class AppLocalizations {
   /// The platform setting default_delivery_time_minutes: its name
   ///
   /// In en, this message translates to:
-  /// **'Default delivery time (minutes)'**
+  /// **'Default delivery time'**
   String get settingDefaultDeliveryTimeMinutesName;
 
   /// The platform setting default_delivery_time_minutes: its what it is for, in a line
@@ -3694,7 +3598,7 @@ abstract class AppLocalizations {
   /// The platform setting route_cache_minutes: its name
   ///
   /// In en, this message translates to:
-  /// **'Road distance kept (minutes)'**
+  /// **'Time a distance is kept'**
   String get settingRouteCacheMinutesName;
 
   /// The platform setting route_cache_minutes: its what it is for, in a line
@@ -3712,7 +3616,7 @@ abstract class AppLocalizations {
   /// The platform setting max_route_lookups_per_day: its name
   ///
   /// In en, this message translates to:
-  /// **'Road distances per day (Mapbox)'**
+  /// **'Most per day'**
   String get settingMaxRouteLookupsPerDayName;
 
   /// The platform setting max_route_lookups_per_day: its what it is for, in a line
@@ -3730,7 +3634,7 @@ abstract class AppLocalizations {
   /// The platform setting max_route_lookups_per_customer_per_day: its name
   ///
   /// In en, this message translates to:
-  /// **'Road distances per customer per day (Mapbox)'**
+  /// **'Most per customer per day'**
   String get settingMaxRouteLookupsPerCustomerPerDayName;
 
   /// The platform setting max_route_lookups_per_customer_per_day: its what it is for, in a line
@@ -3748,7 +3652,7 @@ abstract class AppLocalizations {
   /// The platform setting no_driver_alert_minutes: its name
   ///
   /// In en, this message translates to:
-  /// **'Order without a driver: minutes before each alert'**
+  /// **'Time before each operator alert'**
   String get settingNoDriverAlertMinutesName;
 
   /// The platform setting no_driver_alert_minutes: its what it is for, in a line
@@ -3802,7 +3706,7 @@ abstract class AppLocalizations {
   /// The platform setting driver_bonus_max_per_order: its name
   ///
   /// In en, this message translates to:
-  /// **'Driver bonus: most per order (DZD)'**
+  /// **'Most per order'**
   String get settingDriverBonusMaxPerOrderName;
 
   /// The platform setting driver_bonus_max_per_order: its what it is for, in a line
@@ -3820,7 +3724,7 @@ abstract class AppLocalizations {
   /// The platform setting driver_bonus_max_per_operator_per_day: its name
   ///
   /// In en, this message translates to:
-  /// **'Driver bonus: most per operator per day (DZD)'**
+  /// **'Most per operator per day'**
   String get settingDriverBonusMaxPerOperatorPerDayName;
 
   /// The platform setting driver_bonus_max_per_operator_per_day: its what it is for, in a line
@@ -3838,7 +3742,7 @@ abstract class AppLocalizations {
   /// The platform setting driver_bonus_max_per_day: its name
   ///
   /// In en, this message translates to:
-  /// **'Driver bonus: most per day, all operators (DZD)'**
+  /// **'Most per day, all operators'**
   String get settingDriverBonusMaxPerDayName;
 
   /// The platform setting driver_bonus_max_per_day: its what it is for, in a line
@@ -3946,7 +3850,7 @@ abstract class AppLocalizations {
   /// The platform setting best_seller_days: its name
   ///
   /// In en, this message translates to:
-  /// **'Best seller period (days)'**
+  /// **'Best seller period'**
   String get settingBestSellerDaysName;
 
   /// The platform setting best_seller_days: its what it is for, in a line
@@ -3982,13 +3886,13 @@ abstract class AppLocalizations {
   /// The platform setting loyalty_enabled: its name
   ///
   /// In en, this message translates to:
-  /// **'Loyalty points'**
+  /// **'Customers earn points'**
   String get settingLoyaltyEnabledName;
 
   /// The platform setting loyalty_enabled: its what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'On or off'**
+  /// **'On each delivered order, to spend on coupons'**
   String get settingLoyaltyEnabledRole;
 
   /// The platform setting loyalty_enabled: its how it works
@@ -4018,13 +3922,13 @@ abstract class AppLocalizations {
   /// The platform setting loyalty_redeem_rate: its name
   ///
   /// In en, this message translates to:
-  /// **'DZD per point spent'**
+  /// **'Value of a point'**
   String get settingLoyaltyRedeemRateName;
 
   /// The platform setting loyalty_redeem_rate: its what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'What a point is worth'**
+  /// **'When a customer spends it on a coupon'**
   String get settingLoyaltyRedeemRateRole;
 
   /// The platform setting loyalty_redeem_rate: its how it works
@@ -4066,7 +3970,7 @@ abstract class AppLocalizations {
   /// The platform setting loyalty_tiers: its how it works
   ///
   /// In en, this message translates to:
-  /// **'The exact point amounts a customer can spend at once, as a JSON list of whole numbers, for example [100, 500, 1000, 2000]. The customer app offers only these. Each should be at least the minimum points to spend.'**
+  /// **'The exact point amounts a customer can spend at once: whole numbers separated by commas, for example 100, 500, 1000, 2000. The customer app offers only these. Each should be at least the minimum points to spend.'**
   String get settingLoyaltyTiersHelp;
 
   /// The platform setting max_coupons_per_category: its name
@@ -4531,13 +4435,13 @@ abstract class AppLocalizations {
   /// **'Completed'**
   String get ordersCompleted;
 
-  /// The manager's page of each restaurant's commission, and its entry on Settings → Financials
+  /// The manager's page of each restaurant's commission, and its entry on Platform settings → Commissions
   ///
   /// In en, this message translates to:
   /// **'Restaurant and store commissions'**
   String get restaurantCommissions;
 
-  /// Under the entry to the restaurant commissions page, on Settings → Financials
+  /// Under the entry to the restaurant commissions page, on Platform settings → Commissions
   ///
   /// In en, this message translates to:
   /// **'A rate agreed with a restaurant or a store, instead of the global one'**
@@ -4591,13 +4495,13 @@ abstract class AppLocalizations {
   /// **'Enter a percentage from 0 to 100'**
   String get commissionPercentInvalid;
 
-  /// The manager's page of each driver's commission on the delivery fee, and its entry on Settings → Financials
+  /// The manager's page of each driver's commission on the delivery fee, and its entry on Platform settings → Commissions
   ///
   /// In en, this message translates to:
   /// **'Driver commissions'**
   String get driverCommissions;
 
-  /// Under the entry to the driver commissions page, on Settings → Financials
+  /// Under the entry to the driver commissions page, on Platform settings → Commissions
   ///
   /// In en, this message translates to:
   /// **'A rate agreed with a driver, instead of the global one'**
@@ -6019,13 +5923,13 @@ abstract class AppLocalizations {
   /// **'By day'**
   String get byDay;
 
-  /// The delivery fee by hour page and its card in the Delivery settings: hour sessions with their own price per metre
+  /// The delivery fee by hour page and its door on Platform settings → Delivery fee: hour sessions with their own price per metre
   ///
   /// In en, this message translates to:
   /// **'Delivery fee by hour'**
   String get deliveryFeeSessions;
 
-  /// The Delivery settings: under the card that opens the delivery fee by hour page
+  /// Platform settings → Delivery fee: under the door that opens the delivery fee by hour page
   ///
   /// In en, this message translates to:
   /// **'A different price per metre at the hours you choose'**
@@ -6034,7 +5938,7 @@ abstract class AppLocalizations {
   /// The delivery fee by hour page: what the slots do
   ///
   /// In en, this message translates to:
-  /// **'At the hours of a slot switched on, each metre of road costs the slot\'s price; at other hours, the price per metre of the Delivery settings. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.'**
+  /// **'At the hours of a slot switched on, each metre of road costs the slot\'s price; at other hours, the usual price per metre. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.'**
   String get deliveryFeeSessionsHelp;
 
   /// The delivery fee by hour page: a day without any slot
@@ -6133,13 +6037,13 @@ abstract class AppLocalizations {
   /// **'Delivery fee by hour saved'**
   String get deliveryFeeSessionsSaved;
 
-  /// The delivery fee in rain page and its card in the Delivery settings: a fixed extra while rain is forecast
+  /// The delivery fee in rain page and its door on Platform settings → Delivery fee: a fixed extra while rain is forecast
   ///
   /// In en, this message translates to:
   /// **'Delivery fee in rain'**
   String get rainFee;
 
-  /// The Delivery settings: under the card that opens the delivery fee in rain page
+  /// Platform settings → Delivery fee: under the door that opens the delivery fee in rain page
   ///
   /// In en, this message translates to:
   /// **'A fixed extra while rain is forecast'**
@@ -6148,7 +6052,7 @@ abstract class AppLocalizations {
   /// The delivery fee in rain page: the banner while the rain_fee_enabled setting is off
   ///
   /// In en, this message translates to:
-  /// **'Rain prices are switched off: deliveries cost the usual fee. Switch them on in the Delivery settings.'**
+  /// **'Rain prices are switched off: deliveries cost the usual fee. Switch them on in Platform settings, under Delivery Fee.'**
   String get rainFeeOff;
 
   /// The delivery fee in rain page: the section of each zone at this hour
@@ -6694,7 +6598,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'No driver yet: minutes before the customer is told'**
+  /// **'Time before the customer is told'**
   String get settingNoDriverCustomerMinutesName;
 
   /// Setting: what it is for, in a line
@@ -6712,13 +6616,13 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Most a customer can add to the delivery fee (DZD)'**
+  /// **'Most a customer can add'**
   String get settingMaxDeliveryFeeAddedName;
 
   /// Setting: what it is for, in a line
   ///
   /// In en, this message translates to:
-  /// **'For one order, all the customer\'s additions together'**
+  /// **'To one order\'s delivery fee, all the customer\'s additions together'**
   String get settingMaxDeliveryFeeAddedRole;
 
   /// Setting: how it works
@@ -6730,7 +6634,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Delivery for later: opens before its hour (minutes)'**
+  /// **'Delivery opens before its hour'**
   String get settingScheduledDeliveryOpensMinutesName;
 
   /// Setting: what it is for, in a line
@@ -6748,7 +6652,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'No driver: minutes before the order is cancelled'**
+  /// **'Time before the order is cancelled'**
   String get settingNoDriverCancelMinutesName;
 
   /// Setting: what it is for, in a line
@@ -6766,7 +6670,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Late order: minutes between reminders'**
+  /// **'Time between reminders'**
   String get settingStuckOrderReminderMinutesName;
 
   /// Setting: what it is for, in a line
@@ -6784,7 +6688,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Late order: number of reminders'**
+  /// **'Number of reminders'**
   String get settingStuckOrderMaxRemindersName;
 
   /// Setting: what it is for, in a line
@@ -6802,7 +6706,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Late order: minutes between operator alerts'**
+  /// **'Time between operator alerts'**
   String get settingStuckOrderOperatorMinutesName;
 
   /// Setting: what it is for, in a line
@@ -6820,7 +6724,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Late order: number of operator alerts'**
+  /// **'Number of operator alerts'**
   String get settingStuckOrderMaxOperatorAlertsName;
 
   /// Setting: what it is for, in a line
@@ -6838,7 +6742,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Late order: minutes before cancelling'**
+  /// **'Time before cancelling'**
   String get settingStuckOrderCancelMinutesName;
 
   /// Setting: what it is for, in a line
@@ -6874,7 +6778,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Most a restaurant or a store can add for the driver (DZD)'**
+  /// **'Most a restaurant or a store can add'**
   String get settingMaxRestaurantAddsForDriverName;
 
   /// Setting: what it is for, in a line
@@ -6892,7 +6796,7 @@ abstract class AppLocalizations {
   /// Setting: its name
   ///
   /// In en, this message translates to:
-  /// **'Order without a driver: most reminders'**
+  /// **'Most reminders to the operators'**
   String get settingMaxNoDriverRemindersName;
 
   /// Setting: what it is for, in a line
@@ -7558,7 +7462,7 @@ abstract class AppLocalizations {
   /// The platform setting missing_item_answer_minutes: its name
   ///
   /// In en, this message translates to:
-  /// **'Missing dish: minutes to answer'**
+  /// **'Time to answer'**
   String get settingMissingItemAnswerMinutesName;
 
   /// The platform setting missing_item_answer_minutes: its what it is for, in a line
@@ -7602,6 +7506,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payments to confirm'**
   String get alertCategoryPaymentsDescription;
+
+  /// The hint of the search on the platform settings page
+  ///
+  /// In en, this message translates to:
+  /// **'Search a setting'**
+  String get searchSettings;
+
+  /// A topic of the platform settings page
+  ///
+  /// In en, this message translates to:
+  /// **'Commissions'**
+  String get settingsTopicCommissions;
+
+  /// A topic of the platform settings page
+  ///
+  /// In en, this message translates to:
+  /// **'Distances & maps'**
+  String get settingsTopicDistances;
+
+  /// A topic of the platform settings page
+  ///
+  /// In en, this message translates to:
+  /// **'Offers & loyalty'**
+  String get settingsTopicOffers;
+
+  /// A topic of the platform settings page
+  ///
+  /// In en, this message translates to:
+  /// **'Contact & links'**
+  String get settingsTopicContact;
+
+  /// A topic of the platform settings page
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsTopicGeneral;
+
+  /// A section of a topic of the platform settings: the two global commissions
+  ///
+  /// In en, this message translates to:
+  /// **'For everyone'**
+  String get settingsSectionForEveryone;
+
+  /// A section of a topic of the platform settings: the commissions agreed with one restaurant, store or driver
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed rates'**
+  String get settingsSectionAgreed;
+
+  /// A section of a topic of the platform settings: what makes the delivery fee
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get settingsSectionPrice;
+
+  /// A section of a topic of the platform settings: the delivery fee at chosen hours
+  ///
+  /// In en, this message translates to:
+  /// **'By hour'**
+  String get settingsSectionByHour;
+
+  /// A section of a topic of the platform settings: the delivery fee while rain is forecast
+  ///
+  /// In en, this message translates to:
+  /// **'In the rain'**
+  String get settingsSectionRain;
+
+  /// A section of a topic of the platform settings: the drivers at work
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get settingsSectionDeliveries;
+
+  /// A section of a topic of the platform settings: an order no driver has accepted yet
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a driver'**
+  String get settingsSectionFindingDriver;
+
+  /// A section of a topic of the platform settings: what the customer and the restaurant or store can add
+  ///
+  /// In en, this message translates to:
+  /// **'Extra money'**
+  String get settingsSectionExtraForDriver;
+
+  /// A section of a topic of the platform settings: the bonus an operator gives a driver
+  ///
+  /// In en, this message translates to:
+  /// **'Platform bonus'**
+  String get settingsSectionBonus;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'New customers'**
+  String get settingsSectionNewCustomers;
+
+  /// A section of a topic of the platform settings: their name and phone
+  ///
+  /// In en, this message translates to:
+  /// **'Customer\'s details'**
+  String get settingsSectionCustomerDetails;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Order size'**
+  String get settingsSectionOrderSize;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Orders for later'**
+  String get settingsSectionScheduled;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Missing dish'**
+  String get settingsSectionMissingDish;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Late orders'**
+  String get settingsSectionLate;
+
+  /// A section of a topic of the platform settings: deliveries, search and zones
+  ///
+  /// In en, this message translates to:
+  /// **'How far'**
+  String get settingsSectionHowFar;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated time'**
+  String get settingsSectionNoRoute;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get settingsSectionMap;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Road distances (Mapbox)'**
+  String get settingsSectionRoads;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Loyalty points'**
+  String get settingsSectionLoyalty;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday gift'**
+  String get settingsSectionBirthday;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons on one order'**
+  String get settingsSectionCoupons;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Best sellers'**
+  String get settingsSectionBestSellers;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details'**
+  String get settingsSectionContactDetails;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Legal pages'**
+  String get settingsSectionLegal;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Customer app download'**
+  String get settingsSectionDownload;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Codes by e-mail'**
+  String get settingsSectionCodes;
+
+  /// A section of a topic of the platform settings
+  ///
+  /// In en, this message translates to:
+  /// **'Customer accounts'**
+  String get settingsSectionCustomerAccounts;
+
+  /// A section of a topic of the platform settings: the currency and the time zone
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get settingsSectionCountry;
+
+  /// A section of a topic of the platform settings: the settings added on the server since this app
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get settingsSectionOther;
+
+  /// A minimum or maximum delivery fee of 0: there is none
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get settingNone;
+
+  /// A time before cancelling of 0: never cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get settingNever;
+
+  /// A number of reminders of 0: there is no limit
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get settingNoLimit;
+
+  /// The unit of a speed, after the number
+  ///
+  /// In en, this message translates to:
+  /// **'km/h'**
+  String get kmPerHourAbbr;
+
+  /// The unit of a time in seconds, after the number
+  ///
+  /// In en, this message translates to:
+  /// **'s'**
+  String get secondsAbbr;
+
+  /// The unit of a time in days, after the number
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String daysUnit(num count);
+
+  /// Under a setting whose value is not a number
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get enterNumber;
+
+  /// Under the redemption tiers when they cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole numbers separated by commas, for example 100, 200, 500'**
+  String get enterPointAmounts;
+
+  /// A platform setting's name
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play link'**
+  String get settingGooglePlayUrlName;
+
+  /// What the setting is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'The customer app on Google Play'**
+  String get settingGooglePlayUrlRole;
+
+  /// How the setting works
+  ///
+  /// In en, this message translates to:
+  /// **'The page of the customer app on Google Play. Once it is set, the website\'s home page shows a Google Play button. Leave it empty until the app is published, so no one is sent to a page that does not exist.'**
+  String get settingGooglePlayUrlHelp;
+
+  /// A platform setting's name
+  ///
+  /// In en, this message translates to:
+  /// **'Customer app file (APK)'**
+  String get settingCustomerApkPathName;
+
+  /// What the setting is for, in a line
+  ///
+  /// In en, this message translates to:
+  /// **'What the website\'s download button and the app\'s update button download'**
+  String get settingCustomerApkPathRole;
+
+  /// How the setting works
+  ///
+  /// In en, this message translates to:
+  /// **'Where the customer app\'s file is on the server, for example downloads/Hanya.apk: only a file of the downloads folder is accepted, and visitors save it under that name. The website shows its download button once the file is there.'**
+  String get settingCustomerApkPathHelp;
+
+  /// A group of doors on the manager's home
+  ///
+  /// In en, this message translates to:
+  /// **'Daily work'**
+  String get homeDailyWork;
+
+  /// A group of doors on the manager's home
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get homeOffers;
+
+  /// A group of doors on the manager's home
+  ///
+  /// In en, this message translates to:
+  /// **'Places & products'**
+  String get homePlaces;
+
+  /// A group of doors on the manager's home
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get homePlatform;
+
+  /// A group of doors on the manager's home
+  ///
+  /// In en, this message translates to:
+  /// **'My app'**
+  String get homeMyApp;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

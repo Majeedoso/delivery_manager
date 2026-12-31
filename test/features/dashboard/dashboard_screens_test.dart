@@ -10,6 +10,7 @@ import 'package:delivery_manager/features/dashboard/presentation/controller/dash
 import 'package:delivery_manager/features/dashboard/presentation/screens/dashboard_category_screen.dart';
 import 'package:delivery_manager/features/dashboard/presentation/screens/dashboard_screen.dart';
 import 'package:delivery_manager/features/dashboard/presentation/setting_texts.dart';
+import 'package:delivery_manager/features/dashboard/presentation/settings_topics.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,8 +23,89 @@ import '../../helpers/pump.dart';
 import '../../helpers/readable.dart';
 import '../../helpers/routes.dart';
 
-/// "Dashboard": the platform's settings, by group; each group's page shows
-/// its settings, what each does (a tap) and changes one (a long tap).
+/// Every setting of the server, its type there and a value.
+const serverSettings = {
+  'amount_rounding_step': ('integer', '5'),
+  'app_mapbox_access_token': ('string', 'pk.eyJ1IjoiZXhhbXBsZSJ9.eyJ1IjoiZXhhbXBsZSJ9.eyJ1IjoiZXhhbXBsZSJ9.signature'),
+  'average_city_speed_kmh': ('decimal', '30'),
+  'average_highway_speed_kmh': ('decimal', '60'),
+  'best_seller_count': ('integer', '3'),
+  'best_seller_days': ('integer', '30'),
+  'best_seller_min_orders': ('integer', '5'),
+  'birthday_gift_cap': ('integer', '2000'),
+  'birthday_gift_enabled': ('boolean', '1'),
+  'city_highway_transition_km': ('decimal', '5'),
+  'contact_address': ('string', 'Rue Didouche Mourad, Alger'),
+  'contact_email': ('string', 'contact@example.com'),
+  'contact_phone': ('string', '+213 555 12 34 56'),
+  'contact_website': ('string', 'www.example.com'),
+  'currency': ('string', 'DZD'),
+  'customer_apk_path': ('string', 'downloads/Hanya.apk'),
+  'customer_restaurant_prefilter_radius_km': ('string', '600'),
+  'customer_restaurant_radius_km': ('string', '20'),
+  'default_delivery_time_minutes': ('integer', '30'),
+  'driver_bonus_enabled': ('boolean', '0'),
+  'driver_bonus_max_per_day': ('integer', '600'),
+  'driver_bonus_max_per_operator_per_day': ('integer', '300'),
+  'driver_bonus_max_per_order': ('integer', '100'),
+  'fixed_delivery_fee': ('decimal', '20'),
+  'google_play_url': ('string', ''),
+  'local_timezone': ('string', 'Africa/Algiers'),
+  'loyalty_coupon_validity_days': ('integer', '30'),
+  'loyalty_earn_rate': ('number', '0.1'),
+  'loyalty_enabled': ('boolean', '1'),
+  'loyalty_min_redeem_points': ('number', '100'),
+  'loyalty_redeem_rate': ('number', '0.5'),
+  'loyalty_tiers': ('json', '[100,200,500,700,1000,2000]'),
+  'map_default_latitude': ('decimal', '36.7538'),
+  'map_default_longitude': ('decimal', '-0.6331'),
+  'max_arrival_notices': ('integer', '3'),
+  'max_coupon_categories': ('integer', '3'),
+  'max_coupons_per_category': ('integer', '1'),
+  'max_delivery_distance_km': ('decimal', '15'),
+  'max_delivery_fee_added': ('integer', '100'),
+  'max_driver_concurrent_orders': ('integer', '6'),
+  'max_items_per_order': ('integer', '20'),
+  'max_items_per_shop_order': ('integer', '50'),
+  'max_no_driver_reminders': ('integer', '6'),
+  'max_quantity_per_item': ('integer', '10'),
+  'max_quantity_per_shop_item': ('integer', '50'),
+  'max_restaurant_adds_for_driver': ('integer', '500'),
+  'max_route_lookups_per_customer_per_day': ('integer', '200'),
+  'max_route_lookups_per_day': ('integer', '3000'),
+  'max_saved_addresses': ('integer', '10'),
+  'maximum_delivery_fee': ('decimal', '0'),
+  'min_order_scheduling_minutes': ('integer', '30'),
+  'minimum_delivery_fee': ('decimal', '0'),
+  'missing_item_answer_minutes': ('integer', '10'),
+  'no_driver_alert_minutes': ('integer', '10'),
+  'no_driver_cancel_minutes': ('integer', '120'),
+  'no_driver_customer_minutes': ('integer', '5'),
+  'number_of_orders_to_be_trusted': ('integer', '2'),
+  'operator_sees_customer_names': ('boolean', '1'),
+  'otp_resend_wait_seconds': ('integer', '120'),
+  'otp_validity_minutes': ('integer', '10'),
+  'price_per_meter': ('decimal', '0.02'),
+  'privacy_policy_url': ('string', 'https://example.com/privacy-policy'),
+  'rain_fee_enabled': ('boolean', '0'),
+  'restaurant_adds_for_driver': ('boolean', '1'),
+  'restaurant_customer_phone': ('string', 'always'),
+  'route_cache_minutes': ('integer', '10'),
+  'scheduled_delivery_opens_minutes': ('integer', '15'),
+  'stuck_order_cancel_minutes': ('integer', '10'),
+  'stuck_order_max_operator_alerts': ('integer', '3'),
+  'stuck_order_max_reminders': ('integer', '2'),
+  'stuck_order_operator_minutes': ('integer', '10'),
+  'stuck_order_reminder_minutes': ('integer', '5'),
+  'system_manager_delivery_fee_percentage': ('decimal', '20'),
+  'system_manager_order_percentage': ('decimal', '10'),
+  'terms_of_service_url': ('string', 'https://example.com/terms-of-service'),
+  'wait_for_driver_before_preparing': ('boolean', '1'),
+};
+
+/// The platform's settings, arranged by topic (the owner's ask, 2026-12-24):
+/// what goes together in one place, each value with its unit and never its
+/// type, changed with a tap; and a search over all of them.
 void main() {
   late MockDashboardBloc dashboard;
   late StreamController<DashboardState> states;
@@ -31,47 +113,36 @@ void main() {
   final en = lookupAppLocalizations(const Locale('en'));
   final fr = lookupAppLocalizations(const Locale('fr'));
 
-  AppDashboard setting(Map<String, dynamic> json) =>
-      AppDashboardModel.fromJson(json);
+  final all = [
+    for (final (index, MapEntry(:key, value: (type, value)))
+        in serverSettings.entries.indexed)
+      AppDashboardModel.fromJson(
+        settingJson(id: index + 1, key: key, type: type, value: value),
+      ),
+  ];
+  int idOf(String key) => all.firstWhere((s) => s.key == key).id;
 
-  final fee = setting(settingJson());
-  final pricePerMeter = setting(
+  /// The server's settings with [value] as the one of [key].
+  List<AppDashboard> withValue(String key, String value) => [
+    for (final setting in all)
+      if (setting.key == key)
+        AppDashboardModel.fromJson(
+          settingJson(
+            id: setting.id,
+            key: key,
+            type: setting.type,
+            value: value,
+          ),
+        )
+      else
+        setting,
+  ];
+
+  final unknown = AppDashboardModel.fromJson(
     settingJson(
-      id: 3,
-      key: 'price_per_meter',
-      value: '0.02',
-      typedValue: 0.02,
-      description: 'Price per meter for distance calculation in DZD',
-    ),
-  );
-  final commission = setting(
-    settingJson(
-      id: 4,
-      key: 'system_manager_order_percentage',
-      value: '10',
-      typedValue: 10.0,
-      category: 'financials',
-      description: 'System manager percentage of order total',
-    ),
-  );
-  final address = setting(
-    settingJson(
-      id: 5,
-      key: 'contact_address',
-      value: 'Rue Didouche Mourad, Alger',
-      typedValue: 'Rue Didouche Mourad, Alger',
-      type: 'string',
-      category: 'legal_contact',
-      description:
-          'Company postal address shown on the legal pages and in the apps',
-    ),
-  );
-  final unknown = setting(
-    settingJson(
-      id: 9,
-      key: 'night_surcharge_percent',
+      id: 900,
+      key: 'night_surcharge',
       value: '15',
-      typedValue: 15,
       type: 'integer',
       category: 'night_service',
       description: 'Surcharge at night',
@@ -100,11 +171,7 @@ void main() {
     ThemeMode themeMode = ThemeMode.light,
     bool settle = true,
   }) {
-    whenListen(
-      dashboard,
-      states.stream,
-      initialState: state ?? loaded([fee, pricePerMeter, commission, address]),
-    );
+    whenListen(dashboard, states.stream, initialState: state ?? loaded(all));
     return pumpPage(
       tester,
       page,
@@ -116,44 +183,182 @@ void main() {
     );
   }
 
+  DashboardCategoryScreen topic(String id) =>
+      DashboardCategoryScreen(category: id);
+
   List<DashboardEvent> added() =>
       verify(() => dashboard.add(captureAny())).captured.cast<DashboardEvent>();
 
-  group('the groups', () {
+  Finder row(String key) => find.byWidgetPredicate(
+    (w) => w is Semantics && w.properties.identifier == 'setting.row.$key',
+  );
+  Finder inRow(String key, Finder what) =>
+      find.descendant(of: row(key), matching: what);
+
+  Future<void> scrollTo(WidgetTester tester, Finder what) async {
+    await tester.scrollUntilVisible(
+      what,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> search(WidgetTester tester, String words) async {
+    await tester.enterText(find.byType(TextField), words);
+    await tester.pumpAndSettle();
+  }
+
+  group('the arrangement', () {
+    List<(String, String)> places(AppLocalizations l10n, String key) => [
+      for (final topic in settingsTopics(l10n, all))
+        for (final section in topic.sections)
+          for (final setting in section.settings)
+            if (setting.key == key) (topic.id, section.title),
+    ];
+
+    test('each setting of the server is in one place, and has its texts in the '
+        'three languages', () {
+      expect(serverSettings, hasLength(76));
+      for (final language in ['en', 'fr', 'ar']) {
+        final l10n = lookupAppLocalizations(Locale(language));
+        for (final key in serverSettings.keys) {
+          expect(places(l10n, key), hasLength(1), reason: '$language $key');
+          expect(
+            places(l10n, key).single.$2,
+            isNot(l10n.settingsSectionOther),
+            reason: '$language $key',
+          );
+          final texts = settingTexts(l10n, key);
+          expect(texts, isNotNull, reason: '$language $key');
+          expect(
+            [texts!.name, texts.role, texts.help].every((t) => t.isNotEmpty),
+            isTrue,
+            reason: '$language $key',
+          );
+        }
+      }
+    });
+
+    test('a page that names two settings the same way would not tell them '
+        'apart', () {
+      for (final language in ['en', 'fr', 'ar']) {
+        final l10n = lookupAppLocalizations(Locale(language));
+        for (final topic in settingsTopics(l10n, all)) {
+          final names = [
+            for (final section in topic.sections)
+              for (final setting in section.settings)
+                settingName(l10n, setting.key),
+          ];
+          expect(names.toSet(), hasLength(names.length), reason: topic.id);
+        }
+      }
+    });
+
+    test('one added on the server since is under General', () {
+      final general = settingsTopics(en, [...all, unknown]).last;
+
+      expect(general.id, 'general');
+      expect(general.sections.last.title, en.settingsSectionOther);
+      expect(general.sections.last.settings, [unknown]);
+    });
+
+    test('a section whose settings the server does not have yet is left '
+        'out', () {
+      final orders = settingsTopics(en, [
+        for (final setting in all)
+          if (!setting.key.startsWith('stuck_order')) setting,
+      ]).firstWhere((topic) => topic.id == 'orders');
+
+      expect(
+        orders.sections.map((section) => section.title),
+        isNot(contains(en.settingsSectionLate)),
+      );
+    });
+
+    test('the values: with their unit, or in words', () {
+      String shown(String key, String value) =>
+          settingValue(en, key, value).replaceAll('\u00A0', ' ');
+
+      expect(shown('system_manager_order_percentage', '10'), '10 %');
+      expect(shown('price_per_meter', '0.02'), '0.02 DZD');
+      expect(shown('max_delivery_distance_km', '15'), '15 km');
+      // A text to the server
+      expect(shown('customer_restaurant_radius_km', '20'), '20 km');
+      expect(shown('average_city_speed_kmh', '30'), '30 km/h');
+      expect(shown('otp_validity_minutes', '10'), '10 min');
+      expect(shown('otp_resend_wait_seconds', '120'), '120 s');
+      expect(shown('best_seller_days', '1'), '1 day');
+      expect(shown('best_seller_days', '30'), '30 days');
+      expect(shown('max_items_per_order', '20'), '20');
+      expect(shown('minimum_delivery_fee', '0'), en.settingNone);
+      expect(shown('maximum_delivery_fee', '500'), '500 DZD');
+      expect(shown('no_driver_cancel_minutes', '0'), en.settingNever);
+      expect(shown('stuck_order_cancel_minutes', '0'), en.settingNever);
+      expect(shown('max_no_driver_reminders', '0'), en.settingNoLimit);
+      expect(shown('driver_bonus_max_per_order', '0'), '0 DZD');
+      expect(shown('loyalty_tiers', '[100, 200,500]'), '100, 200, 500');
+      expect(shown('contact_address', ''), en.emptyInParentheses);
+    });
+
+    test('the redemption tiers as they are typed', () {
+      expect(tiersValue('100, 200, 500'), '[100,200,500]');
+      expect(tiersValue(' 100 200,\u060C 500, '), '[100,200,500]');
+      expect(tiersValue('\u0661\u0660\u0660\u060C \u0662\u0660\u0660'), '[100,200]');
+      for (final wrong in ['', '100, abc', '0', '-5', '12.5']) {
+        expect(tiersValue(wrong), isNull, reason: wrong);
+      }
+    });
+  });
+
+  group('the topics', () {
     testWidgets('asks for every setting on arrival', (tester) async {
       await pump(tester, const DashboardScreen());
 
       expect(added(), [const LoadSettingsEvent()]);
     });
 
-    testWidgets('one tile per group, which opens it', (tester) async {
-      await pump(tester, const DashboardScreen());
-
-      expect(find.text('Delivery'), findsOneWidget);
-      expect(find.text('Financials'), findsOneWidget);
-      expect(find.text('Legal & Contact'), findsOneWidget);
-
-      await tester.tap(find.text('Financials'));
-      await tester.pumpAndSettle();
-      expect(routes.names.last, AppRoutes.dashboardCategory);
-      expect(routes.lastArguments, {'category': 'financials'});
-    });
-
-    // M21: the groups were named in English in every language
-    testWidgets('in the manager\'s language', (tester) async {
-      await pump(tester, const DashboardScreen(), locale: const Locale('fr'));
-
-      expect(find.text(fr.settingsCategoryDelivery), findsOneWidget);
-      expect(find.text(fr.settingsCategoryLegalContact), findsOneWidget);
-      expect(find.text('Legal & Contact'), findsNothing);
-    });
-
-    testWidgets('a group the app has no name for shows its key, readable', (
+    testWidgets('each opens its page; what was changed there is read again', (
       tester,
     ) async {
-      await pump(tester, const DashboardScreen(), state: loaded([unknown]));
+      await pump(tester, const DashboardScreen());
+      added();
 
-      expect(find.text('Night Service'), findsOneWidget);
+      for (final topic in settingsTopics(en, all)) {
+        await scrollTo(tester, find.text(topic.name));
+        await tester.tap(find.text(topic.name));
+        await tester.pumpAndSettle();
+        expect(routes.names.last, AppRoutes.dashboardCategory);
+        expect(routes.lastArguments, {'category': topic.id});
+        verifyNever(() => dashboard.add(any()));
+
+        routes.navigator!.pop();
+        await tester.pumpAndSettle();
+        expect(added(), [const LoadSettingsEvent()]);
+      }
+    });
+
+    testWidgets('each says what is in it', (tester) async {
+      await pump(tester, const DashboardScreen());
+
+      expect(
+        find.text('Price · By hour · In the rain'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('while they are read again, they stay', (tester) async {
+      await pump(
+        tester,
+        const DashboardScreen(),
+        state: DashboardState(
+          settings: all,
+          settingsStatus: DashboardSettingsStatus.loading,
+        ),
+      );
+
+      expect(find.text(en.settingsTopicCommissions), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
     });
 
     testWidgets('could not be read: why, in the manager\'s language, and a '
@@ -189,7 +394,7 @@ void main() {
 
     testWidgets('nothing yet', (tester) async {
       await pump(tester, const DashboardScreen(), state: loaded([]));
-      expect(find.text('No settings found'), findsOneWidget);
+      expect(find.text(en.noSettingsFound), findsOneWidget);
     });
 
     testWidgets('can be read in dark mode', (tester) async {
@@ -199,79 +404,176 @@ void main() {
     });
 
     for (final locale in const [Locale('fr'), Locale('ar')]) {
-      testWidgets('fits a phone in ${locale.languageCode}', (tester) async {
+      testWidgets('fits a phone in ${locale.languageCode}, its search too', (
+        tester,
+      ) async {
         await pump(tester, const DashboardScreen(), locale: locale);
+        expectWholeWords(tester);
+        expect(tester.takeException(), isNull);
 
+        await search(tester, lookupAppLocalizations(locale).orders);
         expect(tester.takeException(), isNull);
       });
     }
   });
 
-  group('a group\'s page', () {
-    const delivery = DashboardCategoryScreen(category: 'delivery');
-
-    testWidgets('asks for its settings on arrival', (tester) async {
-      await pump(tester, delivery, state: loaded([fee, pricePerMeter]));
-
-      expect(added(), [const LoadSettingsEvent(category: 'delivery')]);
-    });
-
-    testWidgets('each setting: its name, its value, its kind', (tester) async {
-      await pump(tester, delivery, state: loaded([fee, pricePerMeter]));
-
-      expect(find.text('Delivery'), findsOneWidget);
-      expect(find.text('Fixed delivery fee'), findsOneWidget);
-      expect(find.text('150'), findsOneWidget);
-      expect(find.text('Price per metre'), findsOneWidget);
-      expect(find.text('0.02'), findsOneWidget);
-      expect(find.text('Number'), findsNWidgets(2));
-    });
-
-    // M21: the names, the kinds and the help were English in every language
-    testWidgets('in the manager\'s language', (tester) async {
-      await pump(
-        tester,
-        delivery,
-        state: loaded([fee, pricePerMeter]),
-        locale: const Locale('fr'),
-      );
-
-      expect(find.text(fr.settingsCategoryDelivery), findsOneWidget);
-      expect(find.text(fr.settingFixedDeliveryFeeName), findsOneWidget);
-      expect(find.text(fr.settingTypeNumber), findsNWidgets(2));
-      expect(find.text('Fixed Delivery Fee'), findsNothing);
-      expect(find.text('decimal'), findsNothing);
-
-      await tester.tap(find.text(fr.settingFixedDeliveryFeeName));
-      await tester.pumpAndSettle();
-      expect(find.text(fr.settingFixedDeliveryFeeRole), findsOneWidget);
-      expect(find.text(fr.settingFixedDeliveryFeeHelp), findsOneWidget);
-    });
-
-    testWidgets('a tap explains it: what it does, its value, kind and key', (
+  group('the search', () {
+    testWidgets('finds the settings of a section, and says where they are', (
       tester,
     ) async {
-      await pump(tester, delivery, state: loaded([fee]));
+      await pump(tester, const DashboardScreen());
 
-      await tester.tap(find.text('Fixed delivery fee'));
+      await search(tester, 'late');
+
+      expect(find.text('Orders · Late orders'), findsOneWidget);
+      expect(row('stuck_order_reminder_minutes'), findsOneWidget);
+      expect(row('max_items_per_order'), findsNothing);
+      expect(find.text(en.settingsTopicGeneral), findsNothing);
+    });
+
+    testWidgets('in the manager\'s language, without accents or capitals', (
+      tester,
+    ) async {
+      await pump(tester, const DashboardScreen(), locale: const Locale('fr'));
+
+      await search(tester, 'VALIDITE codes');
+
+      expect(row('otp_validity_minutes'), findsOneWidget);
+    });
+
+    testWidgets('finds a page a topic leads to', (tester) async {
+      await pump(tester, const DashboardScreen());
+
+      await search(tester, 'driver commissions');
+      await tester.tap(find.text(en.driverCommissions));
       await tester.pumpAndSettle();
 
-      expect(find.text(en.settingFixedDeliveryFeeRole), findsOneWidget);
-      expect(find.text(en.settingFixedDeliveryFeeHelp), findsOneWidget);
-      expect(find.text('fixed_delivery_fee'), findsOneWidget);
-      await tester.tap(find.text('OK'));
+      expect(routes.names.last, AppRoutes.driverCommissions);
+    });
+
+    testWidgets('changes a setting on the spot, and no keyboard comes back', (
+      tester,
+    ) async {
+      await pump(tester, const DashboardScreen());
+      added();
+
+      await search(tester, 'fixed');
+      await tester.tap(find.text(en.settingFixedDeliveryFeeName));
       await tester.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsNothing);
+      await tester.enterText(find.byType(TextField).last, '25');
+      await tester.tap(find.text(en.confirm));
+      await tester.pumpAndSettle();
+
+      expect(added(), [
+        UpdateSettingEvent(id: idOf('fixed_delivery_fee'), value: '25'),
+      ]);
+      expect(tester.testTextInput.isVisible, isFalse);
+    });
+
+    testWidgets('finds nothing: says so, and is cleared', (tester) async {
+      await pump(tester, const DashboardScreen());
+
+      await search(tester, 'zzz');
+      expect(find.text(en.noSettingsFound), findsOneWidget);
+
+      await tester.tap(find.byTooltip(en.clear));
+      await tester.pumpAndSettle();
+      expect(find.text(en.settingsTopicCommissions), findsOneWidget);
+    });
+  });
+
+  group('a topic\'s page', () {
+    testWidgets('asks for the settings on arrival', (tester) async {
+      await pump(tester, topic('delivery_fee'));
+
+      expect(added(), [const LoadSettingsEvent()]);
+    });
+
+    // The owner's example: "the settings related to order commission all in
+    // one place"
+    testWidgets('Commissions: both rates and both pages of agreed ones', (
+      tester,
+    ) async {
+      await pump(tester, topic('commissions'));
+
+      expect(find.text(en.settingsTopicCommissions), findsOneWidget);
+      expect(
+        inRow('system_manager_order_percentage', find.text('10\u00A0%')),
+        findsOneWidget,
+      );
+      expect(
+        inRow('system_manager_delivery_fee_percentage', find.text('20\u00A0%')),
+        findsOneWidget,
+      );
+      for (final (title, route) in [
+        (en.restaurantCommissions, AppRoutes.restaurantCommissions),
+        (en.driverCommissions, AppRoutes.driverCommissions),
+      ]) {
+        await tester.tap(find.text(title));
+        await tester.pumpAndSettle();
+        expect(routes.names.last, route);
+        routes.navigator!.pop();
+        await tester.pumpAndSettle();
+      }
+    });
+
+    for (final (id, title, route) in [
+      ('delivery_fee', en.deliveryFeeSessions, AppRoutes.deliveryFeeSessions),
+      ('delivery_fee', en.rainFee, AppRoutes.rainFee),
+      ('distances', en.deliveryAreas, AppRoutes.deliveryAreas),
+    ]) {
+      testWidgets('$id leads to "$title"', (tester) async {
+        await pump(tester, topic(id));
+
+        await scrollTo(tester, find.text(title));
+        await tester.tap(find.text(title));
+        await tester.pumpAndSettle();
+
+        expect(routes.names.last, route);
+      });
+    }
+
+    // The owner's ask: "no need to tell me the type of the value"
+    testWidgets('says no type and no key, on a row nor in its window', (
+      tester,
+    ) async {
+      await pump(tester, topic('delivery_fee'));
+
+      void neither() {
+        for (final text in ['Number', 'decimal', 'Type', 'Key']) {
+          expect(find.textContaining(text), findsNothing, reason: text);
+        }
+        expect(find.textContaining('fixed_delivery_fee'), findsNothing);
+      }
+
+      neither();
+      await tester.tap(find.text(en.settingFixedDeliveryFeeName));
+      await tester.pumpAndSettle();
+      neither();
+    });
+
+    testWidgets('a long value is written whole under its name', (tester) async {
+      await pump(tester, topic('distances'));
+
+      final token = find.text(serverSettings['app_mapbox_access_token']!.$2);
+      await scrollTo(tester, token);
+
+      expect(token, findsOneWidget);
+    });
+
+    testWidgets('in Arabic, a phone number keeps its order', (tester) async {
+      await pump(tester, topic('contact'), locale: const Locale('ar'));
+
+      expect(
+        tester.widget<Text>(find.text('+213 555 12 34 56')).textDirection,
+        TextDirection.ltr,
+      );
     });
 
     // M22: the help said the commission was "deducted when calculating what
     // the driver owes the restaurant"; the driver owes the whole subtotal
     testWidgets('the commission\'s help says who owes it', (tester) async {
-      await pump(
-        tester,
-        const DashboardCategoryScreen(category: 'financials'),
-        state: loaded([commission]),
-      );
+      await pump(tester, topic('commissions'));
 
       await tester.tap(find.text(en.settingSystemManagerOrderPercentageName));
       await tester.pumpAndSettle();
@@ -282,422 +584,25 @@ void main() {
       expect(help, isNot(contains('deducted')));
     });
 
-    // The owner's ask (2026-12-06): a rate agreed with a restaurant
-    for (final (title, hint, route) in [
-      (
-        en.restaurantCommissions,
-        en.restaurantCommissionsEntryHint,
-        AppRoutes.restaurantCommissions,
-      ),
-      (
-        en.driverCommissions,
-        en.driverCommissionsEntryHint,
-        AppRoutes.driverCommissions,
-      ),
-    ]) {
-      testWidgets('the commissions\' page leads to "$title"', (tester) async {
-        await pump(
-          tester,
-          const DashboardCategoryScreen(category: 'financials'),
-          state: loaded([commission]),
-        );
-
-        expect(find.text(hint), findsOneWidget);
-        await tester.tap(find.text(title));
-        await tester.pumpAndSettle();
-
-        expect(routes.names.last, route);
-      });
-    }
-
-    testWidgets('no other group\'s page leads there', (tester) async {
-      await pump(tester, delivery, state: loaded([fee, pricePerMeter]));
-
-      expect(find.text(en.restaurantCommissions), findsNothing);
-      expect(find.text(en.driverCommissions), findsNothing);
-    });
-
-    // The owner's ask (2026-12-16): a price per metre at chosen hours
-    testWidgets('the Delivery page leads to the delivery fee by hour', (
-      tester,
-    ) async {
-      await pump(tester, delivery, state: loaded([fee, pricePerMeter]));
-
-      expect(find.text(en.deliveryFeeSessionsEntryHint), findsOneWidget);
-      await tester.tap(find.text(en.deliveryFeeSessions));
-      await tester.pumpAndSettle();
-
-      expect(routes.names.last, AppRoutes.deliveryFeeSessions);
-    });
-
-    testWidgets('no other group\'s page leads to it', (tester) async {
-      await pump(
-        tester,
-        const DashboardCategoryScreen(category: 'financials'),
-        state: loaded([commission]),
-      );
-
-      expect(find.text(en.deliveryFeeSessions), findsNothing);
-      expect(find.text(en.rainFee), findsNothing);
-    });
-
-    // The owner's ask (2026-12-17): a fixed extra while rain is forecast
-    testWidgets('the Delivery page leads to the delivery fee in rain, and '
-        'switches it on a card named apart', (tester) async {
-      final rainSwitch = setting(
-        settingJson(
-          id: 8,
-          key: 'rain_fee_enabled',
-          value: '0',
-          typedValue: false,
-          type: 'boolean',
-          description: 'While rain is forecast, a delivery costs the extra '
-              'of its rain level (Delivery fee in rain)',
-        ),
-      );
-      await pump(
-        tester,
-        delivery,
-        state: loaded([fee, pricePerMeter, rainSwitch]),
-      );
-
-      // Two cards of one name would not say which opens the page
-      expect(find.text(en.settingRainFeeEnabledName), findsOneWidget);
-      expect(find.text(en.rainFee), findsOneWidget);
-      expect(find.text(en.rainFeeEntryHint), findsOneWidget);
-      await tester.tap(find.text(en.rainFee));
-      await tester.pumpAndSettle();
-
-      expect(routes.names.last, AppRoutes.rainFee);
-    });
-
-    testWidgets('the price per metre\'s help says the sessions come first', (
-      tester,
-    ) async {
-      await pump(tester, delivery, state: loaded([fee, pricePerMeter]));
-
-      await tester.tap(find.text(en.settingPricePerMeterName));
-      await tester.pumpAndSettle();
-
-      expect(
-        find.text(en.settingPricePerMeterHelp),
-        findsOneWidget,
-      );
+    test('the price per metre\'s help says the sessions come first', () {
       expect(en.settingPricePerMeterHelp, contains(en.deliveryFeeSessions));
     });
 
-    testWidgets('a setting the app has no help for: its key, readable, and '
-        'its value', (tester) async {
-      await pump(
-        tester,
-        const DashboardCategoryScreen(category: 'night_service'),
-        state: loaded([unknown]),
-      );
+    testWidgets('a setting the app has no texts for: its key, readable, and '
+        'the server\'s explanation', (tester) async {
+      await pump(tester, topic('general'), state: loaded([...all, unknown]));
 
-      expect(find.text('Night Surcharge Percent'), findsOneWidget);
-      await tester.tap(find.text('Night Surcharge Percent'));
+      await scrollTo(tester, find.text('Night Surcharge'));
+      expect(find.text(en.settingsSectionOther), findsOneWidget);
+      await tester.tap(find.text('Night Surcharge'));
       await tester.pumpAndSettle();
-      expect(find.text('night_surcharge_percent'), findsOneWidget);
+      expect(find.text('Surcharge at night'), findsOneWidget);
     });
 
-    // The owner's ask (2026-11-22): the promotions were switched by typing
-    // "1" or "0"
-    group('a yes-or-no setting', () {
-      const promotions = DashboardCategoryScreen(
-        category: 'loyalty_promotions',
-      );
-      AppDashboard loyalty(String value) => setting(
-        settingJson(
-          id: 7,
-          key: 'loyalty_enabled',
-          value: value,
-          typedValue: value == '1',
-          type: 'boolean',
-          category: 'loyalty_promotions',
-          description: 'Enable or disable the loyalty points system',
-        ),
-      );
-
-      testWidgets('says On and is switched off at once', (tester) async {
-        await pump(tester, promotions, state: loaded([loyalty('1')]));
-        added();
-
-        expect(find.text('On'), findsOneWidget);
-        expect(find.text('1'), findsNothing);
-        expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
-        await tester.tap(find.byType(Switch));
-        await tester.pump();
-
-        expect(added(), [const UpdateSettingEvent(id: 7, value: '0')]);
-      });
-
-      testWidgets('says Off, written in any way, and is switched on', (
-        tester,
-      ) async {
-        await pump(tester, promotions, state: loaded([loyalty('false')]));
-        added();
-
-        expect(find.text('Off'), findsOneWidget);
-        await tester.tap(find.byType(Switch));
-        await tester.pump();
-
-        expect(added(), [const UpdateSettingEvent(id: 7, value: '1')]);
-      });
-
-      testWidgets('is not typed: a long tap offers no edit', (tester) async {
-        await pump(tester, promotions, state: loaded([loyalty('1')]));
-
-        await tester.longPress(find.text(en.settingLoyaltyEnabledName));
-        await tester.pumpAndSettle();
-
-        expect(find.text(en.editValue), findsNothing);
-      });
-
-      testWidgets('while it is sent, it waits instead of its switch', (
-        tester,
-      ) async {
-        await pump(
-          tester,
-          promotions,
-          settle: false,
-          state: DashboardState(
-            settings: [loyalty('1')],
-            settingsStatus: DashboardSettingsStatus.loaded,
-            updatingSettingId: 7,
-            updateStatus: DashboardUpdateStatus.loading,
-          ),
-        );
-
-        expect(find.byType(Switch), findsNothing);
-        expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      });
-
-      for (final locale in const [Locale('fr'), Locale('ar')]) {
-        testWidgets('fits a phone in ${locale.languageCode}, its help too', (
-          tester,
-        ) async {
-          final l10n = lookupAppLocalizations(locale);
-          await pump(
-            tester,
-            promotions,
-            state: loaded([loyalty('1')]),
-            locale: locale,
-          );
-          expect(tester.takeException(), isNull);
-          expect(find.text(l10n.settingOn), findsOneWidget);
-
-          await tester.tap(find.text(l10n.settingLoyaltyEnabledName));
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull);
-          expect(find.text(l10n.settingLoyaltyEnabledHelp), findsOneWidget);
-        });
-      }
-    });
-
-    group('a setting with a few values', () {
-      const customers = DashboardCategoryScreen(category: 'customers_orders');
-      AppDashboard phone(String value) => setting(
-        settingJson(
-          id: 8,
-          key: 'restaurant_customer_phone',
-          value: value,
-          typedValue: value,
-          type: 'string',
-          category: 'customers_orders',
-          description:
-              'When restaurants and stores see the customer\'s phone number on '
-              'an order',
-        ),
-      );
-
-      testWidgets('shows them on its card and sends the one tapped', (
-        tester,
-      ) async {
-        await pump(tester, customers, state: loaded([phone('always')]));
-        added();
-
-        expect(
-          tester
-              .widget<RadioGroup<String>>(find.byType(RadioGroup<String>))
-              .groupValue,
-          'always',
-        );
-        expect(find.byType(RadioListTile<String>), findsNWidgets(3));
-        await tester.tap(find.text(en.settingRestaurantCustomerPhoneNever));
-        await tester.pump();
-
-        expect(added(), [const UpdateSettingEvent(id: 8, value: 'never')]);
-      });
-
-      testWidgets('is not typed: a long tap offers no edit', (tester) async {
-        await pump(tester, customers, state: loaded([phone('always')]));
-
-        await tester.longPress(
-          find.text(en.settingRestaurantCustomerPhoneName),
-        );
-        await tester.pumpAndSettle();
-
-        expect(find.text(en.editValue), findsNothing);
-      });
-
-      testWidgets('says the value in words in its details', (tester) async {
-        await pump(tester, customers, state: loaded([phone('never')]));
-
-        await tester.tap(find.text(en.settingRestaurantCustomerPhoneName));
-        await tester.pumpAndSettle();
-
-        // Once on the card, once as the current value
-        expect(
-          find.text(en.settingRestaurantCustomerPhoneNever),
-          findsNWidgets(2),
-        );
-        expect(find.text('never'), findsNothing);
-      });
-
-      for (final locale in const [Locale('fr'), Locale('ar')]) {
-        testWidgets('fits a phone in ${locale.languageCode}, its help too', (
-          tester,
-        ) async {
-          final l10n = lookupAppLocalizations(locale);
-          await pump(
-            tester,
-            customers,
-            state: loaded([phone('in_progress')]),
-            locale: locale,
-          );
-          expect(tester.takeException(), isNull);
-          expect(
-            find.text(l10n.settingRestaurantCustomerPhoneInProgress),
-            findsOneWidget,
-          );
-
-          await tester.tap(find.text(l10n.settingRestaurantCustomerPhoneName));
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull);
-          expect(
-            find.text(l10n.settingRestaurantCustomerPhoneHelp),
-            findsOneWidget,
-          );
-        });
-      }
-    });
-
-    group('a change', () {
-      Future<void> edit(WidgetTester tester, String name) async {
-        await tester.longPress(find.text(name));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(en.editValue));
-        await tester.pumpAndSettle();
-      }
-
-      testWidgets('a long tap edits the value, which is sent', (tester) async {
-        await pump(tester, delivery, state: loaded([fee]));
-        added();
-
-        await edit(tester, 'Fixed delivery fee');
-        expect(find.text('Fixed delivery fee in DZD'), findsOneWidget);
-        await tester.enterText(find.byType(TextField), ' 200 ');
-        await tester.tap(find.text('Confirm'));
-        await tester.pumpAndSettle();
-
-        expect(find.byType(AlertDialog), findsNothing);
-        expect(added(), [const UpdateSettingEvent(id: 1, value: '200')]);
-      });
-
-      testWidgets('a number left empty is not sent', (tester) async {
-        await pump(tester, delivery, state: loaded([fee]));
-        added();
-
-        await edit(tester, 'Fixed delivery fee');
-        await tester.enterText(find.byType(TextField), '');
-        await tester.tap(find.text('Confirm'));
-        await tester.pumpAndSettle();
-
-        verifyNever(() => dashboard.add(any()));
-      });
-
-      // M25: its help says to empty it to hide the address line; the empty
-      // value was never sent
-      testWidgets('a text can be emptied: the address, to hide it', (
-        tester,
-      ) async {
-        await pump(
-          tester,
-          const DashboardCategoryScreen(category: 'legal_contact'),
-          state: loaded([address]),
-        );
-        added();
-
-        await edit(tester, 'Postal address');
-        await tester.enterText(find.byType(TextField), '');
-        await tester.tap(find.text('Confirm'));
-        await tester.pumpAndSettle();
-
-        expect(added(), [const UpdateSettingEvent(id: 5, value: '')]);
-      });
-
-      testWidgets('while it is sent, the setting waits', (tester) async {
-        await pump(
-          tester,
-          delivery,
-          state: DashboardState(
-            settings: [fee],
-            settingsStatus: DashboardSettingsStatus.loaded,
-            updateStatus: DashboardUpdateStatus.loading,
-            updatingSettingId: 1,
-          ),
-          settle: false,
-        );
-        await tester.pump(const Duration(milliseconds: 300));
-
-        expect(find.byType(CircularProgressIndicator), findsOneWidget);
-        await tester.tap(find.text('Fixed delivery fee'), warnIfMissed: false);
-        await tester.pump();
-        expect(find.byType(AlertDialog), findsNothing);
-      });
-
-      testWidgets('saved: said once', (tester) async {
-        await pump(tester, delivery, state: loaded([fee]));
-
-        states.add(
-          DashboardState(
-            settings: [fee],
-            settingsStatus: DashboardSettingsStatus.loaded,
-            updateStatus: DashboardUpdateStatus.success,
-            updatedSettingId: 1,
-          ),
-        );
-        await tester.pumpAndSettle();
-
-        expect(find.text('Setting updated successfully'), findsOneWidget);
-      });
-
-      testWidgets('refused: the server\'s reason', (tester) async {
-        await pump(tester, delivery, state: loaded([fee]));
-
-        states.add(
-          DashboardState(
-            settings: [fee],
-            settingsStatus: DashboardSettingsStatus.loaded,
-            updateStatus: DashboardUpdateStatus.error,
-            updateErrorMessage:
-                'Value must be a valid number for type: decimal',
-          ),
-        );
-        await tester.pumpAndSettle();
-
-        expect(
-          find.text('Value must be a valid number for type: decimal'),
-          findsOneWidget,
-        );
-      });
-    });
-
-    testWidgets('could not be read: why, in the manager\'s language, and a '
-        'retry', (tester) async {
+    testWidgets('could not be read: why, and a retry', (tester) async {
       await pump(
         tester,
-        delivery,
+        topic('delivery_fee'),
         locale: const Locale('fr'),
         state: const DashboardState(
           settingsStatus: DashboardSettingsStatus.error,
@@ -709,124 +614,305 @@ void main() {
       expect(find.text(fr.errorNetworkTimeout), findsOneWidget);
       await tester.tap(find.text(fr.retry));
       await tester.pump();
-      expect(added(), [
-        const LoadSettingsEvent(category: 'delivery', refresh: true),
-      ]);
+      expect(added(), [const LoadSettingsEvent(refresh: true)]);
     });
 
-    testWidgets('can be read in dark mode, its help too', (tester) async {
-      await pump(tester, delivery, themeMode: ThemeMode.dark);
-      expectReadable(tester);
+    for (final id in settingsTopics(en, const []).map((topic) => topic.id)) {
+      for (final (language, mode) in [
+        ('en', ThemeMode.dark),
+        ('fr', ThemeMode.light),
+        ('ar', ThemeMode.light),
+      ]) {
+        testWidgets('$id can be read and fits a phone, $language, '
+            '${mode.name}', (tester) async {
+          await pump(
+            tester,
+            topic(id),
+            locale: Locale(language),
+            themeMode: mode,
+          );
 
-      await tester.tap(find.text('Fixed delivery fee'));
-      await tester.pumpAndSettle();
-      expectReadable(tester);
-    });
-
-    for (final locale in const [Locale('fr'), Locale('ar')]) {
-      testWidgets('fits a phone in ${locale.languageCode}, its help too', (
-        tester,
-      ) async {
-        final l10n = lookupAppLocalizations(locale);
-        await pump(tester, delivery, locale: locale);
-        expect(tester.takeException(), isNull);
-
-        await tester.tap(find.text(l10n.settingPricePerMeterName));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-      });
+          // To its foot, each row built on the way
+          final page = find.byType(Scrollable).first;
+          for (var i = 0; i < 8; i++) {
+            expectReadable(tester);
+            expectWholeWords(tester);
+            expect(tester.takeException(), isNull);
+            await tester.drag(page, const Offset(0, -500));
+            await tester.pumpAndSettle();
+          }
+        });
+      }
     }
   });
 
-  // Every setting the server has today has its texts in the three
-  // languages; one added since shows its key
-  test('every setting of the server has its name, its line and its help', () {
-    const serverSettings = [
-      'amount_rounding_step',
-      'app_mapbox_access_token',
-      'average_city_speed_kmh',
-      'average_highway_speed_kmh',
-      'best_seller_count',
-      'best_seller_days',
-      'best_seller_min_orders',
-      'birthday_gift_cap',
-      'birthday_gift_enabled',
-      'city_highway_transition_km',
-      'contact_address',
-      'contact_email',
-      'contact_phone',
-      'contact_website',
-      'currency',
-      'customer_restaurant_prefilter_radius_km',
-      'customer_restaurant_radius_km',
-      'default_delivery_time_minutes',
-      'driver_bonus_enabled',
-      'driver_bonus_max_per_day',
-      'driver_bonus_max_per_operator_per_day',
-      'driver_bonus_max_per_order',
-      'fixed_delivery_fee',
-      'local_timezone',
-      'loyalty_coupon_validity_days',
-      'loyalty_earn_rate',
-      'loyalty_enabled',
-      'loyalty_min_redeem_points',
-      'loyalty_redeem_rate',
-      'loyalty_tiers',
-      'map_default_latitude',
-      'map_default_longitude',
-      'max_arrival_notices',
-      'max_coupon_categories',
-      'max_coupons_per_category',
-      'max_delivery_distance_km',
-      'max_delivery_fee_added',
-      'max_driver_concurrent_orders',
-      'max_items_per_order',
-      'max_items_per_shop_order',
-      'max_no_driver_reminders',
-      'max_quantity_per_item',
-      'max_quantity_per_shop_item',
-      'max_restaurant_adds_for_driver',
-      'max_route_lookups_per_customer_per_day',
-      'max_route_lookups_per_day',
-      'max_saved_addresses',
-      'maximum_delivery_fee',
-      'min_order_scheduling_minutes',
-      'minimum_delivery_fee',
-      'missing_item_answer_minutes',
-      'no_driver_alert_minutes',
-      'no_driver_cancel_minutes',
-      'no_driver_customer_minutes',
-      'number_of_orders_to_be_trusted',
-      'otp_resend_wait_seconds',
-      'otp_validity_minutes',
-      'price_per_meter',
-      'privacy_policy_url',
-      'rain_fee_enabled',
-      'restaurant_adds_for_driver',
-      'restaurant_customer_phone',
-      'route_cache_minutes',
-      'scheduled_delivery_opens_minutes',
-      'stuck_order_cancel_minutes',
-      'stuck_order_max_operator_alerts',
-      'stuck_order_max_reminders',
-      'stuck_order_operator_minutes',
-      'stuck_order_reminder_minutes',
-      'system_manager_delivery_fee_percentage',
-      'system_manager_order_percentage',
-      'terms_of_service_url',
-      'wait_for_driver_before_preparing',
-    ];
-    for (final language in ['en', 'fr', 'ar']) {
-      final l10n = lookupAppLocalizations(Locale(language));
-      for (final key in serverSettings) {
-        final texts = settingTexts(l10n, key);
-        expect(texts, isNotNull, reason: '$language $key');
-        expect(
-          [texts!.name, texts.role, texts.help].every((t) => t.isNotEmpty),
-          isTrue,
-          reason: '$language $key',
+  // The owner's ask (2026-11-22): the promotions were switched by typing "1"
+  // or "0"
+  group('a yes-or-no setting', () {
+    const key = 'loyalty_enabled';
+
+    testWidgets('is switched off at once', (tester) async {
+      await pump(tester, topic('offers'), state: loaded(withValue(key, '1')));
+      added();
+
+      final button = inRow(key, find.byType(Switch));
+      expect(tester.widget<Switch>(button).value, isTrue);
+      await tester.tap(button);
+      await tester.pump();
+
+      expect(added(), [UpdateSettingEvent(id: idOf(key), value: '0')]);
+    });
+
+    testWidgets('is switched on, however "off" was written', (tester) async {
+      await pump(
+        tester,
+        topic('offers'),
+        state: loaded(withValue(key, 'false')),
+      );
+      added();
+
+      await tester.tap(inRow(key, find.byType(Switch)));
+      await tester.pump();
+
+      expect(added(), [UpdateSettingEvent(id: idOf(key), value: '1')]);
+    });
+
+    testWidgets('a tap on its name explains it, and nothing is typed', (
+      tester,
+    ) async {
+      await pump(tester, topic('offers'));
+
+      await tester.tap(find.text(en.settingLoyaltyEnabledName));
+      await tester.pumpAndSettle();
+
+      expect(find.text(en.settingLoyaltyEnabledHelp), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+      await tester.tap(find.text(en.ok));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+    });
+
+    testWidgets('while it is sent, it waits instead of its switch', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        topic('offers'),
+        settle: false,
+        state: DashboardState(
+          settings: all,
+          settingsStatus: DashboardSettingsStatus.loaded,
+          updatingSettingId: idOf(key),
+          updateStatus: DashboardUpdateStatus.loading,
+        ),
+      );
+
+      expect(inRow(key, find.byType(Switch)), findsNothing);
+      expect(
+        inRow(key, find.byType(CircularProgressIndicator)),
+        findsOneWidget,
+      );
+    });
+  });
+
+  group('a setting with a few values', () {
+    const key = 'restaurant_customer_phone';
+
+    testWidgets('shows them on its row and sends the one tapped', (
+      tester,
+    ) async {
+      await pump(tester, topic('orders'));
+      added();
+
+      expect(
+        tester
+            .widget<RadioGroup<String>>(find.byType(RadioGroup<String>))
+            .groupValue,
+        'always',
+      );
+      expect(find.byType(RadioListTile<String>), findsNWidgets(3));
+      final never = find.text(en.settingRestaurantCustomerPhoneNever);
+      await scrollTo(tester, never);
+      await tester.tap(never);
+      await tester.pump();
+
+      expect(added(), [UpdateSettingEvent(id: idOf(key), value: 'never')]);
+    });
+
+    testWidgets('a tap on its name explains it, and nothing is typed', (
+      tester,
+    ) async {
+      await pump(tester, topic('orders'));
+
+      await tester.tap(find.text(en.settingRestaurantCustomerPhoneName));
+      await tester.pumpAndSettle();
+
+      expect(find.text(en.settingRestaurantCustomerPhoneHelp), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text('always'), findsNothing);
+    });
+  });
+
+  group('a change', () {
+    Future<void> open(WidgetTester tester, String key, {Locale? locale}) async {
+      final l10n = lookupAppLocalizations(locale ?? const Locale('en'));
+      final name = find.text(settingName(l10n, key));
+      await scrollTo(tester, name);
+      await tester.tap(name);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> confirm(WidgetTester tester, String typed) async {
+      await tester.enterText(find.byType(TextField), typed);
+      await tester.tap(find.text(en.confirm));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('one tap: the value, its unit and its explanation, then the '
+        'new one is sent', (tester) async {
+      await pump(tester, topic('delivery_fee'));
+      added();
+
+      await open(tester, 'fixed_delivery_fee');
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.controller!.text, '20');
+      expect(field.decoration!.suffixText, 'DZD');
+      expect(find.text(en.settingFixedDeliveryFeeHelp), findsOneWidget);
+      await confirm(tester, ' 200 ');
+
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(added(), [
+        UpdateSettingEvent(id: idOf('fixed_delivery_fee'), value: '200'),
+      ]);
+    });
+
+    for (final (id, key, typed, sent) in [
+      // A French keyboard's comma, an Arabic one's digits
+      ('commissions', 'system_manager_order_percentage', '12,5', '12.5'),
+      ('delivery_fee', 'price_per_meter', '٠٫٠٣', '0.03'),
+      ('distances', 'customer_restaurant_radius_km', '25', '25'),
+      ('distances', 'map_default_longitude', '-0.6331', '-0.6331'),
+      ('offers', 'loyalty_tiers', '100, 300', '[100,300]'),
+      // M25: its help says to empty it to hide the address line
+      ('contact', 'contact_address', '', ''),
+      ('general', 'local_timezone', 'Africa/Tunis', 'Africa/Tunis'),
+    ]) {
+      testWidgets('$key: "$typed" is sent as "$sent"', (tester) async {
+        await pump(tester, topic(id));
+        added();
+
+        await open(tester, key);
+        await confirm(tester, typed);
+
+        expect(added(), [UpdateSettingEvent(id: idOf(key), value: sent)]);
+      });
+    }
+
+    for (final (id, key, typed, why) in [
+      ('delivery_fee', 'fixed_delivery_fee', '', en.enterNumber),
+      ('delivery_fee', 'fixed_delivery_fee', 'abc', en.enterNumber),
+      ('distances', 'customer_restaurant_radius_km', '', en.enterNumber),
+      ('offers', 'loyalty_tiers', '100, x', en.enterPointAmounts),
+    ]) {
+      testWidgets('$key: "$typed" is not sent, and says why', (tester) async {
+        await pump(tester, topic(id));
+        added();
+
+        await open(tester, key);
+        await confirm(tester, typed);
+
+        expect(find.text(why), findsOneWidget);
+        verifyNever(() => dashboard.add(any()));
+      });
+    }
+
+    testWidgets('in Arabic, the number stands away from its unit', (
+      tester,
+    ) async {
+      const locale = Locale('ar');
+      await pump(tester, topic('delivery_fee'), locale: locale);
+
+      await open(tester, 'fixed_delivery_fee', locale: locale);
+
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.textDirection, TextDirection.ltr);
+      expect(field.textAlign, TextAlign.right);
+    });
+
+    testWidgets('while it is sent, the setting waits', (tester) async {
+      await pump(
+        tester,
+        topic('delivery_fee'),
+        state: DashboardState(
+          settings: all,
+          settingsStatus: DashboardSettingsStatus.loaded,
+          updateStatus: DashboardUpdateStatus.loading,
+          updatingSettingId: idOf('fixed_delivery_fee'),
+        ),
+        settle: false,
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      await tester.tap(find.text(en.settingFixedDeliveryFeeName));
+      await tester.pump();
+      expect(find.byType(AlertDialog), findsNothing);
+    });
+
+    testWidgets('saved: said once', (tester) async {
+      await pump(tester, topic('delivery_fee'));
+
+      states.add(
+        DashboardState(
+          settings: all,
+          settingsStatus: DashboardSettingsStatus.loaded,
+          updateStatus: DashboardUpdateStatus.success,
+          updatedSettingId: 1,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(en.settingUpdatedSuccessfully), findsOneWidget);
+    });
+
+    testWidgets('refused: the server\'s reason', (tester) async {
+      await pump(tester, topic('delivery_fee'));
+
+      states.add(
+        DashboardState(
+          settings: all,
+          settingsStatus: DashboardSettingsStatus.loaded,
+          updateStatus: DashboardUpdateStatus.error,
+          updateErrorMessage: 'Value must be a valid number for type: decimal',
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Value must be a valid number for type: decimal'),
+        findsOneWidget,
+      );
+    });
+
+    for (final (locale, mode) in const [
+      (Locale('en'), ThemeMode.dark),
+      (Locale('fr'), ThemeMode.light),
+      (Locale('ar'), ThemeMode.light),
+    ]) {
+      testWidgets('its window can be read and fits a phone, '
+          '${locale.languageCode}, ${mode.name}', (tester) async {
+        await pump(
+          tester,
+          topic('drivers'),
+          locale: locale,
+          themeMode: mode,
         );
-      }
+
+        await open(tester, 'no_driver_alert_minutes', locale: locale);
+        expectReadable(tester);
+        expectWholeWords(tester);
+        expect(tester.takeException(), isNull);
+      });
     }
   });
 }

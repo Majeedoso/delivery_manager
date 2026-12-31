@@ -103,3 +103,20 @@ bool _isIcon(String text) =>
 
 String _hex(Color c) =>
     '#${c.toARGB32().toRadixString(16).padLeft(8, '0').substring(2)}';
+
+/// Checks that no text on the page has a word broken in two ("Campaig" /
+/// "ns"): its box is as wide as its longest word. A link or a token may go on
+/// to the next line.
+void expectWholeWords(WidgetTester tester) {
+  final broken = {
+    for (final paragraph
+        in tester.allRenderObjects.whereType<RenderParagraph>())
+      if (paragraph.hasSize &&
+          paragraph.softWrap &&
+          !RegExp(r'^\S*[/.]\S+$').hasMatch(paragraph.text.toPlainText()) &&
+          paragraph.getMinIntrinsicWidth(double.infinity) >
+              paragraph.constraints.maxWidth + 0.5)
+        paragraph.text.toPlainText(),
+  };
+  expect(broken, isEmpty, reason: 'words broken in two');
+}

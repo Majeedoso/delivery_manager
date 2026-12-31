@@ -1343,7 +1343,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driversTab => 'Drivers';
 
   @override
-  String get dashboard => 'Dashboard';
+  String get dashboard => 'Platform settings';
 
   @override
   String get failedToLoadSettings => 'Failed to load settings';
@@ -1352,22 +1352,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSettingsFound => 'No settings found';
 
   @override
-  String get noSettingsInThisCategory => 'No settings in this category';
-
-  @override
   String get settingUpdatedSuccessfully => 'Setting updated successfully';
 
   @override
   String get emptyInParentheses => '(empty)';
-
-  @override
-  String get currentValue => 'Current value';
-
-  @override
-  String get keyLabel => 'Key';
-
-  @override
-  String get editValue => 'Edit value';
 
   @override
   String get newValue => 'New value';
@@ -1465,43 +1453,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsCategoryDelivery => 'Delivery';
-
-  @override
-  String get settingsCategoryFinancials => 'Financials';
-
-  @override
-  String get settingsCategoryCustomersOrders => 'Customers & Orders';
-
-  @override
-  String get settingsCategoryLoyaltyPromotions => 'Loyalty & Promotions';
-
-  @override
-  String get settingsCategoryAccountsSecurity => 'Accounts & Security';
-
-  @override
-  String get settingsCategoryApiIntegrations => 'API & Integrations';
-
-  @override
-  String get settingsCategoryLegalContact => 'Legal & Contact';
-
-  @override
-  String get settingTypeText => 'Text';
-
-  @override
-  String get settingTypeWhole => 'Whole number';
-
-  @override
-  String get settingTypeNumber => 'Number';
-
-  @override
-  String get settingTypeYesNo => 'Yes or no';
-
-  @override
-  String get settingTypeList => 'List (JSON)';
-
-  @override
-  String get settingSystemManagerOrderPercentageName => 'Commission on orders (%)';
+  String get settingSystemManagerOrderPercentageName => 'Commission on orders';
 
   @override
   String get settingSystemManagerOrderPercentageRole => 'The platform\'s part of the food subtotal';
@@ -1510,7 +1462,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingSystemManagerOrderPercentageHelp => 'The percentage of every order\'s food subtotal that the platform keeps as its commission. For example, 10 means the platform earns 10 DZD for every 100 DZD of food ordered. When an order is delivered, the bank records it as owed by the restaurant to the platform (the driver owes the restaurant the whole food subtotal). A restaurant with a rate of its own (Restaurant commissions, on this page) pays that one instead.';
 
   @override
-  String get settingSystemManagerDeliveryFeePercentageName => 'Share of the delivery fee (%)';
+  String get settingSystemManagerDeliveryFeePercentageName => 'Share of the delivery fee';
 
   @override
   String get settingSystemManagerDeliveryFeePercentageRole => 'The platform\'s part of each delivery fee';
@@ -1600,7 +1552,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingPricePerMeterHelp => 'What each metre of road between the restaurant and the delivery address adds to the fee. For example, 0.02 DZD per metre means a 5 km route adds 100 DZD to the fixed fee. The road distance comes from Mapbox or OpenRouteService. At the hours of a slot switched on (Delivery fee by hour), the slot\'s own price applies instead.';
 
   @override
-  String get settingMaxDeliveryDistanceKmName => 'Maximum delivery distance (km)';
+  String get settingMaxDeliveryDistanceKmName => 'Maximum delivery distance';
 
   @override
   String get settingMaxDeliveryDistanceKmRole => 'How far a delivery can go';
@@ -1609,7 +1561,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxDeliveryDistanceKmHelp => 'An order whose delivery address is farther than this many kilometres from the restaurant is refused when it is placed. It spares drivers very long trips and keeps delivery times predictable. Raise or lower it to widen or narrow your service area.';
 
   @override
-  String get settingAverageCitySpeedKmhName => 'City speed (km/h)';
+  String get settingAverageCitySpeedKmhName => 'City speed';
 
   @override
   String get settingAverageCitySpeedKmhRole => 'For the delivery time when no route is known';
@@ -1618,7 +1570,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingAverageCitySpeedKmhHelp => 'When neither Mapbox nor OpenRouteService answers, the distance is measured in a straight line and this speed gives the time the delivery takes through city streets. A usual value is 25 to 40 km/h, for traffic and stops.';
 
   @override
-  String get settingAverageHighwaySpeedKmhName => 'Highway speed (km/h)';
+  String get settingAverageHighwaySpeedKmhName => 'Highway speed';
 
   @override
   String get settingAverageHighwaySpeedKmhRole => 'For the long part of such a trip';
@@ -1627,7 +1579,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingAverageHighwaySpeedKmhHelp => 'Used with the city speed in that straight-line estimate: beyond the city-to-highway distance, the rest of the trip is counted at this faster speed. A usual value is 80 to 120 km/h.';
 
   @override
-  String get settingCityHighwayTransitionKmName => 'City-to-highway distance (km)';
+  String get settingCityHighwayTransitionKmName => 'City-to-highway distance';
 
   @override
   String get settingCityHighwayTransitionKmRole => 'Where the city speed stops';
@@ -1645,16 +1597,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingCurrencyHelp => 'The ISO 4217 code of the currency of every amount on the platform: order totals, delivery fees, earnings, notifications. For example, \"DZD\" for the Algerian dinar. The server writes it after amounts and sends it to every app.';
 
   @override
-  String get settingBirthdayGiftEnabledName => 'Birthday gift';
+  String get settingBirthdayGiftEnabledName => 'Offer the birthday order';
 
   @override
-  String get settingBirthdayGiftEnabledRole => 'On or off';
+  String get settingBirthdayGiftEnabledRole => 'Once a year, up to the cap';
 
   @override
   String get settingBirthdayGiftEnabledHelp => 'When it is switched on, a customer who orders on their birthday gets that order paid for, up to the birthday gift cap, once a year. When it is switched off, there is no birthday gift. It turns the promotion on or off without touching the code.';
 
   @override
-  String get settingBirthdayGiftCapName => 'Birthday gift cap (DZD)';
+  String get settingBirthdayGiftCapName => 'Cap of the gift';
 
   @override
   String get settingBirthdayGiftCapRole => 'The most a birthday gift covers';
@@ -1663,7 +1615,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingBirthdayGiftCapHelp => 'The most a birthday gift covers, in the platform\'s currency. For example, with a cap of 500, a 700 DZD birthday order is reduced by 500 DZD. It keeps the gift reasonable on large orders.';
 
   @override
-  String get settingCustomerRestaurantRadiusKmName => 'Restaurant and store search radius (km)';
+  String get settingCustomerRestaurantRadiusKmName => 'Restaurant and store search radius';
 
   @override
   String get settingCustomerRestaurantRadiusKmRole => 'Which restaurants and stores a customer sees';
@@ -1672,7 +1624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingCustomerRestaurantRadiusKmHelp => 'A customer is shown the restaurants within this many kilometres of where they are. A larger radius shows more choice, but may include restaurants too far to deliver in good time.';
 
   @override
-  String get settingCustomerRestaurantPrefilterRadiusKmName => 'Search pre-filter radius (km)';
+  String get settingCustomerRestaurantPrefilterRadiusKmName => 'Search pre-filter radius';
 
   @override
   String get settingCustomerRestaurantPrefilterRadiusKmRole => 'A first, quicker sorting of the restaurants and stores';
@@ -1699,7 +1651,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingTermsOfServiceUrlHelp => 'Opened in the phone\'s browser when someone taps \"Terms of Service\" in any app. Change it here whenever you revise your terms: no app update is needed.';
 
   @override
-  String get settingMinOrderSchedulingMinutesName => 'Scheduling notice (minutes)';
+  String get settingMinOrderSchedulingMinutesName => 'Scheduling notice';
 
   @override
   String get settingMinOrderSchedulingMinutesRole => 'How far ahead an order is scheduled';
@@ -1744,7 +1696,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingRestaurantCustomerPhoneNever => 'Never';
 
   @override
-  String get settingOtpValidityMinutesName => 'Code validity (minutes)';
+  String get settingOtpValidityMinutesName => 'Code validity';
 
   @override
   String get settingOtpValidityMinutesRole => 'How long an emailed code works';
@@ -1753,7 +1705,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingOtpValidityMinutesHelp => 'Codes are emailed to reset a password, verify or change an email address and confirm an account deletion. A code works for this many minutes after it is sent, and the email says so. Shorter is safer; longer is kinder to slow mailboxes.';
 
   @override
-  String get settingOtpResendWaitSecondsName => 'Wait before a new code (seconds)';
+  String get settingOtpResendWaitSecondsName => 'Wait before a new code';
 
   @override
   String get settingOtpResendWaitSecondsRole => 'Between two emailed codes';
@@ -1807,7 +1759,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxQuantityPerShopItemHelp => 'The largest quantity of one product a customer can order from a store. For a product sold by weight it counts portions: 50 × 500 g is 25 kg. A larger quantity is refused with a message.';
 
   @override
-  String get settingAmountRoundingStepName => 'Rounding step (DZD)';
+  String get settingAmountRoundingStepName => 'Rounding step';
 
   @override
   String get settingAmountRoundingStepRole => 'Rounding of delivery fees';
@@ -1816,7 +1768,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingAmountRoundingStepHelp => 'Delivery fees are rounded up to a multiple of this amount. With 5, a fee of 162 DZD becomes 165. Set 1 to stop rounding them. Coupon discounts are never rounded: only what the customer pays is rounded up to the next 5 DZD, whatever this setting says.';
 
   @override
-  String get settingLoyaltyCouponValidityDaysName => 'Loyalty coupon validity (days)';
+  String get settingLoyaltyCouponValidityDaysName => 'Loyalty coupon validity';
 
   @override
   String get settingLoyaltyCouponValidityDaysRole => 'How long a loyalty coupon can be used';
@@ -1825,7 +1777,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingLoyaltyCouponValidityDaysHelp => 'A coupon obtained with loyalty points can be used for this many days. The customer app shows the number before the points are spent.';
 
   @override
-  String get settingDefaultDeliveryTimeMinutesName => 'Default delivery time (minutes)';
+  String get settingDefaultDeliveryTimeMinutesName => 'Default delivery time';
 
   @override
   String get settingDefaultDeliveryTimeMinutesRole => 'When the route is unknown';
@@ -1834,7 +1786,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingDefaultDeliveryTimeMinutesHelp => 'When the road route to a customer can\'t be computed (no position yet, or no routing service), this many minutes is shown and used as the delivery time.';
 
   @override
-  String get settingRouteCacheMinutesName => 'Road distance kept (minutes)';
+  String get settingRouteCacheMinutesName => 'Time a distance is kept';
 
   @override
   String get settingRouteCacheMinutesRole => 'How long a computed distance is reused';
@@ -1843,7 +1795,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingRouteCacheMinutesHelp => 'The road distance between a restaurant and a delivery spot is kept this many minutes instead of being asked again. The fee charged is then the fee shown, and fewer routing requests are made. Lower it only if roads change very often.';
 
   @override
-  String get settingMaxRouteLookupsPerDayName => 'Road distances per day (Mapbox)';
+  String get settingMaxRouteLookupsPerDayName => 'Most per day';
 
   @override
   String get settingMaxRouteLookupsPerDayRole => 'Most road distances Mapbox is asked in a day';
@@ -1852,7 +1804,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxRouteLookupsPerDayHelp => 'Each restaurant shown at a new spot asks Mapbox for its road distance, which Mapbox bills past its free monthly allowance. Once this many are asked in a day, OpenRouteService (free) or a straight line answers until midnight, as when Mapbox is down; the fee shown is still the fee charged. 0 never asks Mapbox.';
 
   @override
-  String get settingMaxRouteLookupsPerCustomerPerDayName => 'Road distances per customer per day (Mapbox)';
+  String get settingMaxRouteLookupsPerCustomerPerDayName => 'Most per customer per day';
 
   @override
   String get settingMaxRouteLookupsPerCustomerPerDayRole => 'Most road distances one customer can have Mapbox asked in a day';
@@ -1861,7 +1813,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxRouteLookupsPerCustomerPerDayHelp => 'Counted per account, and per network address for visitors without an account (visitors sharing one address share it). Past it, that customer alone sees approximate distances until midnight; the others are not affected. 0 never asks Mapbox.';
 
   @override
-  String get settingNoDriverAlertMinutesName => 'Order without a driver: minutes before each alert';
+  String get settingNoDriverAlertMinutesName => 'Time before each operator alert';
 
   @override
   String get settingNoDriverAlertMinutesRole => 'How long an order waits for a driver before the operators are alerted, then between reminders';
@@ -1888,7 +1840,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingDriverBonusEnabledHelp => 'When every driver turns an order down, or none takes it in time, the operator who resends it may add a bonus for the driver, within the limits below. The customer pays the same and the restaurant\'s share does not change: the platform pays the bonus, out of the cash the driver would have held for it, or owes it to the driver. The driver sees it inside what they earn. A bonus is never lowered once given; a refused or cancelled order gives it back to the day\'s limits.';
 
   @override
-  String get settingDriverBonusMaxPerOrderName => 'Driver bonus: most per order (DZD)';
+  String get settingDriverBonusMaxPerOrderName => 'Most per order';
 
   @override
   String get settingDriverBonusMaxPerOrderRole => 'The highest bonus one order can get, all its resends together';
@@ -1897,7 +1849,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingDriverBonusMaxPerOrderHelp => 'The operator types the order\'s whole bonus, which can never go above this. 0 allows no bonus.';
 
   @override
-  String get settingDriverBonusMaxPerOperatorPerDayName => 'Driver bonus: most per operator per day (DZD)';
+  String get settingDriverBonusMaxPerOperatorPerDayName => 'Most per operator per day';
 
   @override
   String get settingDriverBonusMaxPerOperatorPerDayRole => 'What one operator can give in bonuses in a day';
@@ -1906,7 +1858,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingDriverBonusMaxPerOperatorPerDayHelp => 'Counted on the local day, from midnight. Only what the operator adds counts: raising a bonus from 40 to 70 counts 30. 0 allows no bonus.';
 
   @override
-  String get settingDriverBonusMaxPerDayName => 'Driver bonus: most per day, all operators (DZD)';
+  String get settingDriverBonusMaxPerDayName => 'Most per day, all operators';
 
   @override
   String get settingDriverBonusMaxPerDayRole => 'What all operators together can give in bonuses in a day';
@@ -1960,7 +1912,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingBestSellerCountHelp => 'In the customer app, a restaurant\'s most ordered dishes carry a \"Best seller\" badge. This is how many of its dishes get it: those in the most delivered orders. Set 0 to show no badge.';
 
   @override
-  String get settingBestSellerDaysName => 'Best seller period (days)';
+  String get settingBestSellerDaysName => 'Best seller period';
 
   @override
   String get settingBestSellerDaysRole => 'The days the badge looks back on';
@@ -1978,10 +1930,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingBestSellerMinOrdersHelp => 'A dish gets the badge only if it was in at least this many delivered orders during that period. A new restaurant with few orders shows no badge until its dishes reach this number.';
 
   @override
-  String get settingLoyaltyEnabledName => 'Loyalty points';
+  String get settingLoyaltyEnabledName => 'Customers earn points';
 
   @override
-  String get settingLoyaltyEnabledRole => 'On or off';
+  String get settingLoyaltyEnabledRole => 'On each delivered order, to spend on coupons';
 
   @override
   String get settingLoyaltyEnabledHelp => 'When it is switched on, customers earn points on every delivered order and can spend them on discount coupons. When it is switched off, no point is earned and none can be spent; the balances already earned are kept. It pauses the loyalty programme without losing anything.';
@@ -1996,10 +1948,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingLoyaltyEarnRateHelp => 'The loyalty points a customer receives for each dinar paid for a delivered order (its total, delivery included, after discounts). For example, 0.1 means a 1000 DZD order earns 100 points. A higher rate makes the programme more rewarding; a lower one costs the platform less.';
 
   @override
-  String get settingLoyaltyRedeemRateName => 'DZD per point spent';
+  String get settingLoyaltyRedeemRateName => 'Value of a point';
 
   @override
-  String get settingLoyaltyRedeemRateRole => 'What a point is worth';
+  String get settingLoyaltyRedeemRateRole => 'When a customer spends it on a coupon';
 
   @override
   String get settingLoyaltyRedeemRateHelp => 'What one loyalty point is worth when a customer spends it on a coupon. For example, 0.5 means 200 points make a 100 DZD coupon. It sets the real cost of the programme: lower protects margins, higher attracts more customers to spend their points.';
@@ -2020,7 +1972,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingLoyaltyTiersRole => 'The point amounts a customer can spend';
 
   @override
-  String get settingLoyaltyTiersHelp => 'The exact point amounts a customer can spend at once, as a JSON list of whole numbers, for example [100, 500, 1000, 2000]. The customer app offers only these. Each should be at least the minimum points to spend.';
+  String get settingLoyaltyTiersHelp => 'The exact point amounts a customer can spend at once: whole numbers separated by commas, for example 100, 500, 1000, 2000. The customer app offers only these. Each should be at least the minimum points to spend.';
 
   @override
   String get settingMaxCouponsPerCategoryName => 'Coupons of one kind per order';
@@ -3134,7 +3086,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveryFeeSessionsEntryHint => 'A different price per metre at the hours you choose';
 
   @override
-  String get deliveryFeeSessionsHelp => 'At the hours of a slot switched on, each metre of road costs the slot\'s price; at other hours, the price per metre of the Delivery settings. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.';
+  String get deliveryFeeSessionsHelp => 'At the hours of a slot switched on, each metre of road costs the slot\'s price; at other hours, the usual price per metre. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.';
 
   @override
   String get noFeeSlots => 'No slot: the usual price per metre';
@@ -3201,7 +3153,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rainFeeEntryHint => 'A fixed extra while rain is forecast';
 
   @override
-  String get rainFeeOff => 'Rain prices are switched off: deliveries cost the usual fee. Switch them on in the Delivery settings.';
+  String get rainFeeOff => 'Rain prices are switched off: deliveries cost the usual fee. Switch them on in Platform settings, under Delivery Fee.';
 
   @override
   String get rainFeeNow => 'Now';
@@ -3515,7 +3467,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingWaitForDriverBeforePreparingHelp => 'The restaurant or the store accepts the order, then the drivers are asked, and nothing is prepared until one of them accepts. When nobody accepts, the customer can add to the delivery fee, wait, or cancel for free. Switched off, a delivery can be prepared at once, and the customer can add nothing. Pickup and dine-in have no driver and never wait.';
 
   @override
-  String get settingNoDriverCustomerMinutesName => 'No driver yet: minutes before the customer is told';
+  String get settingNoDriverCustomerMinutesName => 'Time before the customer is told';
 
   @override
   String get settingNoDriverCustomerMinutesRole => 'How long the drivers are asked before the customer reads that nobody accepted';
@@ -3524,16 +3476,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingNoDriverCustomerMinutesHelp => 'After these minutes, or as soon as every driver has refused, the customer gets an alert and can add to the delivery fee, wait, or cancel for free. Each time the customer adds money, the drivers are asked again for the same time. When a restaurant asks its preferred drivers first, they get this time before all the others. The server checks every 5 minutes, so the alert can come up to 5 minutes later.';
 
   @override
-  String get settingMaxDeliveryFeeAddedName => 'Most a customer can add to the delivery fee (DZD)';
+  String get settingMaxDeliveryFeeAddedName => 'Most a customer can add';
 
   @override
-  String get settingMaxDeliveryFeeAddedRole => 'For one order, all the customer\'s additions together';
+  String get settingMaxDeliveryFeeAddedRole => 'To one order\'s delivery fee, all the customer\'s additions together';
 
   @override
   String get settingMaxDeliveryFeeAddedHelp => 'When no driver accepts, the customer can add 20, 50 or 100 DZD, or type an amount: a multiple of 5, at least 20. The drivers are then asked again at the new fee. The platform takes its percentage on it, as on the rest of the delivery fee, and the driver gets what is left. 0 allows no addition, and so does anything below 20.';
 
   @override
-  String get settingScheduledDeliveryOpensMinutesName => 'Delivery for later: opens before its hour (minutes)';
+  String get settingScheduledDeliveryOpensMinutesName => 'Delivery opens before its hour';
 
   @override
   String get settingScheduledDeliveryOpensMinutesRole => 'How long before its hour the restaurant or the store and the drivers get a delivery ordered for later';
@@ -3542,7 +3494,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingScheduledDeliveryOpensMinutesHelp => 'With 15, a delivery for 20:00 opens at 19:45: it joins the new orders of its restaurant or store, and the drivers can accept it, so that it is prepared on time. It is never marked ready before its hour. With 0 it opens at its hour, as it does while deliveries do not wait for a driver.';
 
   @override
-  String get settingNoDriverCancelMinutesName => 'No driver: minutes before the order is cancelled';
+  String get settingNoDriverCancelMinutesName => 'Time before the order is cancelled';
 
   @override
   String get settingNoDriverCancelMinutesRole => 'How long an order waits for a driver before it is cancelled by itself';
@@ -3551,7 +3503,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingNoDriverCancelMinutesHelp => 'An order no driver has accepted for this long, and so not prepared, is cancelled by itself: otherwise a driver could accept it the next morning, and it would be prepared for nobody. The customer and the restaurant or the store are told why. An order already prepared is never cancelled by itself. The minutes start again when an operator offers it again, or when a driver gives it back. 0 never cancels.';
 
   @override
-  String get settingStuckOrderReminderMinutesName => 'Late order: minutes between reminders';
+  String get settingStuckOrderReminderMinutesName => 'Time between reminders';
 
   @override
   String get settingStuckOrderReminderMinutesRole => 'How often whoever has a late order is reminded of it';
@@ -3560,7 +3512,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingStuckOrderReminderMinutesHelp => 'When a restaurant, a store or a driver takes too long (no answer, not started, not marked ready, not delivered), they are reminded after this many minutes, then each time the same minutes pass. Operators are reminded the same way of an order waiting to be verified. The server checks every five minutes, so a reminder can come up to five minutes later.';
 
   @override
-  String get settingStuckOrderMaxRemindersName => 'Late order: number of reminders';
+  String get settingStuckOrderMaxRemindersName => 'Number of reminders';
 
   @override
   String get settingStuckOrderMaxRemindersRole => 'How many reminders before the operators are alerted';
@@ -3569,7 +3521,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingStuckOrderMaxRemindersHelp => 'After this many reminders with nothing done, the operators are alerted and the order shows among their problem orders. 0 goes to the operators without reminding first.';
 
   @override
-  String get settingStuckOrderOperatorMinutesName => 'Late order: minutes between operator alerts';
+  String get settingStuckOrderOperatorMinutesName => 'Time between operator alerts';
 
   @override
   String get settingStuckOrderOperatorMinutesRole => 'How long before the operators are alerted, and alerted again';
@@ -3578,7 +3530,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingStuckOrderOperatorMinutesHelp => 'Once the reminders are over, the operators are alerted after this many minutes, then each time they pass, so they can call or cancel the order.';
 
   @override
-  String get settingStuckOrderMaxOperatorAlertsName => 'Late order: number of operator alerts';
+  String get settingStuckOrderMaxOperatorAlertsName => 'Number of operator alerts';
 
   @override
   String get settingStuckOrderMaxOperatorAlertsRole => 'How many times the operators are alerted of a late order';
@@ -3587,7 +3539,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingStuckOrderMaxOperatorAlertsHelp => 'After the last alert, an order nobody verified or answered is cancelled by itself. Once a restaurant or store has accepted an order, it never is: it stays among the problem orders until someone ends it. With 0, no alert is sent and the operators do not see the late order.';
 
   @override
-  String get settingStuckOrderCancelMinutesName => 'Late order: minutes before cancelling';
+  String get settingStuckOrderCancelMinutesName => 'Time before cancelling';
 
   @override
   String get settingStuckOrderCancelMinutesRole => 'How long after the last alert an unanswered order is cancelled';
@@ -3605,7 +3557,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingRestaurantAddsForDriverHelp => 'In its profile, each one writes how much it adds for the driver, by the price of the order, and it can change the amount of an order as it accepts it. The customer pays the same: the driver hands the restaurant or the store that much less. The platform takes its percentage of the delivery on it too. Switched off, nothing is added to the new orders, and the amounts written are kept for the day you switch it on again.';
 
   @override
-  String get settingMaxRestaurantAddsForDriverName => 'Most a restaurant or a store can add for the driver (DZD)';
+  String get settingMaxRestaurantAddsForDriverName => 'Most a restaurant or a store can add';
 
   @override
   String get settingMaxRestaurantAddsForDriverRole => 'The highest amount for one order';
@@ -3614,7 +3566,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingMaxRestaurantAddsForDriverHelp => 'It limits the amounts written in the profile and the one typed as an order is accepted. Whatever it is, a restaurant or a store never adds more than the price of what was ordered. 0 allows nothing.';
 
   @override
-  String get settingMaxNoDriverRemindersName => 'Order without a driver: most reminders';
+  String get settingMaxNoDriverRemindersName => 'Most reminders to the operators';
 
   @override
   String get settingMaxNoDriverRemindersRole => 'How many times the operators are reminded of one order no driver takes';
@@ -4004,7 +3956,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemUnavailable => 'Unavailable';
 
   @override
-  String get settingMissingItemAnswerMinutesName => 'Missing dish: minutes to answer';
+  String get settingMissingItemAnswerMinutesName => 'Time to answer';
 
   @override
   String get settingMissingItemAnswerMinutesRole => 'How long a customer has to answer when the restaurant does not have a dish';
@@ -4038,4 +3990,177 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertCategoryPaymentsDescription => 'Payments to confirm';
+
+  @override
+  String get searchSettings => 'Search a setting';
+
+  @override
+  String get settingsTopicCommissions => 'Commissions';
+
+  @override
+  String get settingsTopicDistances => 'Distances & maps';
+
+  @override
+  String get settingsTopicOffers => 'Offers & loyalty';
+
+  @override
+  String get settingsTopicContact => 'Contact & links';
+
+  @override
+  String get settingsTopicGeneral => 'General';
+
+  @override
+  String get settingsSectionForEveryone => 'For everyone';
+
+  @override
+  String get settingsSectionAgreed => 'Agreed rates';
+
+  @override
+  String get settingsSectionPrice => 'Price';
+
+  @override
+  String get settingsSectionByHour => 'By hour';
+
+  @override
+  String get settingsSectionRain => 'In the rain';
+
+  @override
+  String get settingsSectionDeliveries => 'Deliveries';
+
+  @override
+  String get settingsSectionFindingDriver => 'Finding a driver';
+
+  @override
+  String get settingsSectionExtraForDriver => 'Extra money';
+
+  @override
+  String get settingsSectionBonus => 'Platform bonus';
+
+  @override
+  String get settingsSectionNewCustomers => 'New customers';
+
+  @override
+  String get settingsSectionCustomerDetails => 'Customer\'s details';
+
+  @override
+  String get settingsSectionOrderSize => 'Order size';
+
+  @override
+  String get settingsSectionScheduled => 'Orders for later';
+
+  @override
+  String get settingsSectionMissingDish => 'Missing dish';
+
+  @override
+  String get settingsSectionLate => 'Late orders';
+
+  @override
+  String get settingsSectionHowFar => 'How far';
+
+  @override
+  String get settingsSectionNoRoute => 'Estimated time';
+
+  @override
+  String get settingsSectionMap => 'Map';
+
+  @override
+  String get settingsSectionRoads => 'Road distances (Mapbox)';
+
+  @override
+  String get settingsSectionLoyalty => 'Loyalty points';
+
+  @override
+  String get settingsSectionBirthday => 'Birthday gift';
+
+  @override
+  String get settingsSectionCoupons => 'Coupons on one order';
+
+  @override
+  String get settingsSectionBestSellers => 'Best sellers';
+
+  @override
+  String get settingsSectionContactDetails => 'Contact details';
+
+  @override
+  String get settingsSectionLegal => 'Legal pages';
+
+  @override
+  String get settingsSectionDownload => 'Customer app download';
+
+  @override
+  String get settingsSectionCodes => 'Codes by e-mail';
+
+  @override
+  String get settingsSectionCustomerAccounts => 'Customer accounts';
+
+  @override
+  String get settingsSectionCountry => 'Country';
+
+  @override
+  String get settingsSectionOther => 'Other';
+
+  @override
+  String get settingNone => 'None';
+
+  @override
+  String get settingNever => 'Never';
+
+  @override
+  String get settingNoLimit => 'No limit';
+
+  @override
+  String get kmPerHourAbbr => 'km/h';
+
+  @override
+  String get secondsAbbr => 's';
+
+  @override
+  String daysUnit(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get enterNumber => 'Enter a number';
+
+  @override
+  String get enterPointAmounts => 'Enter whole numbers separated by commas, for example 100, 200, 500';
+
+  @override
+  String get settingGooglePlayUrlName => 'Google Play link';
+
+  @override
+  String get settingGooglePlayUrlRole => 'The customer app on Google Play';
+
+  @override
+  String get settingGooglePlayUrlHelp => 'The page of the customer app on Google Play. Once it is set, the website\'s home page shows a Google Play button. Leave it empty until the app is published, so no one is sent to a page that does not exist.';
+
+  @override
+  String get settingCustomerApkPathName => 'Customer app file (APK)';
+
+  @override
+  String get settingCustomerApkPathRole => 'What the website\'s download button and the app\'s update button download';
+
+  @override
+  String get settingCustomerApkPathHelp => 'Where the customer app\'s file is on the server, for example downloads/Hanya.apk: only a file of the downloads folder is accepted, and visitors save it under that name. The website shows its download button once the file is there.';
+
+  @override
+  String get homeDailyWork => 'Daily work';
+
+  @override
+  String get homeOffers => 'Offers';
+
+  @override
+  String get homePlaces => 'Places & products';
+
+  @override
+  String get homePlatform => 'Platform';
+
+  @override
+  String get homeMyApp => 'My app';
 }

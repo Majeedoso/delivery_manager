@@ -79,16 +79,16 @@ class AppRoutes {
   // the coupons')
   static const String deliveryAreas = '/delivery-areas';
 
-  // The price per metre by hour (Settings → Delivery)
+  // The price per metre by hour (Platform settings → Delivery fee)
   static const String deliveryFeeSessions = '/delivery-fee-sessions';
 
-  // The extra of each amount of rain (Settings → Delivery)
+  // The extra of each amount of rain (Platform settings → Delivery fee)
   static const String rainFee = '/rain-fee';
 
   // Each other app Online, Offline or Preview (home)
   static const String appsStatus = '/apps-status';
 
-  // Each restaurant's and each driver's own commission (Settings → Financials)
+  // Each restaurant's and each driver's own commission (Platform settings → Commissions)
   static const String restaurantCommissions = '/restaurant-commissions';
   static const String driverCommissions = '/driver-commissions';
 

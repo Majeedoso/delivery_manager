@@ -23,10 +23,12 @@ void main() {
     };
   }
 
+  // Not after a plural's form: "=1{day}" is a word, "{day}" a placeholder
+  const notAForm = r'(?<!=\d|one|two|few|many|other)';
   Set<String> placeholders(Object? message) =>
       // A name, then "," (plural/select) or "}": not a plural's "{1 item}"
       RegExp(
-        r'\{([A-Za-z_]\w*)\s*[,}]',
+        notAForm + r'\{([A-Za-z_]\w*)\s*[,}]',
       ).allMatches('$message').map((m) => m[1]!).toSet();
 
   final template = messages('en');
@@ -157,7 +159,7 @@ void main() {
         // A placeholder's name is no word: "زيادة {amount} {currency}" is
         // the Arabic of "+{amount} {currency}"
         String words(Object? text) =>
-            '$text'.replaceAll(RegExp(r'\{\w+\}'), '');
+            '$text'.replaceAll(RegExp(notAForm + r'\{\w+\}'), '');
         String letters(Object? text) =>
             words(text).toLowerCase().replaceAll(RegExp('[^a-z]'), '');
         final english = [
@@ -263,6 +265,7 @@ const _sameInFrench = {
   'statisticsPerformance',
   'minutesAbbr',
   'campaignCodes',
+  'settingsTopicCommissions',
   // A restaurant's menu and its options
   'placeMenu',
   'menuOptions',

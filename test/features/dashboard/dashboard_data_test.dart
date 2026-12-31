@@ -222,7 +222,7 @@ void main() {
           category: 'delivery',
           search: null,
           page: 1,
-          perPage: 50,
+          perPage: 100,
         ),
       ).thenAnswer((_) async => Right(page([fee]))),
       build: build,
@@ -246,7 +246,7 @@ void main() {
             category: null,
             search: null,
             page: 1,
-            perPage: 50,
+            perPage: 100,
           ),
         ).thenAnswer((_) async => Right(page([fee], last: 2)));
         when(
@@ -254,7 +254,7 @@ void main() {
             category: null,
             search: null,
             page: 2,
-            perPage: 50,
+            perPage: 100,
           ),
         ).thenAnswer((_) async => Right(page([email], current: 2, last: 2)));
       },

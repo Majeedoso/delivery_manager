@@ -104,6 +104,7 @@ flutter:
     - .env
     - .env.production
     - assets/images/
+    - assets/images/fluent/
 
 # Native splash screen configuration
 # Android 12+ plays res/drawable/hanya_splash_orange.xml instead (test/app/native_splash_test.dart): after :create, put it back in values-v31 and values-night-v31

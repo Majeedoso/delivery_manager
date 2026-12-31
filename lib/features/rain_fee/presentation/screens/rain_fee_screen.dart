@@ -17,7 +17,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// forecasts rain at the centre of the customer's delivery zone, the fee gets
 /// the extra of the highest level the rain reaches. The page shows each zone
 /// now, overrides the forecast for a few hours (at once), and edits the
-/// levels, sent together with one Save. The switch is a Delivery setting,
+/// levels, sent together with one Save. The switch is a platform setting,
 /// whose page leads here.
 class RainFeeScreen extends StatefulWidget {
   const RainFeeScreen({super.key});

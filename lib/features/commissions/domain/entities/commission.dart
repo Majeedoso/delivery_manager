@@ -7,7 +7,7 @@ import 'package:equatable/equatable.dart';
 enum CommissionParty { restaurants, drivers }
 
 /// A restaurant's or a driver's commission. Its own rate is agreed with the
-/// manager; without one it pays the global rate (Settings → Financials). 0 is
+/// manager; without one it pays the global rate (Platform settings → Commissions). 0 is
 /// a rate: no commission at all.
 class Commission extends Equatable {
   /// The restaurant's id, or the driver's user id.

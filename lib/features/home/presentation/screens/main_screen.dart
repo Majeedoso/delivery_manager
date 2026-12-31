@@ -67,326 +67,150 @@ class _MainScreenState extends State<MainScreen> {
       );
     }
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: Padding(
-              padding: MaterialTheme.getPaddingLarge(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Main Action Buttons
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: MaterialTheme.getSpacing('spacingGrid').w,
-                    runSpacing: MaterialTheme.getSpacing('spacingGrid').w * 3,
-                    children: [
-                      // Bank Container
-                      _buildBankContainer(context),
+    final l10n = AppLocalizations.of(context)!;
+    return SingleChildScrollView(
+      physics: const ClampingScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildGroup(context, l10n.homeDailyWork, [
+            (l10n.orders, 'assets/images/orders.ico', AppRoutes.orders),
+            (l10n.bank, 'assets/images/bank.ico', AppRoutes.bank),
+            (
+              l10n.statistics,
+              'assets/images/statistics.ico',
+              AppRoutes.statistics,
+            ),
+          ]),
+          _buildGroup(context, l10n.homeOffers, [
+            (l10n.coupons, 'assets/images/coupons.ico', AppRoutes.coupons),
+            (
+              l10n.campaigns,
+              'assets/images/fluent/megaphone.png',
+              AppRoutes.campaigns,
+            ),
+          ]),
+          _buildGroup(context, l10n.homePlaces, [
+            // Their menus, and which ones are hidden from customers
+            (
+              l10n.placesTitle,
+              'assets/images/fluent/convenience_store.png',
+              AppRoutes.places,
+            ),
+            // The pictures of the customer's home
+            (
+              l10n.kinds,
+              'assets/images/fluent/card_index_dividers.png',
+              AppRoutes.kinds,
+            ),
+            // The products the shops choose from
+            (
+              l10n.catalog,
+              'assets/images/fluent/package.png',
+              AppRoutes.catalog,
+            ),
+          ]),
+          _buildGroup(context, l10n.homePlatform, [
+            (
+              l10n.userManagement,
+              'assets/images/user_management.ico',
+              AppRoutes.users,
+            ),
+            // Where customers can order
+            (
+              l10n.deliveryAreas,
+              'assets/images/fluent/round_pushpin.png',
+              AppRoutes.deliveryAreas,
+            ),
+            (
+              l10n.dashboard,
+              'assets/images/fluent/control_knobs.png',
+              AppRoutes.dashboard,
+            ),
+            // The other apps Online, Offline or Preview
+            (
+              l10n.appsStatus,
+              'assets/images/fluent/mobile_phone.png',
+              AppRoutes.appsStatus,
+            ),
+          ]),
+          _buildGroup(context, l10n.homeMyApp, [
+            (l10n.profile, 'assets/images/profile.ico', AppRoutes.profile),
+            (l10n.settings, 'assets/images/settings.ico', AppRoutes.settings),
+            (l10n.aboutApp, 'assets/images/info.ico', AppRoutes.about),
+          ]),
+        ],
+      ),
+    );
+  }
 
-                      // Statistics Container
-                      _buildStatisticsContainer(context),
-
-                      // Every order, and each one's timeline
-                      _buildOrdersContainer(context),
-
-                      // Coupons Container
-                      _buildCouponsContainer(context),
-
-                      // Advertising campaigns: what their codes brought
-                      _buildIconContainer(
-                        context,
-                        title: AppLocalizations.of(context)!.campaigns,
-                        iconData: Icons.campaign_outlined,
-                        onTap: () =>
-                            Navigator.of(context).pushNamed(AppRoutes.campaigns),
-                      ),
-
-                      // The products the shops choose from
-                      _buildIconContainer(
-                        context,
-                        title: AppLocalizations.of(context)!.catalog,
-                        iconData: Icons.inventory_2_outlined,
-                        onTap: () =>
-                            Navigator.of(context).pushNamed(AppRoutes.catalog),
-                      ),
-
-                      // The other apps Online, Offline or Preview
-                      _buildIconContainer(
-                        context,
-                        title: AppLocalizations.of(context)!.appsStatus,
-                        iconData: Icons.power_settings_new,
-                        onTap: () => Navigator.of(
-                          context,
-                        ).pushNamed(AppRoutes.appsStatus),
-                      ),
-
-                      // The kinds of places on the customer's home
-                      _buildIconContainer(
-                        context,
-                        title: AppLocalizations.of(context)!.kinds,
-                        iconData: Icons.category_outlined,
-                        onTap: () =>
-                            Navigator.of(context).pushNamed(AppRoutes.kinds),
-                      ),
-
-                      // The restaurants and stores hidden from customers
-                      _buildIconContainer(
-                        context,
-                        title: AppLocalizations.of(context)!.placesTitle,
-                        iconData: Icons.visibility_outlined,
-                        onTap: () =>
-                            Navigator.of(context).pushNamed(AppRoutes.places),
-                      ),
-
-                      // Users Container
-                      _buildUsersContainer(context),
-
-                      // Dashboard Container
-                      _buildDashboardContainer(context),
-
-                      // Delivery zones: where customers can order
-                      _buildDeliveryAreasContainer(context),
-
-                      // Profile Container
-                      _buildProfileContainer(context),
-
-                      // Settings Container
-                      _buildSettingsContainer(context),
-
-                      // About Container
-                      _buildAboutContainer(context),
-                    ],
-                  ),
-                ],
+  /// Doors that go together under their title, three a row: each one's name,
+  /// its picture and the page it opens (the owner's ask, 2026-12-24).
+  Widget _buildGroup(
+    BuildContext context,
+    String title,
+    List<(String, String, String)> doors,
+  ) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: LayoutBuilder(
+        builder: (context, constraints) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
               ),
             ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildProfileContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.profile,
-      iconPath: 'assets/images/profile.ico',
-      onTap: () => _navigateToProfile(context),
-    );
-  }
-
-  Widget _buildSettingsContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.settings,
-      iconPath: 'assets/images/settings.ico',
-      onTap: () => _navigateToSettings(context),
-    );
-  }
-
-  Widget _buildAboutContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.aboutApp,
-      iconPath: 'assets/images/info.ico',
-      onTap: () => _navigateToAbout(context),
-    );
-  }
-
-  Widget _buildIconContainer(
-    BuildContext context, {
-    required String title,
-    String iconPath = '',
-    IconData? iconData,
-    bool countsPayments = false,
-    required VoidCallback onTap,
-  }) {
-    final icon = _buildIcon(context, iconPath, iconData: iconData);
-    return SizedBox(
-      width: MaterialTheme.getSpacing('containerWidthLarge').w,
-      height: MaterialTheme.getSpacing('containerWidthLarge').w,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: MaterialTheme.getBorderRadiusButton(),
-        ),
-        child: InkWell(
-          borderRadius: MaterialTheme.getBorderRadiusButton(),
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 0.2.h),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
+            const SizedBox(height: 4),
+            Wrap(
               children: [
-                // Fixed height for icon area to ensure alignment
-                SizedBox(
-                  height:
-                      MaterialTheme.getSpacing('containerWidthMedium').w * 1.05,
-                  child: Center(
-                    child: countsPayments
-                        ? WaitingPaymentsBadge(child: icon)
-                        : icon,
+                for (final (name, picture, route) in doors)
+                  SizedBox(
+                    width: (constraints.maxWidth / 3).floorToDouble(),
+                    child: _buildDoor(context, name, picture, route),
                   ),
-                ),
-                SizedBox(height: 0.1.h),
-                // Fixed height for text area to ensure first line alignment
-                Flexible(
-                  child: SizedBox(
-                    height:
-                        Theme.of(context).textTheme.titleMedium?.fontSize !=
-                            null
-                        ? Theme.of(context).textTheme.titleMedium!.fontSize! *
-                              2.8
-                        : 48,
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 1.w),
-                        child: Text(
-                          title,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.visible,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
               ],
             ),
-          ),
+          ],
         ),
       ),
     );
   }
 
-  void _navigateToProfile(BuildContext context) {
-    Navigator.of(context).pushNamed('/profile');
-  }
-
-  void _navigateToSettings(BuildContext context) {
-    Navigator.of(context).pushNamed('/settings');
-  }
-
-  void _navigateToAbout(BuildContext context) {
-    Navigator.of(context).pushNamed('/about');
-  }
-
-  Widget _buildBankContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.bank,
-      iconPath: 'assets/images/bank.ico',
-      countsPayments: true,
-      onTap: () => _navigateToBank(context),
-    );
-  }
-
-  Widget _buildStatisticsContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.statistics,
-      iconPath: 'assets/images/statistics.ico',
-      onTap: () => _navigateToStatistics(context),
-    );
-  }
-
-  Widget _buildOrdersContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.orders,
-      iconPath: 'assets/images/orders.ico',
-      onTap: () => Navigator.of(context).pushNamed(AppRoutes.orders),
-    );
-  }
-
-  Widget _buildCouponsContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.coupons,
-      iconPath: 'assets/images/coupons.ico',
-      onTap: () => _navigateToCoupons(context),
-    );
-  }
-
-  void _navigateToBank(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.bank);
-  }
-
-  void _navigateToStatistics(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.statistics);
-  }
-
-  void _navigateToCoupons(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.coupons);
-  }
-
-  Widget _buildUsersContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.userManagement,
-      iconPath: 'assets/images/user_management.ico',
-      onTap: () => _navigateToUsers(context),
-    );
-  }
-
-  void _navigateToUsers(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.users);
-  }
-
-  Widget _buildDashboardContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.dashboard,
-      iconData: Icons.tune,
-      onTap: () => _navigateToDashboard(context),
-    );
-  }
-
-  Widget _buildDeliveryAreasContainer(BuildContext context) {
-    return _buildIconContainer(
-      context,
-      title: AppLocalizations.of(context)!.deliveryAreas,
-      iconData: Icons.map_outlined,
-      onTap: () => Navigator.of(context).pushNamed(AppRoutes.deliveryAreas),
-    );
-  }
-
-  void _navigateToDashboard(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.dashboard);
-  }
-
-  Widget _buildIcon(BuildContext context, String iconPath, {IconData? iconData}) {
-    if (iconData != null) {
-      return Icon(
-        iconData,
-        size: MaterialTheme.getSpacing('containerWidthMedium').w * 1.05,
-        color: Theme.of(context).colorScheme.onSurface,
-      );
-    }
-    return Image.asset(
-      iconPath,
-      width: MaterialTheme.getSpacing('containerWidthMedium').w * 1.05,
-      height: MaterialTheme.getSpacing('containerWidthMedium').w * 1.05,
-      fit: BoxFit.contain,
-      errorBuilder: (context, error, stackTrace) {
-        // Fallback to Material icon if asset is missing
-        return Icon(
-          Icons.error_outline,
-          size: MaterialTheme.getSpacing('containerWidthMedium').w * 1.05,
-          color: Theme.of(context).colorScheme.onSurface,
-        );
-      },
+  Widget _buildDoor(
+    BuildContext context,
+    String name,
+    String picture,
+    String route,
+  ) {
+    final icon = Image.asset(picture, width: 17.w, height: 17.w);
+    return InkWell(
+      borderRadius: MaterialTheme.getBorderRadiusButton(),
+      onTap: () => Navigator.of(context).pushNamed(route),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
+        child: Column(
+          children: [
+            // The payments that wait are counted on the Bank
+            route == AppRoutes.bank ? WaitingPaymentsBadge(child: icon) : icon,
+            const SizedBox(height: 6),
+            Text(
+              name,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+                // Or "Management" is broken in two on a small phone
+                fontSize: 16.sp,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

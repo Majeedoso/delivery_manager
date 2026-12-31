@@ -130,6 +130,34 @@ void main() {
     }
   });
 
+  // The owner's ask, 2026-12-24: what goes together in one place
+  testWidgets('the doors stand under their titles', (tester) async {
+    await pump(tester);
+
+    double top(String text) => tester.getTopLeft(find.text(text)).dy;
+    final titles = [
+      en.homeDailyWork,
+      en.homeOffers,
+      en.homePlaces,
+      en.homePlatform,
+      en.homeMyApp,
+    ];
+    for (final (index, doors) in [
+      [en.orders, en.bank, en.statistics],
+      [en.coupons, en.campaigns],
+      [en.placesTitle, en.kinds, en.catalog],
+      [en.userManagement, en.deliveryAreas, en.dashboard, en.appsStatus],
+      [en.profile, en.settings, en.aboutApp],
+    ].indexed) {
+      for (final door in doors) {
+        expect(top(door), greaterThan(top(titles[index])), reason: door);
+        if (index + 1 < titles.length) {
+          expect(top(door), lessThan(top(titles[index + 1])), reason: door);
+        }
+      }
+    }
+  });
+
   // The owner's choice, 2026-12-31: nothing told the manager that a payment
   // waited for an answer
   group('the payments that wait', () {
@@ -224,7 +252,7 @@ void main() {
         'Kinds of places',
         'Restaurants & Stores',
         'User Management',
-        'Dashboard',
+        'Platform settings',
         'Delivery Zones',
       ]) {
         if (english == l10n.coupons) continue; // French says "Coupons" too
@@ -263,10 +291,11 @@ void main() {
     expectReadable(tester);
   });
 
-  for (final locale in const [Locale('fr'), Locale('ar')]) {
+  for (final locale in const [Locale('en'), Locale('fr'), Locale('ar')]) {
     testWidgets('fits a phone in ${locale.languageCode}', (tester) async {
       await pump(tester, locale: locale);
 
+      expectWholeWords(tester);
       expect(tester.takeException(), isNull);
     });
   }

@@ -1521,15 +1521,11 @@
   "@driversTab": {
     "description": "Drivers tab label in ratings screen"
   },
-  "dashboard": "Dashboard",
+  "dashboard": "Platform settings",
   "failedToLoadSettings": "Failed to load settings",
   "noSettingsFound": "No settings found",
-  "noSettingsInThisCategory": "No settings in this category",
   "settingUpdatedSuccessfully": "Setting updated successfully",
   "emptyInParentheses": "(empty)",
-  "currentValue": "Current value",
-  "keyLabel": "Key",
-  "editValue": "Edit value",
   "newValue": "New value",
   "invalidRouteArguments": "Invalid route arguments",
   "invalidAppVersionArgument": "Invalid app version argument",
@@ -1631,55 +1627,7 @@
       "count": {"type": "int"}
     }
   },
-  "settingsCategoryDelivery": "Delivery",
-  "@settingsCategoryDelivery": {
-    "description": "A group of platform settings on the manager's dashboard"
-  },
-  "settingsCategoryFinancials": "Financials",
-  "@settingsCategoryFinancials": {
-    "description": "A group of platform settings on the manager's dashboard"
-  },
-  "settingsCategoryCustomersOrders": "Customers & Orders",
-  "@settingsCategoryCustomersOrders": {
-    "description": "A group of platform settings on the manager's dashboard"
-  },
-  "settingsCategoryLoyaltyPromotions": "Loyalty & Promotions",
-  "@settingsCategoryLoyaltyPromotions": {
-    "description": "A group of platform settings on the manager's dashboard"
-  },
-  "settingsCategoryAccountsSecurity": "Accounts & Security",
-  "@settingsCategoryAccountsSecurity": {
-    "description": "A group of platform settings on the manager's dashboard"
-  },
-  "settingsCategoryApiIntegrations": "API & Integrations",
-  "@settingsCategoryApiIntegrations": {
-    "description": "A group of platform settings on the manager's dashboard"
-  },
-  "settingsCategoryLegalContact": "Legal & Contact",
-  "@settingsCategoryLegalContact": {
-    "description": "A group of platform settings on the manager's dashboard"
-  },
-  "settingTypeText": "Text",
-  "@settingTypeText": {
-    "description": "The kind of value a platform setting holds"
-  },
-  "settingTypeWhole": "Whole number",
-  "@settingTypeWhole": {
-    "description": "The kind of value a platform setting holds"
-  },
-  "settingTypeNumber": "Number",
-  "@settingTypeNumber": {
-    "description": "The kind of value a platform setting holds"
-  },
-  "settingTypeYesNo": "Yes or no",
-  "@settingTypeYesNo": {
-    "description": "The kind of value a platform setting holds"
-  },
-  "settingTypeList": "List (JSON)",
-  "@settingTypeList": {
-    "description": "The kind of value a platform setting holds"
-  },
-  "settingSystemManagerOrderPercentageName": "Commission on orders (%)",
+  "settingSystemManagerOrderPercentageName": "Commission on orders",
   "@settingSystemManagerOrderPercentageName": {
     "description": "The platform setting system_manager_order_percentage: its name"
   },
@@ -1691,7 +1639,7 @@
   "@settingSystemManagerOrderPercentageHelp": {
     "description": "The platform setting system_manager_order_percentage: its how it works"
   },
-  "settingSystemManagerDeliveryFeePercentageName": "Share of the delivery fee (%)",
+  "settingSystemManagerDeliveryFeePercentageName": "Share of the delivery fee",
   "@settingSystemManagerDeliveryFeePercentageName": {
     "description": "The platform setting system_manager_delivery_fee_percentage: its name"
   },
@@ -1811,7 +1759,7 @@
   "@settingPricePerMeterHelp": {
     "description": "The platform setting price_per_meter: its how it works"
   },
-  "settingMaxDeliveryDistanceKmName": "Maximum delivery distance (km)",
+  "settingMaxDeliveryDistanceKmName": "Maximum delivery distance",
   "@settingMaxDeliveryDistanceKmName": {
     "description": "The platform setting max_delivery_distance_km: its name"
   },
@@ -1823,7 +1771,7 @@
   "@settingMaxDeliveryDistanceKmHelp": {
     "description": "The platform setting max_delivery_distance_km: its how it works"
   },
-  "settingAverageCitySpeedKmhName": "City speed (km/h)",
+  "settingAverageCitySpeedKmhName": "City speed",
   "@settingAverageCitySpeedKmhName": {
     "description": "The platform setting average_city_speed_kmh: its name"
   },
@@ -1835,7 +1783,7 @@
   "@settingAverageCitySpeedKmhHelp": {
     "description": "The platform setting average_city_speed_kmh: its how it works"
   },
-  "settingAverageHighwaySpeedKmhName": "Highway speed (km/h)",
+  "settingAverageHighwaySpeedKmhName": "Highway speed",
   "@settingAverageHighwaySpeedKmhName": {
     "description": "The platform setting average_highway_speed_kmh: its name"
   },
@@ -1847,7 +1795,7 @@
   "@settingAverageHighwaySpeedKmhHelp": {
     "description": "The platform setting average_highway_speed_kmh: its how it works"
   },
-  "settingCityHighwayTransitionKmName": "City-to-highway distance (km)",
+  "settingCityHighwayTransitionKmName": "City-to-highway distance",
   "@settingCityHighwayTransitionKmName": {
     "description": "The platform setting city_highway_transition_km: its name"
   },
@@ -1871,11 +1819,11 @@
   "@settingCurrencyHelp": {
     "description": "The platform setting currency: its how it works"
   },
-  "settingBirthdayGiftEnabledName": "Birthday gift",
+  "settingBirthdayGiftEnabledName": "Offer the birthday order",
   "@settingBirthdayGiftEnabledName": {
     "description": "The platform setting birthday_gift_enabled: its name"
   },
-  "settingBirthdayGiftEnabledRole": "On or off",
+  "settingBirthdayGiftEnabledRole": "Once a year, up to the cap",
   "@settingBirthdayGiftEnabledRole": {
     "description": "The platform setting birthday_gift_enabled: its what it is for, in a line"
   },
@@ -1883,7 +1831,7 @@
   "@settingBirthdayGiftEnabledHelp": {
     "description": "The platform setting birthday_gift_enabled: its how it works"
   },
-  "settingBirthdayGiftCapName": "Birthday gift cap (DZD)",
+  "settingBirthdayGiftCapName": "Cap of the gift",
   "@settingBirthdayGiftCapName": {
     "description": "The platform setting birthday_gift_cap: its name"
   },
@@ -1895,7 +1843,7 @@
   "@settingBirthdayGiftCapHelp": {
     "description": "The platform setting birthday_gift_cap: its how it works"
   },
-  "settingCustomerRestaurantRadiusKmName": "Restaurant and store search radius (km)",
+  "settingCustomerRestaurantRadiusKmName": "Restaurant and store search radius",
   "@settingCustomerRestaurantRadiusKmName": {
     "description": "The platform setting customer_restaurant_radius_km: its name"
   },
@@ -1907,7 +1855,7 @@
   "@settingCustomerRestaurantRadiusKmHelp": {
     "description": "The platform setting customer_restaurant_radius_km: its how it works"
   },
-  "settingCustomerRestaurantPrefilterRadiusKmName": "Search pre-filter radius (km)",
+  "settingCustomerRestaurantPrefilterRadiusKmName": "Search pre-filter radius",
   "@settingCustomerRestaurantPrefilterRadiusKmName": {
     "description": "The platform setting customer_restaurant_prefilter_radius_km: its name"
   },
@@ -1943,7 +1891,7 @@
   "@settingTermsOfServiceUrlHelp": {
     "description": "The platform setting terms_of_service_url: its how it works"
   },
-  "settingMinOrderSchedulingMinutesName": "Scheduling notice (minutes)",
+  "settingMinOrderSchedulingMinutesName": "Scheduling notice",
   "@settingMinOrderSchedulingMinutesName": {
     "description": "The platform setting min_order_scheduling_minutes: its name"
   },
@@ -2003,7 +1951,7 @@
   "@settingRestaurantCustomerPhoneNever": {
     "description": "A choice of restaurant_customer_phone: on no order"
   },
-  "settingOtpValidityMinutesName": "Code validity (minutes)",
+  "settingOtpValidityMinutesName": "Code validity",
   "@settingOtpValidityMinutesName": {
     "description": "The platform setting otp_validity_minutes: its name"
   },
@@ -2015,7 +1963,7 @@
   "@settingOtpValidityMinutesHelp": {
     "description": "The platform setting otp_validity_minutes: its how it works"
   },
-  "settingOtpResendWaitSecondsName": "Wait before a new code (seconds)",
+  "settingOtpResendWaitSecondsName": "Wait before a new code",
   "@settingOtpResendWaitSecondsName": {
     "description": "The platform setting otp_resend_wait_seconds: its name"
   },
@@ -2087,7 +2035,7 @@
   "@settingMaxQuantityPerShopItemHelp": {
     "description": "The platform setting max_quantity_per_shop_item: its how it works"
   },
-  "settingAmountRoundingStepName": "Rounding step (DZD)",
+  "settingAmountRoundingStepName": "Rounding step",
   "@settingAmountRoundingStepName": {
     "description": "The platform setting amount_rounding_step: its name"
   },
@@ -2099,7 +2047,7 @@
   "@settingAmountRoundingStepHelp": {
     "description": "The platform setting amount_rounding_step: its how it works"
   },
-  "settingLoyaltyCouponValidityDaysName": "Loyalty coupon validity (days)",
+  "settingLoyaltyCouponValidityDaysName": "Loyalty coupon validity",
   "@settingLoyaltyCouponValidityDaysName": {
     "description": "The platform setting loyalty_coupon_validity_days: its name"
   },
@@ -2111,7 +2059,7 @@
   "@settingLoyaltyCouponValidityDaysHelp": {
     "description": "The platform setting loyalty_coupon_validity_days: its how it works"
   },
-  "settingDefaultDeliveryTimeMinutesName": "Default delivery time (minutes)",
+  "settingDefaultDeliveryTimeMinutesName": "Default delivery time",
   "@settingDefaultDeliveryTimeMinutesName": {
     "description": "The platform setting default_delivery_time_minutes: its name"
   },
@@ -2123,7 +2071,7 @@
   "@settingDefaultDeliveryTimeMinutesHelp": {
     "description": "The platform setting default_delivery_time_minutes: its how it works"
   },
-  "settingRouteCacheMinutesName": "Road distance kept (minutes)",
+  "settingRouteCacheMinutesName": "Time a distance is kept",
   "@settingRouteCacheMinutesName": {
     "description": "The platform setting route_cache_minutes: its name"
   },
@@ -2135,7 +2083,7 @@
   "@settingRouteCacheMinutesHelp": {
     "description": "The platform setting route_cache_minutes: its how it works"
   },
-  "settingMaxRouteLookupsPerDayName": "Road distances per day (Mapbox)",
+  "settingMaxRouteLookupsPerDayName": "Most per day",
   "@settingMaxRouteLookupsPerDayName": {
     "description": "The platform setting max_route_lookups_per_day: its name"
   },
@@ -2147,7 +2095,7 @@
   "@settingMaxRouteLookupsPerDayHelp": {
     "description": "The platform setting max_route_lookups_per_day: its how it works"
   },
-  "settingMaxRouteLookupsPerCustomerPerDayName": "Road distances per customer per day (Mapbox)",
+  "settingMaxRouteLookupsPerCustomerPerDayName": "Most per customer per day",
   "@settingMaxRouteLookupsPerCustomerPerDayName": {
     "description": "The platform setting max_route_lookups_per_customer_per_day: its name"
   },
@@ -2159,7 +2107,7 @@
   "@settingMaxRouteLookupsPerCustomerPerDayHelp": {
     "description": "The platform setting max_route_lookups_per_customer_per_day: its how it works"
   },
-  "settingNoDriverAlertMinutesName": "Order without a driver: minutes before each alert",
+  "settingNoDriverAlertMinutesName": "Time before each operator alert",
   "@settingNoDriverAlertMinutesName": {
     "description": "The platform setting no_driver_alert_minutes: its name"
   },
@@ -2195,7 +2143,7 @@
   "@settingDriverBonusEnabledHelp": {
     "description": "The platform setting driver_bonus_enabled: its how it works"
   },
-  "settingDriverBonusMaxPerOrderName": "Driver bonus: most per order (DZD)",
+  "settingDriverBonusMaxPerOrderName": "Most per order",
   "@settingDriverBonusMaxPerOrderName": {
     "description": "The platform setting driver_bonus_max_per_order: its name"
   },
@@ -2207,7 +2155,7 @@
   "@settingDriverBonusMaxPerOrderHelp": {
     "description": "The platform setting driver_bonus_max_per_order: its how it works"
   },
-  "settingDriverBonusMaxPerOperatorPerDayName": "Driver bonus: most per operator per day (DZD)",
+  "settingDriverBonusMaxPerOperatorPerDayName": "Most per operator per day",
   "@settingDriverBonusMaxPerOperatorPerDayName": {
     "description": "The platform setting driver_bonus_max_per_operator_per_day: its name"
   },
@@ -2219,7 +2167,7 @@
   "@settingDriverBonusMaxPerOperatorPerDayHelp": {
     "description": "The platform setting driver_bonus_max_per_operator_per_day: its how it works"
   },
-  "settingDriverBonusMaxPerDayName": "Driver bonus: most per day, all operators (DZD)",
+  "settingDriverBonusMaxPerDayName": "Most per day, all operators",
   "@settingDriverBonusMaxPerDayName": {
     "description": "The platform setting driver_bonus_max_per_day: its name"
   },
@@ -2291,7 +2239,7 @@
   "@settingBestSellerCountHelp": {
     "description": "The platform setting best_seller_count: its how it works"
   },
-  "settingBestSellerDaysName": "Best seller period (days)",
+  "settingBestSellerDaysName": "Best seller period",
   "@settingBestSellerDaysName": {
     "description": "The platform setting best_seller_days: its name"
   },
@@ -2315,11 +2263,11 @@
   "@settingBestSellerMinOrdersHelp": {
     "description": "The platform setting best_seller_min_orders: its how it works"
   },
-  "settingLoyaltyEnabledName": "Loyalty points",
+  "settingLoyaltyEnabledName": "Customers earn points",
   "@settingLoyaltyEnabledName": {
     "description": "The platform setting loyalty_enabled: its name"
   },
-  "settingLoyaltyEnabledRole": "On or off",
+  "settingLoyaltyEnabledRole": "On each delivered order, to spend on coupons",
   "@settingLoyaltyEnabledRole": {
     "description": "The platform setting loyalty_enabled: its what it is for, in a line"
   },
@@ -2339,11 +2287,11 @@
   "@settingLoyaltyEarnRateHelp": {
     "description": "The platform setting loyalty_earn_rate: its how it works"
   },
-  "settingLoyaltyRedeemRateName": "DZD per point spent",
+  "settingLoyaltyRedeemRateName": "Value of a point",
   "@settingLoyaltyRedeemRateName": {
     "description": "The platform setting loyalty_redeem_rate: its name"
   },
-  "settingLoyaltyRedeemRateRole": "What a point is worth",
+  "settingLoyaltyRedeemRateRole": "When a customer spends it on a coupon",
   "@settingLoyaltyRedeemRateRole": {
     "description": "The platform setting loyalty_redeem_rate: its what it is for, in a line"
   },
@@ -2371,7 +2319,7 @@
   "@settingLoyaltyTiersRole": {
     "description": "The platform setting loyalty_tiers: its what it is for, in a line"
   },
-  "settingLoyaltyTiersHelp": "The exact point amounts a customer can spend at once, as a JSON list of whole numbers, for example [100, 500, 1000, 2000]. The customer app offers only these. Each should be at least the minimum points to spend.",
+  "settingLoyaltyTiersHelp": "The exact point amounts a customer can spend at once: whole numbers separated by commas, for example 100, 500, 1000, 2000. The customer app offers only these. Each should be at least the minimum points to spend.",
   "@settingLoyaltyTiersHelp": {
     "description": "The platform setting loyalty_tiers: its how it works"
   },
@@ -2714,11 +2662,11 @@
   },
   "restaurantCommissions": "Restaurant and store commissions",
   "@restaurantCommissions": {
-    "description": "The manager's page of each restaurant's commission, and its entry on Settings → Financials"
+    "description": "The manager's page of each restaurant's commission, and its entry on Platform settings → Commissions"
   },
   "restaurantCommissionsEntryHint": "A rate agreed with a restaurant or a store, instead of the global one",
   "@restaurantCommissionsEntryHint": {
-    "description": "Under the entry to the restaurant commissions page, on Settings → Financials"
+    "description": "Under the entry to the restaurant commissions page, on Platform settings → Commissions"
   },
   "restaurantCommissionsHelp": "A restaurant or a store without a rate of its own pays the global one. 0 means no commission. A change applies to the orders placed after it.",
   "@restaurantCommissionsHelp": {
@@ -2772,11 +2720,11 @@
   },
   "driverCommissions": "Driver commissions",
   "@driverCommissions": {
-    "description": "The manager's page of each driver's commission on the delivery fee, and its entry on Settings → Financials"
+    "description": "The manager's page of each driver's commission on the delivery fee, and its entry on Platform settings → Commissions"
   },
   "driverCommissionsEntryHint": "A rate agreed with a driver, instead of the global one",
   "@driverCommissionsEntryHint": {
-    "description": "Under the entry to the driver commissions page, on Settings → Financials"
+    "description": "Under the entry to the driver commissions page, on Platform settings → Commissions"
   },
   "driverCommissionsHelp": "A driver without a rate of their own pays the global one on each delivery fee. 0 means no commission. A change applies to the orders they take after it.",
   "@driverCommissionsHelp": {
@@ -3904,13 +3852,13 @@
   },
   "deliveryFeeSessions": "Delivery fee by hour",
   "@deliveryFeeSessions": {
-    "description": "The delivery fee by hour page and its card in the Delivery settings: hour sessions with their own price per metre"
+    "description": "The delivery fee by hour page and its door on Platform settings → Delivery fee: hour sessions with their own price per metre"
   },
   "deliveryFeeSessionsEntryHint": "A different price per metre at the hours you choose",
   "@deliveryFeeSessionsEntryHint": {
-    "description": "The Delivery settings: under the card that opens the delivery fee by hour page"
+    "description": "Platform settings → Delivery fee: under the door that opens the delivery fee by hour page"
   },
-  "deliveryFeeSessionsHelp": "At the hours of a slot switched on, each metre of road costs the slot's price; at other hours, the price per metre of the Delivery settings. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.",
+  "deliveryFeeSessionsHelp": "At the hours of a slot switched on, each metre of road costs the slot's price; at other hours, the usual price per metre. A scheduled order pays the price of the hour it is delivered. Switch a slot off to keep it for later.",
   "@deliveryFeeSessionsHelp": {
     "description": "The delivery fee by hour page: what the slots do"
   },
@@ -3998,13 +3946,13 @@
   },
   "rainFee": "Delivery fee in rain",
   "@rainFee": {
-    "description": "The delivery fee in rain page and its card in the Delivery settings: a fixed extra while rain is forecast"
+    "description": "The delivery fee in rain page and its door on Platform settings → Delivery fee: a fixed extra while rain is forecast"
   },
   "rainFeeEntryHint": "A fixed extra while rain is forecast",
   "@rainFeeEntryHint": {
-    "description": "The Delivery settings: under the card that opens the delivery fee in rain page"
+    "description": "Platform settings → Delivery fee: under the door that opens the delivery fee in rain page"
   },
-  "rainFeeOff": "Rain prices are switched off: deliveries cost the usual fee. Switch them on in the Delivery settings.",
+  "rainFeeOff": "Rain prices are switched off: deliveries cost the usual fee. Switch them on in Platform settings, under Delivery Fee.",
   "@rainFeeOff": {
     "description": "The delivery fee in rain page: the banner while the rain_fee_enabled setting is off"
   },
@@ -4426,7 +4374,7 @@
   "@settingWaitForDriverBeforePreparingHelp": {
     "description": "Setting: how it works"
   },
-  "settingNoDriverCustomerMinutesName": "No driver yet: minutes before the customer is told",
+  "settingNoDriverCustomerMinutesName": "Time before the customer is told",
   "@settingNoDriverCustomerMinutesName": {
     "description": "Setting: its name"
   },
@@ -4438,11 +4386,11 @@
   "@settingNoDriverCustomerMinutesHelp": {
     "description": "Setting: how it works"
   },
-  "settingMaxDeliveryFeeAddedName": "Most a customer can add to the delivery fee (DZD)",
+  "settingMaxDeliveryFeeAddedName": "Most a customer can add",
   "@settingMaxDeliveryFeeAddedName": {
     "description": "Setting: its name"
   },
-  "settingMaxDeliveryFeeAddedRole": "For one order, all the customer's additions together",
+  "settingMaxDeliveryFeeAddedRole": "To one order's delivery fee, all the customer's additions together",
   "@settingMaxDeliveryFeeAddedRole": {
     "description": "Setting: what it is for, in a line"
   },
@@ -4450,7 +4398,7 @@
   "@settingMaxDeliveryFeeAddedHelp": {
     "description": "Setting: how it works"
   },
-  "settingScheduledDeliveryOpensMinutesName": "Delivery for later: opens before its hour (minutes)",
+  "settingScheduledDeliveryOpensMinutesName": "Delivery opens before its hour",
   "@settingScheduledDeliveryOpensMinutesName": {
     "description": "Setting: its name"
   },
@@ -4462,7 +4410,7 @@
   "@settingScheduledDeliveryOpensMinutesHelp": {
     "description": "Setting: how it works"
   },
-  "settingNoDriverCancelMinutesName": "No driver: minutes before the order is cancelled",
+  "settingNoDriverCancelMinutesName": "Time before the order is cancelled",
   "@settingNoDriverCancelMinutesName": {
     "description": "Setting: its name"
   },
@@ -4474,7 +4422,7 @@
   "@settingNoDriverCancelMinutesHelp": {
     "description": "Setting: how it works"
   },
-  "settingStuckOrderReminderMinutesName": "Late order: minutes between reminders",
+  "settingStuckOrderReminderMinutesName": "Time between reminders",
   "@settingStuckOrderReminderMinutesName": {
     "description": "Setting: its name"
   },
@@ -4486,7 +4434,7 @@
   "@settingStuckOrderReminderMinutesHelp": {
     "description": "Setting: how it works"
   },
-  "settingStuckOrderMaxRemindersName": "Late order: number of reminders",
+  "settingStuckOrderMaxRemindersName": "Number of reminders",
   "@settingStuckOrderMaxRemindersName": {
     "description": "Setting: its name"
   },
@@ -4498,7 +4446,7 @@
   "@settingStuckOrderMaxRemindersHelp": {
     "description": "Setting: how it works"
   },
-  "settingStuckOrderOperatorMinutesName": "Late order: minutes between operator alerts",
+  "settingStuckOrderOperatorMinutesName": "Time between operator alerts",
   "@settingStuckOrderOperatorMinutesName": {
     "description": "Setting: its name"
   },
@@ -4510,7 +4458,7 @@
   "@settingStuckOrderOperatorMinutesHelp": {
     "description": "Setting: how it works"
   },
-  "settingStuckOrderMaxOperatorAlertsName": "Late order: number of operator alerts",
+  "settingStuckOrderMaxOperatorAlertsName": "Number of operator alerts",
   "@settingStuckOrderMaxOperatorAlertsName": {
     "description": "Setting: its name"
   },
@@ -4522,7 +4470,7 @@
   "@settingStuckOrderMaxOperatorAlertsHelp": {
     "description": "Setting: how it works"
   },
-  "settingStuckOrderCancelMinutesName": "Late order: minutes before cancelling",
+  "settingStuckOrderCancelMinutesName": "Time before cancelling",
   "@settingStuckOrderCancelMinutesName": {
     "description": "Setting: its name"
   },
@@ -4546,7 +4494,7 @@
   "@settingRestaurantAddsForDriverHelp": {
     "description": "Setting: how it works"
   },
-  "settingMaxRestaurantAddsForDriverName": "Most a restaurant or a store can add for the driver (DZD)",
+  "settingMaxRestaurantAddsForDriverName": "Most a restaurant or a store can add",
   "@settingMaxRestaurantAddsForDriverName": {
     "description": "Setting: its name"
   },
@@ -4558,7 +4506,7 @@
   "@settingMaxRestaurantAddsForDriverHelp": {
     "description": "Setting: how it works"
   },
-  "settingMaxNoDriverRemindersName": "Order without a driver: most reminders",
+  "settingMaxNoDriverRemindersName": "Most reminders to the operators",
   "@settingMaxNoDriverRemindersName": {
     "description": "Setting: its name"
   },
@@ -5077,7 +5025,7 @@
   "@itemUnavailable": {
     "description": "On the card of a dish or a product that cannot be ordered"
   },
-  "settingMissingItemAnswerMinutesName": "Missing dish: minutes to answer",
+  "settingMissingItemAnswerMinutesName": "Time to answer",
   "@settingMissingItemAnswerMinutesName": {
     "description": "The platform setting missing_item_answer_minutes: its name"
   },
@@ -5119,5 +5067,228 @@
   "alertCategoryPaymentsDescription": "Payments to confirm",
   "@alertCategoryPaymentsDescription": {
     "description": "What the app's alerts are, in the phone's settings"
+  },
+  "searchSettings": "Search a setting",
+  "@searchSettings": {
+    "description": "The hint of the search on the platform settings page"
+  },
+  "settingsTopicCommissions": "Commissions",
+  "@settingsTopicCommissions": {
+    "description": "A topic of the platform settings page"
+  },
+  "settingsTopicDistances": "Distances & maps",
+  "@settingsTopicDistances": {
+    "description": "A topic of the platform settings page"
+  },
+  "settingsTopicOffers": "Offers & loyalty",
+  "@settingsTopicOffers": {
+    "description": "A topic of the platform settings page"
+  },
+  "settingsTopicContact": "Contact & links",
+  "@settingsTopicContact": {
+    "description": "A topic of the platform settings page"
+  },
+  "settingsTopicGeneral": "General",
+  "@settingsTopicGeneral": {
+    "description": "A topic of the platform settings page"
+  },
+  "settingsSectionForEveryone": "For everyone",
+  "@settingsSectionForEveryone": {
+    "description": "A section of a topic of the platform settings: the two global commissions"
+  },
+  "settingsSectionAgreed": "Agreed rates",
+  "@settingsSectionAgreed": {
+    "description": "A section of a topic of the platform settings: the commissions agreed with one restaurant, store or driver"
+  },
+  "settingsSectionPrice": "Price",
+  "@settingsSectionPrice": {
+    "description": "A section of a topic of the platform settings: what makes the delivery fee"
+  },
+  "settingsSectionByHour": "By hour",
+  "@settingsSectionByHour": {
+    "description": "A section of a topic of the platform settings: the delivery fee at chosen hours"
+  },
+  "settingsSectionRain": "In the rain",
+  "@settingsSectionRain": {
+    "description": "A section of a topic of the platform settings: the delivery fee while rain is forecast"
+  },
+  "settingsSectionDeliveries": "Deliveries",
+  "@settingsSectionDeliveries": {
+    "description": "A section of a topic of the platform settings: the drivers at work"
+  },
+  "settingsSectionFindingDriver": "Finding a driver",
+  "@settingsSectionFindingDriver": {
+    "description": "A section of a topic of the platform settings: an order no driver has accepted yet"
+  },
+  "settingsSectionExtraForDriver": "Extra money",
+  "@settingsSectionExtraForDriver": {
+    "description": "A section of a topic of the platform settings: what the customer and the restaurant or store can add"
+  },
+  "settingsSectionBonus": "Platform bonus",
+  "@settingsSectionBonus": {
+    "description": "A section of a topic of the platform settings: the bonus an operator gives a driver"
+  },
+  "settingsSectionNewCustomers": "New customers",
+  "@settingsSectionNewCustomers": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionCustomerDetails": "Customer's details",
+  "@settingsSectionCustomerDetails": {
+    "description": "A section of a topic of the platform settings: their name and phone"
+  },
+  "settingsSectionOrderSize": "Order size",
+  "@settingsSectionOrderSize": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionScheduled": "Orders for later",
+  "@settingsSectionScheduled": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionMissingDish": "Missing dish",
+  "@settingsSectionMissingDish": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionLate": "Late orders",
+  "@settingsSectionLate": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionHowFar": "How far",
+  "@settingsSectionHowFar": {
+    "description": "A section of a topic of the platform settings: deliveries, search and zones"
+  },
+  "settingsSectionNoRoute": "Estimated time",
+  "@settingsSectionNoRoute": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionMap": "Map",
+  "@settingsSectionMap": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionRoads": "Road distances (Mapbox)",
+  "@settingsSectionRoads": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionLoyalty": "Loyalty points",
+  "@settingsSectionLoyalty": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionBirthday": "Birthday gift",
+  "@settingsSectionBirthday": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionCoupons": "Coupons on one order",
+  "@settingsSectionCoupons": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionBestSellers": "Best sellers",
+  "@settingsSectionBestSellers": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionContactDetails": "Contact details",
+  "@settingsSectionContactDetails": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionLegal": "Legal pages",
+  "@settingsSectionLegal": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionDownload": "Customer app download",
+  "@settingsSectionDownload": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionCodes": "Codes by e-mail",
+  "@settingsSectionCodes": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionCustomerAccounts": "Customer accounts",
+  "@settingsSectionCustomerAccounts": {
+    "description": "A section of a topic of the platform settings"
+  },
+  "settingsSectionCountry": "Country",
+  "@settingsSectionCountry": {
+    "description": "A section of a topic of the platform settings: the currency and the time zone"
+  },
+  "settingsSectionOther": "Other",
+  "@settingsSectionOther": {
+    "description": "A section of a topic of the platform settings: the settings added on the server since this app"
+  },
+  "settingNone": "None",
+  "@settingNone": {
+    "description": "A minimum or maximum delivery fee of 0: there is none"
+  },
+  "settingNever": "Never",
+  "@settingNever": {
+    "description": "A time before cancelling of 0: never cancelled"
+  },
+  "settingNoLimit": "No limit",
+  "@settingNoLimit": {
+    "description": "A number of reminders of 0: there is no limit"
+  },
+  "kmPerHourAbbr": "km/h",
+  "@kmPerHourAbbr": {
+    "description": "The unit of a speed, after the number"
+  },
+  "secondsAbbr": "s",
+  "@secondsAbbr": {
+    "description": "The unit of a time in seconds, after the number"
+  },
+  "daysUnit": "{count, plural, =1{day} other{days}}",
+  "@daysUnit": {
+    "description": "The unit of a time in days, after the number",
+    "placeholders": {
+      "count": {"type": "num"}
+    }
+  },
+  "enterNumber": "Enter a number",
+  "@enterNumber": {
+    "description": "Under a setting whose value is not a number"
+  },
+  "enterPointAmounts": "Enter whole numbers separated by commas, for example 100, 200, 500",
+  "@enterPointAmounts": {
+    "description": "Under the redemption tiers when they cannot be read"
+  },
+  "settingGooglePlayUrlName": "Google Play link",
+  "@settingGooglePlayUrlName": {
+    "description": "A platform setting's name"
+  },
+  "settingGooglePlayUrlRole": "The customer app on Google Play",
+  "@settingGooglePlayUrlRole": {
+    "description": "What the setting is for, in a line"
+  },
+  "settingGooglePlayUrlHelp": "The page of the customer app on Google Play. Once it is set, the website's home page shows a Google Play button. Leave it empty until the app is published, so no one is sent to a page that does not exist.",
+  "@settingGooglePlayUrlHelp": {
+    "description": "How the setting works"
+  },
+  "settingCustomerApkPathName": "Customer app file (APK)",
+  "@settingCustomerApkPathName": {
+    "description": "A platform setting's name"
+  },
+  "settingCustomerApkPathRole": "What the website's download button and the app's update button download",
+  "@settingCustomerApkPathRole": {
+    "description": "What the setting is for, in a line"
+  },
+  "settingCustomerApkPathHelp": "Where the customer app's file is on the server, for example downloads/Hanya.apk: only a file of the downloads folder is accepted, and visitors save it under that name. The website shows its download button once the file is there.",
+  "@settingCustomerApkPathHelp": {
+    "description": "How the setting works"
+  },
+  "homeDailyWork": "Daily work",
+  "@homeDailyWork": {
+    "description": "A group of doors on the manager's home"
+  },
+  "homeOffers": "Offers",
+  "@homeOffers": {
+    "description": "A group of doors on the manager's home"
+  },
+  "homePlaces": "Places & products",
+  "@homePlaces": {
+    "description": "A group of doors on the manager's home"
+  },
+  "homePlatform": "Platform",
+  "@homePlatform": {
+    "description": "A group of doors on the manager's home"
+  },
+  "homeMyApp": "My app",
+  "@homeMyApp": {
+    "description": "A group of doors on the manager's home"
   }
 }

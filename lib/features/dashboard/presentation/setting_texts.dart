@@ -1,3 +1,4 @@
+import 'package:delivery_manager/core/utils/amounts.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 /// A platform setting as the manager reads it, in the app's language: its
@@ -388,6 +389,16 @@ SettingTexts? settingTexts(AppLocalizations l10n, String key) => switch (key) {
     role: l10n.settingMaxCouponCategoriesRole,
     help: l10n.settingMaxCouponCategoriesHelp,
   ),
+  'google_play_url' => SettingTexts(
+    name: l10n.settingGooglePlayUrlName,
+    role: l10n.settingGooglePlayUrlRole,
+    help: l10n.settingGooglePlayUrlHelp,
+  ),
+  'customer_apk_path' => SettingTexts(
+    name: l10n.settingCustomerApkPathName,
+    role: l10n.settingCustomerApkPathRole,
+    help: l10n.settingCustomerApkPathHelp,
+  ),
   _ => null,
 };
 
@@ -407,28 +418,70 @@ Map<String, String>? settingChoices(AppLocalizations l10n, String key) =>
 String settingName(AppLocalizations l10n, String key) =>
     settingTexts(l10n, key)?.name ?? readableKey(key);
 
-/// A group of settings, by name.
-String settingCategoryName(AppLocalizations l10n, String category) =>
-    switch (category) {
-      'delivery' => l10n.settingsCategoryDelivery,
-      'financials' => l10n.settingsCategoryFinancials,
-      'customers_orders' => l10n.settingsCategoryCustomersOrders,
-      'loyalty_promotions' => l10n.settingsCategoryLoyaltyPromotions,
-      'accounts_security' => l10n.settingsCategoryAccountsSecurity,
-      'api_integrations' => l10n.settingsCategoryApiIntegrations,
-      'legal_contact' => l10n.settingsCategoryLegalContact,
-      _ => readableKey(category),
+/// The unit written after the number a setting holds, [count]; null for one
+/// without. The server's keys name theirs.
+String? settingUnit(AppLocalizations l10n, String key, num count) =>
+    switch (key) {
+      'fixed_delivery_fee' ||
+      'price_per_meter' ||
+      'minimum_delivery_fee' ||
+      'maximum_delivery_fee' ||
+      'amount_rounding_step' ||
+      'birthday_gift_cap' ||
+      'loyalty_redeem_rate' ||
+      'max_delivery_fee_added' ||
+      'max_restaurant_adds_for_driver' ||
+      'driver_bonus_max_per_order' ||
+      'driver_bonus_max_per_operator_per_day' ||
+      'driver_bonus_max_per_day' => l10n.currency,
+      _ when key.endsWith('_percentage') => '%',
+      _ when key.endsWith('_km') => l10n.km,
+      _ when key.endsWith('_kmh') => l10n.kmPerHourAbbr,
+      _ when key.endsWith('_minutes') => l10n.minutesAbbr,
+      _ when key.endsWith('_seconds') => l10n.secondsAbbr,
+      _ when key.endsWith('_days') => l10n.daysUnit(count),
+      _ => null,
     };
 
-/// The kind of value a setting holds, as the server names it.
-String settingTypeName(AppLocalizations l10n, String type) => switch (type) {
-  'string' => l10n.settingTypeText,
-  'integer' || 'int' => l10n.settingTypeWhole,
-  'decimal' || 'number' || 'float' => l10n.settingTypeNumber,
-  'boolean' || 'bool' => l10n.settingTypeYesNo,
-  'json' || 'array' => l10n.settingTypeList,
-  _ => type,
-};
+/// The [value] of the setting [key] as the manager reads it: "20 DZD", "Never",
+/// "100, 200, 500".
+String settingValue(AppLocalizations l10n, String key, String value) {
+  if (value.isEmpty) return l10n.emptyInParentheses;
+  if (key == 'loyalty_tiers') return tiersText(value);
+
+  final number = num.tryParse(value);
+  if (number == null) return value;
+  final zero = number != 0
+      ? null
+      : switch (key) {
+          'minimum_delivery_fee' || 'maximum_delivery_fee' => l10n.settingNone,
+          'no_driver_cancel_minutes' ||
+          'stuck_order_cancel_minutes' => l10n.settingNever,
+          'max_no_driver_reminders' => l10n.settingNoLimit,
+          _ => null,
+        };
+  final unit = settingUnit(l10n, key, number);
+  // The number and its unit never part at the end of a line
+  return zero ?? (unit == null ? value : '$value\u00A0$unit');
+}
+
+/// The redemption tiers as the manager reads and types them: "[100,200]", the
+/// server's list, reads "100, 200".
+String tiersText(String list) =>
+    list.replaceAll(RegExp(r'[\[\]\s]'), '').replaceAll(',', ', ');
+
+/// The server's list of the tiers [typed], "100, 200"; null when one is not a
+/// whole number above 0.
+String? tiersValue(String typed) {
+  final tiers = [
+    for (final tier in typed.split(RegExp(r'[,،;\s]+')))
+      if (tier.isNotEmpty) parseTypedAmount(tier),
+  ];
+  if (tiers.isEmpty || tiers.any((t) => t == null || t <= 0 || t % 1 != 0)) {
+    return null;
+  }
+  return '[${tiers.map((t) => t!.toInt()).join(',')}]';
+}
 
 /// A key the app has no name for, made readable: "max_items" reads
 /// "Max Items".

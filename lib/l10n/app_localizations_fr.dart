@@ -1343,7 +1343,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get driversTab => 'Livreurs';
 
   @override
-  String get dashboard => 'Tableau de bord';
+  String get dashboard => 'Paramètres de la plateforme';
 
   @override
   String get failedToLoadSettings => 'Impossible de charger les paramètres';
@@ -1352,22 +1352,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noSettingsFound => 'Aucun paramètre trouvé';
 
   @override
-  String get noSettingsInThisCategory => 'Aucun paramètre dans cette catégorie';
-
-  @override
   String get settingUpdatedSuccessfully => 'Paramètre mis à jour';
 
   @override
   String get emptyInParentheses => '(vide)';
-
-  @override
-  String get currentValue => 'Valeur actuelle';
-
-  @override
-  String get keyLabel => 'Clé';
-
-  @override
-  String get editValue => 'Modifier la valeur';
 
   @override
   String get newValue => 'Nouvelle valeur';
@@ -1465,43 +1453,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get settingsCategoryDelivery => 'Livraison';
-
-  @override
-  String get settingsCategoryFinancials => 'Finances';
-
-  @override
-  String get settingsCategoryCustomersOrders => 'Clients et commandes';
-
-  @override
-  String get settingsCategoryLoyaltyPromotions => 'Fidélité et promotions';
-
-  @override
-  String get settingsCategoryAccountsSecurity => 'Comptes et sécurité';
-
-  @override
-  String get settingsCategoryApiIntegrations => 'API et intégrations';
-
-  @override
-  String get settingsCategoryLegalContact => 'Mentions légales et contact';
-
-  @override
-  String get settingTypeText => 'Texte';
-
-  @override
-  String get settingTypeWhole => 'Nombre entier';
-
-  @override
-  String get settingTypeNumber => 'Nombre';
-
-  @override
-  String get settingTypeYesNo => 'Oui ou non';
-
-  @override
-  String get settingTypeList => 'Liste (JSON)';
-
-  @override
-  String get settingSystemManagerOrderPercentageName => 'Commission sur les commandes (%)';
+  String get settingSystemManagerOrderPercentageName => 'Commission sur les commandes';
 
   @override
   String get settingSystemManagerOrderPercentageRole => 'La part de la plateforme sur le sous-total des plats';
@@ -1510,7 +1462,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingSystemManagerOrderPercentageHelp => 'Le pourcentage du sous-total des plats de chaque commande que la plateforme garde comme commission. Par exemple, 10 signifie que la plateforme gagne 10 DZD pour chaque tranche de 100 DZD de plats commandés. Quand une commande est livrée, la banque l\'enregistre comme due par le restaurant à la plateforme (le livreur doit au restaurant tout le sous-total des plats). Un restaurant qui a son propre taux (Commissions des restaurants, sur cette page) paie celui-là à la place.';
 
   @override
-  String get settingSystemManagerDeliveryFeePercentageName => 'Part des frais de livraison (%)';
+  String get settingSystemManagerDeliveryFeePercentageName => 'Part des frais de livraison';
 
   @override
   String get settingSystemManagerDeliveryFeePercentageRole => 'La part de la plateforme sur chaque frais de livraison';
@@ -1600,7 +1552,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingPricePerMeterHelp => 'Ce que chaque mètre de route entre le restaurant et l\'adresse de livraison ajoute aux frais. Par exemple, 0,02 DZD par mètre signifie qu\'un trajet de 5 km ajoute 100 DZD aux frais fixes. La distance par la route vient de Mapbox ou d\'OpenRouteService. Aux heures d\'un créneau activé (Frais de livraison selon l\'heure), c\'est le prix du créneau qui s\'applique.';
 
   @override
-  String get settingMaxDeliveryDistanceKmName => 'Distance de livraison maximale (km)';
+  String get settingMaxDeliveryDistanceKmName => 'Distance de livraison maximale';
 
   @override
   String get settingMaxDeliveryDistanceKmRole => 'Jusqu\'où une livraison peut aller';
@@ -1609,7 +1561,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxDeliveryDistanceKmHelp => 'Une commande dont l\'adresse de livraison est à plus de ce nombre de kilomètres du restaurant est refusée au moment où elle est passée. Cela évite aux livreurs des trajets trop longs et garde des délais prévisibles. Augmentez-le ou baissez-le pour élargir ou réduire votre zone de service.';
 
   @override
-  String get settingAverageCitySpeedKmhName => 'Vitesse en ville (km/h)';
+  String get settingAverageCitySpeedKmhName => 'Vitesse en ville';
 
   @override
   String get settingAverageCitySpeedKmhRole => 'Pour la durée de livraison sans itinéraire';
@@ -1618,7 +1570,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingAverageCitySpeedKmhHelp => 'Quand ni Mapbox ni OpenRouteService ne répondent, la distance est mesurée à vol d\'oiseau et cette vitesse donne le temps de livraison dans les rues de la ville. Une valeur habituelle est de 25 à 40 km/h, pour la circulation et les arrêts.';
 
   @override
-  String get settingAverageHighwaySpeedKmhName => 'Vitesse sur route (km/h)';
+  String get settingAverageHighwaySpeedKmhName => 'Vitesse sur route';
 
   @override
   String get settingAverageHighwaySpeedKmhRole => 'Pour la partie longue d\'un tel trajet';
@@ -1627,7 +1579,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingAverageHighwaySpeedKmhHelp => 'Utilisée avec la vitesse en ville dans cette estimation à vol d\'oiseau : au-delà de la distance ville-route, le reste du trajet est compté à cette vitesse plus élevée. Une valeur habituelle est de 80 à 120 km/h.';
 
   @override
-  String get settingCityHighwayTransitionKmName => 'Distance ville-route (km)';
+  String get settingCityHighwayTransitionKmName => 'Distance ville-route';
 
   @override
   String get settingCityHighwayTransitionKmRole => 'Là où s\'arrête la vitesse en ville';
@@ -1645,16 +1597,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingCurrencyHelp => 'Le code ISO 4217 de la devise de tous les montants de la plateforme : totaux des commandes, frais de livraison, gains, notifications. Par exemple, « DZD » pour le dinar algérien. Le serveur l\'écrit après les montants et l\'envoie à toutes les applications.';
 
   @override
-  String get settingBirthdayGiftEnabledName => 'Cadeau d\'anniversaire';
+  String get settingBirthdayGiftEnabledName => 'Offrir la commande d\'anniversaire';
 
   @override
-  String get settingBirthdayGiftEnabledRole => 'Activé ou non';
+  String get settingBirthdayGiftEnabledRole => 'Une fois par an, jusqu\'au plafond';
 
   @override
   String get settingBirthdayGiftEnabledHelp => 'Quand il est activé, un client qui commande le jour de son anniversaire voit cette commande offerte, jusqu\'au plafond du cadeau, une fois par an. Quand il est désactivé, il n\'y a pas de cadeau d\'anniversaire. Cela active ou désactive la promotion sans toucher au code.';
 
   @override
-  String get settingBirthdayGiftCapName => 'Plafond du cadeau d\'anniversaire (DZD)';
+  String get settingBirthdayGiftCapName => 'Plafond du cadeau';
 
   @override
   String get settingBirthdayGiftCapRole => 'Le plus qu\'un cadeau d\'anniversaire couvre';
@@ -1663,7 +1615,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingBirthdayGiftCapHelp => 'Le plus qu\'un cadeau d\'anniversaire couvre, dans la devise de la plateforme. Par exemple, avec un plafond de 500, une commande d\'anniversaire de 700 DZD est réduite de 500 DZD. Cela garde le cadeau raisonnable sur les grosses commandes.';
 
   @override
-  String get settingCustomerRestaurantRadiusKmName => 'Rayon de recherche des restaurants et magasins (km)';
+  String get settingCustomerRestaurantRadiusKmName => 'Rayon de recherche des restaurants et magasins';
 
   @override
   String get settingCustomerRestaurantRadiusKmRole => 'Les restaurants et magasins qu\'un client voit';
@@ -1672,7 +1624,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingCustomerRestaurantRadiusKmHelp => 'Un client voit les restaurants situés à moins de ce nombre de kilomètres de lui. Un rayon plus grand offre plus de choix, mais peut montrer des restaurants trop loin pour livrer à temps.';
 
   @override
-  String get settingCustomerRestaurantPrefilterRadiusKmName => 'Rayon du pré-filtre de recherche (km)';
+  String get settingCustomerRestaurantPrefilterRadiusKmName => 'Rayon du pré-filtre de recherche';
 
   @override
   String get settingCustomerRestaurantPrefilterRadiusKmRole => 'Un premier tri, plus rapide, des restaurants et magasins';
@@ -1699,7 +1651,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingTermsOfServiceUrlHelp => 'Ouvert dans le navigateur du téléphone quand on touche « Conditions d\'utilisation » dans n\'importe quelle application. Modifiez-le ici dès que vous révisez vos conditions : aucune mise à jour des applications n\'est nécessaire.';
 
   @override
-  String get settingMinOrderSchedulingMinutesName => 'Délai de programmation (minutes)';
+  String get settingMinOrderSchedulingMinutesName => 'Délai de programmation';
 
   @override
   String get settingMinOrderSchedulingMinutesRole => 'Combien de temps à l\'avance une commande est programmée';
@@ -1744,7 +1696,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingRestaurantCustomerPhoneNever => 'Jamais';
 
   @override
-  String get settingOtpValidityMinutesName => 'Validité des codes (minutes)';
+  String get settingOtpValidityMinutesName => 'Validité des codes';
 
   @override
   String get settingOtpValidityMinutesRole => 'Combien de temps un code reçu par e-mail fonctionne';
@@ -1753,7 +1705,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingOtpValidityMinutesHelp => 'Des codes sont envoyés par e-mail pour réinitialiser un mot de passe, vérifier ou changer une adresse e-mail et confirmer la suppression d\'un compte. Un code fonctionne ce nombre de minutes après son envoi, et l\'e-mail le dit. Plus court est plus sûr ; plus long ménage les boîtes lentes.';
 
   @override
-  String get settingOtpResendWaitSecondsName => 'Attente avant un nouveau code (secondes)';
+  String get settingOtpResendWaitSecondsName => 'Attente avant un nouveau code';
 
   @override
   String get settingOtpResendWaitSecondsRole => 'Entre deux codes envoyés par e-mail';
@@ -1807,7 +1759,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxQuantityPerShopItemHelp => 'La plus grande quantité d\'un même produit qu\'un client peut commander à un magasin. Pour un produit vendu au poids, elle compte les portions : 50 × 500 g font 25 kg. Une quantité plus grande est refusée avec un message.';
 
   @override
-  String get settingAmountRoundingStepName => 'Pas d\'arrondi (DZD)';
+  String get settingAmountRoundingStepName => 'Pas d\'arrondi';
 
   @override
   String get settingAmountRoundingStepRole => 'Arrondi des frais de livraison';
@@ -1816,7 +1768,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingAmountRoundingStepHelp => 'Les frais de livraison sont arrondis au-dessus, à un multiple de ce montant. Avec 5, des frais de 162 DZD deviennent 165. Mettez 1 pour ne plus les arrondir. Les remises des coupons ne sont jamais arrondies : seul le montant payé par le client est arrondi aux 5 DZD supérieurs, quel que soit ce réglage.';
 
   @override
-  String get settingLoyaltyCouponValidityDaysName => 'Validité des coupons de fidélité (jours)';
+  String get settingLoyaltyCouponValidityDaysName => 'Validité des coupons de fidélité';
 
   @override
   String get settingLoyaltyCouponValidityDaysRole => 'Combien de temps un coupon de fidélité peut servir';
@@ -1825,7 +1777,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingLoyaltyCouponValidityDaysHelp => 'Un coupon obtenu avec des points de fidélité peut servir pendant ce nombre de jours. L\'application client l\'indique avant que les points soient dépensés.';
 
   @override
-  String get settingDefaultDeliveryTimeMinutesName => 'Délai de livraison par défaut (minutes)';
+  String get settingDefaultDeliveryTimeMinutesName => 'Délai de livraison par défaut';
 
   @override
   String get settingDefaultDeliveryTimeMinutesRole => 'Quand l\'itinéraire est inconnu';
@@ -1834,7 +1786,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingDefaultDeliveryTimeMinutesHelp => 'Quand l\'itinéraire jusqu\'à un client ne peut pas être calculé (pas encore de position, ou pas de service d\'itinéraire), ce nombre de minutes est affiché et utilisé comme délai de livraison.';
 
   @override
-  String get settingRouteCacheMinutesName => 'Distance routière gardée (minutes)';
+  String get settingRouteCacheMinutesName => 'Durée de conservation d\'une distance';
 
   @override
   String get settingRouteCacheMinutesRole => 'Combien de temps une distance calculée est réutilisée';
@@ -1843,7 +1795,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingRouteCacheMinutesHelp => 'La distance routière entre un restaurant et un lieu de livraison est gardée ce nombre de minutes au lieu d\'être redemandée. Les frais facturés sont alors ceux affichés, et moins de demandes d\'itinéraire sont faites. Ne le baissez que si les routes changent très souvent.';
 
   @override
-  String get settingMaxRouteLookupsPerDayName => 'Distances routières par jour (Mapbox)';
+  String get settingMaxRouteLookupsPerDayName => 'Maximum par jour';
 
   @override
   String get settingMaxRouteLookupsPerDayRole => 'Le plus de distances routières demandées à Mapbox en un jour';
@@ -1852,7 +1804,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxRouteLookupsPerDayHelp => 'Chaque restaurant affiché à un nouvel endroit demande à Mapbox sa distance routière, que Mapbox facture au-delà de son quota mensuel gratuit. Une fois ce nombre atteint dans la journée, OpenRouteService (gratuit) ou une ligne droite répond jusqu\'à minuit, comme quand Mapbox est en panne ; les frais affichés restent les frais facturés. 0 ne demande jamais à Mapbox.';
 
   @override
-  String get settingMaxRouteLookupsPerCustomerPerDayName => 'Distances routières par client et par jour (Mapbox)';
+  String get settingMaxRouteLookupsPerCustomerPerDayName => 'Maximum par client et par jour';
 
   @override
   String get settingMaxRouteLookupsPerCustomerPerDayRole => 'Le plus de distances routières qu\'un client peut faire demander à Mapbox en un jour';
@@ -1861,7 +1813,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxRouteLookupsPerCustomerPerDayHelp => 'Compté par compte, et par adresse réseau pour les visiteurs sans compte (les visiteurs qui partagent une adresse le partagent). Au-delà, ce client seul voit des distances approximatives jusqu\'à minuit ; les autres ne sont pas touchés. 0 ne demande jamais à Mapbox.';
 
   @override
-  String get settingNoDriverAlertMinutesName => 'Commande sans livreur : minutes avant chaque alerte';
+  String get settingNoDriverAlertMinutesName => 'Temps avant chaque alerte aux opérateurs';
 
   @override
   String get settingNoDriverAlertMinutesRole => 'Temps qu\'une commande attend un livreur avant l\'alerte aux opérateurs, puis entre deux rappels';
@@ -1888,7 +1840,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingDriverBonusEnabledHelp => 'Quand chaque livreur refuse une commande, ou qu\'aucun ne la prend à temps, l\'opérateur qui la renvoie peut ajouter un bonus pour le livreur, dans les limites ci-dessous. Le client paie le même prix et la part du restaurant ne change pas : la plateforme paie le bonus, sur l\'argent que le livreur aurait gardé pour elle, ou le lui doit. Le livreur le voit dans ce qu\'il gagne. Un bonus accordé n\'est jamais réduit ; une commande refusée ou annulée le rend aux limites du jour.';
 
   @override
-  String get settingDriverBonusMaxPerOrderName => 'Bonus livreur : maximum par commande (DZD)';
+  String get settingDriverBonusMaxPerOrderName => 'Maximum par commande';
 
   @override
   String get settingDriverBonusMaxPerOrderRole => 'Le bonus le plus élevé qu\'une commande peut recevoir, tous ses renvois compris';
@@ -1897,7 +1849,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingDriverBonusMaxPerOrderHelp => 'L\'opérateur saisit le bonus total de la commande, qui ne peut jamais dépasser ce montant. 0 n\'autorise aucun bonus.';
 
   @override
-  String get settingDriverBonusMaxPerOperatorPerDayName => 'Bonus livreur : maximum par opérateur et par jour (DZD)';
+  String get settingDriverBonusMaxPerOperatorPerDayName => 'Maximum par opérateur et par jour';
 
   @override
   String get settingDriverBonusMaxPerOperatorPerDayRole => 'Ce qu\'un opérateur peut accorder en bonus en une journée';
@@ -1906,7 +1858,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingDriverBonusMaxPerOperatorPerDayHelp => 'Compté sur la journée locale, depuis minuit. Seul ce que l\'opérateur ajoute compte : passer un bonus de 40 à 70 compte 30. 0 n\'autorise aucun bonus.';
 
   @override
-  String get settingDriverBonusMaxPerDayName => 'Bonus livreur : maximum par jour, tous les opérateurs (DZD)';
+  String get settingDriverBonusMaxPerDayName => 'Maximum par jour, tous les opérateurs';
 
   @override
   String get settingDriverBonusMaxPerDayRole => 'Ce que tous les opérateurs ensemble peuvent accorder en bonus en une journée';
@@ -1960,7 +1912,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingBestSellerCountHelp => 'Dans l\'application client, les plats les plus commandés d\'un restaurant portent un badge « Meilleure vente ». C\'est le nombre de ses plats qui l\'obtiennent : ceux des commandes livrées les plus nombreuses. Mettez 0 pour n\'afficher aucun badge.';
 
   @override
-  String get settingBestSellerDaysName => 'Période des meilleures ventes (jours)';
+  String get settingBestSellerDaysName => 'Période des meilleures ventes';
 
   @override
   String get settingBestSellerDaysRole => 'Les jours que le badge prend en compte';
@@ -1978,10 +1930,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingBestSellerMinOrdersHelp => 'Un plat n\'obtient le badge que s\'il figure dans au moins ce nombre de commandes livrées pendant cette période. Un nouveau restaurant avec peu de commandes n\'affiche aucun badge tant que ses plats n\'atteignent pas ce nombre.';
 
   @override
-  String get settingLoyaltyEnabledName => 'Points de fidélité';
+  String get settingLoyaltyEnabledName => 'Les clients gagnent des points';
 
   @override
-  String get settingLoyaltyEnabledRole => 'Activés ou non';
+  String get settingLoyaltyEnabledRole => 'À chaque commande livrée, à échanger contre des coupons';
 
   @override
   String get settingLoyaltyEnabledHelp => 'Quand ils sont activés, les clients gagnent des points à chaque commande livrée et peuvent les échanger contre des coupons de réduction. Quand ils sont désactivés, aucun point n\'est gagné ni échangé ; les soldes déjà acquis sont gardés. Cela suspend le programme de fidélité sans rien perdre.';
@@ -1996,10 +1948,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingLoyaltyEarnRateHelp => 'Les points de fidélité qu\'un client reçoit pour chaque dinar payé pour une commande livrée (son total, livraison comprise, après remises). Par exemple, 0,1 signifie qu\'une commande de 1000 DZD rapporte 100 points. Un taux plus élevé rend le programme plus généreux ; un taux plus bas coûte moins à la plateforme.';
 
   @override
-  String get settingLoyaltyRedeemRateName => 'DZD par point échangé';
+  String get settingLoyaltyRedeemRateName => 'Valeur d\'un point';
 
   @override
-  String get settingLoyaltyRedeemRateRole => 'Ce que vaut un point';
+  String get settingLoyaltyRedeemRateRole => 'Quand un client l\'échange contre un coupon';
 
   @override
   String get settingLoyaltyRedeemRateHelp => 'Ce que vaut un point de fidélité quand un client l\'échange contre un coupon. Par exemple, 0,5 signifie que 200 points font un coupon de 100 DZD. Cela fixe le coût réel du programme : plus bas protège les marges, plus haut incite davantage les clients à échanger leurs points.';
@@ -2020,7 +1972,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingLoyaltyTiersRole => 'Les montants de points qu\'un client peut échanger';
 
   @override
-  String get settingLoyaltyTiersHelp => 'Les montants exacts de points qu\'un client peut échanger en une fois, sous forme de liste JSON de nombres entiers, par exemple [100, 500, 1000, 2000]. L\'application client ne propose que ceux-là. Chacun devrait valoir au moins le minimum de points à échanger.';
+  String get settingLoyaltyTiersHelp => 'Les montants exacts de points qu\'un client peut échanger en une fois : des nombres entiers séparés par des virgules, par exemple 100, 500, 1000, 2000. L\'application client ne propose que ceux-là. Chacun devrait valoir au moins le minimum de points à échanger.';
 
   @override
   String get settingMaxCouponsPerCategoryName => 'Coupons d\'un même type par commande';
@@ -3134,7 +3086,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deliveryFeeSessionsEntryHint => 'Un autre prix par mètre aux heures que vous choisissez';
 
   @override
-  String get deliveryFeeSessionsHelp => 'Aux heures d\'un créneau activé, chaque mètre de route coûte le prix du créneau ; aux autres heures, le prix par mètre des paramètres de livraison. Une commande programmée paie le prix de l\'heure où elle est livrée. Désactivez un créneau pour le garder pour plus tard.';
+  String get deliveryFeeSessionsHelp => 'Aux heures d\'un créneau activé, chaque mètre de route coûte le prix du créneau ; aux autres heures, le prix par mètre habituel. Une commande programmée paie le prix de l\'heure où elle est livrée. Désactivez un créneau pour le garder pour plus tard.';
 
   @override
   String get noFeeSlots => 'Aucun créneau : le prix par mètre habituel';
@@ -3201,7 +3153,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rainFeeEntryHint => 'Un supplément fixe quand de la pluie est prévue';
 
   @override
-  String get rainFeeOff => 'Les prix de pluie sont désactivés : les livraisons coûtent le prix habituel. Activez-les dans les réglages Livraison.';
+  String get rainFeeOff => 'Les prix de pluie sont désactivés : les livraisons coûtent le prix habituel. Activez-les dans les paramètres de la plateforme, à la page Frais de livraison.';
 
   @override
   String get rainFeeNow => 'Maintenant';
@@ -3515,7 +3467,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingWaitForDriverBeforePreparingHelp => 'Le restaurant ou le magasin accepte la commande, puis les livreurs sont sollicités, et rien n\'est préparé tant qu\'aucun n\'a accepté. Si personne n\'accepte, le client peut ajouter un montant aux frais de livraison, attendre, ou annuler sans frais. Désactivé, une livraison peut être préparée aussitôt et le client ne peut rien ajouter. Les retraits et les repas sur place n\'ont pas de livreur et n\'attendent jamais.';
 
   @override
-  String get settingNoDriverCustomerMinutesName => 'Pas encore de livreur : minutes avant de prévenir le client';
+  String get settingNoDriverCustomerMinutesName => 'Temps avant de prévenir le client';
 
   @override
   String get settingNoDriverCustomerMinutesRole => 'Temps laissé aux livreurs avant de dire au client que personne n\'a accepté';
@@ -3524,16 +3476,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingNoDriverCustomerMinutesHelp => 'Après ce délai, ou dès que tous les livreurs ont refusé, le client reçoit une alerte et peut ajouter un montant aux frais de livraison, attendre, ou annuler sans frais. Chaque fois que le client ajoute un montant, les livreurs sont sollicités de nouveau pendant le même délai. Quand un restaurant demande d\'abord à ses livreurs préférés, ils ont ce délai avant tous les autres. Le serveur vérifie toutes les 5 minutes : l\'alerte peut arriver jusqu\'à 5 minutes plus tard.';
 
   @override
-  String get settingMaxDeliveryFeeAddedName => 'Maximum que le client peut ajouter aux frais de livraison (DZD)';
+  String get settingMaxDeliveryFeeAddedName => 'Maximum que le client peut ajouter';
 
   @override
-  String get settingMaxDeliveryFeeAddedRole => 'Pour une commande, tous les ajouts du client compris';
+  String get settingMaxDeliveryFeeAddedRole => 'Aux frais de livraison d\'une commande, tous ses ajouts compris';
 
   @override
   String get settingMaxDeliveryFeeAddedHelp => 'Quand aucun livreur n\'accepte, le client peut ajouter 20, 50 ou 100 DZD, ou saisir un montant : un multiple de 5, au moins 20. Les livreurs sont alors sollicités de nouveau avec les nouveaux frais. La plateforme prélève son pourcentage dessus, comme sur le reste des frais de livraison, et ce qui reste revient au livreur. 0 n\'autorise aucun ajout, de même que tout montant inférieur à 20.';
 
   @override
-  String get settingScheduledDeliveryOpensMinutesName => 'Livraison programmée : ouverte avant son heure (minutes)';
+  String get settingScheduledDeliveryOpensMinutesName => 'Livraison ouverte avant son heure';
 
   @override
   String get settingScheduledDeliveryOpensMinutesRole => 'Combien de temps avant son heure le restaurant ou le magasin et les livreurs reçoivent une livraison programmée';
@@ -3542,7 +3494,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingScheduledDeliveryOpensMinutesHelp => 'Avec 15, une livraison prévue à 20:00 s\'ouvre à 19:45 : elle rejoint les nouvelles commandes de son restaurant ou magasin, et les livreurs peuvent l\'accepter, pour qu\'elle soit préparée à temps. Elle n\'est jamais marquée prête avant son heure. Avec 0, elle s\'ouvre à son heure, comme lorsque les livraisons n\'attendent pas de livreur.';
 
   @override
-  String get settingNoDriverCancelMinutesName => 'Sans livreur : minutes avant l\'annulation de la commande';
+  String get settingNoDriverCancelMinutesName => 'Temps avant l\'annulation de la commande';
 
   @override
   String get settingNoDriverCancelMinutesRole => 'Combien de temps une commande attend un livreur avant d\'être annulée automatiquement';
@@ -3551,7 +3503,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingNoDriverCancelMinutesHelp => 'Une commande qu\'aucun livreur n\'a acceptée pendant ce délai, et donc pas préparée, est annulée automatiquement : sinon un livreur pourrait l\'accepter le lendemain matin, et elle serait préparée pour personne. Le client et le restaurant ou le magasin en reçoivent la raison. Une commande déjà préparée n\'est jamais annulée automatiquement. Les minutes repartent quand un opérateur la propose de nouveau, ou quand un livreur se désiste. 0 n\'annule jamais.';
 
   @override
-  String get settingStuckOrderReminderMinutesName => 'Commande en retard : minutes entre les rappels';
+  String get settingStuckOrderReminderMinutesName => 'Temps entre les rappels';
 
   @override
   String get settingStuckOrderReminderMinutesRole => 'À quelle fréquence la personne qui a une commande en retard reçoit un rappel';
@@ -3560,7 +3512,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingStuckOrderReminderMinutesHelp => 'Quand un restaurant, un magasin ou un livreur tarde (pas de réponse, préparation non commencée, pas marquée prête, pas livrée), il reçoit un rappel après ce nombre de minutes, puis à chaque fois que ce délai repasse. Les opérateurs sont rappelés de la même façon d\'une commande qui attend d\'être vérifiée. Le serveur vérifie toutes les cinq minutes : un rappel peut arriver jusqu\'à cinq minutes plus tard.';
 
   @override
-  String get settingStuckOrderMaxRemindersName => 'Commande en retard : nombre de rappels';
+  String get settingStuckOrderMaxRemindersName => 'Nombre de rappels';
 
   @override
   String get settingStuckOrderMaxRemindersRole => 'Combien de rappels avant d\'alerter les opérateurs';
@@ -3569,7 +3521,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingStuckOrderMaxRemindersHelp => 'Après ce nombre de rappels sans réaction, les opérateurs sont alertés et la commande apparaît parmi leurs commandes à problème. 0 passe aux opérateurs sans rappel.';
 
   @override
-  String get settingStuckOrderOperatorMinutesName => 'Commande en retard : minutes entre les alertes aux opérateurs';
+  String get settingStuckOrderOperatorMinutesName => 'Temps entre les alertes aux opérateurs';
 
   @override
   String get settingStuckOrderOperatorMinutesRole => 'Au bout de combien de temps les opérateurs sont alertés, puis alertés de nouveau';
@@ -3578,7 +3530,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingStuckOrderOperatorMinutesHelp => 'Une fois les rappels passés, les opérateurs sont alertés après ce nombre de minutes, puis à chaque fois que ce délai repasse, pour appeler ou annuler la commande.';
 
   @override
-  String get settingStuckOrderMaxOperatorAlertsName => 'Commande en retard : nombre d\'alertes aux opérateurs';
+  String get settingStuckOrderMaxOperatorAlertsName => 'Nombre d\'alertes aux opérateurs';
 
   @override
   String get settingStuckOrderMaxOperatorAlertsRole => 'Combien de fois les opérateurs sont alertés d\'une commande en retard';
@@ -3587,7 +3539,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingStuckOrderMaxOperatorAlertsHelp => 'Après la dernière alerte, une commande que personne n\'a vérifiée ou à laquelle personne n\'a répondu est annulée automatiquement. Une commande acceptée par le restaurant ou le magasin ne l\'est jamais : elle reste parmi les commandes à problème jusqu\'à ce que quelqu\'un la termine. Avec 0, aucune alerte : les opérateurs ne voient pas la commande en retard.';
 
   @override
-  String get settingStuckOrderCancelMinutesName => 'Commande en retard : minutes avant l\'annulation';
+  String get settingStuckOrderCancelMinutesName => 'Temps avant l\'annulation';
 
   @override
   String get settingStuckOrderCancelMinutesRole => 'Combien de temps après la dernière alerte une commande restée sans réponse est annulée';
@@ -3605,7 +3557,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingRestaurantAddsForDriverHelp => 'Dans son profil, chacun indique combien il ajoute pour le livreur, selon le prix de la commande, et il peut changer le montant d\'une commande en l\'acceptant. Le client paie le même prix : le livreur remet d\'autant moins au restaurant ou au magasin. La plateforme prélève aussi son pourcentage de la livraison dessus. Désactivé, rien n\'est ajouté aux nouvelles commandes, et les montants indiqués sont conservés pour le jour où vous le réactivez.';
 
   @override
-  String get settingMaxRestaurantAddsForDriverName => 'Maximum que le restaurant ou le magasin peut ajouter pour le livreur (DZD)';
+  String get settingMaxRestaurantAddsForDriverName => 'Maximum que le restaurant ou le magasin peut ajouter';
 
   @override
   String get settingMaxRestaurantAddsForDriverRole => 'Le montant le plus élevé pour une commande';
@@ -3614,7 +3566,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingMaxRestaurantAddsForDriverHelp => 'Il limite les montants indiqués dans le profil et celui saisi en acceptant une commande. Dans tous les cas, un restaurant ou un magasin n\'ajoute jamais plus que le prix de ce qui a été commandé. 0 n\'autorise rien.';
 
   @override
-  String get settingMaxNoDriverRemindersName => 'Commande sans livreur : nombre maximum de rappels';
+  String get settingMaxNoDriverRemindersName => 'Nombre maximum de rappels aux opérateurs';
 
   @override
   String get settingMaxNoDriverRemindersRole => 'Combien de fois les opérateurs reçoivent un rappel pour une commande qu\'aucun livreur ne prend';
@@ -4004,7 +3956,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemUnavailable => 'Indisponible';
 
   @override
-  String get settingMissingItemAnswerMinutesName => 'Plat manquant : minutes pour répondre';
+  String get settingMissingItemAnswerMinutesName => 'Temps pour répondre';
 
   @override
   String get settingMissingItemAnswerMinutesRole => 'Le temps qu\'a le client pour répondre quand le restaurant n\'a pas un plat';
@@ -4038,4 +3990,177 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get alertCategoryPaymentsDescription => 'Paiements à confirmer';
+
+  @override
+  String get searchSettings => 'Rechercher un paramètre';
+
+  @override
+  String get settingsTopicCommissions => 'Commissions';
+
+  @override
+  String get settingsTopicDistances => 'Distances et cartes';
+
+  @override
+  String get settingsTopicOffers => 'Offres et fidélité';
+
+  @override
+  String get settingsTopicContact => 'Contact et liens';
+
+  @override
+  String get settingsTopicGeneral => 'Général';
+
+  @override
+  String get settingsSectionForEveryone => 'Pour tous';
+
+  @override
+  String get settingsSectionAgreed => 'Taux convenus';
+
+  @override
+  String get settingsSectionPrice => 'Prix';
+
+  @override
+  String get settingsSectionByHour => 'Selon l\'heure';
+
+  @override
+  String get settingsSectionRain => 'Sous la pluie';
+
+  @override
+  String get settingsSectionDeliveries => 'Livraisons';
+
+  @override
+  String get settingsSectionFindingDriver => 'Recherche d\'un livreur';
+
+  @override
+  String get settingsSectionExtraForDriver => 'Supplément';
+
+  @override
+  String get settingsSectionBonus => 'Bonus de la plateforme';
+
+  @override
+  String get settingsSectionNewCustomers => 'Nouveaux clients';
+
+  @override
+  String get settingsSectionCustomerDetails => 'Coordonnées du client';
+
+  @override
+  String get settingsSectionOrderSize => 'Taille d\'une commande';
+
+  @override
+  String get settingsSectionScheduled => 'Commandes programmées';
+
+  @override
+  String get settingsSectionMissingDish => 'Plat manquant';
+
+  @override
+  String get settingsSectionLate => 'Commandes en retard';
+
+  @override
+  String get settingsSectionHowFar => 'Jusqu\'où';
+
+  @override
+  String get settingsSectionNoRoute => 'Durée estimée';
+
+  @override
+  String get settingsSectionMap => 'Carte';
+
+  @override
+  String get settingsSectionRoads => 'Distances routières (Mapbox)';
+
+  @override
+  String get settingsSectionLoyalty => 'Points de fidélité';
+
+  @override
+  String get settingsSectionBirthday => 'Cadeau d\'anniversaire';
+
+  @override
+  String get settingsSectionCoupons => 'Coupons sur une commande';
+
+  @override
+  String get settingsSectionBestSellers => 'Meilleures ventes';
+
+  @override
+  String get settingsSectionContactDetails => 'Coordonnées';
+
+  @override
+  String get settingsSectionLegal => 'Pages légales';
+
+  @override
+  String get settingsSectionDownload => 'Téléchargement de l\'application client';
+
+  @override
+  String get settingsSectionCodes => 'Codes par e-mail';
+
+  @override
+  String get settingsSectionCustomerAccounts => 'Comptes des clients';
+
+  @override
+  String get settingsSectionCountry => 'Pays';
+
+  @override
+  String get settingsSectionOther => 'Autres';
+
+  @override
+  String get settingNone => 'Aucun';
+
+  @override
+  String get settingNever => 'Jamais';
+
+  @override
+  String get settingNoLimit => 'Sans limite';
+
+  @override
+  String get kmPerHourAbbr => 'km/h';
+
+  @override
+  String get secondsAbbr => 's';
+
+  @override
+  String daysUnit(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'jours',
+      one: 'jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get enterNumber => 'Entrez un nombre';
+
+  @override
+  String get enterPointAmounts => 'Entrez des nombres entiers séparés par des virgules, par exemple 100, 200, 500';
+
+  @override
+  String get settingGooglePlayUrlName => 'Lien Google Play';
+
+  @override
+  String get settingGooglePlayUrlRole => 'L\'application client sur Google Play';
+
+  @override
+  String get settingGooglePlayUrlHelp => 'La page de l\'application client sur Google Play. Une fois le lien renseigné, la page d\'accueil du site affiche un bouton Google Play. Laissez-le vide tant que l\'application n\'est pas publiée, pour n\'envoyer personne vers une page qui n\'existe pas.';
+
+  @override
+  String get settingCustomerApkPathName => 'Fichier de l\'application client (APK)';
+
+  @override
+  String get settingCustomerApkPathRole => 'Ce que téléchargent le bouton du site et le bouton de mise à jour de l\'application';
+
+  @override
+  String get settingCustomerApkPathHelp => 'L\'emplacement du fichier de l\'application client sur le serveur, par exemple downloads/Hanya.apk : seul un fichier du dossier downloads est accepté, et les visiteurs l\'enregistrent sous ce nom. Le site affiche son bouton de téléchargement dès que le fichier s\'y trouve.';
+
+  @override
+  String get homeDailyWork => 'Au quotidien';
+
+  @override
+  String get homeOffers => 'Offres';
+
+  @override
+  String get homePlaces => 'Commerces et produits';
+
+  @override
+  String get homePlatform => 'Plateforme';
+
+  @override
+  String get homeMyApp => 'Mon application';
 }

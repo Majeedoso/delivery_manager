@@ -682,7 +682,7 @@ void main() {
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
     AppRoutes.dashboardCategory: (
-      <String, dynamic>{'category': 'delivery'},
+      <String, dynamic>{'category': 'delivery_fee'},
       DashboardCategoryScreen,
     ),
   };

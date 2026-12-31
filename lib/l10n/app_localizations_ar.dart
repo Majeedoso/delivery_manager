@@ -1351,7 +1351,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get driversTab => 'السائقون';
 
   @override
-  String get dashboard => 'لوحة التحكم';
+  String get dashboard => 'إعدادات المنصة';
 
   @override
   String get failedToLoadSettings => 'تعذّر تحميل الإعدادات';
@@ -1360,22 +1360,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noSettingsFound => 'لا توجد إعدادات';
 
   @override
-  String get noSettingsInThisCategory => 'لا توجد إعدادات في هذه الفئة';
-
-  @override
   String get settingUpdatedSuccessfully => 'تم تحديث الإعداد';
 
   @override
   String get emptyInParentheses => '(فارغ)';
-
-  @override
-  String get currentValue => 'القيمة الحالية';
-
-  @override
-  String get keyLabel => 'المفتاح';
-
-  @override
-  String get editValue => 'تعديل القيمة';
 
   @override
   String get newValue => 'القيمة الجديدة';
@@ -1475,43 +1463,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get settingsCategoryDelivery => 'التوصيل';
-
-  @override
-  String get settingsCategoryFinancials => 'المالية';
-
-  @override
-  String get settingsCategoryCustomersOrders => 'العملاء والطلبات';
-
-  @override
-  String get settingsCategoryLoyaltyPromotions => 'الولاء والعروض';
-
-  @override
-  String get settingsCategoryAccountsSecurity => 'الحسابات والأمان';
-
-  @override
-  String get settingsCategoryApiIntegrations => 'الواجهات البرمجية والتكامل';
-
-  @override
-  String get settingsCategoryLegalContact => 'الشؤون القانونية والاتصال';
-
-  @override
-  String get settingTypeText => 'نص';
-
-  @override
-  String get settingTypeWhole => 'عدد صحيح';
-
-  @override
-  String get settingTypeNumber => 'عدد';
-
-  @override
-  String get settingTypeYesNo => 'نعم أو لا';
-
-  @override
-  String get settingTypeList => 'قائمة (JSON)';
-
-  @override
-  String get settingSystemManagerOrderPercentageName => 'العمولة على الطلبات (%)';
+  String get settingSystemManagerOrderPercentageName => 'العمولة على الطلبات';
 
   @override
   String get settingSystemManagerOrderPercentageRole => 'حصة المنصة من المجموع الفرعي للأطباق';
@@ -1520,7 +1472,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingSystemManagerOrderPercentageHelp => 'النسبة المئوية التي تقتطعها المنصة عمولةً من قيمة أطباق كل طلب. فالقيمة 10 مثلًا تعني أن المنصة تكسب 10 دج عن كل 100 دج من الأطباق المطلوبة. وعند توصيل الطلب تسجّل صفحة الحسابات هذا المبلغ دينًا على المطعم للمنصة (أما السائق فيدين للمطعم بقيمة الأطباق كاملة). أما المطعم الذي له نسبة خاصة (عمولات المطاعم، في هذه الصفحة) فيدفع نسبته الخاصة بدلًا منها.';
 
   @override
-  String get settingSystemManagerDeliveryFeePercentageName => 'الحصة من رسوم التوصيل (%)';
+  String get settingSystemManagerDeliveryFeePercentageName => 'الحصة من رسوم التوصيل';
 
   @override
   String get settingSystemManagerDeliveryFeePercentageRole => 'حصة المنصة من رسوم كل توصيلة';
@@ -1610,7 +1562,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingPricePerMeterHelp => 'ما يضيفه كل متر من الطريق بين المطعم وعنوان التوصيل إلى الرسوم. فقيمة 0.02 دج لكل متر مثلًا تعني أن طريقًا طوله 5 كم يضيف 100 دج إلى الرسوم الثابتة. تُستمد مسافة الطريق من Mapbox أو OpenRouteService. وفي ساعات أي فترة مفعّلة (رسوم التوصيل حسب الساعة) يُطبَّق سعر تلك الفترة بدلًا منه.';
 
   @override
-  String get settingMaxDeliveryDistanceKmName => 'أقصى مسافة للتوصيل (كم)';
+  String get settingMaxDeliveryDistanceKmName => 'أقصى مسافة للتوصيل';
 
   @override
   String get settingMaxDeliveryDistanceKmRole => 'أبعد مسافة يبلغها التوصيل';
@@ -1619,7 +1571,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxDeliveryDistanceKmHelp => 'يُرفض عند تقديمه الطلبُ الذي يبعد عنوان توصيله عن المطعم أكثر من هذا العدد من الكيلومترات. يجنّب ذلك السائقين الرحلات الطويلة جدًا ويبقي مدة التوصيل متوقعة. ارفعه أو اخفضه لتوسيع منطقة خدمتك أو تضييقها.';
 
   @override
-  String get settingAverageCitySpeedKmhName => 'السرعة داخل المدينة (كم/س)';
+  String get settingAverageCitySpeedKmhName => 'السرعة داخل المدينة';
 
   @override
   String get settingAverageCitySpeedKmhRole => 'لمدة التوصيل حين لا يُعرف المسار';
@@ -1628,7 +1580,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingAverageCitySpeedKmhHelp => 'حين لا يجيب Mapbox ولا OpenRouteService، تُقاس المسافة في خط مستقيم وتحدد هذه السرعة الوقت الذي يستغرقه التوصيل في شوارع المدينة. القيمة المعتادة من 25 إلى 40 كم/س، مراعاةً لحركة المرور والتوقفات.';
 
   @override
-  String get settingAverageHighwaySpeedKmhName => 'السرعة على الطريق السريع (كم/س)';
+  String get settingAverageHighwaySpeedKmhName => 'السرعة على الطريق السريع';
 
   @override
   String get settingAverageHighwaySpeedKmhRole => 'للجزء الطويل من مثل هذه الرحلة';
@@ -1637,7 +1589,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingAverageHighwaySpeedKmhHelp => 'تُستعمل مع السرعة داخل المدينة في هذا التقدير بالخط المستقيم: بعد مسافة الانتقال من المدينة إلى الطريق السريع، يُحسب باقي الرحلة بهذه السرعة الأعلى. القيمة المعتادة من 80 إلى 120 كم/س.';
 
   @override
-  String get settingCityHighwayTransitionKmName => 'مسافة الانتقال من المدينة إلى الطريق السريع (كم)';
+  String get settingCityHighwayTransitionKmName => 'مسافة الانتقال من المدينة إلى الطريق السريع';
 
   @override
   String get settingCityHighwayTransitionKmRole => 'حدّ احتساب سرعة المدينة';
@@ -1655,16 +1607,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingCurrencyHelp => 'رمز ISO 4217 لعملة جميع المبالغ في المنصة: مجاميع الطلبات ورسوم التوصيل والأرباح والإشعارات، مثل «DZD» للدينار الجزائري. يكتبه الخادم بعد المبالغ ويرسله إلى كل التطبيقات.';
 
   @override
-  String get settingBirthdayGiftEnabledName => 'هدية عيد الميلاد';
+  String get settingBirthdayGiftEnabledName => 'إهداء طلب عيد الميلاد';
 
   @override
-  String get settingBirthdayGiftEnabledRole => 'مفعّلة أو معطّلة';
+  String get settingBirthdayGiftEnabledRole => 'مرة واحدة في السنة، في حدود السقف';
 
   @override
   String get settingBirthdayGiftEnabledHelp => 'عند تفعيلها، يحصل العميل الذي يطلب يوم عيد ميلاده على طلبه مدفوعًا في حدود سقف الهدية، مرة واحدة في السنة. وعند تعطيلها لا تُمنح أي هدية. يشغّل ذلك العرض أو يوقفه من دون المساس بالشيفرة.';
 
   @override
-  String get settingBirthdayGiftCapName => 'سقف هدية عيد الميلاد (دج)';
+  String get settingBirthdayGiftCapName => 'سقف الهدية';
 
   @override
   String get settingBirthdayGiftCapRole => 'أقصى ما تغطيه هدية عيد الميلاد';
@@ -1673,7 +1625,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingBirthdayGiftCapHelp => 'أقصى ما تغطيه هدية عيد الميلاد بعملة المنصة. فمع سقف 500 مثلًا، يُخفَّض طلب عيد ميلاد قيمته 700 دج بمقدار 500 دج. وبذلك تبقى الهدية معقولة في الطلبات الكبيرة.';
 
   @override
-  String get settingCustomerRestaurantRadiusKmName => 'نصف قطر البحث عن المطاعم والمتاجر (كم)';
+  String get settingCustomerRestaurantRadiusKmName => 'نصف قطر البحث عن المطاعم والمتاجر';
 
   @override
   String get settingCustomerRestaurantRadiusKmRole => 'المطاعم والمتاجر التي يراها العميل';
@@ -1682,7 +1634,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingCustomerRestaurantRadiusKmHelp => 'يرى العميل المطاعم الواقعة ضمن هذا العدد من الكيلومترات من مكانه. وكلما زاد نصف القطر زادت الخيارات، لكنه قد يُظهر مطاعم أبعد من أن تصل طلباتها في وقت مناسب.';
 
   @override
-  String get settingCustomerRestaurantPrefilterRadiusKmName => 'نصف قطر التصفية الأولية للبحث (كم)';
+  String get settingCustomerRestaurantPrefilterRadiusKmName => 'نصف قطر التصفية الأولية للبحث';
 
   @override
   String get settingCustomerRestaurantPrefilterRadiusKmRole => 'فرز أولي أسرع للمطاعم والمتاجر';
@@ -1709,7 +1661,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingTermsOfServiceUrlHelp => 'يُفتح في متصفح الهاتف حين يضغط أحدهم على «شروط الخدمة» في أي تطبيق. غيّره هنا كلما عدّلت شروطك، ولا حاجة إلى تحديث التطبيقات.';
 
   @override
-  String get settingMinOrderSchedulingMinutesName => 'مهلة جدولة الطلب (بالدقائق)';
+  String get settingMinOrderSchedulingMinutesName => 'مهلة جدولة الطلب';
 
   @override
   String get settingMinOrderSchedulingMinutesRole => 'المدة المسبقة لجدولة الطلب';
@@ -1754,7 +1706,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingRestaurantCustomerPhoneNever => 'أبدًا';
 
   @override
-  String get settingOtpValidityMinutesName => 'مدة صلاحية الرمز (بالدقائق)';
+  String get settingOtpValidityMinutesName => 'مدة صلاحية الرمز';
 
   @override
   String get settingOtpValidityMinutesRole => 'مدة صلاحية الرموز المرسلة بالبريد';
@@ -1763,7 +1715,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingOtpValidityMinutesHelp => 'تُرسل الرموز بالبريد الإلكتروني لإعادة تعيين كلمة المرور، والتحقق من البريد أو تغييره، وتأكيد حذف الحساب. يبقى الرمز صالحًا هذا العدد من الدقائق بعد إرساله، وتذكر الرسالة ذلك. المدة الأقصر أكثر أمانًا، والأطول أرفق بصناديق البريد البطيئة.';
 
   @override
-  String get settingOtpResendWaitSecondsName => 'الانتظار قبل طلب رمز جديد (بالثواني)';
+  String get settingOtpResendWaitSecondsName => 'الانتظار قبل طلب رمز جديد';
 
   @override
   String get settingOtpResendWaitSecondsRole => 'بين رمزين مرسلين بالبريد';
@@ -1817,7 +1769,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxQuantityPerShopItemHelp => 'أكبر كمية من منتج واحد يمكن للعميل طلبها من متجر. وللمنتج المبيع بالوزن تُحسب بالحصص: 50 × 500 غ تساوي 25 كغ. وتُرفض الكمية الأكبر مع رسالة توضيحية.';
 
   @override
-  String get settingAmountRoundingStepName => 'وحدة التقريب (دج)';
+  String get settingAmountRoundingStepName => 'وحدة التقريب';
 
   @override
   String get settingAmountRoundingStepRole => 'تقريب رسوم التوصيل';
@@ -1826,7 +1778,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingAmountRoundingStepHelp => 'تُقرَّب رسوم التوصيل إلى الأعلى إلى أحد مضاعفات هذا المبلغ. فمع القيمة 5، تصبح رسوم 162 دج 165 دج. ضع 1 لإيقاف تقريبها. أما خصومات القسائم فلا تُقرَّب أبدًا: وحده المبلغ الذي يدفعه العميل يُقرَّب إلى مضاعف 5 دج التالي، أيًّا كانت قيمة هذا الإعداد.';
 
   @override
-  String get settingLoyaltyCouponValidityDaysName => 'مدة صلاحية قسيمة الولاء (بالأيام)';
+  String get settingLoyaltyCouponValidityDaysName => 'مدة صلاحية قسيمة الولاء';
 
   @override
   String get settingLoyaltyCouponValidityDaysRole => 'المدة التي تبقى فيها قسيمة الولاء صالحة';
@@ -1835,7 +1787,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingLoyaltyCouponValidityDaysHelp => 'يمكن استعمال القسيمة المستبدلة بنقاط الولاء طوال هذا العدد من الأيام، ويعرض تطبيق العميل هذا العدد قبل صرف النقاط.';
 
   @override
-  String get settingDefaultDeliveryTimeMinutesName => 'مدة التوصيل الافتراضية (بالدقائق)';
+  String get settingDefaultDeliveryTimeMinutesName => 'مدة التوصيل الافتراضية';
 
   @override
   String get settingDefaultDeliveryTimeMinutesRole => 'حين يكون المسار غير معروف';
@@ -1844,7 +1796,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingDefaultDeliveryTimeMinutesHelp => 'حين يتعذّر حساب الطريق إلى العميل (لعدم توفر موقعه بعد أو لغياب خدمة حساب المسارات)، يُعرض هذا العدد من الدقائق ويُعتمد مدةً للتوصيل.';
 
   @override
-  String get settingRouteCacheMinutesName => 'مدة الاحتفاظ بمسافة الطريق (بالدقائق)';
+  String get settingRouteCacheMinutesName => 'مدة الاحتفاظ بالمسافة';
 
   @override
   String get settingRouteCacheMinutesRole => 'مدة إعادة استعمال المسافة المحسوبة';
@@ -1853,7 +1805,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingRouteCacheMinutesHelp => 'تُحفظ مسافة الطريق بين المطعم ومكان التوصيل هذا العدد من الدقائق بدل حسابها من جديد، فتكون الرسوم المدفوعة هي الرسوم المعروضة وتقل طلبات حساب المسارات. لا تخفضه إلا إذا كانت الطرق تتغير كثيرًا.';
 
   @override
-  String get settingMaxRouteLookupsPerDayName => 'مسافات الطريق في اليوم (Mapbox)';
+  String get settingMaxRouteLookupsPerDayName => 'الحد الأقصى في اليوم';
 
   @override
   String get settingMaxRouteLookupsPerDayRole => 'أقصى عدد من مسافات الطريق يُطلب حسابها من Mapbox في اليوم';
@@ -1862,7 +1814,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxRouteLookupsPerDayHelp => 'كل مطعم يُعرض في مكان جديد يُطلب من Mapbox حساب مسافة الطريق إليه، ويحتسب Mapbox ثمنها بعد تجاوز حصته المجانية الشهرية. فإذا بلغ العدد هذا الحد في يوم، تُحسب المسافة بـ OpenRouteService (مجاني) أو بخط مستقيم حتى منتصف الليل، كما لو كان Mapbox معطلًا، وتبقى الرسوم المدفوعة هي الرسوم المعروضة. القيمة 0 لا تطلب من Mapbox شيئًا.';
 
   @override
-  String get settingMaxRouteLookupsPerCustomerPerDayName => 'مسافات الطريق لكل عميل في اليوم (Mapbox)';
+  String get settingMaxRouteLookupsPerCustomerPerDayName => 'الحد الأقصى لكل عميل في اليوم';
 
   @override
   String get settingMaxRouteLookupsPerCustomerPerDayRole => 'أقصى عدد من مسافات الطريق يمكن لعميل واحد أن يُطلب حسابها من Mapbox في اليوم';
@@ -1871,7 +1823,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxRouteLookupsPerCustomerPerDayHelp => 'يُحسب لكل حساب، ولكل عنوان شبكة للزوار بلا حساب (فالزوار الذين يتشاركون عنوانًا واحدًا يتشاركون هذا الحد). فإذا تجاوزه عميل، رأى هو وحده مسافات تقريبية حتى منتصف الليل، ولا يتأثر غيره. القيمة 0 لا تطلب من Mapbox شيئًا.';
 
   @override
-  String get settingNoDriverAlertMinutesName => 'طلب بلا سائق: المدة قبل كل تنبيه (بالدقائق)';
+  String get settingNoDriverAlertMinutesName => 'المدة قبل كل تنبيه لموظفي التحقق';
 
   @override
   String get settingNoDriverAlertMinutesRole => 'المدة التي ينتظر فيها الطلب سائقًا قبل تنبيه موظفي التحقق، ثم بين كل تذكير وآخر';
@@ -1898,7 +1850,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingDriverBonusEnabledHelp => 'حين يرفض كل السائقين طلبًا، أو لا يأخذه أحد في الوقت المحدد، يمكن لموظف التحقق الذي يعيد إرساله أن يضيف مكافأة للسائق ضمن الحدود أدناه. يدفع العميل المبلغ نفسه ولا تتغير حصة المطعم: تدفع المنصة المكافأة من النقود التي كان السائق سيحتفظ بها لها، أو تصبح دينًا عليها للسائق. ويرى السائق المكافأة ضمن أرباحه. لا تُخفَّض مكافأة بعد منحها، والطلب المرفوض أو الملغى يعيدها إلى حدود اليوم.';
 
   @override
-  String get settingDriverBonusMaxPerOrderName => 'مكافأة السائق: الحد الأقصى للطلب الواحد (DZD)';
+  String get settingDriverBonusMaxPerOrderName => 'الحد الأقصى للطلب الواحد';
 
   @override
   String get settingDriverBonusMaxPerOrderRole => 'أعلى مكافأة يمكن أن ينالها طلب واحد، مهما تكررت إعادة إرساله';
@@ -1907,7 +1859,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingDriverBonusMaxPerOrderHelp => 'يكتب موظف التحقق مكافأة الطلب كاملة، ولا يمكن أن تتجاوز هذا المبلغ. القيمة 0 تعني عدم السماح بأي مكافأة.';
 
   @override
-  String get settingDriverBonusMaxPerOperatorPerDayName => 'مكافأة السائق: الحد الأقصى لكل موظف تحقق في اليوم (DZD)';
+  String get settingDriverBonusMaxPerOperatorPerDayName => 'الحد الأقصى لكل موظف تحقق في اليوم';
 
   @override
   String get settingDriverBonusMaxPerOperatorPerDayRole => 'ما يمكن أن يمنحه موظف التحقق الواحد من مكافآت في يوم واحد';
@@ -1916,7 +1868,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingDriverBonusMaxPerOperatorPerDayHelp => 'يُحتسب على اليوم المحلي بدءًا من منتصف الليل، ولا يُحتسب إلا ما يضيفه الموظف: رفع مكافأة من 40 إلى 70 يُحتسب 30. القيمة 0 تعني عدم السماح بأي مكافأة.';
 
   @override
-  String get settingDriverBonusMaxPerDayName => 'مكافأة السائق: الحد الأقصى في اليوم لجميع موظفي التحقق (DZD)';
+  String get settingDriverBonusMaxPerDayName => 'الحد الأقصى في اليوم لجميع موظفي التحقق';
 
   @override
   String get settingDriverBonusMaxPerDayRole => 'ما يمكن أن يمنحه جميع موظفي التحقق معًا من مكافآت في يوم واحد';
@@ -1970,7 +1922,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingBestSellerCountHelp => 'في تطبيق العميل، تحمل أكثر أطباق المطعم طلبًا شارة «الأكثر مبيعًا». وهذا هو عدد أطباقه التي تحصل عليها، وهي الأكثر ورودًا في الطلبات المُسلَّمة. ضع 0 لعدم عرض أي شارة.';
 
   @override
-  String get settingBestSellerDaysName => 'فترة الأكثر مبيعًا (بالأيام)';
+  String get settingBestSellerDaysName => 'فترة الأكثر مبيعًا';
 
   @override
   String get settingBestSellerDaysRole => 'الأيام التي تُحتسب للشارة';
@@ -1988,10 +1940,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingBestSellerMinOrdersHelp => 'لا يحصل الطبق على الشارة إلا إذا ورد في هذا العدد على الأقل من الطلبات المُسلَّمة خلال تلك الفترة. فالمطعم الجديد قليل الطلبات لا تظهر له شارة حتى تبلغ أطباقه هذا العدد.';
 
   @override
-  String get settingLoyaltyEnabledName => 'نقاط الولاء';
+  String get settingLoyaltyEnabledName => 'يكسب العملاء نقاطًا';
 
   @override
-  String get settingLoyaltyEnabledRole => 'مفعّلة أو معطّلة';
+  String get settingLoyaltyEnabledRole => 'عن كل طلب يُسلَّم، ليستبدلوها بقسائم';
 
   @override
   String get settingLoyaltyEnabledHelp => 'عند تفعيلها، يكسب العملاء نقاطًا على كل طلب مُسلَّم ويمكنهم استبدالها بقسائم خصم. وعند تعطيلها لا تُكسب نقاط ولا تُستبدل، وتبقى الأرصدة المكتسبة محفوظة. وبذلك يتوقف برنامج الولاء مؤقتًا من دون فقدان شيء.';
@@ -2006,10 +1958,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingLoyaltyEarnRateHelp => 'نقاط الولاء التي يحصل عليها العميل عن كل دينار يدفعه في طلب مُسلَّم (المجموع مع التوصيل بعد الخصومات). فالقيمة 0.1 مثلًا تعني أن طلبًا بقيمة 1000 دج يكسب 100 نقطة. المعدل الأعلى يجعل البرنامج أسخى، والأقل يكلّف المنصة أقل.';
 
   @override
-  String get settingLoyaltyRedeemRateName => 'قيمة النقطة عند الاستبدال (دج)';
+  String get settingLoyaltyRedeemRateName => 'قيمة النقطة';
 
   @override
-  String get settingLoyaltyRedeemRateRole => 'قيمة النقطة';
+  String get settingLoyaltyRedeemRateRole => 'عندما يستبدلها العميل بقسيمة';
 
   @override
   String get settingLoyaltyRedeemRateHelp => 'قيمة نقطة الولاء حين يستبدلها العميل بقسيمة. فالقيمة 0.5 مثلًا تعني أن 200 نقطة تساوي قسيمة بقيمة 100 دج. وهي تحدد التكلفة الحقيقية للبرنامج: القيمة الأقل تحمي هوامش الربح، والأعلى تشجع العملاء أكثر على استبدال نقاطهم.';
@@ -2030,7 +1982,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingLoyaltyTiersRole => 'مقادير النقاط التي يمكن للعميل استبدالها';
 
   @override
-  String get settingLoyaltyTiersHelp => 'مقادير النقاط الدقيقة التي يمكن للعميل استبدالها دفعة واحدة، في قائمة JSON من أعداد صحيحة، مثل [100, 500, 1000, 2000]. ولا يعرض تطبيق العميل إلا هذه المقادير. ويجب ألا يقل كل منها عن الحد الأدنى للاستبدال.';
+  String get settingLoyaltyTiersHelp => 'مقادير النقاط الدقيقة التي يمكن للعميل استبدالها دفعة واحدة: أعداد صحيحة تفصل بينها فواصل، مثل 100, 500, 1000, 2000. ولا يعرض تطبيق العميل إلا هذه المقادير. ويجب ألا يقل كل منها عن الحد الأدنى للاستبدال.';
 
   @override
   String get settingMaxCouponsPerCategoryName => 'القسائم من النوع نفسه في الطلب';
@@ -3162,7 +3114,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryFeeSessionsEntryHint => 'سعر مختلف للمتر في الساعات التي تختارها';
 
   @override
-  String get deliveryFeeSessionsHelp => 'في ساعات أي فترة مفعّلة يُحسب كل متر من الطريق بسعرها، وفي سائر الساعات بسعر المتر المحدد في إعدادات التوصيل. ويُحسب الطلب المجدول بسعر الساعة التي يُسلَّم فيها. عطّل الفترة لتحتفظ بها لوقت لاحق.';
+  String get deliveryFeeSessionsHelp => 'في ساعات أي فترة مفعّلة يُحسب كل متر من الطريق بسعرها، وفي سائر الساعات بسعر المتر المعتاد. ويُحسب الطلب المجدول بسعر الساعة التي يُسلَّم فيها. عطّل الفترة لتحتفظ بها لوقت لاحق.';
 
   @override
   String get noFeeSlots => 'لا فترات: سعر المتر المعتاد';
@@ -3229,7 +3181,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rainFeeEntryHint => 'زيادة ثابتة عند توقّع المطر';
 
   @override
-  String get rainFeeOff => 'أسعار المطر متوقفة: تُدفع رسوم التوصيل المعتادة. شغّلها من إعدادات التوصيل.';
+  String get rainFeeOff => 'أسعار المطر متوقفة: تُدفع رسوم التوصيل المعتادة. شغّلها من إعدادات المنصة، في صفحة رسوم التوصيل.';
 
   @override
   String get rainFeeNow => 'الآن';
@@ -3549,7 +3501,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingWaitForDriverBeforePreparingHelp => 'يقبل المطعم أو المتجر الطلب، ثم يُعرض على السائقين، ولا يُحضَّر شيء قبل أن يقبله أحدهم. وإذا لم يقبله أحد، يمكن للعميل أن يزيد رسوم التوصيل أو ينتظر أو يلغي الطلب مجانًا. وحين يكون الإعداد متوقفًا يمكن تحضير الطلب فورًا، ولا يستطيع العميل إضافة شيء. أما الطلبات التي تُستلم أو تُؤكل في المكان فلا سائق لها ولا تنتظر أبدًا.';
 
   @override
-  String get settingNoDriverCustomerMinutesName => 'لا سائق بعد: المدة قبل إبلاغ العميل (بالدقائق)';
+  String get settingNoDriverCustomerMinutesName => 'المدة قبل إبلاغ العميل';
 
   @override
   String get settingNoDriverCustomerMinutesRole => 'المدة الممنوحة للسائقين قبل إبلاغ العميل بأن أحدًا لم يقبل';
@@ -3558,16 +3510,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingNoDriverCustomerMinutesHelp => 'بعد هذه المدة، أو فور رفض جميع السائقين، يتلقى العميل تنبيهًا ويمكنه أن يزيد رسوم التوصيل أو ينتظر أو يلغي الطلب مجانًا. وكلما أضاف العميل مبلغًا، يُسأل السائقون من جديد للمدة نفسها. وإذا اختار المطعم سؤال سائقيه المفضلين أولًا، فلهم هذه المدة قبل سائر السائقين. يتحقق الخادم كل 5 دقائق، فقد يتأخر التنبيه حتى 5 دقائق.';
 
   @override
-  String get settingMaxDeliveryFeeAddedName => 'أقصى ما يمكن للعميل إضافته إلى رسوم التوصيل (DZD)';
+  String get settingMaxDeliveryFeeAddedName => 'أقصى ما يمكن للعميل إضافته';
 
   @override
-  String get settingMaxDeliveryFeeAddedRole => 'للطلب الواحد، مجموع ما يضيفه العميل';
+  String get settingMaxDeliveryFeeAddedRole => 'إلى رسوم توصيل الطلب الواحد، مجموع ما يضيفه';
 
   @override
   String get settingMaxDeliveryFeeAddedHelp => 'حين لا يقبل أي سائق، يمكن للعميل أن يضيف 20 أو 50 أو 100 DZD، أو يكتب مبلغًا من مضاعفات 5 لا يقل عن 20. ثم يُسأل السائقون من جديد بالرسوم الجديدة. تأخذ المنصة نسبتها منه كما تأخذها من باقي رسوم التوصيل، وما يبقى للسائق. القيمة 0 تمنع أي إضافة، وكذلك كل قيمة أقل من 20.';
 
   @override
-  String get settingScheduledDeliveryOpensMinutesName => 'توصيل مجدول: يُفتح قبل موعده (بالدقائق)';
+  String get settingScheduledDeliveryOpensMinutesName => 'فتح طلب التوصيل قبل موعده';
 
   @override
   String get settingScheduledDeliveryOpensMinutesRole => 'المدة قبل الموعد التي يصل فيها طلب التوصيل المجدول إلى المطعم أو المتجر والسائقين';
@@ -3576,7 +3528,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingScheduledDeliveryOpensMinutesHelp => 'بالقيمة 15 يُفتح طلب التوصيل المحدد للساعة 20:00 عند 19:45: يظهر بين الطلبات الجديدة للمطعم أو المتجر، ويمكن للسائقين قبوله، فيُحضَّر في موعده. ولا يُسجَّل جاهزًا قبل موعده أبدًا. وبالقيمة 0 يُفتح في موعده، كما يحدث حين لا تنتظر طلبات التوصيل سائقًا.';
 
   @override
-  String get settingNoDriverCancelMinutesName => 'بلا سائق: المدة قبل إلغاء الطلب (بالدقائق)';
+  String get settingNoDriverCancelMinutesName => 'المدة قبل إلغاء الطلب';
 
   @override
   String get settingNoDriverCancelMinutesRole => 'المدة التي ينتظر فيها الطلب سائقًا قبل أن يُلغى تلقائيًا';
@@ -3585,7 +3537,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingNoDriverCancelMinutesHelp => 'الطلب الذي لم يقبله أي سائق طوال هذه المدة، ولم يُحضَّر بعد، يُلغى تلقائيًا، وإلا فقد يقبله سائق صباح اليوم التالي فيُحضَّر دون أن ينتظره أحد. ويُبلَّغ العميل والمطعم أو المتجر بالسبب. أما الطلب الذي حُضِّر فلا يُلغى تلقائيًا أبدًا. وتُحسب المدة من جديد حين يعيد موظف التحقق عرض الطلب، أو حين يتخلى عنه سائق. القيمة 0 تعني عدم الإلغاء أبدًا.';
 
   @override
-  String get settingStuckOrderReminderMinutesName => 'طلب متأخر: الدقائق بين التذكيرات';
+  String get settingStuckOrderReminderMinutesName => 'المدة بين التذكيرات';
 
   @override
   String get settingStuckOrderReminderMinutesRole => 'كل كم دقيقة يُذكَّر من بيده طلب متأخر';
@@ -3594,7 +3546,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingStuckOrderReminderMinutesHelp => 'عندما يتأخر مطعم أو متجر أو سائق (لا يردّ، أو لا يبدأ التحضير، أو لا يعلن أن الطلب جاهز، أو لا يوصله)، يُذكَّر بعد هذا العدد من الدقائق، ثم كلما مضت المدة نفسها. ويُذكَّر موظفو التحقق بالطريقة نفسها بالطلب الذي ينتظر التحقق. يتحقق الخادم كل خمس دقائق، فقد يصل التذكير متأخرًا بخمس دقائق على الأكثر.';
 
   @override
-  String get settingStuckOrderMaxRemindersName => 'طلب متأخر: عدد التذكيرات';
+  String get settingStuckOrderMaxRemindersName => 'عدد التذكيرات';
 
   @override
   String get settingStuckOrderMaxRemindersRole => 'عدد التذكيرات قبل تنبيه موظفي التحقق';
@@ -3603,7 +3555,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingStuckOrderMaxRemindersHelp => 'بعد هذا العدد من التذكيرات دون أي إجراء، يُنبَّه موظفو التحقق ويظهر الطلب ضمن طلباتهم المتعثرة. القيمة 0 تعني الانتقال إلى موظفي التحقق دون تذكير.';
 
   @override
-  String get settingStuckOrderOperatorMinutesName => 'طلب متأخر: الدقائق بين تنبيهات موظفي التحقق';
+  String get settingStuckOrderOperatorMinutesName => 'المدة بين تنبيهات موظفي التحقق';
 
   @override
   String get settingStuckOrderOperatorMinutesRole => 'بعد كم من الوقت يُنبَّه موظفو التحقق ثم يُنبَّهون من جديد';
@@ -3612,7 +3564,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingStuckOrderOperatorMinutesHelp => 'بعد انتهاء التذكيرات، يُنبَّه موظفو التحقق بعد هذا العدد من الدقائق، ثم كلما مضت المدة نفسها، ليتصلوا أو يلغوا الطلب.';
 
   @override
-  String get settingStuckOrderMaxOperatorAlertsName => 'طلب متأخر: عدد تنبيهات موظفي التحقق';
+  String get settingStuckOrderMaxOperatorAlertsName => 'عدد تنبيهات موظفي التحقق';
 
   @override
   String get settingStuckOrderMaxOperatorAlertsRole => 'عدد المرات التي يُنبَّه فيها موظفو التحقق بطلب متأخر';
@@ -3621,7 +3573,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingStuckOrderMaxOperatorAlertsHelp => 'بعد التنبيه الأخير، يُلغى تلقائيًا الطلب الذي لم يُتحقَّق منه أو لم يُرَدَّ عليه. أما الطلب الذي قبله المطعم أو المتجر فلا يُلغى تلقائيًا أبدًا: يبقى ضمن الطلبات المتعثرة حتى ينهيه أحد. القيمة 0 تعني عدم إرسال أي تنبيه، فلا يرى موظفو التحقق الطلب المتأخر.';
 
   @override
-  String get settingStuckOrderCancelMinutesName => 'طلب متأخر: الدقائق قبل الإلغاء';
+  String get settingStuckOrderCancelMinutesName => 'المدة قبل الإلغاء';
 
   @override
   String get settingStuckOrderCancelMinutesRole => 'المدة بعد التنبيه الأخير قبل إلغاء الطلب الذي بقي دون رد';
@@ -3639,7 +3591,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingRestaurantAddsForDriverHelp => 'يكتب كل مطعم أو متجر في ملفه ما يضيفه للسائق حسب سعر الطلب، ويمكنه تغيير المبلغ لطلب ما عند قبوله. يدفع العميل المبلغ نفسه، ويسلّم السائق للمطعم أو المتجر أقل بهذا القدر. وتأخذ المنصة منه أيضًا نسبتها من التوصيل. وحين يكون الإعداد متوقفًا لا يُضاف شيء إلى الطلبات الجديدة، وتبقى المبالغ المكتوبة محفوظة إلى أن تعيد تشغيله.';
 
   @override
-  String get settingMaxRestaurantAddsForDriverName => 'أقصى ما يضيفه المطعم أو المتجر للسائق (DZD)';
+  String get settingMaxRestaurantAddsForDriverName => 'أقصى ما يضيفه المطعم أو المتجر';
 
   @override
   String get settingMaxRestaurantAddsForDriverRole => 'أعلى مبلغ للطلب الواحد';
@@ -3648,7 +3600,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingMaxRestaurantAddsForDriverHelp => 'يحدّ المبالغ المكتوبة في الملف والمبلغ المكتوب عند قبول الطلب. وفي كل الأحوال لا يضيف المطعم أو المتجر أكثر من سعر ما طُلب. القيمة 0 تمنع أي إضافة.';
 
   @override
-  String get settingMaxNoDriverRemindersName => 'طلب بلا سائق: أقصى عدد من التذكيرات';
+  String get settingMaxNoDriverRemindersName => 'أقصى عدد من التذكيرات لموظفي التحقق';
 
   @override
   String get settingMaxNoDriverRemindersRole => 'عدد المرات التي يُذكَّر فيها موظفو التحقق بطلب لا يأخذه أي سائق';
@@ -4050,7 +4002,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemUnavailable => 'غير متاح';
 
   @override
-  String get settingMissingItemAnswerMinutesName => 'طبق غير متوفر: دقائق الرد';
+  String get settingMissingItemAnswerMinutesName => 'مهلة الرد';
 
   @override
   String get settingMissingItemAnswerMinutesRole => 'المدة المتاحة للعميل كي يردّ عندما لا يتوفر طبق لدى المطعم';
@@ -4087,4 +4039,178 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertCategoryPaymentsDescription => 'مدفوعات تنتظر التأكيد';
+
+  @override
+  String get searchSettings => 'ابحث عن إعداد';
+
+  @override
+  String get settingsTopicCommissions => 'العمولات';
+
+  @override
+  String get settingsTopicDistances => 'المسافات والخرائط';
+
+  @override
+  String get settingsTopicOffers => 'العروض والولاء';
+
+  @override
+  String get settingsTopicContact => 'الاتصال والروابط';
+
+  @override
+  String get settingsTopicGeneral => 'عام';
+
+  @override
+  String get settingsSectionForEveryone => 'للجميع';
+
+  @override
+  String get settingsSectionAgreed => 'نسب متفق عليها';
+
+  @override
+  String get settingsSectionPrice => 'السعر';
+
+  @override
+  String get settingsSectionByHour => 'حسب الساعة';
+
+  @override
+  String get settingsSectionRain => 'عند المطر';
+
+  @override
+  String get settingsSectionDeliveries => 'التوصيل';
+
+  @override
+  String get settingsSectionFindingDriver => 'البحث عن سائق';
+
+  @override
+  String get settingsSectionExtraForDriver => 'مبلغ إضافي';
+
+  @override
+  String get settingsSectionBonus => 'مكافأة من المنصة';
+
+  @override
+  String get settingsSectionNewCustomers => 'العملاء الجدد';
+
+  @override
+  String get settingsSectionCustomerDetails => 'بيانات العميل';
+
+  @override
+  String get settingsSectionOrderSize => 'حجم الطلب';
+
+  @override
+  String get settingsSectionScheduled => 'الطلبات المجدولة';
+
+  @override
+  String get settingsSectionMissingDish => 'طبق غير متوفر';
+
+  @override
+  String get settingsSectionLate => 'الطلبات المتأخرة';
+
+  @override
+  String get settingsSectionHowFar => 'حدود المسافة';
+
+  @override
+  String get settingsSectionNoRoute => 'المدة المقدرة';
+
+  @override
+  String get settingsSectionMap => 'الخريطة';
+
+  @override
+  String get settingsSectionRoads => 'مسافات الطريق (Mapbox)';
+
+  @override
+  String get settingsSectionLoyalty => 'نقاط الولاء';
+
+  @override
+  String get settingsSectionBirthday => 'هدية عيد الميلاد';
+
+  @override
+  String get settingsSectionCoupons => 'القسائم في الطلب الواحد';
+
+  @override
+  String get settingsSectionBestSellers => 'الأكثر مبيعًا';
+
+  @override
+  String get settingsSectionContactDetails => 'بيانات الاتصال';
+
+  @override
+  String get settingsSectionLegal => 'الصفحات القانونية';
+
+  @override
+  String get settingsSectionDownload => 'تنزيل تطبيق العميل';
+
+  @override
+  String get settingsSectionCodes => 'الرموز المرسلة بالبريد';
+
+  @override
+  String get settingsSectionCustomerAccounts => 'حسابات العملاء';
+
+  @override
+  String get settingsSectionCountry => 'البلد';
+
+  @override
+  String get settingsSectionOther => 'إعدادات أخرى';
+
+  @override
+  String get settingNone => 'لا يوجد';
+
+  @override
+  String get settingNever => 'أبدًا';
+
+  @override
+  String get settingNoLimit => 'بلا حد';
+
+  @override
+  String get kmPerHourAbbr => 'كم/س';
+
+  @override
+  String get secondsAbbr => 'ث';
+
+  @override
+  String daysUnit(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يوم',
+      many: 'يومًا',
+      few: 'أيام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get enterNumber => 'أدخل رقمًا';
+
+  @override
+  String get enterPointAmounts => 'أدخل أعدادًا صحيحة تفصل بينها فواصل، مثل 100, 200, 500';
+
+  @override
+  String get settingGooglePlayUrlName => 'رابط Google Play';
+
+  @override
+  String get settingGooglePlayUrlRole => 'تطبيق العميل على Google Play';
+
+  @override
+  String get settingGooglePlayUrlHelp => 'صفحة تطبيق العميل على Google Play. بعد إدخال الرابط تعرض الصفحة الرئيسية للموقع زر Google Play. اتركه فارغًا إلى أن يُنشر التطبيق، حتى لا يصل أحد إلى صفحة غير موجودة.';
+
+  @override
+  String get settingCustomerApkPathName => 'ملف تطبيق العميل (APK)';
+
+  @override
+  String get settingCustomerApkPathRole => 'الملف الذي ينزّله زر التنزيل في الموقع وزر التحديث في التطبيق';
+
+  @override
+  String get settingCustomerApkPathHelp => 'مكان ملف تطبيق العميل على الخادم، مثل downloads/Hanya.apk. لا يُقبل إلا ملف داخل المجلد downloads، ويحفظه الزائر بهذا الاسم. ويعرض الموقع زر التنزيل بمجرد وجود الملف.';
+
+  @override
+  String get homeDailyWork => 'العمل اليومي';
+
+  @override
+  String get homeOffers => 'العروض';
+
+  @override
+  String get homePlaces => 'المحلات والمنتجات';
+
+  @override
+  String get homePlatform => 'المنصة';
+
+  @override
+  String get homeMyApp => 'تطبيقي';
 }

@@ -66,7 +66,7 @@ class RainZoneNow extends Equatable {
   List<Object?> get props => [zoneId, zoneName, mm, extra];
 }
 
-/// The rain page: the switch (a Delivery setting), the levels by amount of
+/// The rain page: the switch (a platform setting), the levels by amount of
 /// rain, the override in force ([forced]) and each zone switched on now.
 class RainFee extends Equatable {
   final bool enabled;
