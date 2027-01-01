@@ -128,25 +128,28 @@ class SettingsSectionCard extends StatelessWidget {
       for (final setting in section.settings)
         SettingRow(setting: setting, saving: setting.id == savingId),
       for (final page in section.pages)
-        ListTile(
-          leading: Icon(page.icon, color: ThemeColors.brandOrange),
-          title: Text(
-            page.title,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              fontWeight: FontWeight.w600,
+        Semantics(
+          container: true,
+          child: ListTile(
+            leading: Icon(page.icon, color: ThemeColors.brandOrange),
+            title: Text(
+              page.title,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-          subtitle: Text(
-            page.hint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+            subtitle: Text(
+              page.hint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              FocusManager.instance.primaryFocus?.unfocus();
+              Navigator.of(context).pushNamed(page.route);
+            },
           ),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () {
-            FocusManager.instance.primaryFocus?.unfocus();
-            Navigator.of(context).pushNamed(page.route);
-          },
         ),
     ];
 

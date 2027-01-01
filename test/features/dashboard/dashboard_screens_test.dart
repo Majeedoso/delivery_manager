@@ -533,6 +533,8 @@ void main() {
         await pump(tester, topic(id));
 
         await scrollTo(tester, find.text(title));
+        // A row of its own to a screen reader, not the card with the others
+        expect(tester.getSemantics(find.text(title)).hasChildren, isFalse);
         await tester.tap(find.text(title));
         await tester.pumpAndSettle();
 
