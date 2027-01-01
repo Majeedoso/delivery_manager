@@ -71,7 +71,6 @@ class _WeightFieldState extends State<WeightField> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final isRequired =
         widget.isPortion || sl<PublicSettingsService>().limitsWeight;
     // The server's own
@@ -80,73 +79,53 @@ class _WeightFieldState extends State<WeightField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              // "Next" on the keyboard goes on to the number
-              child: Focus(
-                canRequestFocus: false,
-                descendantsAreTraversable: false,
-                child: SegmentedButton<bool>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(value: false, label: Text(l10n.gramsAbbr)),
-                    ButtonSegment(value: true, label: Text(l10n.kilogramsAbbr)),
-                  ],
-                  selected: {_inKilograms},
-                  // The number stays: 5 typed, then "kg", is 5 kg
-                  onSelectionChanged: (chosen) {
-                    setState(() => _inKilograms = chosen.single);
-                    widget.controller.text = _grams;
-                  },
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: TextFormField(
-                controller: _typed,
-                autofocus: widget.isPortion && _typed.text.isEmpty,
-                onChanged: (_) => widget.controller.text = _grams,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                textInputAction: TextInputAction.next,
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(
-                    RegExp(_inKilograms ? '[0-9.,]' : '[0-9]'),
-                  ),
-                  LengthLimitingTextInputFormatter(6),
-                ],
-                decoration: InputDecoration(
-                  labelText: isRequired
-                      ? l10n.itemWeight
-                      : l10n.itemWeightOptional,
-                ),
-                validator: (typed) {
-                  if ((typed ?? '').isEmpty && !isRequired) return null;
-                  final grams = int.tryParse(_grams) ?? 0;
-                  return grams < 1 || grams > mostKilograms * 1000
-                      ? l10n.itemWeightInvalid(mostKilograms)
-                      : null;
-                },
-              ),
-            ),
-          ],
-        ),
-        // Under both: beside the buttons it has no room
-        if (!widget.isPortion)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              l10n.itemWeightHint,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
+        // "Next" on the keyboard goes on to the number
+        Focus(
+          canRequestFocus: false,
+          descendantsAreTraversable: false,
+          child: SegmentedButton<bool>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: false, label: Text(l10n.gramsAbbr)),
+              ButtonSegment(value: true, label: Text(l10n.kilogramsAbbr)),
+            ],
+            selected: {_inKilograms},
+            // The number stays: 5 typed, then "kg", is 5 kg
+            onSelectionChanged: (chosen) {
+              setState(() => _inKilograms = chosen.single);
+              widget.controller.text = _grams;
+            },
           ),
+        ),
+        // Not beside them: the field's name has no room there
+        const SizedBox(height: 12),
+        TextFormField(
+          controller: _typed,
+          autofocus: widget.isPortion && _typed.text.isEmpty,
+          onChanged: (_) => widget.controller.text = _grams,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          textInputAction: TextInputAction.next,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(
+              RegExp(_inKilograms ? '[0-9.,]' : '[0-9]'),
+            ),
+            LengthLimitingTextInputFormatter(6),
+          ],
+          decoration: InputDecoration(
+            labelText: widget.isPortion
+                ? l10n.itemWeight
+                : isRequired
+                ? l10n.itemTotalWeight
+                : l10n.itemWeightOptional,
+          ),
+          validator: (typed) {
+            if ((typed ?? '').isEmpty && !isRequired) return null;
+            final grams = int.tryParse(_grams) ?? 0;
+            return grams < 1 || grams > mostKilograms * 1000
+                ? l10n.itemWeightInvalid(mostKilograms)
+                : null;
+          },
+        ),
       ],
     );
   }

@@ -4212,10 +4212,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeMyApp => 'تطبيقي';
 
   @override
-  String get itemWeightOptional => 'الوزن (اختياري)';
+  String get itemWeightOptional => 'الوزن الكلي مع التغليف (اختياري)';
 
   @override
-  String get itemWeightHint => 'مع التغليف: به يُعرف السائقون القادرون على حمل الطلب';
+  String get itemTotalWeight => 'الوزن الكلي مع التغليف';
 
   @override
   String itemWeightInvalid(int kilograms) {

@@ -7345,7 +7345,7 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get otherWeight;
 
-  /// The field of a weight: what one dish or product weighs, or any other weight one is sold by
+  /// The field of a weight a product is sold by, other than those offered
   ///
   /// In en, this message translates to:
   /// **'Weight'**
@@ -7834,14 +7834,14 @@ abstract class AppLocalizations {
   /// The form of a dish or a product: what one weighs, while the manager does not limit what a driver carries
   ///
   /// In en, this message translates to:
-  /// **'Weight (optional)'**
+  /// **'Total packed weight (optional)'**
   String get itemWeightOptional;
 
-  /// Under the weight of a dish or a product
+  /// The form of a dish or a product: what one weighs, while the manager limits what a driver carries
   ///
   /// In en, this message translates to:
-  /// **'With its packaging: it tells which drivers can carry the order'**
-  String get itemWeightHint;
+  /// **'Total weight with packaging'**
+  String get itemTotalWeight;
 
   /// The form of a dish or a product: the weight is missing or out of bounds
   ///

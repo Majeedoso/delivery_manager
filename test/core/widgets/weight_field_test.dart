@@ -81,8 +81,8 @@ void main() {
   }
 
   for (final (isLimited, label) in [
-    (false, 'Weight (optional)'),
-    (true, 'Weight'),
+    (false, 'Total packed weight (optional)'),
+    (true, 'Total weight with packaging'),
   ]) {
     testWidgets('"$label", in grams: from 1 g to 100 kg', (tester) async {
       await open(tester, isLimited: isLimited);
@@ -192,7 +192,6 @@ void main() {
   ) async {
     await open(tester, isLimited: false, isPortion: true);
     expect(find.text('Weight'), findsOneWidget);
-    expect(find.text(en.itemWeightHint), findsNothing);
 
     await expectTaken(tester, '', false, most: 25);
     await expectTaken(tester, '25000', true, most: 25);

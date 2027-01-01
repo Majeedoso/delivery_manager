@@ -4162,10 +4162,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeMyApp => 'Mon application';
 
   @override
-  String get itemWeightOptional => 'Poids (facultatif)';
+  String get itemWeightOptional => 'Poids total emballé (facultatif)';
 
   @override
-  String get itemWeightHint => 'Avec son emballage : il indique quels livreurs peuvent porter la commande';
+  String get itemTotalWeight => 'Poids total avec emballage';
 
   @override
   String itemWeightInvalid(int kilograms) {

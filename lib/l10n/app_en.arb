@@ -4927,7 +4927,7 @@
   },
   "itemWeight": "Weight",
   "@itemWeight": {
-    "description": "The field of a weight: what one dish or product weighs, or any other weight one is sold by"
+    "description": "The field of a weight a product is sold by, other than those offered"
   },
   "weightSoldHint": "A customer can take it several times: 3 × 500 g is 1.5 kg.",
   "@weightSoldHint": {
@@ -5287,13 +5287,13 @@
   "@homeMyApp": {
     "description": "A group of doors on the manager's home"
   },
-  "itemWeightOptional": "Weight (optional)",
+  "itemWeightOptional": "Total packed weight (optional)",
   "@itemWeightOptional": {
     "description": "The form of a dish or a product: what one weighs, while the manager does not limit what a driver carries"
   },
-  "itemWeightHint": "With its packaging: it tells which drivers can carry the order",
-  "@itemWeightHint": {
-    "description": "Under the weight of a dish or a product"
+  "itemTotalWeight": "Total weight with packaging",
+  "@itemTotalWeight": {
+    "description": "The form of a dish or a product: what one weighs, while the manager limits what a driver carries"
   },
   "itemWeightInvalid": "Write a weight from 1 g to {kilograms} kg",
   "@itemWeightInvalid": {

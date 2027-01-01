@@ -4162,10 +4162,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeMyApp => 'My app';
 
   @override
-  String get itemWeightOptional => 'Weight (optional)';
+  String get itemWeightOptional => 'Total packed weight (optional)';
 
   @override
-  String get itemWeightHint => 'With its packaging: it tells which drivers can carry the order';
+  String get itemTotalWeight => 'Total weight with packaging';
 
   @override
   String itemWeightInvalid(int kilograms) {
