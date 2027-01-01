@@ -20,7 +20,8 @@ import 'package:delivery_manager/features/auth/domain/repository/base_token_repo
 /// The server tells a manager of the payments to confirm, and of one taken
 /// back (the owner's choice, 2026-12-31), and of nothing else: one Android
 /// channel, `payments`, with the phone's own sound. A tap opens the payments
-/// that wait. It keeps this phone's FCM token known to the server: read at
+/// that wait. In an app too old, the ask to update it takes their place, once
+/// a day. It keeps this phone's FCM token known to the server: read at
 /// start, sent after a sign-in and again whenever Firebase changes it.
 class NotificationService {
   static final FlutterLocalNotificationsPlugin _localNotifications =
@@ -215,7 +216,7 @@ class NotificationService {
         const InitializationSettings(
           android: AndroidInitializationSettings('@drawable/ic_notification'),
         ),
-        onDidReceiveNotificationResponse: (_) => _openPayments(),
+        onDidReceiveNotificationResponse: _onShownTap,
       );
       await _localNotifications
           .resolvePlatformSpecificImplementation<
@@ -232,7 +233,7 @@ class NotificationService {
       final launch = await _localNotifications
           .getNotificationAppLaunchDetails();
       if (launch?.didNotificationLaunchApp ?? false) {
-        _openPayments(delay: 1500);
+        _onShownTap(launch?.notificationResponse, delay: 1500);
       }
     } catch (e) {
       _logger.error('NotificationService: No alert category', error: e);
@@ -242,12 +243,22 @@ class NotificationService {
   static bool _isPayment(RemoteMessage message) =>
       message.data['action'] == 'open_bank';
 
+  /// The ask to update the app, sent once a day in place of the pushes of one
+  /// too old (FirebaseNotificationService::updateAsk).
+  static const _updatePayload = 'update_app';
+  static bool _isUpdateAsk(RemoteMessage message) =>
+      message.data['action'] == _updatePayload;
+
   /// The messages while the app is open: Android shows none of them itself.
   @visibleForTesting
   static Future<void> listenForeground(Stream<RemoteMessage> messages) async {
     await _messagesSubscription?.cancel();
-    _messagesSubscription = messages.where(_isPayment).listen((message) {
-      _paymentMessages.add(null);
+    _messagesSubscription = messages.listen((message) {
+      if (_isPayment(message)) {
+        _paymentMessages.add(null);
+      } else if (!_isUpdateAsk(message)) {
+        return;
+      }
       _show(message).catchError((error) {
         _logger.error('NotificationService: Error showing', error: error);
       });
@@ -262,11 +273,18 @@ class NotificationService {
   }
 
   static void _onTap(RemoteMessage message, {int delay = 300}) {
+    if (_isUpdateAsk(message)) return _openUpdate();
     final id = message.messageId;
     if (!_isPayment(message) || (id != null && id == _lastTapId)) return;
     _lastTapId = id;
     _openPayments(delay: delay);
   }
+
+  /// A tap on a notification the app showed itself.
+  static void _onShownTap(NotificationResponse? tapped, {int delay = 300}) =>
+      tapped?.payload == _updatePayload
+      ? _openUpdate()
+      : _openPayments(delay: delay);
 
   static Future<void> _show(RemoteMessage message) async {
     final body = message.notification?.body ?? '';
@@ -291,9 +309,28 @@ class NotificationService {
           styleInformation: BigTextStyleInformation(body),
         ),
       ),
+      payload: _isUpdateAsk(message) ? _updatePayload : null,
     );
     // The one Android drew about it while the app was closed (Firebase numbers its rows 0)
     if (tag != null) await _localNotifications.cancel(0, tag: tag);
+  }
+
+  /// The name of the route on top of the app's navigator.
+  static String? _currentRouteName() {
+    String? name;
+    navigatorKey.currentState?.popUntil((route) {
+      name = route.settings.name;
+      return true; // look only; pop nothing
+    });
+    return name;
+  }
+
+  /// The splash checks the version again, and opens "Update required". An app
+  /// that is starting is on it already.
+  static void _openUpdate() {
+    final navigator = navigatorKey.currentState;
+    if (navigator == null || _currentRouteName() == AppRoutes.splash) return;
+    navigator.pushNamedAndRemoveUntil(AppRoutes.splash, (_) => false);
   }
 
   /// The payments that wait, over the home (for the back button), once the
@@ -301,11 +338,7 @@ class NotificationService {
   static void _openPayments({int delay = 300, int attempt = 1}) {
     Future.delayed(Duration(milliseconds: delay), () {
       final navigator = navigatorKey.currentState;
-      String? shown;
-      navigator?.popUntil((route) {
-        shown = route.settings.name;
-        return true; // look only; pop nothing
-      });
+      final shown = _currentRouteName();
       if (navigator == null ||
           const {
             AppRoutes.splash,

@@ -6,6 +6,7 @@ import 'package:delivery_manager/features/auth/data/models/auth_response_model.d
 import 'package:delivery_manager/features/auth/data/models/resend_verification_email_response_model.dart';
 import 'package:delivery_manager/features/auth/data/models/resend_password_reset_otp_response_model.dart';
 import 'package:delivery_manager/features/auth/data/models/verify_email_otp_response_model.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 /// Abstract interface for remote authentication data source
 ///
@@ -322,7 +323,11 @@ class AuthRemoteDataSource extends BaseAuthRemoteDataSource {
     try {
       final response = await dio.post(
         ApiConstance.updateFcmTokenEndpoint,
-        data: {'fcm_token': fcmToken},
+        data: {
+          'fcm_token': fcmToken,
+          // An app too old gets no push, only the ask to update it
+          'app_version': (await PackageInfo.fromPlatform()).version,
+        },
       );
 
       if (response.statusCode != 200) {

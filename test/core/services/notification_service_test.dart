@@ -484,6 +484,99 @@ void main() {
     expect(attached, 1);
     expect(NotificationService.isStarted, isTrue);
   });
+
+  // FirebaseNotificationService::updateAsk: once a day, in place of the pushes of an app older than its minimum version
+  group('the ask to update the app', () {
+    const ask = RemoteMessage(
+      messageId: 'msg-update',
+      notification: RemoteNotification(
+        title: '📲 Update the app',
+        body: 'To follow the payments',
+        android: AndroidNotification(tag: 'update_app'),
+      ),
+      data: {
+        'type': 'order_update',
+        'action': 'update_app',
+        'title': '📲 Update the app',
+        'body': 'To follow the payments',
+      },
+    );
+    late RouteLog routes;
+
+    Future<void> openApp(WidgetTester tester, {required String on}) async {
+      routes = RouteLog();
+      await pumpPage(tester, const Text('home'), routes: routes);
+      navigatorKey.currentState!.pushNamed(on);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('is shown while the app is open; its tap has the version checked again', (tester) async {
+      await openApp(tester, on: AppRoutes.main);
+      await NotificationService.initialize();
+      final messages = StreamController<RemoteMessage>.broadcast();
+      addTearDown(messages.close);
+      await NotificationService.listenForeground(messages.stream);
+
+      messages.add(ask);
+      await tester.pump();
+      await tester.pump();
+
+      final shown = localNotifications.shown.single;
+      expect((shown.title, shown.body), ('📲 Update the app', 'To follow the payments'));
+
+      localNotifications.onTap!(
+        NotificationResponse(
+          notificationResponseType: NotificationResponseType.selectedNotification,
+          payload: shown.payload,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(routes.names.last, AppRoutes.splash, reason: 'the splash opens "Update required"');
+      expect(navigatorKey.currentState!.canPop(), isFalse);
+    });
+
+    testWidgets('shown by the phone, its tap does the same', (tester) async {
+      await openApp(tester, on: AppRoutes.main);
+      final taps = StreamController<RemoteMessage>();
+      addTearDown(taps.close);
+      await NotificationService.listenForTaps(taps.stream);
+
+      taps.add(ask);
+      await tester.pumpAndSettle();
+
+      expect(routes.names.last, AppRoutes.splash);
+      expect(navigatorKey.currentState!.canPop(), isFalse);
+    });
+
+    testWidgets('its tap leaves a start under way alone: the splash checks already', (tester) async {
+      await openApp(tester, on: AppRoutes.splash);
+      final taps = StreamController<RemoteMessage>();
+      addTearDown(taps.close);
+      await NotificationService.listenForTaps(taps.stream);
+
+      taps.add(ask);
+      await tester.pumpAndSettle();
+
+      expect(routes.names.where((name) => name == AppRoutes.splash), hasLength(1));
+    });
+
+    testWidgets('an app its tap started is not taken to the payments', (tester) async {
+      await openApp(tester, on: AppRoutes.splash);
+      localNotifications.startedBy = const NotificationResponse(
+        notificationResponseType: NotificationResponseType.selectedNotification,
+        payload: 'update_app',
+      );
+      await NotificationService.initialize();
+      navigatorKey.currentState!.pushReplacementNamed(AppRoutes.updateRequired);
+
+      // The payments open 1.5 seconds after a start from theirs
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+
+      expect(routes.names.last, AppRoutes.updateRequired);
+    });
+  });
 }
 
 class _MockLocalization extends Mock implements BaseLocalizationRepository {}

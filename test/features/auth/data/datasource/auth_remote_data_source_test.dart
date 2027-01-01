@@ -109,13 +109,15 @@ void main() {
     );
   });
 
-  test('the FCM token is sent as fcm_token', () async {
+  test('the FCM token is sent as fcm_token, with the version of the app', () async {
     backend.reply('POST', '/auth/update-fcm-token', body: ok(null));
 
     await source.updateFcmToken('fcm-token-1');
 
     expect(backend.last('POST', '/auth/update-fcm-token').json, {
       'fcm_token': 'fcm-token-1',
+      // The server sends no push to an app too old, only the ask to update it
+      'app_version': '1.0.0',
     });
   });
 

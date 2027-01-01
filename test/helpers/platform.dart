@@ -271,6 +271,9 @@ class FakeLocalNotifications extends AndroidFlutterLocalNotificationsPlugin {
   /// What the app asked to be told of a tap on a notification it showed.
   DidReceiveNotificationResponseCallback? onTap;
 
+  /// The notification the app showed whose tap started it.
+  NotificationResponse? startedBy;
+
   /// An icon the app does not pack: the plugin refuses it ("invalid_icon").
   void _refuseIconNotPacked(String? icon) {
     if (icon != null && !packsDrawable(icon)) {
@@ -365,7 +368,9 @@ class FakeLocalNotifications extends AndroidFlutterLocalNotificationsPlugin {
 
   @override
   Future<NotificationAppLaunchDetails?>
-  getNotificationAppLaunchDetails() async => null;
+  getNotificationAppLaunchDetails() async => startedBy == null
+      ? null
+      : NotificationAppLaunchDetails(true, notificationResponse: startedBy);
 }
 
 /// The phone's share sheet: opens nothing, remembers what the app shared.
