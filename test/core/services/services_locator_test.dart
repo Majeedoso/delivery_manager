@@ -41,6 +41,7 @@ import 'package:delivery_manager/features/menu/domain/repository/base_menu_repos
 import 'package:delivery_manager/features/menu/domain/usecases/menu_usecases.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/dishes_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_ingredients_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/product_form_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/store_products_bloc.dart';
@@ -419,6 +420,7 @@ final registrations = Map.fromEntries([
   _entry<MenuCategoriesBloc>(4),
   _entry<DishesBloc>((restaurantId: 4, id: 3)),
   _entry<MenuOptionsBloc>(4),
+  _entry<MenuIngredientsBloc>(4),
   _entry<StoreProductsBloc>(9),
   _entry<ProductFormBloc>(),
   _entry<BaseAppsStatusRemoteDataSource>(),

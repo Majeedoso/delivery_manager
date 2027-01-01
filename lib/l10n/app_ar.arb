@@ -1336,5 +1336,14 @@
   "weightLimitOwn": "حد خاص · {kg} كغ",
   "useGeneralWeightLimit": "تطبيق الحد العام ({kg} كغ)",
   "weightLimitLabel": "الأقصى في الطلب الواحد (كغ)",
-  "weightLimitInvalid": "أدخل عددًا صحيحًا من الكيلوغرامات، من 1 إلى 1000"
+  "weightLimitInvalid": "أدخل عددًا صحيحًا من الكيلوغرامات، من 1 إلى 1000",
+  "ingredientsEmpty": "لا توجد مكوّنات بعد. أضف مكوّنات الأطباق، مثل الطماطم أو الدجاج، ثم حدّدها في كل طبق.",
+  "ingredientName": "اسم المكوّن",
+  "renameIngredient": "تغيير اسم المكوّن",
+  "deleteIngredient": "حذف المكوّن",
+  "deleteIngredientQuestion": "{count, plural, =0{حذف {name}؟} =1{حذف {name}؟ سيُزال من الطبق الذي يحتويه.} =2{حذف {name}؟ سيُزال من الطبقين اللذين يحتويانه.} few{حذف {name}؟ سيُزال من {count} أطباق تحتويه.} many{حذف {name}؟ سيُزال من {count} طبقًا يحتويه.} other{حذف {name}؟ سيُزال من {count} طبق يحتويه.}}",
+  "ingredientOff": "{count, plural, =1{غير متاح: لا يمكن طلب هذا الطبق} =2{غير متاح: لا يمكن طلب هذين الطبقين} other{غير متاح: لا يمكن طلب هذه الأطباق}}",
+  "chooseDishIngredients": "اختر مكوّنات هذا الطبق",
+  "noIngredientsYet": "لا توجد مكوّنات بعد: أضفها من صفحة القائمة، عبر أيقونة المكوّنات في الأعلى",
+  "dishMissing": "غير متاح، ينقصه: {names}"
 }

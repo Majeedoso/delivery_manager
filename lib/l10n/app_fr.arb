@@ -1336,5 +1336,14 @@
   "weightLimitOwn": "Limite propre · {kg} kg",
   "useGeneralWeightLimit": "Appliquer la limite générale ({kg} kg)",
   "weightLimitLabel": "Maximum par commande (kg)",
-  "weightLimitInvalid": "Saisissez des kilogrammes entiers, de 1 à 1000"
+  "weightLimitInvalid": "Saisissez des kilogrammes entiers, de 1 à 1000",
+  "ingredientsEmpty": "Aucun ingrédient pour l'instant. Ajoutez ceux des plats, comme Tomate ou Poulet, puis cochez-les sur chaque plat.",
+  "ingredientName": "Nom de l'ingrédient",
+  "renameIngredient": "Renommer l'ingrédient",
+  "deleteIngredient": "Supprimer l'ingrédient",
+  "deleteIngredientQuestion": "{count, plural, =0{Supprimer {name} ?} =1{Supprimer {name} ? Il quitte le plat qui l'a.} other{Supprimer {name} ? Il quitte les {count} plats qui l'ont.}}",
+  "ingredientOff": "{count, plural, =1{Indisponible : ce plat ne peut pas être commandé} other{Indisponible : ces plats ne peuvent pas être commandés}}",
+  "chooseDishIngredients": "Choisir les ingrédients de ce plat",
+  "noIngredientsYet": "Aucun ingrédient pour l'instant : ajoutez-les depuis la page du menu, avec l'icône des ingrédients en haut",
+  "dishMissing": "Indisponible, il manque : {names}"
 }

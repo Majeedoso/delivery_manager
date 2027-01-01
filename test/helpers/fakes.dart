@@ -64,6 +64,7 @@ import 'package:delivery_manager/features/menu/presentation/controller/dishes_bl
 import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_state.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_ingredients_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/product_form_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/product_form_event.dart';
@@ -337,6 +338,10 @@ class MockDishesBloc extends MockBloc<MenuListEvent, MenuListState<MenuItem>>
 class MockMenuOptionsBloc
     extends MockBloc<MenuListEvent, MenuListState<MenuOption>>
     implements MenuOptionsBloc {}
+
+class MockMenuIngredientsBloc
+    extends MockBloc<MenuListEvent, MenuListState<MenuOption>>
+    implements MenuIngredientsBloc {}
 
 class MockStoreProductsBloc
     extends MockBloc<StoreProductsEvent, StoreProductsState>

@@ -95,6 +95,7 @@ import 'package:delivery_manager/features/store_categories/presentation/screens/
 import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/dishes_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_ingredients_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/product_form_bloc.dart';
@@ -629,8 +630,8 @@ class RouteGenerator {
         create: (context) => sl<PlacesBloc>()..add(const LoadPlacesEvent()),
         child: const PlacesScreen(),
       ),
-      // A restaurant's menu: its categories, its options, a category's
-      // dishes, and the forms of a category and of a dish
+      // A restaurant's menu: its categories, its options, its ingredients, a
+      // category's dishes, and the forms of a category and of a dish
       AppRoutes.placeMenu: (context) =>
           switch (ModalRoute.of(context)?.settings.arguments) {
             final Place place => BlocProvider(
@@ -644,6 +645,15 @@ class RouteGenerator {
             final int restaurantId => BlocProvider(
               create: (context) => sl<MenuOptionsBloc>(param1: restaurantId),
               child: const MenuOptionsScreen(),
+            ),
+            _ => _invalidArguments(context),
+          },
+      AppRoutes.menuIngredients: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            final int restaurantId => BlocProvider<MenuOptionsBloc>(
+              create: (context) =>
+                  sl<MenuIngredientsBloc>(param1: restaurantId),
+              child: const MenuOptionsScreen(isIngredients: true),
             ),
             _ => _invalidArguments(context),
           },
@@ -696,6 +706,11 @@ class RouteGenerator {
                   BlocProvider(
                     create: (context) =>
                         sl<MenuOptionsBloc>(param1: restaurantId)
+                          ..add(const LoadMenuListEvent()),
+                  ),
+                  BlocProvider(
+                    create: (context) =>
+                        sl<MenuIngredientsBloc>(param1: restaurantId)
                           ..add(const LoadMenuListEvent()),
                   ),
                 ],

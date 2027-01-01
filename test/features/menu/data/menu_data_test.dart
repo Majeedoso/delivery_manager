@@ -87,6 +87,20 @@ void main() {
       });
     });
 
+    test('the ingredients its restaurant is out of; none from a server that '
+        'does not say', () {
+      final dish = MenuItemModel.fromJson(dishJson(missing: ['Tomate']));
+
+      expect(dish.missingIngredients, ['Tomate']);
+      expect(dish.withAvailable(false).missingIngredients, ['Tomate']);
+      expect(
+        MenuItemModel.fromJson(
+          dishJson()..remove('missing_ingredients'),
+        ).missingIngredients,
+        isEmpty,
+      );
+    });
+
     test('a dish without words has empty lists, and one just saved comes '
         'without its options', () {
       final json = dishJson(ingredients: null, searchKeywords: null)
@@ -554,6 +568,49 @@ void main() {
       expect(backend.last('PUT', '$options/2').json, {'name': 'Fromage'});
       expect(backend.last('PUT', '$options/order').json, {
         'ids': [1, 2],
+      });
+    });
+
+    // The owner's ask, 2027-01-01
+    test('reads and changes the ingredients at their own address', () async {
+      const path = '/manager/restaurants/4/ingredients';
+      final source = MenuRemoteDataSource(
+        dio: testDio(backend),
+        word: 'ingredient',
+      );
+      final list = menuOptionsJson([
+        menuOptionJson(name: 'Tomate'),
+      ], word: 'ingredient');
+      backend.reply('GET', path, body: list);
+      backend.reply('POST', path, status: 201, body: list);
+      backend.reply('PUT', '$path/2', body: list);
+      backend.reply('DELETE', '$path/3', body: list);
+      backend.reply('PUT', '$path/order', body: list);
+
+      for (final change in [
+        () => source.getOptions(4),
+        () => source.saveOption((
+          restaurantId: 4,
+          id: null,
+          name: 'Tomate',
+          isAvailable: null,
+        )),
+        () => source.saveOption((
+          restaurantId: 4,
+          id: 2,
+          name: null,
+          isAvailable: false,
+        )),
+        () => source.deleteOption((restaurantId: 4, id: 3)),
+        () => source.orderOptions(const MenuOrder(restaurantId: 4, ids: [1])),
+      ]) {
+        expect((await change()).single.name, 'Tomate');
+      }
+
+      expect(backend.last('POST', path).json, {'name': 'Tomate'});
+      expect(backend.last('PUT', '$path/2').json, {'is_available': false});
+      expect(backend.last('PUT', '$path/order').json, {
+        'ids': [1],
       });
     });
 

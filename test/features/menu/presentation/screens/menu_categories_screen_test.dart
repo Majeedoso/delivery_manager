@@ -57,11 +57,12 @@ void main() {
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
     RouteLog? routes,
+    Place place = roma,
   }) {
     whenListen(bloc, states.stream, initialState: state);
     return pumpPage(
       tester,
-      const MenuCategoriesScreen(place: roma),
+      MenuCategoriesScreen(place: place),
       locale: locale,
       themeMode: themeMode,
       routes: routes,
@@ -126,8 +127,9 @@ void main() {
     expect(routes.last.name, isNot(AppRoutes.categoryDishes));
   });
 
-  testWidgets('a tap opens its dishes, the + an empty form, the tuner the '
-      "restaurant's options; each return reads the list again", (tester) async {
+  testWidgets('a tap opens its dishes, the + an empty form, the two icons the '
+      "restaurant's options and its ingredients; each return reads the list "
+      'again', (tester) async {
     final routes = RouteLog();
     await pump(tester, routes: routes);
     added();
@@ -144,6 +146,7 @@ void main() {
         (restaurantId: 5, category: null),
       ),
       (find.byTooltip(en.menuOptions), AppRoutes.menuOptions, 5),
+      (find.byTooltip(en.ingredients), AppRoutes.menuIngredients, 5),
     ]) {
       await tester.tap(door);
       await tester.pumpAndSettle();
@@ -166,6 +169,15 @@ void main() {
 
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.text(en.ownerMessage), findsOneWidget);
+  });
+
+  testWidgets('a long name stays large enough to read beside the icons', (
+    tester,
+  ) async {
+    const name = 'Restaurant Le Grand Bleu de Sidi Fredj, côté port';
+    await pump(tester, place: const Place(id: 5, name: name));
+
+    expect(tester.getRect(find.text(name)).height, greaterThan(12));
   });
 
   testWidgets('a refusal is said, and the list stays', (tester) async {

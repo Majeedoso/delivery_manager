@@ -4237,4 +4237,50 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get weightLimitInvalid => 'Saisissez des kilogrammes entiers, de 1 à 1000';
+
+  @override
+  String get ingredientsEmpty => 'Aucun ingrédient pour l\'instant. Ajoutez ceux des plats, comme Tomate ou Poulet, puis cochez-les sur chaque plat.';
+
+  @override
+  String get ingredientName => 'Nom de l\'ingrédient';
+
+  @override
+  String get renameIngredient => 'Renommer l\'ingrédient';
+
+  @override
+  String get deleteIngredient => 'Supprimer l\'ingrédient';
+
+  @override
+  String deleteIngredientQuestion(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Supprimer $name ? Il quitte les $count plats qui l\'ont.',
+      one: 'Supprimer $name ? Il quitte le plat qui l\'a.',
+      zero: 'Supprimer $name ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ingredientOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Indisponible : ces plats ne peuvent pas être commandés',
+      one: 'Indisponible : ce plat ne peut pas être commandé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chooseDishIngredients => 'Choisir les ingrédients de ce plat';
+
+  @override
+  String get noIngredientsYet => 'Aucun ingrédient pour l\'instant : ajoutez-les depuis la page du menu, avec l\'icône des ingrédients en haut';
+
+  @override
+  String dishMissing(String names) {
+    return 'Indisponible, il manque : $names';
+  }
 }

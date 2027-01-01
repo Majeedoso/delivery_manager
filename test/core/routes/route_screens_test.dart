@@ -75,6 +75,7 @@ import 'package:delivery_manager/features/menu/presentation/controller/dishes_bl
 import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_state.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_ingredients_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/product_form_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/product_form_state.dart';
@@ -233,6 +234,7 @@ void main() {
   late MockMenuCategoriesBloc menuCategories;
   late MockDishesBloc dishes;
   late MockMenuOptionsBloc menuOptions;
+  late MockMenuIngredientsBloc menuIngredients;
   late MockStoreProductsBloc storeProducts;
   late MockProductFormBloc productForm;
 
@@ -377,6 +379,15 @@ void main() {
         rows: [MenuOption(id: 1, name: 'Olives')],
       ),
     );
+    menuIngredients = stub(
+      MockMenuIngredientsBloc(),
+      const MenuListState<MenuOption>(
+        status: MenuListStatus.loaded,
+        rows: [
+          MenuOption(id: 1, name: 'Tomate', dishes: 12, isAvailable: false),
+        ],
+      ),
+    );
     sl.registerFactoryParam<MenuCategoriesBloc, int, void>((restaurantId, _) {
       menuOf[MenuCategoriesBloc] = restaurantId;
       return menuCategories;
@@ -388,6 +399,10 @@ void main() {
     sl.registerFactoryParam<MenuOptionsBloc, int, void>((restaurantId, _) {
       menuOf[MenuOptionsBloc] = restaurantId;
       return menuOptions;
+    });
+    sl.registerFactoryParam<MenuIngredientsBloc, int, void>((restaurantId, _) {
+      menuOf[MenuIngredientsBloc] = restaurantId;
+      return menuIngredients;
     });
     storeProducts = stub(
       MockStoreProductsBloc(),
@@ -662,6 +677,7 @@ void main() {
     AppRoutes.places: (null, PlacesScreen),
     AppRoutes.placeMenu: (place, MenuCategoriesScreen),
     AppRoutes.menuOptions: (4, MenuOptionsScreen),
+    AppRoutes.menuIngredients: (4, MenuOptionsScreen),
     AppRoutes.categoryDishes: (
       (restaurantId: 4, category: pizzas),
       CategoryDishesScreen,
@@ -1042,9 +1058,8 @@ void main() {
       await asksOnce(tester, AppRoutes.places, places, const LoadPlacesEvent());
     });
 
-    testWidgets('a restaurant\'s menu, its options and a category\'s dishes', (
-      tester,
-    ) async {
+    testWidgets('a restaurant\'s menu, its options, its ingredients and a '
+        'category\'s dishes', (tester) async {
       const load = LoadMenuListEvent();
       await asksOnce<MenuListEvent>(
         tester,
@@ -1062,6 +1077,13 @@ void main() {
       );
       await asksOnce<MenuListEvent>(
         tester,
+        AppRoutes.menuIngredients,
+        menuIngredients,
+        load,
+        4,
+      );
+      await asksOnce<MenuListEvent>(
+        tester,
         AppRoutes.categoryDishes,
         dishes,
         load,
@@ -1070,6 +1092,7 @@ void main() {
       expect(menuOf, {
         MenuCategoriesBloc: 4,
         MenuOptionsBloc: 4,
+        MenuIngredientsBloc: 4,
         DishesBloc: (restaurantId: 4, id: 3),
       });
     });
@@ -1090,8 +1113,8 @@ void main() {
       verifyNever(() => menuCategories.add(any()));
     });
 
-    testWidgets('a new dish\'s form: the restaurant\'s categories and its '
-        'options', (tester) async {
+    testWidgets('a new dish\'s form: the restaurant\'s categories, its '
+        'options and its ingredients', (tester) async {
       const newDish = (restaurantId: 4, category: pizzas, dish: null);
       await asksOnce<MenuListEvent>(
         tester,
@@ -1101,10 +1124,12 @@ void main() {
         newDish,
       );
       verify(() => menuOptions.add(const LoadMenuListEvent())).called(1);
+      verify(() => menuIngredients.add(const LoadMenuListEvent())).called(1);
       verifyNever(() => dishes.add(any()));
       expect(menuOf, {
         MenuCategoriesBloc: 4,
         MenuOptionsBloc: 4,
+        MenuIngredientsBloc: 4,
         DishesBloc: (restaurantId: 4, id: 3),
       });
       expect(
@@ -1245,6 +1270,7 @@ void main() {
   for (final route in [
     AppRoutes.placeMenu,
     AppRoutes.menuOptions,
+    AppRoutes.menuIngredients,
     AppRoutes.categoryDishes,
     AppRoutes.menuCategory,
     AppRoutes.dish,

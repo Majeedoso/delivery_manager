@@ -7,7 +7,14 @@ AppBar menuAppBar(
   String title, {
   List<Widget> actions = const [],
 }) => AppBar(
-  title: Text(title),
+  // Smaller beside the icons, never too small to read: a longer name ends in "…"
+  title: FittedBox(
+    fit: BoxFit.scaleDown,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 240),
+      child: Text(title),
+    ),
+  ),
   actions: actions,
   backgroundColor: Theme.of(context).brightness == Brightness.dark
       ? Colors.black

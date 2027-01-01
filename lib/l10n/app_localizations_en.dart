@@ -4237,4 +4237,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weightLimitInvalid => 'Enter whole kilograms, from 1 to 1000';
+
+  @override
+  String get ingredientsEmpty => 'No ingredients yet. Add the ones the dishes are made with, like Tomato or Chicken, then tick them on each dish.';
+
+  @override
+  String get ingredientName => 'Ingredient name';
+
+  @override
+  String get renameIngredient => 'Rename the ingredient';
+
+  @override
+  String get deleteIngredient => 'Delete the ingredient';
+
+  @override
+  String deleteIngredientQuestion(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $name? It leaves the $count dishes that have it.',
+      one: 'Delete $name? It leaves the dish that has it.',
+      zero: 'Delete $name?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ingredientOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Unavailable: these dishes cannot be ordered',
+      one: 'Unavailable: this dish cannot be ordered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chooseDishIngredients => 'Choose this dish\'s ingredients';
+
+  @override
+  String get noIngredientsYet => 'No ingredients yet: add them from the menu page, with the ingredients icon at the top';
+
+  @override
+  String dishMissing(String names) {
+    return 'Unavailable, missing: $names';
+  }
 }

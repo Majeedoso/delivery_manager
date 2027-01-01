@@ -124,8 +124,10 @@ class ApiConstance {
       "/manager/restaurants/$restaurantId/categories";
   static String managerMenuItemsPath(int restaurantId) =>
       "/manager/restaurants/$restaurantId/menu-items";
-  static String managerMenuOptionsPath(int restaurantId) =>
-      "/manager/restaurants/$restaurantId/options";
+  // Its options and its ingredients, two lists alike ([word]: "option" or
+  // "ingredient")
+  static String managerMenuOptionsPath(int restaurantId, String word) =>
+      "/manager/restaurants/$restaurantId/${word}s";
   static const String managerCampaignsPath = "/manager/campaigns";
   static String managerCampaignPath(int id) => "/manager/campaigns/$id";
 

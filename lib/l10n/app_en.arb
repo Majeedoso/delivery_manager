@@ -5402,5 +5402,59 @@
   "weightLimitInvalid": "Enter whole kilograms, from 1 to 1000",
   "@weightLimitInvalid": {
     "description": "A driver's weight limit: what was typed is refused"
+  },
+  "ingredientsEmpty": "No ingredients yet. Add the ones the dishes are made with, like Tomato or Chicken, then tick them on each dish.",
+  "@ingredientsEmpty": {
+    "description": "A restaurant's ingredients, while it has none"
+  },
+  "ingredientName": "Ingredient name",
+  "@ingredientName": {
+    "description": "The box of a new ingredient, or of its new name"
+  },
+  "renameIngredient": "Rename the ingredient",
+  "@renameIngredient": {
+    "description": "The title of the dialog that renames an ingredient"
+  },
+  "deleteIngredient": "Delete the ingredient",
+  "@deleteIngredient": {
+    "description": "Deletes an ingredient of a restaurant, and the title of the question before"
+  },
+  "deleteIngredientQuestion": "{count, plural, =0{Delete {name}?} =1{Delete {name}? It leaves the dish that has it.} other{Delete {name}? It leaves the {count} dishes that have it.}}",
+  "@deleteIngredientQuestion": {
+    "description": "The question before deleting an ingredient, with how many dishes have it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ingredientOff": "{count, plural, =1{Unavailable: this dish cannot be ordered} other{Unavailable: these dishes cannot be ordered}}",
+  "@ingredientOff": {
+    "description": "Under the name of an ingredient switched off, beside how many dishes have it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseDishIngredients": "Choose this dish's ingredients",
+  "@chooseDishIngredients": {
+    "description": "What the closed list of ingredients says on a dish's form"
+  },
+  "noIngredientsYet": "No ingredients yet: add them from the menu page, with the ingredients icon at the top",
+  "@noIngredientsYet": {
+    "description": "A dish's form, while the restaurant has no ingredients: where they are written"
+  },
+  "dishMissing": "Unavailable, missing: {names}",
+  "@dishMissing": {
+    "description": "On a dish customers cannot order, because its restaurant switched off some of its ingredients: their names",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

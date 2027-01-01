@@ -19,6 +19,10 @@ class MenuRowCard extends StatelessWidget {
   /// Said on the card once it is off.
   final String offText;
 
+  /// Why customers cannot have it, whatever its switch says; null when nothing
+  /// else stops it.
+  final String? stopText;
+
   /// Its place in a list put in order by hand; null in any other.
   final int? index;
 
@@ -37,6 +41,7 @@ class MenuRowCard extends StatelessWidget {
     required this.isOn,
     required this.switchLabel,
     required this.offText,
+    this.stopText,
     this.index,
     required this.isSaving,
     required this.onTap,
@@ -79,9 +84,9 @@ class MenuRowCard extends StatelessWidget {
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    if (!isOn)
+                    if (stopText ?? (isOn ? null : offText) case final text?)
                       Text(
-                        offText,
+                        text,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.error,
                           fontWeight: FontWeight.w500,

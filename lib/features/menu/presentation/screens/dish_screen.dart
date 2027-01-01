@@ -10,6 +10,7 @@ import 'package:delivery_manager/features/menu/presentation/controller/menu_cate
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_state.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/widgets/dish_ingredients_picker.dart';
 import 'package:delivery_manager/features/menu/presentation/widgets/dish_options_picker.dart';
 import 'package:delivery_manager/features/menu/presentation/widgets/menu_form.dart';
 import 'package:delivery_manager/features/menu/presentation/widgets/whole_number_field.dart';
@@ -54,9 +55,7 @@ class _DishScreenState extends State<DishScreen> {
     text: widget.dish?.weightGrams?.toString(),
   );
   final _searchWord = TextEditingController();
-  final _ingredient = TextEditingController();
   late List<String> _searchWords = widget.dish?.searchKeywords ?? const [];
-  late List<String> _ingredients = widget.dish?.ingredients ?? const [];
   late bool _isAvailable = widget.dish?.isAvailable ?? true;
   late int _categoryId = widget.category.id;
   File? _photo;
@@ -67,6 +66,12 @@ class _DishScreenState extends State<DishScreen> {
 
   /// The options ticked: this one map all along, the open list reads it.
   late final Map<int, OptionState> _ticks = {...?widget.dish?.options};
+
+  /// The ingredients ticked: this one set all along, the open list reads it.
+  late final Set<String> _ingredients = {...?widget.dish?.ingredients};
+
+  /// Those the dish has on the server.
+  late Set<String> _savedIngredients = {..._ingredients};
 
   /// The dish on the server; null until a new one is saved.
   late int? _id = widget.dish?.id;
@@ -85,11 +90,11 @@ class _DishScreenState extends State<DishScreen> {
     _minutes,
     _weight,
     _searchWord,
-    _ingredient,
   ];
 
   /// The dish as the form has it. Its category goes only when it changes: it
-  /// would put the dish last there.
+  /// would put the dish last there. Its ingredients too: the name of one
+  /// renamed or deleted since the dish was read would add it again.
   MenuItemDraft get _draft => MenuItemDraft(
     restaurantId: widget.restaurantId,
     id: _id,
@@ -101,7 +106,9 @@ class _DishScreenState extends State<DishScreen> {
     preparationMinutes: int.tryParse(_minutes.text),
     weightGrams: int.tryParse(_weight.text) ?? MenuItemDraft.notWeighed,
     isAvailable: _isAvailable,
-    ingredients: WordsField.withTyped(_ingredients, _ingredient),
+    ingredients: setEquals(_ingredients, _savedIngredients)
+        ? null
+        : _ingredients.toList(),
     searchKeywords: WordsField.withTyped(_searchWords, _searchWord),
     photo: _photo,
     withoutPhoto: _photo == null && _photoRemoved && _photoUrl != null,
@@ -159,6 +166,7 @@ class _DishScreenState extends State<DishScreen> {
     _photo = null;
     _photoUrl = saved.photoUrl;
     _photoRemoved = false;
+    _savedIngredients = {..._ingredients};
     _start = _draft;
     _startTicks = {...?widget.dish?.options};
   }
@@ -167,11 +175,12 @@ class _DishScreenState extends State<DishScreen> {
   /// options.
   void _startAnother() {
     _id = null;
-    for (final typed in [_name, _price, _weight, _searchWord, _ingredient]) {
+    for (final typed in [_name, _price, _weight, _searchWord]) {
       typed.clear();
     }
     _searchWords = const [];
-    _ingredients = const [];
+    _ingredients.clear();
+    _savedIngredients = const {};
     _isAvailable = true;
     _photo = null;
     _photoUrl = null;
@@ -302,13 +311,11 @@ class _DishScreenState extends State<DishScreen> {
       gap,
       WeightField(key: const ValueKey('dish.weight'), controller: _weight),
       gap,
-      WordsField(
-        identifier: 'dish.ingredient',
-        label: l10n.ingredients,
-        addLabel: l10n.addIngredient,
-        controller: _ingredient,
-        words: _ingredients,
-        onChanged: (words) => setState(() => _ingredients = words),
+      DishIngredientsPicker(
+        ticked: _ingredients,
+        onToggled: (name) => setState(() {
+          if (!_ingredients.remove(name)) _ingredients.add(name);
+        }),
       ),
       gap,
       DishOptionsPicker(

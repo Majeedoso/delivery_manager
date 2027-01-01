@@ -106,6 +106,29 @@ void main() {
     expect(tester.widget<Switch>(switchOf(cheeses)).value, isFalse);
   });
 
+  // The owner's ask, 2027-01-01: an ingredient switched off stops its dishes
+  testWidgets('one its restaurant is out of an ingredient of says which, its '
+      'switch as it was', (tester) async {
+    await pump(
+      tester,
+      state: dishes.copyWith(
+        rows: const [
+          MenuItem(
+            id: 21,
+            categoryId: 3,
+            name: 'Margherita',
+            price: 450,
+            missingIngredients: ['Tomato', 'Basil'],
+          ),
+        ],
+      ),
+    );
+
+    expect(find.text(en.dishMissing('Tomato, Basil')), findsOneWidget);
+    expect(find.text(en.itemUnavailable), findsNothing);
+    expect(tester.widget<Switch>(switchOf(margherita)).value, isTrue);
+  });
+
   testWidgets('its handle drags a dish to another place, its switch takes it '
       'off sale', (tester) async {
     await pump(tester);
@@ -234,6 +257,7 @@ void main() {
               name: 'Méchoui d\'agneau pour dix personnes, avec sa semoule',
               price: 12500,
               preparationMinutes: 120,
+              missingIngredients: ['Agneau', 'Semoule fine de la maison'],
             ),
             cheeses,
           ],
@@ -243,6 +267,11 @@ void main() {
 
       expect(find.text(price), findsOneWidget);
       expect(find.text(l10n.itemUnavailable), findsOneWidget);
+      expect(
+        find.text(l10n.dishMissing('Agneau, Semoule fine de la maison')),
+        findsOneWidget,
+      );
+      expectWholeWords(tester);
     });
   }
 }

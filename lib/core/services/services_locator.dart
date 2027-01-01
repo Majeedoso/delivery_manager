@@ -152,6 +152,7 @@ import '../../features/menu/domain/repository/base_menu_repository.dart';
 import '../../features/menu/domain/usecases/menu_usecases.dart';
 import '../../features/menu/presentation/controller/dishes_bloc.dart';
 import '../../features/menu/presentation/controller/menu_categories_bloc.dart';
+import '../../features/menu/presentation/controller/menu_ingredients_bloc.dart';
 import '../../features/menu/presentation/controller/menu_options_bloc.dart';
 import '../../features/menu/presentation/controller/product_form_bloc.dart';
 import '../../features/menu/presentation/controller/store_products_bloc.dart';
@@ -721,6 +722,23 @@ class ServicesLocator {
         orderOptions: sl(),
       ),
     );
+    // Its ingredients: a list like the options, at its own address
+    sl.registerFactoryParam<MenuIngredientsBloc, int, void>((restaurantId, _) {
+      final ingredients = MenuRepositoryImpl(
+        remoteDataSource: MenuRemoteDataSource(
+          dio: sl(),
+          word: 'ingredient',
+          logger: sl(),
+        ),
+      );
+      return MenuIngredientsBloc(
+        restaurantId: restaurantId,
+        getOptions: GetMenuOptionsUseCase(ingredients),
+        saveOption: SaveMenuOptionUseCase(ingredients),
+        deleteOption: DeleteMenuOptionUseCase(ingredients),
+        orderOptions: OrderMenuOptionsUseCase(ingredients),
+      );
+    });
     sl.registerFactoryParam<StoreProductsBloc, int, void>(
       (restaurantId, _) => StoreProductsBloc(
         restaurantId: restaurantId,

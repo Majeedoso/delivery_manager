@@ -32,6 +32,7 @@ class MenuItemModel extends MenuItem {
     super.isAvailable,
     super.preparationMinutes,
     super.ingredients,
+    super.missingIngredients,
     super.searchKeywords,
     super.options,
     super.portionGrams,
@@ -50,6 +51,7 @@ class MenuItemModel extends MenuItem {
     isAvailable: json['is_available'] as bool,
     preparationMinutes: json['preparation_time_minutes'] as int,
     ingredients: _words(json['ingredients']),
+    missingIngredients: _words(json['missing_ingredients']),
     searchKeywords: _words(json['search_keywords']),
     options: {
       for (final option in json['options'] as List? ?? const [])

@@ -18,7 +18,8 @@ the app's language; the customer who used one is refused the others until that o
 delivered; switched on again → another delivery zone made, widened and deleted → a category of
 the shops' catalog added, a product put in it, then moved, and the category deleted → the
 restaurant's menu written for it: an option, a category and two dishes with their photos, read by
-its own app and by the customer, changed, put in another order, then deleted; its owner is told, in
+its own app and by the customer; an ingredient switched off stops them, on again they sell; changed,
+put in another order, then deleted; its owner is told, in
 the manager's words → a store signs up: a product sold by weight is added for it, found, changed
 and deleted → the platform's share of the food raised to 15 %: an order delivered afterwards pays
 15 %, then the share goes back → the customer rates it → today's orders, money, deliveries and

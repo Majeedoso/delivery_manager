@@ -95,6 +95,9 @@ class _CategoryDishesScreenState extends State<CategoryDishesScreen> {
           isOn: dish.isAvailable,
           switchLabel: l10n.itemAvailable,
           offText: l10n.itemUnavailable,
+          stopText: dish.missingIngredients.isEmpty
+              ? null
+              : l10n.dishMissing(dish.missingIngredients.join(', ')),
           index: index,
           isSaving: isSaving,
           onTap: () => _openDish(dish),

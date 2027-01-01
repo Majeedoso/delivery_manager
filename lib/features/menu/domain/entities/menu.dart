@@ -65,6 +65,10 @@ class MenuItem extends MenuRow {
   final int preparationMinutes;
   final List<String> ingredients;
 
+  /// Those its restaurant switched off: until they are back, customers cannot
+  /// order the dish, whatever its own switch says.
+  final List<String> missingIngredients;
+
   /// Other words a customer finds it by.
   final List<String> searchKeywords;
 
@@ -92,6 +96,7 @@ class MenuItem extends MenuRow {
     this.isAvailable = true,
     this.preparationMinutes = 0,
     this.ingredients = const [],
+    this.missingIngredients = const [],
     this.searchKeywords = const [],
     this.options = const {},
     this.portionGrams,
@@ -109,6 +114,7 @@ class MenuItem extends MenuRow {
     isAvailable: isAvailable,
     preparationMinutes: preparationMinutes,
     ingredients: ingredients,
+    missingIngredients: missingIngredients,
     searchKeywords: searchKeywords,
     options: options,
     portionGrams: portionGrams,
@@ -127,6 +133,7 @@ class MenuItem extends MenuRow {
     isAvailable,
     preparationMinutes,
     ingredients,
+    missingIngredients,
     searchKeywords,
     options,
     portionGrams,
@@ -136,8 +143,8 @@ class MenuItem extends MenuRow {
   ];
 }
 
-/// One of the restaurant's options ("Olives"): written once, ticked on its
-/// dishes.
+/// One of the restaurant's options ("Olives"), or of its ingredients: written
+/// once, ticked on its dishes.
 class MenuOption extends MenuRow {
   final String name;
 

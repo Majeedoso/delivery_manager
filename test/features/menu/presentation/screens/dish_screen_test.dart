@@ -6,8 +6,11 @@ import 'package:delivery_manager/features/menu/presentation/controller/dishes_bl
 import 'package:delivery_manager/features/menu/presentation/controller/menu_categories_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_state.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_ingredients_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_options_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/screens/dish_screen.dart';
+import 'package:delivery_manager/features/menu/presentation/widgets/dish_ingredients_picker.dart';
+import 'package:delivery_manager/features/menu/presentation/widgets/dish_options_picker.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +32,7 @@ void main() {
   late MockDishesBloc dishes;
   late MockMenuCategoriesBloc categories;
   late MockMenuOptionsBloc options;
+  late MockMenuIngredientsBloc ingredients;
   late StreamController<MenuListState<MenuItem>> states;
   late StreamController<MenuListState<MenuOption>> optionStates;
   final en = lookupAppLocalizations(const Locale('en'));
@@ -54,12 +58,22 @@ void main() {
     rows: [olives, onions],
   );
 
+  const kitchen = MenuListState<MenuOption>(
+    status: MenuListStatus.loaded,
+    rows: [
+      MenuOption(id: 11, name: 'Tomato'),
+      MenuOption(id: 12, name: 'Mozzarella'),
+      MenuOption(id: 13, name: 'Basil'),
+    ],
+  );
+
   setUpAll(registerFallbacks);
 
   setUp(() {
     dishes = MockDishesBloc();
     categories = MockMenuCategoriesBloc();
     options = MockMenuOptionsBloc();
+    ingredients = MockMenuIngredientsBloc();
     states = StreamController<MenuListState<MenuItem>>.broadcast();
     optionStates = StreamController<MenuListState<MenuOption>>.broadcast();
     whenListen(
@@ -87,10 +101,16 @@ void main() {
     WidgetTester tester, {
     MenuItem? dish,
     MenuListState<MenuOption> optionsState = listed,
+    MenuListState<MenuOption> ingredientsState = kitchen,
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
   }) {
     whenListen(options, optionStates.stream, initialState: optionsState);
+    whenListen(
+      ingredients,
+      const Stream<MenuListState<MenuOption>>.empty(),
+      initialState: ingredientsState,
+    );
     return pumpOpener<Object?>(
       tester,
       (context) => Navigator.of(context).push<Object?>(
@@ -100,6 +120,7 @@ void main() {
               BlocProvider<DishesBloc>.value(value: dishes),
               BlocProvider<MenuCategoriesBloc>.value(value: categories),
               BlocProvider<MenuOptionsBloc>.value(value: options),
+              BlocProvider<MenuIngredientsBloc>.value(value: ingredients),
             ],
             child: DishScreen(restaurantId: 5, category: pizzas, dish: dish),
           ),
@@ -111,7 +132,11 @@ void main() {
   }
 
   Finder field(String name) => find.byKey(ValueKey('dish.$name'));
-  final optionsList = find.byType(DropdownButton2<int>);
+  Finder listOf(Type picker) => find.descendant(
+    of: find.byType(picker),
+    matching: find.byType(DropdownButton2<int>),
+  );
+  final optionsList = listOf(DishOptionsPicker);
 
   Future<void> tap(WidgetTester tester, Finder finder) async {
     await tester.ensureVisible(finder);
@@ -128,9 +153,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Ticks or unticks options in their list, which stays open meanwhile.
-  Future<void> tick(WidgetTester tester, List<String> names) async {
-    await tap(tester, optionsList);
+  /// Ticks or unticks options, or ingredients, in their list, which stays open
+  /// meanwhile.
+  Future<void> tick(
+    WidgetTester tester,
+    List<String> names, {
+    Type picker = DishOptionsPicker,
+  }) async {
+    await tap(tester, listOf(picker));
     for (final name in names) {
       await tester.tap(find.text(name).last);
       await tester.pumpAndSettle();
@@ -138,6 +168,25 @@ void main() {
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
   }
+
+  Future<void> tickIngredients(WidgetTester tester, List<String> names) =>
+      tick(tester, names, picker: DishIngredientsPicker);
+
+  /// The box of the row of this [name], in the open list.
+  IconData box(WidgetTester tester, String name) => tester
+      .widget<Icon>(
+        find.descendant(
+          of: find.ancestor(
+            of: find.descendant(
+              of: find.byType(DropdownMenuItem<int>),
+              matching: find.text(name),
+            ),
+            matching: find.byType(Row),
+          ),
+          matching: find.byType(Icon),
+        ),
+      )
+      .icon!;
 
   /// The one event the form sent.
   MenuListEvent sent() =>
@@ -178,7 +227,6 @@ void main() {
             preparationMinutes: 15,
             weightGrams: MenuItemDraft.notWeighed,
             isAvailable: true,
-            ingredients: [],
             searchKeywords: [],
           ),
         ),
@@ -212,15 +260,11 @@ void main() {
       await settleFiles(tester);
       await tapText(tester, en.itemAvailable);
       await fillIn(tester);
-      for (final (list, words) in [
-        ('searchWord', ['pitza', 'pizza']),
-        ('ingredient', ['Tomato', 'Basil']),
-      ]) {
-        for (final word in words) {
-          await tester.enterText(field(list), word);
-          await tap(tester, field('$list.add'));
-        }
+      for (final word in ['pitza', 'pizza']) {
+        await tester.enterText(field('searchWord'), word);
+        await tap(tester, field('searchWord.add'));
       }
+      await tickIngredients(tester, ['Tomato', 'Basil']);
       await tap(tester, field('category'));
       await tester.tap(find.text('Drinks').last);
       await tester.pumpAndSettle();
@@ -240,15 +284,17 @@ void main() {
         'is not written twice', (tester) async {
       await open(tester);
       await fillIn(tester);
-      await tester.enterText(field('ingredient'), 'Tomato');
-      await tap(tester, field('ingredient.add'));
-      await tester.enterText(field('ingredient'), 'Tomato');
-      await tester.enterText(field('searchWord'), 'pitza');
-      await tapText(tester, en.save);
+      for (final (typed, words) in [
+        ('pitza', ['pitza']),
+        ('pizza', ['pitza', 'pizza']),
+      ]) {
+        await tester.enterText(field('searchWord'), 'pitza');
+        await tap(tester, field('searchWord.add'));
+        await tester.enterText(field('searchWord'), typed);
+        await tapText(tester, en.save);
 
-      final draft = (sent() as SaveDishEvent).draft;
-      expect(draft.ingredients, ['Tomato']);
-      expect(draft.searchKeywords, ['pitza']);
+        expect((sent() as SaveDishEvent).draft.searchKeywords, words);
+      }
     });
 
     testWidgets('without what it needs nothing is sent: each says so, the '
@@ -306,7 +352,7 @@ void main() {
       await settleFiles(tester);
       await fillIn(tester);
       await tester.enterText(field('weight'), '380');
-      await tester.enterText(field('ingredient'), 'Tomato');
+      await tickIngredients(tester, ['Tomato']);
       await tick(tester, ['Olives']);
       await tapText(tester, en.saveAndAddAnother);
       expect((sent() as SaveDishEvent).draft.weightGrams, 380);
@@ -340,7 +386,6 @@ void main() {
             preparationMinutes: 15,
             weightGrams: MenuItemDraft.notWeighed,
             isAvailable: true,
-            ingredients: [],
             searchKeywords: [],
           ),
           ticks: {1: OptionState.normal},
@@ -403,11 +448,12 @@ void main() {
             preparationMinutes: 15,
             weightGrams: 380,
             isAvailable: true,
-            ingredients: ['Tomato', 'Mozzarella'],
             searchKeywords: ['pitza'],
           ),
         ),
-        reason: 'neither its category, nor its options',
+        reason:
+            'neither its category, nor its options, nor its ingredients: '
+            'one renamed or deleted since the dish was read stays so',
       );
     });
 
@@ -494,22 +540,6 @@ void main() {
         greaterThanOrEqualTo(name.getMaxIntrinsicHeight(name.size.width)),
       );
     });
-
-    /// The box of the row of this [name], in the open list.
-    IconData box(WidgetTester tester, String name) => tester
-        .widget<Icon>(
-          find.descendant(
-            of: find.ancestor(
-              of: find.descendant(
-                of: find.byType(DropdownMenuItem<int>),
-                matching: find.text(name),
-              ),
-              matching: find.byType(Row),
-            ),
-            matching: find.byType(Icon),
-          ),
-        )
-        .icon!;
 
     testWidgets('are ticked all at once, those already ticked as they come, '
         'then unticked all at once', (tester) async {
@@ -666,6 +696,138 @@ void main() {
     });
   });
 
+  group('the ingredients', () {
+    testWidgets('are ticked in a list, and shown under it', (tester) async {
+      await open(tester, dish: margherita);
+      await tap(tester, listOf(DishIngredientsPicker));
+      expect(find.text(en.selectAll), findsNothing);
+      for (final (name, icon) in [
+        ('Mozzarella', Icons.check_box),
+        ('Basil', Icons.check_box_outline_blank),
+      ]) {
+        expect(box(tester, name), icon, reason: name);
+      }
+
+      await tester.tap(find.text('Mozzarella').last);
+      await tester.tap(find.text('Basil').last);
+      await tester.pumpAndSettle();
+      expect(box(tester, 'Mozzarella'), Icons.check_box_outline_blank);
+      expect(box(tester, 'Basil'), Icons.check_box);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+
+      expect(find.widgetWithText(Chip, 'Basil'), findsOneWidget);
+      expect(find.widgetWithText(Chip, 'Mozzarella'), findsNothing);
+      await tapText(tester, en.save);
+      expect((sent() as SaveDishEvent).draft.ingredients, ['Tomato', 'Basil']);
+    });
+
+    testWidgets('ticked then unticked, nothing has changed', (tester) async {
+      await open(tester, dish: margherita);
+      await tickIngredients(tester, ['Tomato']);
+      await tickIngredients(tester, ['Tomato']);
+
+      await goBack(tester);
+      expect(find.byType(DishScreen), findsNothing);
+    });
+
+    testWidgets('with one the restaurant is out of, the dish cannot be '
+        'ordered', (tester) async {
+      await open(
+        tester,
+        dish: margherita,
+        ingredientsState: const MenuListState(
+          status: MenuListStatus.loaded,
+          rows: [
+            MenuOption(id: 11, name: 'Tomato', isAvailable: false),
+            MenuOption(id: 13, name: 'Basil', isAvailable: false),
+          ],
+        ),
+      );
+
+      expect(find.text(en.dishMissing('Tomato')), findsOneWidget);
+    });
+
+    testWidgets('of a restaurant that has none: where to add them', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ingredientsState: const MenuListState(status: MenuListStatus.loaded),
+      );
+
+      expect(find.text(en.noIngredientsYet), findsOneWidget);
+      expect(find.text(en.chooseDishIngredients), findsNothing);
+    });
+
+    testWidgets('not read: why, and Retry; those of the dish stay', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        dish: margherita,
+        ingredientsState: const MenuListState(
+          status: MenuListStatus.error,
+          errorMessage: 'Server down',
+        ),
+      );
+      expect(find.text('Server down'), findsOneWidget);
+      expect(find.widgetWithText(Chip, 'Tomato'), findsOneWidget);
+
+      await tapText(tester, en.retry);
+      verify(() => ingredients.add(const LoadMenuListEvent())).called(1);
+    });
+
+    testWidgets('are kept whole when the options alone are refused: one taken '
+        'off after that goes too', (tester) async {
+      await open(tester);
+      await fillIn(tester);
+      await tickIngredients(tester, ['Tomato']);
+      await tick(tester, ['Olives']);
+      await tapText(tester, en.save);
+      expect((sent() as SaveDishEvent).draft.ingredients, ['Tomato']);
+      states.add(
+        const MenuListState(saved: margherita, actionFailure: 'No network'),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+
+      await tickIngredients(tester, ['Tomato']);
+      await tapText(tester, en.save);
+      expect((sent() as SaveDishEvent).draft.ingredients, isEmpty);
+    });
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets('are whole on a small phone in ${locale.languageCode}', (
+        tester,
+      ) async {
+        final l10n = lookupAppLocalizations(locale);
+        await open(
+          tester,
+          dish: margherita,
+          locale: locale,
+          ingredientsState: const MenuListState(
+            status: MenuListStatus.loaded,
+            rows: [
+              MenuOption(id: 11, name: 'Tomato', isAvailable: false),
+              MenuOption(id: 12, name: 'Mozzarella', isAvailable: false),
+            ],
+          ),
+        );
+        usePhoneScreen(tester, size: const Size(320, 640));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.text(l10n.dishMissing('Tomato, Mozzarella')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text(l10n.chooseDishIngredients), findsOneWidget);
+        expectWholeWords(tester);
+      });
+    }
+  });
+
   group('the answer', () {
     testWidgets('while it is sent, nothing can be tapped', (tester) async {
       await open(tester, dish: margherita);
@@ -729,9 +891,13 @@ void main() {
 
     for (final (what, change) in <(String, Future<void> Function(WidgetTester))>[
       ('a word half typed', (tester) async {
-        await tester.enterText(field('ingredient'), 'Bas');
+        await tester.enterText(field('searchWord'), 'piz');
         await tester.pump();
       }),
+      (
+        'an ingredient ticked',
+        (tester) => tickIngredients(tester, ['Basil']),
+      ),
       ('another weight', (tester) async {
         await tester.enterText(field('weight'), '');
         await tester.pump();

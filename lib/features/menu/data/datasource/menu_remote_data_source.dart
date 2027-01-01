@@ -43,10 +43,17 @@ abstract class BaseMenuRemoteDataSource {
 /// same rules.
 class MenuRemoteDataSource implements BaseMenuRemoteDataSource {
   final Dio dio;
+
+  /// The server's word for one of the list its options' calls are about:
+  /// `option` or `ingredient`.
+  final String word;
   final LoggingService _logger;
 
-  MenuRemoteDataSource({required this.dio, LoggingService? logger})
-    : _logger = logger ?? LoggingService();
+  MenuRemoteDataSource({
+    required this.dio,
+    this.word = 'option',
+    LoggingService? logger,
+  }) : _logger = logger ?? LoggingService();
 
   @override
   Future<List<MenuCategoryModel>> getCategories(int restaurantId) => _every(
@@ -188,12 +195,12 @@ class MenuRemoteDataSource implements BaseMenuRemoteDataSource {
   @override
   Future<List<MenuOptionModel>> getOptions(int restaurantId) => _options(
     'get the options',
-    () => dio.get(ApiConstance.managerMenuOptionsPath(restaurantId)),
+    () => dio.get(ApiConstance.managerMenuOptionsPath(restaurantId, word)),
   );
 
   @override
   Future<List<MenuOptionModel>> saveOption(OptionDraft draft) {
-    final path = ApiConstance.managerMenuOptionsPath(draft.restaurantId);
+    final path = ApiConstance.managerMenuOptionsPath(draft.restaurantId, word);
     final fields = {
       'name': ?draft.name,
       'is_available': ?draft.isAvailable,
@@ -210,7 +217,7 @@ class MenuRemoteDataSource implements BaseMenuRemoteDataSource {
   Future<List<MenuOptionModel>> deleteOption(MenuRef option) => _options(
     'delete option ${option.id}',
     () => dio.delete(
-      '${ApiConstance.managerMenuOptionsPath(option.restaurantId)}'
+      '${ApiConstance.managerMenuOptionsPath(option.restaurantId, word)}'
       '/${option.id}',
     ),
   );
@@ -219,7 +226,7 @@ class MenuRemoteDataSource implements BaseMenuRemoteDataSource {
   Future<List<MenuOptionModel>> orderOptions(MenuOrder order) => _options(
     'order the options',
     () => dio.put(
-      '${ApiConstance.managerMenuOptionsPath(order.restaurantId)}/order',
+      '${ApiConstance.managerMenuOptionsPath(order.restaurantId, word)}/order',
       data: {'ids': order.ids},
     ),
   );
@@ -258,7 +265,8 @@ class MenuRemoteDataSource implements BaseMenuRemoteDataSource {
     String request,
     Future<Response> Function() send,
   ) async => [
-    for (final option in (await _send(request, send))['data']['options'] as List)
+    for (final option
+        in (await _send(request, send))['data']['${word}s'] as List)
       MenuOptionModel.fromJson(option as Map<String, dynamic>),
   ];
 

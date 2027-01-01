@@ -7968,6 +7968,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter whole kilograms, from 1 to 1000'**
   String get weightLimitInvalid;
+
+  /// A restaurant's ingredients, while it has none
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients yet. Add the ones the dishes are made with, like Tomato or Chicken, then tick them on each dish.'**
+  String get ingredientsEmpty;
+
+  /// The box of a new ingredient, or of its new name
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient name'**
+  String get ingredientName;
+
+  /// The title of the dialog that renames an ingredient
+  ///
+  /// In en, this message translates to:
+  /// **'Rename the ingredient'**
+  String get renameIngredient;
+
+  /// Deletes an ingredient of a restaurant, and the title of the question before
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the ingredient'**
+  String get deleteIngredient;
+
+  /// The question before deleting an ingredient, with how many dishes have it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Delete {name}?} =1{Delete {name}? It leaves the dish that has it.} other{Delete {name}? It leaves the {count} dishes that have it.}}'**
+  String deleteIngredientQuestion(String name, int count);
+
+  /// Under the name of an ingredient switched off, beside how many dishes have it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Unavailable: this dish cannot be ordered} other{Unavailable: these dishes cannot be ordered}}'**
+  String ingredientOff(int count);
+
+  /// What the closed list of ingredients says on a dish's form
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this dish\'s ingredients'**
+  String get chooseDishIngredients;
+
+  /// A dish's form, while the restaurant has no ingredients: where they are written
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients yet: add them from the menu page, with the ingredients icon at the top'**
+  String get noIngredientsYet;
+
+  /// On a dish customers cannot order, because its restaurant switched off some of its ingredients: their names
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable, missing: {names}'**
+  String dishMissing(String names);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

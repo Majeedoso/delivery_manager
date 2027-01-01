@@ -13,7 +13,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// A restaurant's menu in the manager's hands (the owner's ask, 2026-12-30):
 /// its categories. A tap on one opens its dishes, the + adds one; the app
-/// bar opens the restaurant's options and writes to its owner.
+/// bar opens the restaurant's options and its ingredients, and writes to its
+/// owner.
 class MenuCategoriesScreen extends StatefulWidget {
   final Place place;
 
@@ -56,6 +57,15 @@ class _MenuCategoriesScreenState extends State<MenuCategoriesScreen> {
               tooltip: l10n.menuOptions,
               icon: const Icon(Icons.tune),
               onPressed: () => _open(AppRoutes.menuOptions, restaurantId),
+            ),
+          ),
+          Semantics(
+            identifier: 'menu.ingredients',
+            container: true,
+            child: IconButton(
+              tooltip: l10n.ingredients,
+              icon: const Icon(Icons.egg_outlined),
+              onPressed: () => _open(AppRoutes.menuIngredients, restaurantId),
             ),
           ),
           TellOwnerButton(placeId: restaurantId),

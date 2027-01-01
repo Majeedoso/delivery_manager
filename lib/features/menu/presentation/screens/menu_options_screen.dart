@@ -16,8 +16,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// and the order here is the order on every dish. One switched off is offered
 /// on none of them until it is switched on again, its ticks kept (the owner's
 /// ask, 2026-12-31).
+///
+/// Its ingredients have the same page (the owner's ask, 2027-01-01), where one
+/// switched off stops the dishes made with it: customers cannot order them.
 class MenuOptionsScreen extends StatefulWidget {
-  const MenuOptionsScreen({super.key});
+  final bool isIngredients;
+
+  const MenuOptionsScreen({super.key, this.isIngredients = false});
 
   @override
   State<MenuOptionsScreen> createState() => _MenuOptionsScreenState();
@@ -48,7 +53,8 @@ class _MenuOptionsScreenState extends State<MenuOptionsScreen> {
   Future<void> _rename(MenuOption option) async {
     final name = await showDialog<String>(
       context: context,
-      builder: (_) => _RenameDialog(name: option.name),
+      builder: (_) =>
+          _RenameDialog(name: option.name, isIngredient: widget.isIngredients),
     );
     if (!mounted || name == null || name.isEmpty || name == option.name) return;
     _add(SaveOptionEvent(id: option.id, name: name));
@@ -57,8 +63,10 @@ class _MenuOptionsScreenState extends State<MenuOptionsScreen> {
   void _delete(MenuOption option) {
     final l10n = AppLocalizations.of(context)!;
     MenuDeletion(
-      title: l10n.deleteOption,
-      question: l10n.deleteOptionQuestion(option.name, option.dishes),
+      title: widget.isIngredients ? l10n.deleteIngredient : l10n.deleteOption,
+      question: widget.isIngredients
+          ? l10n.deleteIngredientQuestion(option.name, option.dishes)
+          : l10n.deleteOptionQuestion(option.name, option.dishes),
       onConfirmed: () => _add(DeleteMenuRowEvent(option.id)),
     ).ask(context);
   }
@@ -68,7 +76,10 @@ class _MenuOptionsScreenState extends State<MenuOptionsScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: menuAppBar(context, l10n.menuOptions),
+      appBar: menuAppBar(
+        context,
+        widget.isIngredients ? l10n.ingredients : l10n.menuOptions,
+      ),
       body: Column(
         children: [
           BlocConsumer<MenuOptionsBloc, MenuListState<MenuOption>>(
@@ -87,9 +98,12 @@ class _MenuOptionsScreenState extends State<MenuOptionsScreen> {
           ),
           Expanded(
             child: MenuListBody<MenuOptionsBloc, MenuOption>(
-              emptyText: l10n.optionsEmpty,
+              emptyText: widget.isIngredients
+                  ? l10n.ingredientsEmpty
+                  : l10n.optionsEmpty,
               card: (option, index, isSaving) => _OptionTile(
                 option: option,
+                isIngredient: widget.isIngredients,
                 index: index,
                 isSaving: isSaving,
                 onSwitched: (isOn) => _add(SwitchMenuRowEvent(option.id, isOn)),
@@ -113,7 +127,9 @@ class _MenuOptionsScreenState extends State<MenuOptionsScreen> {
             controller: _name,
             maxLength: 100,
             decoration: InputDecoration(
-              labelText: l10n.optionName,
+              labelText: widget.isIngredients
+                  ? l10n.ingredientName
+                  : l10n.optionName,
               counterText: '',
               border: const OutlineInputBorder(),
             ),
@@ -124,7 +140,7 @@ class _MenuOptionsScreenState extends State<MenuOptionsScreen> {
           identifier: 'menuOptions.add',
           container: true,
           child: IconButton(
-            tooltip: l10n.addOption,
+            tooltip: widget.isIngredients ? l10n.addIngredient : l10n.addOption,
             icon: Icon(
               Icons.add_circle,
               color: Theme.of(context).colorScheme.primary,
@@ -140,6 +156,7 @@ class _MenuOptionsScreenState extends State<MenuOptionsScreen> {
 
 class _OptionTile extends StatelessWidget {
   final MenuOption option;
+  final bool isIngredient;
   final int index;
   final bool isSaving;
   final ValueChanged<bool> onSwitched;
@@ -148,6 +165,7 @@ class _OptionTile extends StatelessWidget {
 
   const _OptionTile({
     required this.option,
+    required this.isIngredient,
     required this.index,
     required this.isSaving,
     required this.onSwitched,
@@ -159,6 +177,7 @@ class _OptionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final error = Theme.of(context).colorScheme.error;
+    final offStyle = TextStyle(color: error, fontWeight: FontWeight.w600);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
@@ -180,14 +199,13 @@ class _OptionTile extends StatelessWidget {
           children: [
             Text(l10n.optionUsedBy(option.dishes)),
             if (!option.isAvailable)
-              // One word, never broken in two on a small phone
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  l10n.itemUnavailable,
-                  style: TextStyle(color: error, fontWeight: FontWeight.w600),
-                ),
-              ),
+              isIngredient && option.dishes > 0
+                  ? Text(l10n.ingredientOff(option.dishes), style: offStyle)
+                  // One word, never broken in two on a small phone
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(l10n.itemUnavailable, style: offStyle),
+                    ),
           ],
         ),
         onTap: isSaving ? null : onRename,
@@ -204,7 +222,7 @@ class _OptionTile extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: l10n.deleteOption,
+              tooltip: isIngredient ? l10n.deleteIngredient : l10n.deleteOption,
               icon: Icon(Icons.delete_outline, color: error),
               onPressed: isSaving ? null : onDelete,
             ),
@@ -218,8 +236,9 @@ class _OptionTile extends StatelessWidget {
 /// Closes with the name written.
 class _RenameDialog extends StatefulWidget {
   final String name;
+  final bool isIngredient;
 
-  const _RenameDialog({required this.name});
+  const _RenameDialog({required this.name, required this.isIngredient});
 
   @override
   State<_RenameDialog> createState() => _RenameDialogState();
@@ -241,13 +260,17 @@ class _RenameDialogState extends State<_RenameDialog> {
     final l10n = AppLocalizations.of(context)!;
 
     return AlertDialog(
-      title: Text(l10n.renameOption),
+      title: Text(
+        widget.isIngredient ? l10n.renameIngredient : l10n.renameOption,
+      ),
       content: TextField(
         controller: _name,
         autofocus: true,
         maxLength: 100,
         decoration: InputDecoration(
-          labelText: l10n.optionName,
+          labelText: widget.isIngredient
+              ? l10n.ingredientName
+              : l10n.optionName,
           counterText: '',
           border: const OutlineInputBorder(),
         ),

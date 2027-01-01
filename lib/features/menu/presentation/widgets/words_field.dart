@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// The words of a dish, its ingredients or its search words: typed one at a
-/// time, each then a chip that can be taken off.
+/// The search words of a dish: typed one at a time, each then a chip that can
+/// be taken off.
 class WordsField extends StatelessWidget {
   /// Names the field, and with `.add` its button.
   final String identifier;

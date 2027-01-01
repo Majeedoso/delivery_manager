@@ -4287,4 +4287,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weightLimitInvalid => 'أدخل عددًا صحيحًا من الكيلوغرامات، من 1 إلى 1000';
+
+  @override
+  String get ingredientsEmpty => 'لا توجد مكوّنات بعد. أضف مكوّنات الأطباق، مثل الطماطم أو الدجاج، ثم حدّدها في كل طبق.';
+
+  @override
+  String get ingredientName => 'اسم المكوّن';
+
+  @override
+  String get renameIngredient => 'تغيير اسم المكوّن';
+
+  @override
+  String get deleteIngredient => 'حذف المكوّن';
+
+  @override
+  String deleteIngredientQuestion(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حذف $name؟ سيُزال من $count طبق يحتويه.',
+      many: 'حذف $name؟ سيُزال من $count طبقًا يحتويه.',
+      few: 'حذف $name؟ سيُزال من $count أطباق تحتويه.',
+      two: 'حذف $name؟ سيُزال من الطبقين اللذين يحتويانه.',
+      one: 'حذف $name؟ سيُزال من الطبق الذي يحتويه.',
+      zero: 'حذف $name؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ingredientOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'غير متاح: لا يمكن طلب هذه الأطباق',
+      two: 'غير متاح: لا يمكن طلب هذين الطبقين',
+      one: 'غير متاح: لا يمكن طلب هذا الطبق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chooseDishIngredients => 'اختر مكوّنات هذا الطبق';
+
+  @override
+  String get noIngredientsYet => 'لا توجد مكوّنات بعد: أضفها من صفحة القائمة، عبر أيقونة المكوّنات في الأعلى';
+
+  @override
+  String dishMissing(String names) {
+    return 'غير متاح، ينقصه: $names';
+  }
 }

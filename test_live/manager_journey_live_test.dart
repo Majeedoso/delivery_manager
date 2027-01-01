@@ -32,6 +32,9 @@ import 'package:delivery_manager/features/delivery_areas/domain/repository/base_
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
 import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
 import 'package:delivery_manager/features/menu/domain/repository/base_menu_repository.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_ingredients_bloc.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
+import 'package:delivery_manager/features/menu/presentation/controller/menu_list_state.dart';
 import 'package:delivery_manager/features/orders/domain/repository/base_orders_repository.dart';
 import 'package:delivery_manager/features/places/domain/entities/place.dart';
 import 'package:delivery_manager/features/places/domain/repository/base_places_repository.dart';
@@ -921,6 +924,20 @@ void main() {
   group('a place\'s menu, written by the manager', () {
     BaseMenuRepository menu() => sl<BaseMenuRepository>();
 
+    /// The restaurant's ingredients, on their page.
+    late final ingredients = sl<MenuIngredientsBloc>(param1: restaurantId);
+    tearDownAll(() => ingredients.close());
+
+    /// Their list once [event] is answered.
+    Future<List<MenuOption>> ingredientsAfter(MenuListEvent event) async {
+      ingredients.add(event);
+      final state = await ingredients.stream.firstWhere(
+        (state) => state.status != MenuListStatus.loading && !state.isSaving,
+      );
+      expect(state.errorMessage ?? state.actionFailure, isNull);
+      return state.rows;
+    }
+
     /// The place as the Restaurants & Stores page finds it, by its name.
     Future<Place> placeNamed(String name) async => ok(
       await sl<BasePlacesRepository>().getPlaces(PlacesQuery(search: name)),
@@ -1026,6 +1043,54 @@ void main() {
       ]);
     });
 
+    // The owner's ask of 2027-01-01
+    test('its ingredients are one list: one switched off stops the dishes made '
+        'with it, on again they sell', () async {
+      final here = (
+        restaurantId: restaurantId,
+        id: ok(
+          await menu().getCategories(restaurantId),
+          'the categories',
+        ).last.id,
+      );
+
+      /// What each dish says it misses, and whether customers can order it.
+      Future<(List<List<String>>, List<bool>)> dishes() async {
+        final page = await customer.get('/customer/restaurants/$restaurantId');
+        final seen = (page['data']['categories'] as List).last;
+        return (
+          [
+            for (final dish in ok(await menu().getDishes(here), 'its dishes'))
+              dish.missingIngredients,
+          ],
+          [
+            for (final dish in seen['menu_items'] as List)
+              dish['is_available'] as bool,
+          ],
+        );
+      }
+
+      final listed = await ingredientsAfter(const LoadMenuListEvent());
+      expect(listed.map((ingredient) => (ingredient.name, ingredient.dishes)), [
+        ('Agneau', 2),
+        ('Oignon', 2),
+      ]);
+
+      final lamb = listed.first;
+      await ingredientsAfter(SwitchMenuRowEvent(lamb.id, false));
+      final (missing, offered) = await dishes();
+      expect(missing, [
+        ['Agneau'],
+        ['Agneau'],
+      ]);
+      expect(offered, [false, false]);
+
+      await ingredientsAfter(SwitchMenuRowEvent(lamb.id, true));
+      final (nothing, again) = await dishes();
+      expect(nothing, [<String>[], <String>[]]);
+      expect(again, [true, true]);
+    });
+
     test('changed: its lists emptied with a new photo, its price, its place; '
         'then deleted, and the menu is as before', () async {
       final categories = ok(
@@ -1103,6 +1168,10 @@ void main() {
         await menu().deleteOption((restaurantId: restaurantId, id: harissa.id)),
         'delete the option',
       );
+      for (final ingredient in ingredients.state.rows) {
+        await ingredientsAfter(DeleteMenuRowEvent(ingredient.id));
+      }
+      expect(ingredients.state.rows, isEmpty);
       expect(
         ok(
           await menu().getCategories(restaurantId),

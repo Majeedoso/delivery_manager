@@ -18,7 +18,8 @@ import '../../../../helpers/readable.dart';
 import '../../drag.dart';
 
 /// A restaurant's options in the manager's hands (the owner's ask,
-/// 2026-12-30): each written once, then ticked on the dishes that take it.
+/// 2026-12-30): each written once, then ticked on the dishes that take it. Its
+/// ingredients have the same page, in their own words (2027-01-01).
 void main() {
   late MockMenuOptionsBloc bloc;
   late StreamController<MenuListState<MenuOption>> states;
@@ -45,11 +46,12 @@ void main() {
     MenuListState<MenuOption> state = options,
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
+    bool isIngredients = false,
   }) {
     whenListen(bloc, states.stream, initialState: state);
     return pumpPage(
       tester,
-      const MenuOptionsScreen(),
+      MenuOptionsScreen(isIngredients: isIngredients),
       locale: locale,
       themeMode: themeMode,
       blocs: [BlocProvider<MenuOptionsBloc>.value(value: bloc)],
@@ -250,6 +252,83 @@ void main() {
 
     expect(find.text(en.optionsEmpty), findsOneWidget);
     expect(newName, findsOneWidget);
+  });
+
+  group('the ingredients', () {
+    /// The restaurant is out of tomatoes, and of the basil no dish has.
+    const out = MenuListState<MenuOption>(
+      status: MenuListStatus.loaded,
+      rows: [
+        MenuOption(id: 1, name: 'Tomato', dishes: 3, isAvailable: false),
+        MenuOption(id: 2, name: 'Basil', isAvailable: false),
+      ],
+    );
+
+    testWidgets('are added in their own words', (tester) async {
+      await pump(
+        tester,
+        isIngredients: true,
+        state: const MenuListState(status: MenuListStatus.loaded),
+      );
+      added();
+      expect(find.text(en.ingredients), findsOneWidget);
+      expect(find.text(en.ingredientsEmpty), findsOneWidget);
+      expect(find.text(en.ingredientName), findsOneWidget);
+
+      await tester.enterText(newName, 'Tomato');
+      await tester.tap(find.byTooltip(en.addIngredient));
+      expect(added(), [const SaveOptionEvent(name: 'Tomato')]);
+    });
+
+    testWidgets('one switched off says its dishes cannot be ordered', (
+      tester,
+    ) async {
+      await pump(tester, isIngredients: true, state: out);
+      added();
+
+      for (final (name, text) in [
+        ('Tomato', en.ingredientOff(3)),
+        ('Basil', en.itemUnavailable),
+      ]) {
+        expect(
+          find.descendant(
+            of: find.widgetWithText(ListTile, name),
+            matching: find.text(text),
+          ),
+          findsOneWidget,
+        );
+      }
+
+      await tester.tap(find.byType(Switch).first);
+      expect(added(), const [SwitchMenuRowEvent(1, true)]);
+    });
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+
+      testWidgets('are renamed and deleted in ${locale.languageCode}, whole on '
+          'a small phone', (tester) async {
+        await pump(tester, isIngredients: true, state: out, locale: locale);
+        usePhoneScreen(tester, size: const Size(320, 640));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.ingredientOff(3)), findsOneWidget);
+        expectWholeWords(tester);
+
+        await tester.tap(find.byTooltip(l10n.deleteIngredient).first);
+        await tester.pumpAndSettle();
+        expect(
+          find.text(l10n.deleteIngredientQuestion('Tomato', 3)),
+          findsOneWidget,
+        );
+        await tester.tap(find.text(l10n.cancel));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Tomato'));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.renameIngredient), findsOneWidget);
+        expect(inDialog(find.text(l10n.ingredientName)), findsOneWidget);
+      });
+    }
   });
 
   testWidgets('can be read in dark mode', (tester) async {

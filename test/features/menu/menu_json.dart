@@ -1,6 +1,7 @@
 /// A restaurant's menu as `/manager/restaurants/{id}/…` sends it to the
 /// manager: the answers its own app gets (CategoryController,
-/// MenuItemController and RestaurantOptionController).
+/// MenuItemController, RestaurantOptionController and
+/// RestaurantIngredientController).
 library;
 
 import '../../helpers/api_json.dart';
@@ -38,6 +39,7 @@ Map<String, dynamic> dishJson({
   int? weight,
   bool available = true,
   List<String>? ingredients = const ['Tomate', 'Mozzarella'],
+  List<String> missing = const [],
   List<String>? searchKeywords = const ['pizza'],
   Map<int, String> options = const {},
 }) => {
@@ -58,6 +60,7 @@ Map<String, dynamic> dishJson({
   'formatted_preparation_time': '$minutes min',
   'is_available': available,
   'ingredients': ingredients,
+  'missing_ingredients': missing,
   'search_keywords': searchKeywords,
   'nutritional_info': null,
   'sort_order': 1,
@@ -142,9 +145,13 @@ Map<String, dynamic> menuOptionJson({
   'dishes_count': dishes,
 };
 
-/// The restaurant's whole list of options: what every change answers too.
-Map<String, dynamic> menuOptionsJson(List<Map<String, dynamic>> options) => ok({
-  'options': options,
+/// The restaurant's whole list of options: what every change answers too. Its
+/// ingredients come the same way, under their own [word].
+Map<String, dynamic> menuOptionsJson(
+  List<Map<String, dynamic>> options, {
+  String word = 'option',
+}) => ok({
+  '${word}s': options,
   'pagination': {
     'current_page': 1,
     'last_page': 1,
