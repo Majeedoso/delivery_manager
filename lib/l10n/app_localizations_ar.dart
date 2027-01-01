@@ -291,7 +291,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get retry => 'إعادة المحاولة';
 
   @override
-  String get updateRequired => 'يلزم تحديث التطبيق';
+  String get updateRequired => 'يجب تحديث التطبيق';
 
   @override
   String get updateRequiredDescription => 'يتوفر إصدار جديد من التطبيق. يرجى تحديثه لمواصلة استخدامه.';
@@ -306,7 +306,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get updateNow => 'تحديث الآن';
 
   @override
-  String get updateIsRequired => 'يلزم التحديث للمتابعة';
+  String get updateIsRequired => 'يجب التحديث للمتابعة';
 
   @override
   String get yourCurrentVersion => 'إصدارك الحالي';
