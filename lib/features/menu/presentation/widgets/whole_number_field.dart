@@ -12,7 +12,6 @@ class WholeNumberField extends StatelessWidget {
 
   /// Said under any other number, and under none.
   final String refusal;
-  final bool autofocus;
 
   const WholeNumberField({
     super.key,
@@ -21,13 +20,11 @@ class WholeNumberField extends StatelessWidget {
     this.helper,
     required this.max,
     required this.refusal,
-    this.autofocus = false,
   });
 
   @override
   Widget build(BuildContext context) => TextFormField(
     controller: controller,
-    autofocus: autofocus,
     maxLength: '$max'.length,
     keyboardType: TextInputType.number,
     textInputAction: TextInputAction.next,

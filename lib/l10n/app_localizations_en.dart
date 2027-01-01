@@ -3888,10 +3888,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherWeight => 'Other';
 
   @override
-  String get weightInGrams => 'Weight in grams';
-
-  @override
-  String get weightInvalid => 'Write a weight from 1 to 25000 grams';
+  String get itemWeight => 'Weight';
 
   @override
   String get weightSoldHint => 'A customer can take it several times: 3 × 500 g is 1.5 kg.';
@@ -4165,13 +4162,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeMyApp => 'My app';
 
   @override
-  String get weightInGramsOptional => 'Weight in grams (optional)';
+  String get itemWeightOptional => 'Weight (optional)';
 
   @override
   String get itemWeightHint => 'With its packaging: it tells which drivers can carry the order';
 
   @override
-  String get itemWeightInvalid => 'Write a weight from 1 to 100000 grams';
+  String itemWeightInvalid(int kilograms) {
+    return 'Write a weight from 1 g to $kilograms kg';
+  }
 
   @override
   String get kilogramsAbbr => 'kg';

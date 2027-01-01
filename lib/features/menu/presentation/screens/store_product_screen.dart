@@ -423,13 +423,10 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
         ),
         if (_weight == null) ...[
           const SizedBox(height: 12),
-          WholeNumberField(
+          WeightField(
             key: const ValueKey('product.grams'),
             controller: _grams,
-            label: l10n.weightInGrams,
-            max: 25000,
-            refusal: l10n.weightInvalid,
-            autofocus: _grams.text.isEmpty,
+            isPortion: true,
           ),
         ],
         const SizedBox(height: 4),

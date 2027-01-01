@@ -197,12 +197,18 @@ void main() {
       await tester.enterText(name, 'Levure');
       await chooseCategory(tester, 'Pasta, rice & pulses');
       await tapText(tester, en.save);
-      expect(find.text(en.itemWeightInvalid), findsOneWidget);
+      expect(find.text(en.itemWeightInvalid(100)), findsOneWidget);
       verifyNever(() => catalog.add(any()));
 
       await tester.enterText(weight, '500');
       await tapText(tester, en.save);
       expect(sent().weightGrams, 500);
+
+      // The owner's ask, 2027-01-01
+      await tapText(tester, en.kilogramsAbbr);
+      await tester.enterText(weight, '5');
+      await tapText(tester, en.save);
+      expect(sent().weightGrams, 5000);
 
       // Each shop chooses the portion of one sold by weight
       await tapText(tester, en.soldByWeight);

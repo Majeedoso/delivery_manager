@@ -7345,17 +7345,11 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get otherWeight;
 
-  /// The field of any other weight
+  /// The field of a weight: what one dish or product weighs, or any other weight one is sold by
   ///
   /// In en, this message translates to:
-  /// **'Weight in grams'**
-  String get weightInGrams;
-
-  /// Under a weight out of range
-  ///
-  /// In en, this message translates to:
-  /// **'Write a weight from 1 to 25000 grams'**
-  String get weightInvalid;
+  /// **'Weight'**
+  String get itemWeight;
 
   /// Under the weights
   ///
@@ -7840,8 +7834,8 @@ abstract class AppLocalizations {
   /// The form of a dish or a product: what one weighs, while the manager does not limit what a driver carries
   ///
   /// In en, this message translates to:
-  /// **'Weight in grams (optional)'**
-  String get weightInGramsOptional;
+  /// **'Weight (optional)'**
+  String get itemWeightOptional;
 
   /// Under the weight of a dish or a product
   ///
@@ -7852,8 +7846,8 @@ abstract class AppLocalizations {
   /// The form of a dish or a product: the weight is missing or out of bounds
   ///
   /// In en, this message translates to:
-  /// **'Write a weight from 1 to 100000 grams'**
-  String get itemWeightInvalid;
+  /// **'Write a weight from 1 g to {kilograms} kg'**
+  String itemWeightInvalid(int kilograms);
 
   /// The unit after a number of kilograms
   ///

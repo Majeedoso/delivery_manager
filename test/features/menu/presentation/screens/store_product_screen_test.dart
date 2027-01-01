@@ -265,12 +265,18 @@ void main() {
       await open(tester);
       await fillIn(tester);
       await tapText(tester, en.save);
-      expect(find.text(en.itemWeightInvalid), findsOneWidget);
+      expect(find.text(en.itemWeightInvalid(100)), findsOneWidget);
       verifyNever(() => form.add(any(that: isA<SaveProductEvent>())));
 
       await tester.enterText(weight, '500');
       await tapText(tester, en.save);
       expect(sent().weightGrams, 500);
+
+      // The owner's ask, 2027-01-01
+      await tapText(tester, en.kilogramsAbbr);
+      await tester.enterText(weight, '5');
+      await tapText(tester, en.save);
+      expect(sent().weightGrams, 5000);
 
       await tapText(tester, en.soldByWeight);
       expect(weight, findsNothing);
@@ -301,7 +307,8 @@ void main() {
       expect((byPiece.unit, byPiece.portionGrams), (SaleUnit.piece, null));
     });
 
-    testWidgets('any other weight is written in grams, from 1 g to 25 kg', (
+    testWidgets('any other weight is written in grams or in kilograms, from '
+        '1 g to 25 kg', (
       tester,
     ) async {
       await open(tester);
@@ -314,7 +321,7 @@ void main() {
       for (final refused in ['', '0', '25001']) {
         await tester.enterText(grams, refused);
         await tapText(tester, en.save);
-        expect(find.text(en.weightInvalid), findsOneWidget, reason: refused);
+        expect(find.text(en.itemWeightInvalid(25)), findsOneWidget, reason: refused);
       }
       verifyNever(() => form.add(any(that: isA<SaveProductEvent>())));
 
@@ -329,6 +336,13 @@ void main() {
         await tapText(tester, en.save);
         expect(sent().portionGrams, int.parse(written));
       }
+
+      await tapText(tester, en.kilogramsAbbr);
+      await tester.enterText(grams, '2.5');
+      await tester.pump();
+      expect(find.text('Price of 2.5 kg (DZD)'), findsOneWidget);
+      await tapText(tester, en.save);
+      expect(sent().portionGrams, 2500);
     });
 
     testWidgets('without what it needs nothing is sent: each says so, the '
@@ -1014,7 +1028,7 @@ void main() {
       for (final refusal in [
         l10n.productNameRequired,
         l10n.storeCategoryRequired,
-        l10n.weightInvalid,
+        l10n.itemWeightInvalid(25),
         l10n.wholePriceRequired,
       ]) {
         expect(find.text(refusal), findsOneWidget, reason: refusal);

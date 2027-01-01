@@ -4925,13 +4925,9 @@
   "@otherWeight": {
     "description": "A weight that is not one of the buttons"
   },
-  "weightInGrams": "Weight in grams",
-  "@weightInGrams": {
-    "description": "The field of any other weight"
-  },
-  "weightInvalid": "Write a weight from 1 to 25000 grams",
-  "@weightInvalid": {
-    "description": "Under a weight out of range"
+  "itemWeight": "Weight",
+  "@itemWeight": {
+    "description": "The field of a weight: what one dish or product weighs, or any other weight one is sold by"
   },
   "weightSoldHint": "A customer can take it several times: 3 × 500 g is 1.5 kg.",
   "@weightSoldHint": {
@@ -5291,17 +5287,23 @@
   "@homeMyApp": {
     "description": "A group of doors on the manager's home"
   },
-  "weightInGramsOptional": "Weight in grams (optional)",
-  "@weightInGramsOptional": {
+  "itemWeightOptional": "Weight (optional)",
+  "@itemWeightOptional": {
     "description": "The form of a dish or a product: what one weighs, while the manager does not limit what a driver carries"
   },
   "itemWeightHint": "With its packaging: it tells which drivers can carry the order",
   "@itemWeightHint": {
     "description": "Under the weight of a dish or a product"
   },
-  "itemWeightInvalid": "Write a weight from 1 to 100000 grams",
+  "itemWeightInvalid": "Write a weight from 1 g to {kilograms} kg",
   "@itemWeightInvalid": {
-    "description": "The form of a dish or a product: the weight is missing or out of bounds"
+    "description": "The form of a dish or a product: the weight is missing or out of bounds",
+    "placeholders": {
+      "kilograms": {
+        "type": "int",
+        "example": "100"
+      }
+    }
   },
   "kilogramsAbbr": "kg",
   "@kilogramsAbbr": {

@@ -191,12 +191,18 @@ void main() {
       await open(tester);
       await fillIn(tester);
       await tapText(tester, en.save);
-      expect(find.text(en.itemWeightInvalid), findsOneWidget);
+      expect(find.text(en.itemWeightInvalid(100)), findsOneWidget);
       verifyNever(() => dishes.add(any()));
 
       await tester.enterText(field('weight'), '380');
       await tapText(tester, en.save);
       expect((sent() as SaveDishEvent).draft.weightGrams, 380);
+
+      // The owner's ask, 2027-01-01
+      await tapText(tester, en.kilogramsAbbr);
+      await tester.enterText(field('weight'), '1.5');
+      await tapText(tester, en.save);
+      expect((sent() as SaveDishEvent).draft.weightGrams, 1500);
     });
 
     testWidgets('with everything it can have', (tester) async {
@@ -764,7 +770,7 @@ void main() {
         l10n.dishNameRequired,
         l10n.wholePriceRequired,
         l10n.preparationMinutesRequired,
-        l10n.itemWeightInvalid,
+        l10n.itemWeightInvalid(100),
         l10n.searchWordsHint,
       ]) {
         expect(find.text(text), findsOneWidget, reason: text);

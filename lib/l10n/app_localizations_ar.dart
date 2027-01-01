@@ -3934,10 +3934,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get otherWeight => 'وزن آخر';
 
   @override
-  String get weightInGrams => 'الوزن بالغرام';
-
-  @override
-  String get weightInvalid => 'اكتب وزنًا من 1 إلى 25000 غرام';
+  String get itemWeight => 'الوزن';
 
   @override
   String get weightSoldHint => 'يمكن للعميل طلبه عدة مرات: 3 × 500 غ تساوي 1.5 كغ.';
@@ -4215,13 +4212,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeMyApp => 'تطبيقي';
 
   @override
-  String get weightInGramsOptional => 'الوزن بالغرام (اختياري)';
+  String get itemWeightOptional => 'الوزن (اختياري)';
 
   @override
   String get itemWeightHint => 'مع التغليف: به يُعرف السائقون القادرون على حمل الطلب';
 
   @override
-  String get itemWeightInvalid => 'اكتب وزنًا من 1 إلى 100000 غرام';
+  String itemWeightInvalid(int kilograms) {
+    return 'اكتب وزنًا من 1 غ إلى $kilograms كغ';
+  }
 
   @override
   String get kilogramsAbbr => 'كغ';
