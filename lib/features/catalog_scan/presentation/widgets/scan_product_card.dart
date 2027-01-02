@@ -22,8 +22,9 @@ class ScanProductCard extends StatefulWidget {
   /// The last category given, proposed for a product that has none.
   final int? categoryId;
 
-  /// "It is right", with the category chosen for a product that had none.
-  final ValueChanged<int?> onConfirm;
+  /// "It is right", with the category chosen for a product that had none, and
+  /// whether its photo is to be taken again.
+  final void Function(int? categoryId, {required bool takesPhoto}) onConfirm;
 
   /// Opens the form: to correct the product, or to add it.
   final VoidCallback onEdit;
@@ -57,9 +58,62 @@ class _ScanProductCardState extends State<ScanProductCard> {
 
   bool get _asksCategory => _mayBeRight && _product?.storeCategoryId == null;
 
-  void _confirm() {
+  Future<void> _confirm() async {
     if (!_formKey.currentState!.validate()) return;
-    widget.onConfirm(_asksCategory ? _categoryId : null);
+    final asksPhoto =
+        widget.card.found.photo == null &&
+        (_product?.hasUncheckedPhoto ?? false);
+    final takesPhoto = asksPhoto ? await _askPhoto(_product!) : false;
+    if (takesPhoto == null || !mounted) return;
+    widget.onConfirm(
+      _asksCategory ? _categoryId : null,
+      takesPhoto: takesPhoto,
+    );
+  }
+
+  /// Whether the photo of Open Food Facts is to be taken again: yes when it
+  /// cannot be shown (no internet); null when the question was left.
+  Future<bool?> _askPhoto(CatalogProduct product) async {
+    var isSeen = true;
+    await precacheImage(
+      NetworkImage(product.imageUrl!),
+      context,
+      onError: (_, _) => isSeen = false,
+    ).timeout(const Duration(seconds: 3), onTimeout: () => isSeen = false);
+    if (!mounted) return null;
+    if (!isSeen) return true;
+    return showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final l10n = AppLocalizations.of(context)!;
+        return AlertDialog(
+          scrollable: true,
+          title: Text(l10n.isPhotoRight),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ProductPhoto(url: product.imageUrl, size: 220),
+              const SizedBox(height: 12),
+              Text(l10n.isPhotoRightHelp, textAlign: TextAlign.center),
+            ],
+          ),
+          actions: [
+            EqualButtonRow(
+              children: [
+                FilledButton(
+                  onPressed: () => Navigator.pop(context, false),
+                  child: Text(l10n.keepPhoto),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(context, true),
+                  child: Text(l10n.newPhoto),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
   }
 
   (IconData, Color, String) _standing(AppLocalizations l10n) {

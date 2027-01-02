@@ -44,12 +44,12 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
         emit(state.copyWith(desk: await repository.open()));
       case CloseCardEvent():
         emit(state.copyWith(card: () => null));
-      case ConfirmProductEvent(:final categoryId):
+      case ConfirmProductEvent(:final categoryId, :final takesPhoto):
         if (card?.found.product case final product?) {
           await _keep(
             CatalogDraft.of(product, storeCategoryId: categoryId),
             emit,
-            takesPhoto: _hasNoPhoto(card!),
+            takesPhoto: takesPhoto || _hasNoPhoto(card!),
           );
         }
       case FinishLaterEvent():
@@ -95,7 +95,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
 
   /// Neither on the server nor on this phone.
   static bool _hasNoPhoto(ScanCard card) =>
-      card.found.product?.ownPhotoUrl == null && card.found.photo == null;
+      card.found.product?.imageUrl == null && card.found.photo == null;
 
   Future<void> _keep(
     CatalogDraft draft,

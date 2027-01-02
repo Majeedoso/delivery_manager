@@ -4459,9 +4459,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get officePhotoOnly => 'لا ترى المتاجر ولا العملاء هذه الصورة. التقط صورتك.';
-
-  @override
   String get barcodeNotRight => 'هذا الباركود غير صحيح: تحقق من أرقامه';
 
   @override
@@ -4825,4 +4822,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get visitGoesOn => 'جارية';
+
+  @override
+  String get isPhotoRight => 'هل الصورة مناسبة أيضًا؟';
+
+  @override
+  String get isPhotoRightHelp => 'ستراها المتاجر والعملاء: المنتج الصحيح، واضحًا ووحده.';
+
+  @override
+  String get keepPhoto => 'الاحتفاظ بهذه الصورة';
+
+  @override
+  String get newPhoto => 'التقاط صورة جديدة';
 }

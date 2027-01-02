@@ -26,6 +26,12 @@ void main() {
     imageUrl: 'https://x.test/storage/catalog/off/$barcode.jpg',
     storeCategoryId: 12,
   );
+  const bare = CatalogProduct(
+    id: 1,
+    status: ProductStatus.imported,
+    name: 'Ifri',
+    unit: SaleUnit.piece,
+  );
   final photo = File('cola.jpg');
   final desk = ScanDesk(lastSync: DateTime(2027, 1, 10));
 
@@ -155,7 +161,7 @@ void main() {
     test('verifies the product as it is, then its photo is taken, and only '
         'then it is sent', () async {
       await scan(const FoundProduct(product: cola));
-      await add(const ConfirmProductEvent());
+      await add(const ConfirmProductEvent(takesPhoto: true));
 
       expect(kept(awaitingPhoto: true), [CatalogDraft.of(cola)]);
       expect(bloc.state.card, isNull);
@@ -171,25 +177,24 @@ void main() {
 
     test('goes without a photo when none was taken', () async {
       await scan(const FoundProduct(product: cola));
-      await add(const ConfirmProductEvent());
+      await add(const ConfirmProductEvent(takesPhoto: true));
       await add(const PhotoTakenEvent(null));
 
       verify(() => repository.addPhoto('check-1', null)).called(1);
       expect(sent, 1);
     });
 
-    test('asks for no photo of a product that has one of ours, sent or '
-        'not', () async {
-      const ours = CatalogProduct(
-        id: 1,
-        status: ProductStatus.imported,
-        name: 'Ifri',
-        unit: SaleUnit.piece,
-        imageUrl: 'https://x.test/storage/catalog/a.jpg',
-      );
+    test('takes the photo of a product that has none, unasked', () async {
+      await scan(const FoundProduct(product: bare));
+      await add(const ConfirmProductEvent());
+
+      expect(bloc.state.photoOf, 'check-1');
+    });
+
+    test('keeps the photo it has, sent or not', () async {
       for (final found in [
-        const FoundProduct(product: ours),
-        FoundProduct(product: cola, photo: photo),
+        const FoundProduct(product: cola),
+        FoundProduct(product: bare, photo: photo),
       ]) {
         await scan(found);
         await add(const ConfirmProductEvent());
@@ -216,7 +221,7 @@ void main() {
         ..add(const ConfirmProductEvent());
       await pumpEventQueue();
 
-      expect(kept(awaitingPhoto: true), hasLength(1));
+      expect(kept(awaitingPhoto: false), hasLength(1));
     });
   });
 
@@ -243,7 +248,7 @@ void main() {
       await scan(const FoundProduct(product: cola));
       await add(const FinishLaterEvent());
 
-      expect(kept(awaitingPhoto: true), [
+      expect(kept(awaitingPhoto: false), [
         CatalogDraft.of(cola, status: ProductStatus.toFinish),
       ]);
     });
@@ -327,7 +332,7 @@ void main() {
         () => repository.addPhoto(any(), any()),
       ).thenThrow(const FileSystemException('full'));
       await scan(const FoundProduct(product: cola));
-      await add(const ConfirmProductEvent());
+      await add(const ConfirmProductEvent(takesPhoto: true));
       await add(PhotoTakenEvent(photo));
 
       expect(bloc.state.hasFailed, isTrue);

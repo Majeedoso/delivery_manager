@@ -122,10 +122,11 @@ class CatalogProduct extends Equatable {
   /// What shops and customers read; empty while nothing is written.
   String get label => productLabel(name, brand, size);
 
-  /// The photo shops and customers may see: one a person took. One of Open
-  /// Food Facts only helps to recognise the product.
-  String? get ownPhotoUrl =>
-      (imageUrl ?? '').contains('/catalog/off/') ? null : imageUrl;
+  /// Its photo is one of Open Food Facts that nobody has compared with the
+  /// product yet: shops use it meanwhile.
+  bool get hasUncheckedPhoto =>
+      status != ProductStatus.verified &&
+      (imageUrl ?? '').contains('/catalog/off/');
 
   @override
   List<Object?> get props => [
@@ -156,6 +157,10 @@ class CatalogQuery extends Equatable {
   /// Those that stand there; null for all of them.
   final ProductStatus? status;
 
+  /// What a shop may use, whatever [status] says: the verified ones first,
+  /// then those nobody has checked that have a name and a photo.
+  final bool forShops;
+
   /// Those that lack this.
   final ProductLack? missing;
 
@@ -173,6 +178,7 @@ class CatalogQuery extends Equatable {
   const CatalogQuery({
     this.search = '',
     this.status = ProductStatus.verified,
+    this.forShops = false,
     this.missing,
     this.source,
     this.categoryId,
@@ -194,6 +200,7 @@ class CatalogQuery extends Equatable {
   }) => CatalogQuery(
     search: search ?? this.search,
     status: status == null ? this.status : status(),
+    forShops: forShops,
     missing: missing == null ? this.missing : missing(),
     source: source == null ? this.source : source(),
     categoryId: categoryId == null ? this.categoryId : categoryId(),
@@ -214,6 +221,7 @@ class CatalogQuery extends Equatable {
   List<Object?> get props => [
     search,
     status,
+    forShops,
     missing,
     source,
     categoryId,

@@ -1381,7 +1381,6 @@
   "nameInArabicOptional": "Nom en arabe (facultatif)",
   "customersWillRead": "Les clients liront : {label}",
   "valueBefore": "Avant : {value}",
-  "officePhotoOnly": "Les magasins et les clients ne voient pas cette photo. Prenez la vôtre.",
   "barcodeNotRight": "Ce code-barres n'est pas correct : vérifiez ses chiffres",
   "barcodeOfOneShop": "Un magasin imprime ce code pour lui-même : laissez le code-barres vide",
   "whyTakeItOff": "Pourquoi le retirer du catalogue ?",
@@ -1476,5 +1475,9 @@
   "productSources": "Provenance",
   "visits": "Visites",
   "noVisits": "Aucune visite pour le moment",
-  "visitGoesOn": "En cours"
+  "visitGoesOn": "En cours",
+  "isPhotoRight": "La photo est-elle bonne aussi ?",
+  "isPhotoRightHelp": "Les magasins et les clients la verront : le bon produit, net et seul.",
+  "keepPhoto": "Garder cette photo",
+  "newPhoto": "En prendre une autre"
 }

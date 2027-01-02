@@ -204,8 +204,11 @@ class _ScanScreenState extends State<ScanScreen> with ReadAgain<ScanScreen> {
                     card: card,
                     categories: desk.categories,
                     categoryId: state.categoryId,
-                    onConfirm: (categoryId) => _scan.add(
-                      ConfirmProductEvent(categoryId: categoryId),
+                    onConfirm: (categoryId, {required takesPhoto}) => _scan.add(
+                      ConfirmProductEvent(
+                        categoryId: categoryId,
+                        takesPhoto: takesPhoto,
+                      ),
                     ),
                     onEdit: () => _openForm(card),
                     onFinishLater: () => _scan.add(const FinishLaterEvent()),

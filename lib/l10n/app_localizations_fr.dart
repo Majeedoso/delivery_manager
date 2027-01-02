@@ -4402,9 +4402,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get officePhotoOnly => 'Les magasins et les clients ne voient pas cette photo. Prenez la vôtre.';
-
-  @override
   String get barcodeNotRight => 'Ce code-barres n\'est pas correct : vérifiez ses chiffres';
 
   @override
@@ -4753,4 +4750,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get visitGoesOn => 'En cours';
+
+  @override
+  String get isPhotoRight => 'La photo est-elle bonne aussi ?';
+
+  @override
+  String get isPhotoRightHelp => 'Les magasins et les clients la verront : le bon produit, net et seul.';
+
+  @override
+  String get keepPhoto => 'Garder cette photo';
+
+  @override
+  String get newPhoto => 'En prendre une autre';
 }

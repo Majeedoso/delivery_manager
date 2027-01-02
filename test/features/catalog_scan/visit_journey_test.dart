@@ -118,7 +118,8 @@ void main() {
     await tap(tester, find.widgetWithText(FilledButton, en.startVisit));
     expect(find.text('Superette Nour · Blida'), findsOneWidget);
 
-    // One that is right: one tap, then its photo
+    // One that is right: one tap, then a new photo, as the old one cannot be
+    // seen here
     await read(tester, cola);
     expect(find.text(en.productNotVerified), findsOneWidget);
     await tap(tester, find.text(en.itIsRight));
@@ -217,7 +218,6 @@ class _Server extends Interceptor {
       size: '1 L',
       unit: 'piece',
       barcode: '6134318001610',
-      // (good to recognise it, not to sell it)
       imageUrl: 'http://test.local/storage/catalog/off/6134318001610.jpg',
       source: 'openfoodfacts',
       verifiedAt: null,

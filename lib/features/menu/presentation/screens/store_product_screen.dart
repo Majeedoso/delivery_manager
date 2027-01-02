@@ -109,7 +109,7 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
 
   /// The photo the product has, or comes with from the catalog.
   String? get _photoUrl =>
-      widget.product?.photoUrl ?? _fromCatalog?.ownPhotoUrl;
+      widget.product?.photoUrl ?? _fromCatalog?.imageUrl;
 
   MenuItemDraft get _draft => MenuItemDraft(
     restaurantId: widget.place.id,

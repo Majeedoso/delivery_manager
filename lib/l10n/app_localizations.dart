@@ -8173,7 +8173,7 @@ abstract class AppLocalizations {
   /// **'Removed'**
   String get productRemoved;
 
-  /// The catalog's filter: the products without a photo of our own
+  /// The catalog's filter: the products without a photo
   ///
   /// In en, this message translates to:
   /// **'No photo'**
@@ -8232,12 +8232,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Before: {value}'**
   String valueBefore(String value);
-
-  /// Under a photo that came from Open Food Facts, in the product's form
-  ///
-  /// In en, this message translates to:
-  /// **'Shops and customers do not see this photo. Take your own.'**
-  String get officePhotoOnly;
 
   /// Under the barcode's field
   ///
@@ -8808,6 +8802,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In progress'**
   String get visitGoesOn;
+
+  /// Scan mode, a question: the photo Open Food Facts gave, shown large
+  ///
+  /// In en, this message translates to:
+  /// **'Is the photo good too?'**
+  String get isPhotoRight;
+
+  /// Under that photo, what a good one is
+  ///
+  /// In en, this message translates to:
+  /// **'Shops and customers will see it: the right product, clear and alone.'**
+  String get isPhotoRightHelp;
+
+  /// A button: the photo is good
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this photo'**
+  String get keepPhoto;
+
+  /// A button: opens the camera
+  ///
+  /// In en, this message translates to:
+  /// **'Take a new one'**
+  String get newPhoto;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

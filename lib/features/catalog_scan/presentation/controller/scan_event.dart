@@ -32,10 +32,14 @@ class ConfirmProductEvent extends ScanEvent {
   /// For a product that has no category yet.
   final int? categoryId;
 
-  const ConfirmProductEvent({this.categoryId});
+  /// The photo it has is not good: a new one is taken. One without any is
+  /// taken anyway.
+  final bool takesPhoto;
+
+  const ConfirmProductEvent({this.categoryId, this.takesPhoto = false});
 
   @override
-  List<Object?> get props => [categoryId];
+  List<Object?> get props => [categoryId, takesPhoto];
 }
 
 /// "Finish later": the barcode and a photo now, the rest at the office.

@@ -16,6 +16,7 @@ import 'package:delivery_manager/features/catalog_scan/presentation/widgets/to_s
 import 'package:delivery_manager/features/catalog_scan/presentation/widgets/visit_sheet.dart';
 import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/l10n/app_localizations_en.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -125,6 +126,27 @@ void main() {
     locale: locale,
     themeMode: themeMode,
   );
+
+  const photographed = CatalogProduct(
+    id: 813,
+    status: ProductStatus.imported,
+    name: 'Cola',
+    unit: SaleUnit.piece,
+    barcode: barcode,
+    imageUrl: 'http://test.local/storage/catalog/off/$barcode.jpg',
+    storeCategoryId: 12,
+  );
+
+  /// Its photo has come from the server.
+  Future<void> seePhoto(WidgetTester tester) async {
+    final picture = await tester.runAsync(() => createTestImage());
+    PaintingBinding.instance.imageCache.putIfAbsent(
+      NetworkImage(photographed.imageUrl!),
+      () => OneFrameImageStreamCompleter(
+        SynchronousFuture(ImageInfo(image: picture!)),
+      ),
+    );
+  }
 
   /// What the page asked the scan for since the last time.
   List<Object?> asked() =>
@@ -289,6 +311,41 @@ void main() {
         FinishLaterEvent(),
         CloseCardEvent(),
       ]);
+    });
+
+    testWidgets('with a photo from Open Food Facts: it is shown large, to keep '
+        'or to take again', (tester) async {
+      // Without internet nobody can say that it is good
+      await show(tester, const FoundProduct(product: photographed));
+      clearInteractions(scan);
+      await tester.tap(find.text(en.itIsRight));
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      expect(find.text(en.isPhotoRight), findsNothing);
+      expect(asked(), const [ConfirmProductEvent(takesPhoto: true)]);
+
+      await seePhoto(tester);
+      clearInteractions(scan);
+
+      // Beside the question, nothing is said yet
+      await tester.tap(find.text(en.itIsRight));
+      await tester.pumpAndSettle();
+      expect(find.text(en.isPhotoRight), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      verifyNever(() => scan.add(any()));
+
+      for (final (answer, takesPhoto) in [
+        (en.keepPhoto, false),
+        (en.newPhoto, true),
+      ]) {
+        clearInteractions(scan);
+        await tester.tap(find.text(en.itIsRight));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(answer));
+        await tester.pumpAndSettle();
+        expect(find.text(en.isPhotoRight), findsNothing);
+        expect(asked(), [ConfirmProductEvent(takesPhoto: takesPhoto)]);
+      }
     });
 
     testWidgets('says what it lacks', (tester) async {
@@ -618,6 +675,23 @@ void main() {
         expectReadable(tester);
       });
     }
+
+    testWidgets('the question about the photo is whole in $language', (
+      tester,
+    ) async {
+      await seePhoto(tester);
+      await show(
+        tester,
+        const FoundProduct(product: photographed),
+        locale: Locale(language),
+        themeMode: language == 'fr' ? ThemeMode.dark : ThemeMode.light,
+      );
+      await tester.tap(find.byType(FilledButton).first);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expectWholeWords(tester);
+      expectReadable(tester);
+    });
 
     testWidgets('its words are whole in $language before the first '
         'download', (tester) async {

@@ -88,18 +88,19 @@ void main() {
       });
     }
 
-    test('has a photo of its own once a person took one', () {
-      String? ownPhoto(String? url) => CatalogProductModel.fromJson(
-        catalogProductJson(imageUrl: url),
-      ).ownPhotoUrl;
+    test('has a photo to check while it is one of Open Food Facts and nobody '
+        'verified the product', () {
+      bool unchecked(String? url, {String status = 'imported'}) =>
+          CatalogProductModel.fromJson(
+            catalogProductJson(imageUrl: url, status: status),
+          ).hasUncheckedPhoto;
 
-      const ours = 'http://test.local/storage/catalog/a.jpg';
-      expect(ownPhoto(ours), ours);
-      expect(
-        ownPhoto('http://test.local/storage/catalog/off/61300.jpg'),
-        isNull,
-      );
-      expect(ownPhoto(null), isNull);
+      const theirs = 'http://test.local/storage/catalog/off/61300.jpg';
+      expect(unchecked(theirs), isTrue);
+      expect(unchecked(theirs, status: 'to_finish'), isTrue);
+      expect(unchecked(theirs, status: 'verified'), isFalse);
+      expect(unchecked('http://test.local/storage/catalog/a.jpg'), isFalse);
+      expect(unchecked(null), isFalse);
     });
 
     // The cases are the server's own (tests/Fixtures/product_labels.json):
@@ -180,7 +181,11 @@ void main() {
 
       final page = await source.getProducts(const CatalogQuery());
 
-      expect(backend.last('GET', path).query, {'page': 1, 'per_page': 10});
+      expect(backend.last('GET', path).query, {
+        'page': 1,
+        'per_page': 10,
+        'status': 'verified',
+      });
       expect(page.products.map((product) => product.id), [1, 2]);
       expect(page.hasMore, isTrue);
     });
@@ -199,6 +204,7 @@ void main() {
       expect(backend.last('GET', path).query, {
         'page': 2,
         'per_page': 10,
+        'status': 'verified',
         'search': 'sem',
       });
       expect(page.hasMore, isFalse);
@@ -213,22 +219,24 @@ void main() {
 
       expect(await asked(const CatalogQuery(categoryId: 3)), {
         'page': 1,
+        'status': 'verified',
         'store_category_id': 3,
       });
       expect(
         await asked(
           const CatalogQuery(categoryId: CatalogQuery.withoutCategory),
         ),
-        {'page': 1, 'store_category_id': 'none'},
+        {'page': 1, 'status': 'verified', 'store_category_id': 'none'},
       );
       expect(await asked(const CatalogQuery(kindId: 7).nextPage()), {
         'page': 2,
+        'status': 'verified',
         'kind_id': 7,
       });
     });
 
-    test('gives the verified ones, unless another status, all of them, or '
-        'those that lack something are asked for', () async {
+    test('gives the verified ones, unless another status, all of them, those '
+        'that lack something, or what shops may use is asked for', () async {
       backend.reply('GET', path, body: catalogPageJson([]));
       Future<Map<String, dynamic>> asked(CatalogQuery query) async {
         await source.getProducts(query);
@@ -237,13 +245,14 @@ void main() {
           ..remove('page');
       }
 
-      // An installed server knows no other word
-      expect(await asked(const CatalogQuery()), isEmpty);
+      expect(await asked(const CatalogQuery()), {'status': 'verified'});
+      expect(await asked(const CatalogQuery(forShops: true)), isEmpty);
       expect(await asked(const CatalogQuery(status: ProductStatus.toFinish)), {
         'status': 'to_finish',
       });
       expect(await asked(const CatalogQuery(status: null)), {'status': 'all'});
       expect(await asked(const CatalogQuery(missing: ProductLack.photo)), {
+        'status': 'verified',
         'missing': 'photo',
       });
       expect(

@@ -30,7 +30,7 @@ class CatalogSuggestions extends StatelessWidget {
         ),
         for (final product in products)
           ListTile(
-            leading: ProductPhoto(url: product.ownPhotoUrl, size: 40),
+            leading: ProductPhoto(url: product.imageUrl, size: 40),
             title: Text(product.label),
             onTap: () => onChosen(product),
           ),

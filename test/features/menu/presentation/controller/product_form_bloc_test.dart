@@ -56,7 +56,7 @@ void main() {
     blocTest<ProductFormBloc, ProductFormState>(
       'brings the first five the catalog knows by it',
       setUp: () => when(
-        () => getCatalog(const CatalogQuery(search: 'sem')),
+        () => getCatalog(const CatalogQuery(search: 'sem', forShops: true)),
       ).thenAnswer((_) async => pageOf(many)),
       build: build,
       act: (bloc) => bloc.add(const SearchCatalogEvent('sem')),
@@ -87,9 +87,9 @@ void main() {
       setUp: () {
         final late = Completer<Either<Failure, CatalogPage>>();
         when(
-          () => getCatalog(const CatalogQuery(search: 'se')),
+          () => getCatalog(const CatalogQuery(search: 'se', forShops: true)),
         ).thenAnswer((_) => late.future);
-        when(() => getCatalog(const CatalogQuery(search: 'sem'))).thenAnswer((
+        when(() => getCatalog(const CatalogQuery(search: 'sem', forShops: true))).thenAnswer((
           _,
         ) async {
           Future(() => late.complete(pageOf(many)));
@@ -111,7 +111,7 @@ void main() {
     blocTest<ProductFormBloc, ProductFormState>(
       'finds its product, not one whose name holds these digits',
       setUp: () => when(
-        () => getCatalog(const CatalogQuery(search: code)),
+        () => getCatalog(const CatalogQuery(search: code, forShops: true)),
       ).thenAnswer(
         (_) async =>
             pageOf([catalogProduct(1), catalogProduct(2, barcode: code)]),
@@ -124,7 +124,7 @@ void main() {
     blocTest<ProductFormBloc, ProductFormState>(
       'a short one of America finds the product the catalog keeps it whole of',
       setUp: () => when(
-        () => getCatalog(const CatalogQuery(search: '06543217')),
+        () => getCatalog(const CatalogQuery(search: '06543217', forShops: true)),
       ).thenAnswer(
         (_) async => pageOf([catalogProduct(2, barcode: '065100004327')]),
       ),

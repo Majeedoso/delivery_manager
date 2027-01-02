@@ -743,7 +743,7 @@ void main() {
   });
 
   testWidgets('a product of the catalog comes as shops read it: its name, its '
-      'brand and its size, without a photo of Open Food Facts', (tester) async {
+      'brand and its size, with its photo', (tester) async {
     const cola = CatalogProduct(
       id: 8,
       name: 'Cola',
@@ -759,7 +759,7 @@ void main() {
     await answer(tester, const ProductFormState(suggestions: [cola]));
     await tapText(tester, 'Cola Amazone 1 L');
     expect(typedIn(tester, name), 'Cola Amazone 1 L');
-    expect(photo(tester).url, isNull);
+    expect(photo(tester).url, cola.imageUrl);
 
     // Another barcode is another product's: its name goes whole
     await scan(tester, '96385074');

@@ -5564,7 +5564,7 @@
   },
   "withoutPhoto": "No photo",
   "@withoutPhoto": {
-    "description": "The catalog's filter: the products without a photo of our own"
+    "description": "The catalog's filter: the products without a photo"
   },
   "withoutBrand": "No brand",
   "@withoutBrand": {
@@ -5611,10 +5611,6 @@
         "type": "String"
       }
     }
-  },
-  "officePhotoOnly": "Shops and customers do not see this photo. Take your own.",
-  "@officePhotoOnly": {
-    "description": "Under a photo that came from Open Food Facts, in the product's form"
   },
   "barcodeNotRight": "This barcode is not right: check its digits",
   "@barcodeNotRight": {
@@ -6084,5 +6080,21 @@
   "visitGoesOn": "In progress",
   "@visitGoesOn": {
     "description": "Beside a visit that is not finished"
+  },
+  "isPhotoRight": "Is the photo good too?",
+  "@isPhotoRight": {
+    "description": "Scan mode, a question: the photo Open Food Facts gave, shown large"
+  },
+  "isPhotoRightHelp": "Shops and customers will see it: the right product, clear and alone.",
+  "@isPhotoRightHelp": {
+    "description": "Under that photo, what a good one is"
+  },
+  "keepPhoto": "Keep this photo",
+  "@keepPhoto": {
+    "description": "A button: the photo is good"
+  },
+  "newPhoto": "Take a new one",
+  "@newPhoto": {
+    "description": "A button: opens the camera"
   }
 }

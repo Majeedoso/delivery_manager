@@ -1381,7 +1381,6 @@
   "nameInArabicOptional": "الاسم بالعربية (اختياري)",
   "customersWillRead": "سيقرأ العملاء: {label}",
   "valueBefore": "سابقًا: {value}",
-  "officePhotoOnly": "لا ترى المتاجر ولا العملاء هذه الصورة. التقط صورتك.",
   "barcodeNotRight": "هذا الباركود غير صحيح: تحقق من أرقامه",
   "barcodeOfOneShop": "هذا رمز يطبعه أحد المتاجر لنفسه: اترك الباركود فارغًا",
   "whyTakeItOff": "لماذا يُزال من الكتالوج؟",
@@ -1476,5 +1475,9 @@
   "productSources": "المصادر",
   "visits": "الزيارات",
   "noVisits": "لا توجد زيارات بعد",
-  "visitGoesOn": "جارية"
+  "visitGoesOn": "جارية",
+  "isPhotoRight": "هل الصورة مناسبة أيضًا؟",
+  "isPhotoRightHelp": "ستراها المتاجر والعملاء: المنتج الصحيح، واضحًا ووحده.",
+  "keepPhoto": "الاحتفاظ بهذه الصورة",
+  "newPhoto": "التقاط صورة جديدة"
 }

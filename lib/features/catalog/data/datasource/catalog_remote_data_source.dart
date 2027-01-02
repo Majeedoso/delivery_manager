@@ -28,8 +28,7 @@ class CatalogRemoteDataSource implements BaseCatalogRemoteDataSource {
           'page': query.page,
           'per_page': 10,
           if (query.search.isNotEmpty) 'search': query.search,
-          if (query.status != ProductStatus.verified)
-            'status': query.status?.key ?? 'all',
+          if (!query.forShops) 'status': query.status?.key ?? 'all',
           'missing': ?query.missing?.name,
           'source': ?query.source,
           if (query.categoryId case final id?)

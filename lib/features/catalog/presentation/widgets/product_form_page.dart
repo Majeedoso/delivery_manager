@@ -271,11 +271,6 @@ class _ProductFormPageState extends State<ProductFormPage> {
           _photoRemoved = photo == null && !widget.isInShop;
         }),
       ),
-      if (product != null &&
-          (_photo ?? widget.waitingPhoto) == null &&
-          _photoUrl != null &&
-          product.ownPhotoUrl == null)
-        _note(l10n.officePhotoOnly, align: TextAlign.center),
       const SizedBox(height: 16),
       _text(
         'name',

@@ -50,7 +50,9 @@ class ProductFormBloc extends Bloc<ProductFormEvent, ProductFormState> {
     final request = ++_requests;
     if (event.words.length < 2) return emit(const ProductFormState());
 
-    final result = await getCatalog(CatalogQuery(search: event.words));
+    final result = await getCatalog(
+      CatalogQuery(search: event.words, forShops: true),
+    );
     if (request != _requests) return;
     // A help only: when it fails, the name is typed whole
     emit(
@@ -68,7 +70,9 @@ class ProductFormBloc extends Bloc<ProductFormEvent, ProductFormState> {
     Emitter<ProductFormState> emit,
   ) async {
     final request = ++_requests;
-    final result = await getCatalog(CatalogQuery(search: event.barcode));
+    final result = await getCatalog(
+      CatalogQuery(search: event.barcode, forShops: true),
+    );
     if (request != _requests) return;
     emit(
       result.fold((_) => const ProductFormState(), (page) {

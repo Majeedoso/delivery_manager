@@ -612,12 +612,6 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(en.verifiedOn('Jan 12, 2027')), findsOneWidget);
-      expect(find.text(en.officePhotoOnly), findsOneWidget);
-
-      // Ours now
-      await tester.ensureVisible(find.text(en.remove));
-      await tapText(tester, en.remove);
-      expect(find.text(en.officePhotoOnly), findsNothing);
     });
 
     testWidgets('a product typed here says no source', (tester) async {
@@ -625,7 +619,6 @@ void main() {
 
       expect(find.textContaining('Source'), findsNothing);
       expect(find.textContaining('Verified on'), findsNothing);
-      expect(find.text(en.officePhotoOnly), findsNothing);
     });
   });
 
