@@ -3346,7 +3346,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchCatalog => 'ابحث بالاسم أو الباركود';
 
   @override
-  String get catalogEmpty => 'الكتالوج فارغ';
+  String get catalogEmpty => 'لا يوجد منتج تم التحقق منه بعد';
 
   @override
   String get catalogEmptyHint => 'تختار المتاجر منتجاتها من هنا، ويحدد كل متجر سعره. اضغط + لإضافة منتج.';
@@ -4411,4 +4411,418 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get operators => 'موظفو التحقق';
+
+  @override
+  String get productVerified => 'تم التحقق منه';
+
+  @override
+  String get productNotVerified => 'لم يتم التحقق منه';
+
+  @override
+  String get productToFinish => 'للاستكمال';
+
+  @override
+  String get productRemoved => 'مُزال';
+
+  @override
+  String get withoutPhoto => 'دون صورة';
+
+  @override
+  String get withoutBrand => 'دون علامة تجارية';
+
+  @override
+  String get withoutSize => 'دون حجم';
+
+  @override
+  String get withoutName => 'دون اسم';
+
+  @override
+  String get productNameHint => 'كما هو مكتوب على العبوة';
+
+  @override
+  String get brandOptional => 'العلامة التجارية (اختياري)';
+
+  @override
+  String get sizeOptional => 'الحجم (اختياري)';
+
+  @override
+  String get nameInArabicOptional => 'الاسم بالعربية (اختياري)';
+
+  @override
+  String customersWillRead(String label) {
+    return 'سيقرأ العملاء: $label';
+  }
+
+  @override
+  String valueBefore(String value) {
+    return 'سابقًا: $value';
+  }
+
+  @override
+  String get officePhotoOnly => 'لا ترى المتاجر ولا العملاء هذه الصورة. التقط صورتك.';
+
+  @override
+  String get barcodeNotRight => 'هذا الباركود غير صحيح: تحقق من أرقامه';
+
+  @override
+  String get barcodeOfOneShop => 'هذا رمز يطبعه أحد المتاجر لنفسه: اترك الباركود فارغًا';
+
+  @override
+  String get whyTakeItOff => 'لماذا يُزال من الكتالوج؟';
+
+  @override
+  String get removalWrong => 'بيانات خاطئة';
+
+  @override
+  String get removalNotSold => 'لم يعد يُباع';
+
+  @override
+  String get removalDuplicate => 'مكرر';
+
+  @override
+  String get removalRequired => 'اختر سببًا';
+
+  @override
+  String productSource(String source) {
+    return 'المصدر: $source';
+  }
+
+  @override
+  String get stockList => 'قائمة المخزون';
+
+  @override
+  String get typedByHand => 'مُدخل يدويًا';
+
+  @override
+  String verifiedOn(String day) {
+    return 'تم التحقق منه في $day';
+  }
+
+  @override
+  String get scan => 'قراءة الباركود';
+
+  @override
+  String get torch => 'المصباح';
+
+  @override
+  String get typeDigits => 'كتابة الأرقام';
+
+  @override
+  String get pointAtBarcode => 'وجّه الكاميرا نحو الباركود';
+
+  @override
+  String get tapToScanAgain => 'اضغط لمتابعة القراءة';
+
+  @override
+  String get cameraRefused => 'لم يُسمح باستخدام الكاميرا. يمكنك كتابة الأرقام.';
+
+  @override
+  String get allowCamera => 'السماح بالكاميرا';
+
+  @override
+  String get cameraUnavailable => 'تعذّر استخدام الكاميرا. يمكنك كتابة الأرقام.';
+
+  @override
+  String productsChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم التحقق من $count منتج',
+      many: 'تم التحقق من $count منتجًا',
+      few: 'تم التحقق من $count منتجات',
+      two: 'تم التحقق من منتجين',
+      one: 'تم التحقق من منتج واحد',
+      zero: 'لم يتم التحقق من أي منتج بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startVisit => 'بدء زيارة';
+
+  @override
+  String get notInCatalog => 'غير موجود في الكتالوج';
+
+  @override
+  String get shopOwnCode => 'هذا رمز يطبعه أحد المتاجر لنفسه، ولا يحتفظ به الكتالوج.';
+
+  @override
+  String get alreadyChecked => 'سبق التحقق منه';
+
+  @override
+  String get itIsRight => 'المعلومات صحيحة';
+
+  @override
+  String get correctProduct => 'تصحيح';
+
+  @override
+  String get finishLater => 'إكمال لاحقًا';
+
+  @override
+  String get skipProduct => 'تخطّي';
+
+  @override
+  String get addToCatalog => 'إضافة';
+
+  @override
+  String get addWithoutBarcode => 'إضافة دون باركود';
+
+  @override
+  String get notKeptOnPhone => 'تعذّر الحفظ على الهاتف. وفّر بعض المساحة ثم حاول مرة أخرى.';
+
+  @override
+  String get downloadCatalogFirst => 'نزّل الكتالوج مرة واحدة عبر الإنترنت، وبعدها تعمل قراءة الباركود دون اتصال.';
+
+  @override
+  String get download => 'تنزيل';
+
+  @override
+  String productsReceived(int count) {
+    return 'المنتجات المستلمة: $count';
+  }
+
+  @override
+  String get sameProductQuestion => 'هل هو المنتج نفسه؟';
+
+  @override
+  String twinInCatalog(String product) {
+    return '«$product» موجود في الكتالوج من قبل.';
+  }
+
+  @override
+  String twinBarcodeReplaced(String barcode) {
+    return 'إذا كان المنتج نفسه، يحل الباركود الجديد محل $barcode.';
+  }
+
+  @override
+  String get sameProduct => 'المنتج نفسه';
+
+  @override
+  String get anotherProduct => 'منتج آخر';
+
+  @override
+  String get toSend => 'بانتظار الإرسال';
+
+  @override
+  String checksToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عملية تحقق بانتظار الإرسال',
+      many: '$count عملية تحقق بانتظار الإرسال',
+      few: '$count عمليات تحقق بانتظار الإرسال',
+      two: 'عمليتا تحقق بانتظار الإرسال',
+      one: 'عملية تحقق واحدة بانتظار الإرسال',
+      zero: 'تم إرسال كل شيء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusedByServer => 'رفضها الخادم';
+
+  @override
+  String checksInReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عملية تحقق بانتظار المراجعة',
+      many: '$count عملية تحقق بانتظار المراجعة',
+      few: '$count عمليات تحقق بانتظار المراجعة',
+      two: 'عمليتا تحقق بانتظار المراجعة',
+      one: 'عملية تحقق واحدة بانتظار المراجعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogUpdatedOn(String when) {
+    return 'آخر تحديث للكتالوج: $when';
+  }
+
+  @override
+  String get sendNow => 'إرسال الآن';
+
+  @override
+  String signInToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سجّل الدخول من جديد لإرسال $count عملية تحقق.',
+      many: 'سجّل الدخول من جديد لإرسال $count عملية تحقق.',
+      few: 'سجّل الدخول من جديد لإرسال $count عمليات تحقق.',
+      two: 'سجّل الدخول من جديد لإرسال عمليتي تحقق.',
+      one: 'سجّل الدخول من جديد لإرسال عملية تحقق واحدة.',
+      zero: 'سجّل الدخول من جديد لتحديث الكتالوج.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get serverNotNow => 'الخادم لا يستجيب الآن. ستُعاد المحاولة تلقائيًا.';
+
+  @override
+  String get visit => 'الزيارة';
+
+  @override
+  String get visitPlace => 'اسم المتجر';
+
+  @override
+  String get visitPlaceRequired => 'اكتب اسم المتجر';
+
+  @override
+  String get cityOptional => 'المدينة (اختياري)';
+
+  @override
+  String get addressOptional => 'العنوان (اختياري)';
+
+  @override
+  String get noteOptional => 'ملاحظة (اختياري)';
+
+  @override
+  String get finishVisit => 'إنهاء الزيارة';
+
+  @override
+  String get visitScanned => 'المقروءة';
+
+  @override
+  String get resultConfirmed => 'الصحيحة';
+
+  @override
+  String get resultCorrected => 'المصحَّحة';
+
+  @override
+  String get resultAdded => 'المضافة';
+
+  @override
+  String get photosTaken => 'الصور الملتقطة';
+
+  @override
+  String get deleteCheckQuestion => 'هل تريد حذف عملية التحقق هذه؟ سيضيع ما كتبته فيها.';
+
+  @override
+  String get scanWithoutInternet => 'قراءة الباركود دون إنترنت';
+
+  @override
+  String checksStayOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'لم تُرسل $count عملية تحقق بعد. ستبقى على هذا الهاتف وتُرسل عندما تسجّل الدخول من جديد.',
+      many: 'لم تُرسل $count عملية تحقق بعد. ستبقى على هذا الهاتف وتُرسل عندما تسجّل الدخول من جديد.',
+      few: 'لم تُرسل $count عمليات تحقق بعد. ستبقى على هذا الهاتف وتُرسل عندما تسجّل الدخول من جديد.',
+      two: 'لم تُرسل عمليتا تحقق بعد. ستبقيان على هذا الهاتف وتُرسلان عندما تسجّل الدخول من جديد.',
+      one: 'لم تُرسل عملية تحقق واحدة بعد. ستبقى على هذا الهاتف وتُرسل عندما تسجّل الدخول من جديد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toReview => 'بانتظار المراجعة';
+
+  @override
+  String get nothingToReview => 'لا شيء بانتظار المراجعة';
+
+  @override
+  String get checks => 'عمليات التحقق';
+
+  @override
+  String get allChecks => 'كل عمليات التحقق';
+
+  @override
+  String get noChecks => 'لا توجد عمليات تحقق بعد';
+
+  @override
+  String get oneCheck => 'عملية التحقق';
+
+  @override
+  String get productHistory => 'السجل';
+
+  @override
+  String get checkConfirmed => 'مؤكَّد';
+
+  @override
+  String get checkCorrected => 'مُصحَّح';
+
+  @override
+  String get checkAdded => 'مُضاف';
+
+  @override
+  String get checkRefused => 'مرفوضة';
+
+  @override
+  String get changedMeanwhile => 'غيّر شخص آخر هذا المنتج منذ عملية التحقق هذه.';
+
+  @override
+  String get waitsForManager => 'تنتظر عمليات تحقق هذا الشخص موافقة المدير.';
+
+  @override
+  String catalogSays(String value) {
+    return 'في الكتالوج: $value';
+  }
+
+  @override
+  String checkSays(String value) {
+    return 'في عملية التحقق: $value';
+  }
+
+  @override
+  String get accept => 'قبول';
+
+  @override
+  String get checkTaken => 'تم تحديث الكتالوج';
+
+  @override
+  String get checkLeft => 'تم الرفض: بقي الكتالوج كما هو';
+
+  @override
+  String get notTaken => 'لم يُعتمد';
+
+  @override
+  String checkAcceptedBy(String name, String when) {
+    return 'قبلها $name · $when';
+  }
+
+  @override
+  String checkRefusedBy(String name, String when) {
+    return 'رفضها $name · $when';
+  }
+
+  @override
+  String get productBrand => 'العلامة التجارية';
+
+  @override
+  String get productSize => 'الحجم';
+
+  @override
+  String get productWeight => 'الوزن';
+
+  @override
+  String get productBarcode => 'الباركود';
+
+  @override
+  String get productPhoto => 'الصورة';
+
+  @override
+  String get catalogProgress => 'التقدم';
+
+  @override
+  String verifiedOf(String verified, String total) {
+    return 'تم التحقق من $verified من أصل $total';
+  }
+
+  @override
+  String get verifiedLack => 'ما ينقص المنتجات التي تم التحقق منها';
+
+  @override
+  String get productSources => 'المصادر';
+
+  @override
+  String get visits => 'الزيارات';
+
+  @override
+  String get noVisits => 'لا توجد زيارات بعد';
+
+  @override
+  String get visitGoesOn => 'جارية';
 }

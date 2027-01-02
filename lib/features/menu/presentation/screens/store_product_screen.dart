@@ -108,7 +108,8 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
   };
 
   /// The photo the product has, or comes with from the catalog.
-  String? get _photoUrl => widget.product?.photoUrl ?? _fromCatalog?.imageUrl;
+  String? get _photoUrl =>
+      widget.product?.photoUrl ?? _fromCatalog?.ownPhotoUrl;
 
   MenuItemDraft get _draft => MenuItemDraft(
     restaurantId: widget.place.id,
@@ -171,10 +172,10 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
   void _findBarcode() {
     // Another barcode than the chosen product's is another product's
     if (_fromCatalog case CatalogProduct(
-      :final name,
+      :final label,
       :final barcode?,
     ) when barcode != _barcode.text) {
-      if (_name.text == name) _name.clear();
+      if (_name.text == label) _name.clear();
       _leaveCatalog();
     }
     _add(FindBarcodeEvent(_barcode.text));
@@ -206,7 +207,7 @@ class _StoreProductScreenState extends State<StoreProductScreen> {
     setState(() {
       _fromCatalog = product;
       _photoRemoved = false;
-      _name.text = product.name;
+      _name.text = product.label;
       if (_barcode.text.isEmpty) _barcode.text = product.barcode ?? '';
       _unit = product.unit;
       if (product.weightGrams case final grams?) _pieceWeight.text = '$grams';

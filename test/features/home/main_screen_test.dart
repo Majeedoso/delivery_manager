@@ -12,10 +12,15 @@ import 'package:delivery_manager/features/auth/presentation/controller/auth_bloc
 import 'package:delivery_manager/features/auth/presentation/controller/auth_state.dart';
 import 'package:delivery_manager/features/bank/domain/repositories/base_bank_repository.dart';
 import 'package:delivery_manager/features/bank/domain/usecases/get_transactions_usecase.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_scan.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_event.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_state.dart';
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
 import 'package:delivery_manager/features/messages/domain/entities/conversation.dart';
 import 'package:delivery_manager/features/messages/domain/usecases/messages_usecases.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,6 +55,8 @@ void main() {
 
   late MockGetTransactionsUseCase payments;
   late MockGetConversationsUseCase conversations;
+  late MockCatalogSyncBloc checks;
+  late StreamController<CatalogSyncState> checksStates;
 
   void unread(int number) => when(() => conversations(1)).thenAnswer(
     (_) async => Right(
@@ -86,9 +93,19 @@ void main() {
       conversations = MockGetConversationsUseCase(),
     );
     unread(0);
+    checksStates = StreamController<CatalogSyncState>.broadcast();
+    registerService<CatalogSyncBloc>(checks = MockCatalogSyncBloc());
+    whenListen(
+      checks,
+      checksStates.stream,
+      initialState: const CatalogSyncState(),
+    );
   });
 
-  tearDown(() => states.close());
+  tearDown(() {
+    states.close();
+    checksStates.close();
+  });
 
   Future<void> pump(
     WidgetTester tester, {
@@ -124,6 +141,8 @@ void main() {
       (en.campaigns, AppRoutes.campaigns),
       // The products the shops choose from (the owner's ask, 2026-12-23)
       (en.catalog, AppRoutes.catalog),
+      // Those products checked in the shops (the owner's plan, 2027-01-02)
+      (en.scan, AppRoutes.scan),
       // The other apps Online, Offline or Preview (the owner's ask, 2026-12-25)
       (en.appsStatus, AppRoutes.appsStatus),
       // The pictures of the customer's home (the owner's ask, 2026-12-24)
@@ -164,7 +183,7 @@ void main() {
     for (final (index, doors) in [
       [en.orders, en.bank, en.statistics, en.messages],
       [en.coupons, en.campaigns],
-      [en.placesTitle, en.kinds, en.catalog],
+      [en.placesTitle, en.kinds, en.catalog, en.scan],
       [en.userManagement, en.deliveryAreas, en.dashboard, en.appsStatus],
       [en.profile, en.settings, en.aboutApp],
     ].indexed) {
@@ -285,6 +304,41 @@ void main() {
     });
   });
 
+  group('the checks made in the shops', () {
+    testWidgets('are counted on the Scan button until they are sent, as the '
+        'home opens and on each return', (tester) async {
+      await pump(tester);
+      verify(() => checks.add(const SendChecksEvent())).called(1);
+      checksStates.add(
+        const CatalogSyncState(
+          outbox: Outbox(
+            waiting: 4,
+            refused: [RefusedCheck(uuid: 'a', label: 'Cola', reason: 'No')],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(number('5'), findsOneWidget);
+
+      checksStates.add(const CatalogSyncState());
+      await tester.pumpAndSettle();
+      expect(number('5'), findsNothing);
+
+      leaveAndComeBack(tester);
+      await tester.pumpAndSettle();
+      verify(() => checks.add(const SendChecksEvent())).called(1);
+    });
+
+    testWidgets('need an Android phone', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      await pump(tester);
+      expect(find.text(en.catalog), findsOneWidget);
+      expect(find.text(en.scan), findsNothing);
+      verifyNever(() => checks.add(any()));
+      debugDefaultTargetPlatformOverride = null;
+    });
+  });
+
   testWidgets('asks once to show the alerts, the first time', (tester) async {
     permissions.statuses[Permission.notification] = PermissionStatus.denied;
     await pump(tester);
@@ -307,6 +361,7 @@ void main() {
         l10n.coupons,
         l10n.campaigns,
         l10n.catalog,
+        l10n.scan,
         l10n.appsStatus,
         l10n.kinds,
         l10n.placesTitle,
@@ -321,6 +376,7 @@ void main() {
         'Coupons',
         'Campaigns',
         'Catalog',
+        'Scan',
         'Apps status',
         'Kinds of places',
         'Restaurants & Stores',

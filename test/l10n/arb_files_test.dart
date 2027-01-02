@@ -251,6 +251,7 @@ const _sameInFrench = {
   'restaurantCredits',
   // The manager's pages: the same words in French
   'coupons',
+  'productPhoto',
   'googleSignIn',
   'email',
   'dzd',

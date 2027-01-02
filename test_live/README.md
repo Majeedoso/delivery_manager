@@ -21,8 +21,11 @@ restaurant's menu written for it: an option, a category and two dishes with thei
 its own app and by the customer; an ingredient switched off stops them, on again they sell; changed,
 put in another order, then deleted; its owner is told, in
 the manager's words → a store signs up: a product sold by weight is added for it, found, changed
-and deleted → the platform's share of the food raised to 15 %: an order delivered afterwards pays
-15 %, then the share goes back → the customer rates it → today's orders, money, deliveries and
+and deleted → another manager checks the catalog in a shop, without internet: products that are
+right, corrected and new, some with a photo, the app closed in the middle; back online each check is
+on the server once, and the one changed at the office meanwhile waits for a decision, taken once; a
+store then finds such a product by its barcode and sells it under its whole name → the platform's
+share of the food raised to 15 %: an order delivered afterwards pays 15 %, then the share goes back → the customer rates it → today's orders, money, deliveries and
 ratings, as the statistics pages ask for them; the restaurant's stars are its customers'
 ratings → who owes the platform: the restaurant by its own id, the driver by theirs → the
 restaurant's payment recorded: it owes nothing more → the driver pays from their app, the
@@ -38,14 +41,15 @@ the account's name and phone corrected → sign out → a forgotten password res
 in with the new one.
 
 The customer, the restaurant, the drivers and the operators play their part through the API
-with their own accounts, as their apps would. Only the phone is faked: storage, Firebase. So it
-does **not** cover push notifications, Google sign-in, or the release build on a real device.
+with their own accounts, as their apps would. Only the phone is faked: storage, Firebase, the camera
+(the catalog kept for the shops is the real SQLite, in a temporary folder). So it does **not** cover
+push notifications, Google sign-in, the barcode reader, or the release build on a real device.
 The statistics pages call the server themselves: the journey asks what they ask, with the
 app's Dio, and checks the numbers.
 
 ## Running it
 
-It is not part of `flutter test`. Run it before a release, about a minute:
+It is not part of `flutter test`. Run it before a release, about a minute and a half:
 
 1. Prepare the throwaway database, in `delivery_backend`:
 
@@ -55,8 +59,9 @@ It is not part of `flutter test`. Run it before a release, about a minute:
 
    It rebuilds `delivery_testing` (the database the backend tests use, never `delivery_db`)
    with a delivery zone, an open restaurant with its menu, and the accounts the journey needs:
-   a manager, an operator, a customer, a restaurant and its driver. The driver, the restaurant,
-   the operator and the store who join the platform sign up by themselves.
+   two managers, an operator, a customer, a restaurant and its driver, and eight products of the
+   catalog nobody has checked. The driver, the restaurant, the operator and the store who join the
+   platform sign up by themselves.
 
 2. Serve that database on its own port, in `delivery_backend`, in a terminal you close afterwards:
 
@@ -106,6 +111,9 @@ anything. The commission it raises to 15 % is put back before the journey goes o
 
 - The server counts sign-ins per account (five a minute), with thirty a minute for one
   address: everyone in the journey signs in from this PC without waiting for one another.
+- The server takes 100 requests a minute from one account, and the journey's manager makes most of
+  them: the second manager, `scanner@live.test`, has the visit's own. A new group that asks a lot
+  needs the same.
 - The customer of the journey is a new one: every order waits for an operator, who lets it
   through.
 - "Today" is the phone's day, as the statistics' filter counts it; the server counts the same

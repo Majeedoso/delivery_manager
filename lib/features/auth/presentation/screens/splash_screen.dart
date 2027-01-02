@@ -9,6 +9,7 @@ import 'package:delivery_manager/features/auth/presentation/controller/splash_st
 import 'package:delivery_manager/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_state.dart';
 import 'package:delivery_manager/features/auth/presentation/helpers/auth_navigation_helper.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/widgets/scan_offline_button.dart';
 import 'package:delivery_manager/core/theme/theme.dart';
 import 'package:delivery_manager/features/settings/presentation/screens/settings_screen.dart';
 import 'package:delivery_manager/features/app_version/presentation/controller/app_version_bloc.dart';
@@ -201,6 +202,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
           ),
         ),
+        const ScanOfflineButton(),
       ],
     );
   }

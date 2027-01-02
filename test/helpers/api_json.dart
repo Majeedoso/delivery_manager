@@ -308,23 +308,35 @@ Map<String, dynamic> couponsPageJson(
 
 // ---------------------------------------------------- The shops' catalog
 
-/// A product of the shops' catalog as CatalogController sends it.
+/// A product of the shops' catalog as CatalogController sends it to a manager.
 Map<String, dynamic> catalogProductJson({
   int id = 4,
+  String status = 'verified',
   String name = 'Semoule fine',
+  String? brand,
+  String? size,
+  String? nameAr,
   String unit = 'kg',
   int? weightGrams,
-  String? barcode = '6130012345676',
+  String? barcode = '6130012345678',
   String? imageUrl = 'http://test.local/storage/catalog/semoule.jpg',
   int? storeCategoryId = 1,
+  String? source,
+  String? verifiedAt = '2026-09-29T10:00:00.000000Z',
 }) => {
   'id': id,
+  'status': status,
   'name': name,
+  'brand': brand,
+  'size': size,
+  'name_ar': nameAr,
   'unit': unit,
   'weight_grams': weightGrams,
   'barcode': barcode,
   'image_url': imageUrl,
   'store_category_id': storeCategoryId,
+  'source': source,
+  'verified_at': verifiedAt,
 };
 
 /// GET /manager/catalog-products: a page of the catalog, by name.
@@ -342,6 +354,121 @@ Map<String, dynamic> catalogPageJson(
     'has_more_pages': hasMore,
   },
 }, message: 'Catalog retrieved successfully');
+
+/// GET /catalog/sync: a page of the catalog for a phone that scans; the last
+/// one brings the categories and the kinds of shops, without their counts.
+Map<String, dynamic> catalogSyncJson(
+  List<Map<String, dynamic>> products, {
+  String? cursor = '2026-09-29 10:00:00|4',
+  bool hasMore = false,
+  List<Map<String, dynamic>>? categories,
+  List<Map<String, dynamic>>? kinds,
+}) => ok({
+  'products': products,
+  'cursor': cursor,
+  'has_more': hasMore,
+  if (!hasMore) ...{
+    'categories': [
+      for (final category in categories ?? [storeCategoryJson()])
+        {...category}..remove('products_count'),
+    ],
+    'kinds': [
+      for (final kind
+          in kinds ?? [kindJson(id: 2, nameEn: 'Stores', storeType: 'store')])
+        {...kind}..remove('places_count'),
+    ],
+  },
+}, message: 'Catalog retrieved successfully');
+
+/// A check as CatalogCheckController sends it: [before] and [after] hold only
+/// the fields that changed.
+Map<String, dynamic> catalogCheckJson({
+  int id = 31,
+  String uuid = '0b9cbb1e-7c7e-4f0e-9f0a-5d8f0f6f4b11',
+  String? barcode = '6130012345678',
+  String result = 'corrected',
+  String state = 'applied',
+  String? reason,
+  Map<String, dynamic> before = const {'name': 'Semoule fine'},
+  Map<String, dynamic> after = const {'name': 'Semoule extra fine'},
+  List<String>? taken,
+  String? note,
+  String? decisionNote,
+  String checkedAt = '2026-09-30T09:12:00.000000Z',
+  String? decidedAt,
+  String? by = 'Yacine Manager',
+  String? decidedBy,
+  Map<String, dynamic>? visit,
+  Map<String, dynamic>? product,
+}) => {
+  'id': id,
+  'uuid': uuid,
+  'barcode': barcode,
+  'result': result,
+  'state': state,
+  'reason': reason,
+  'before': before,
+  'after': after,
+  'taken': taken,
+  'note': note,
+  'decision_note': decisionNote,
+  'checked_at': checkedAt,
+  'decided_at': decidedAt,
+  'by': by,
+  'decided_by': decidedBy,
+  'visit': visit,
+  'product': ?product,
+};
+
+/// GET /catalog/checks and /catalog/visits: [rows] under their [name].
+Map<String, dynamic> catalogRowsJson(
+  String name,
+  List<Map<String, dynamic>> rows, {
+  bool hasMore = false,
+}) => ok({
+  name: rows,
+  'pagination': {
+    'current_page': 1,
+    'last_page': hasMore ? 2 : 1,
+    'per_page': 10,
+    'total': rows.length,
+    'has_more_pages': hasMore,
+  },
+});
+
+/// A visit to a shop as CatalogScanController lists it.
+Map<String, dynamic> catalogVisitJson({
+  String uuid = '5d1f7c52-2f0e-4a53-8f55-0d8f2a6b9c11',
+  String place = 'Superette Nour',
+  String? city = 'Blida',
+  String? address,
+  String? note,
+  int scanned = 34,
+  String startedAt = '2026-09-30T09:00:00.000000Z',
+  String? finishedAt = '2026-09-30T11:30:00.000000Z',
+  String? by = 'Yacine Manager',
+  Map<String, int> results = const {'confirmed': 20, 'corrected': 5},
+}) => {
+  'uuid': uuid,
+  'place': place,
+  'city': city,
+  'address': address,
+  'note': note,
+  'scanned': scanned,
+  'started_at': startedAt,
+  'finished_at': finishedAt,
+  'by': by,
+  'results': {
+    for (final result in const [
+      'confirmed',
+      'corrected',
+      'added',
+      'to_finish',
+      'removed',
+    ])
+      result: results[result] ?? 0,
+  },
+};
 
 /// A category of the shops' products as StoreCategoryController sends it.
 Map<String, dynamic> storeCategoryJson({

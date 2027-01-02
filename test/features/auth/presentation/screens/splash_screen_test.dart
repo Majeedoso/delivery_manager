@@ -1,18 +1,22 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:dartz/dartz.dart' show Right;
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/features/app_version/domain/entities/app_version.dart';
 import 'package:delivery_manager/features/app_version/presentation/controller/app_version_bloc.dart';
 import 'package:delivery_manager/features/app_version/presentation/controller/app_version_state.dart';
 import 'package:delivery_manager/features/auth/data/models/user_model.dart';
+import 'package:delivery_manager/features/auth/domain/repository/base_token_repository.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_state.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/splash_bloc.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/splash_event.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/splash_state.dart';
 import 'package:delivery_manager/features/auth/presentation/screens/splash_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_scan.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_scan_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +24,9 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/api_json.dart';
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/locator.dart';
 import '../../../../helpers/pump.dart';
+import '../../../../helpers/readable.dart';
 import '../../../../helpers/routes.dart';
 
 /// The first screen of every start. It shows the splash checklist's step
@@ -149,6 +155,61 @@ void main() {
       await tester.pump();
 
       verify(() => splash.add(const RetryInitializationEvent())).called(1);
+    });
+
+    // Products are checked in shops without any (the owner's plan, 2027-01-02)
+    group('offline', () {
+      final scan = find.text('Scan without internet');
+
+      void holds({String? token = '1|abc', DateTime? catalog}) {
+        final tokens = MockTokenRepository();
+        when(tokens.getToken).thenAnswer((_) async => Right(token));
+        registerService<BaseTokenRepository>(tokens);
+        final phone = MockCatalogScanRepository();
+        when(
+          phone.open,
+        ).thenAnswer((_) async => ScanDesk(lastSync: catalog));
+        registerService<BaseCatalogScanRepository>(phone);
+      }
+
+      testWidgets('someone signed in on a phone that holds the catalog may '
+          'scan', (tester) async {
+        holds(catalog: DateTime(2027, 1, 10));
+        await pump(tester, state: offline);
+        await tester.pump();
+
+        await tester.tap(scan);
+        await settleNavigation(tester);
+        expect(routes.last.name, AppRoutes.scan);
+        // Back to the same page, for when internet is there again
+        expect(find.byType(SplashScreen, skipOffstage: false), findsOneWidget);
+      });
+
+      for (final (who, token, catalog) in [
+        ('nobody signed in', null, DateTime(2027, 1, 10)),
+        ('a phone without the catalog', '1|abc', null),
+      ]) {
+        testWidgets('$who: nothing to scan with', (tester) async {
+          holds(token: token, catalog: catalog);
+          await pump(tester, state: offline);
+          await tester.pump();
+
+          expect(find.text('Retry'), findsOneWidget);
+          expect(scan, findsNothing);
+        });
+      }
+
+      for (final language in ['ar', 'fr', 'en']) {
+        testWidgets('the button is whole in $language', (tester) async {
+          holds(catalog: DateTime(2027, 1, 10));
+          await pump(tester, state: offline, locale: Locale(language));
+          await tester.pump();
+          expect(find.byIcon(Icons.qr_code_scanner), findsOneWidget);
+          expectWholeWords(tester);
+          expectReadable(tester);
+          expect(tester.takeException(), isNull);
+        });
+      }
     });
 
     testWidgets('a check with no answer after 30 seconds offers retry', (

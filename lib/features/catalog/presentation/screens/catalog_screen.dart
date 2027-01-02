@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/theme/theme_colors.dart';
+import 'package:delivery_manager/core/utils/barcode.dart';
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
 import 'package:delivery_manager/core/widgets/scan_barcode_button.dart';
@@ -10,7 +11,10 @@ import 'package:delivery_manager/features/catalog/domain/entities/catalog_produc
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
+import 'package:delivery_manager/features/catalog/presentation/widgets/catalog_labels.dart';
 import 'package:delivery_manager/features/catalog/presentation/widgets/product_photo.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_review.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/scan_screen.dart';
 import 'package:delivery_manager/features/orders/presentation/screens/orders_screen.dart';
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_event.dart';
@@ -21,11 +25,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The catalog the shops choose their products from (the owner's ask,
 /// 2026-12-23), 10 at a time as the list is scrolled, found by a name or a
-/// barcode, typed or scanned, a kind of shops and a category. A tap on a
-/// product, or on +, opens its form, which closes with the product saved; the
-/// icon at the top opens the categories.
+/// barcode, typed or scanned, a kind of shops, a category, where the products
+/// stand and what they lack. A tap on a product, or on +, opens its form,
+/// which closes with the product saved. At the top: the scanner, the
+/// categories, and what was checked in the shops.
 class CatalogScreen extends StatefulWidget {
-  const CatalogScreen({super.key});
+  /// The products it opens on.
+  final CatalogQuery query;
+
+  const CatalogScreen({super.key, this.query = const CatalogQuery()});
 
   static const _orange = ThemeColors.brandOrange;
 
@@ -34,14 +42,14 @@ class CatalogScreen extends StatefulWidget {
 }
 
 class _CatalogScreenState extends State<CatalogScreen> {
-  final _search = TextEditingController();
+  late final _search = TextEditingController(text: widget.query.search);
   Timer? _typing;
 
   @override
   void initState() {
     super.initState();
     _loadCategories();
-    _load();
+    _show(widget.query);
   }
 
   @override
@@ -56,33 +64,35 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   CatalogQuery get _query => context.read<CatalogBloc>().state.query;
 
-  void _load() =>
-      _show(categoryId: _query.categoryId, kindId: _query.kindId);
+  void _load() => _show(_query.copyWith(search: _search.text.trim()));
 
-  void _show({required int? categoryId, required int? kindId}) =>
-      context.read<CatalogBloc>().add(
-        LoadCatalogEvent(
-          CatalogQuery(
-            search: _search.text.trim(),
-            categoryId: categoryId,
-            kindId: kindId,
-          ),
-        ),
-      );
+  void _show(CatalogQuery query) =>
+      context.read<CatalogBloc>().add(LoadCatalogEvent(query));
+
+  /// The words keep the filters; a whole barcode is one product, looked for
+  /// wherever it stands.
+  void _find() {
+    final words = _search.text.trim();
+    _show(
+      cleanBarcode(words) == null
+          ? _query.copyWith(search: words)
+          : CatalogQuery(search: words, status: null),
+    );
+  }
 
   /// Asks once the manager stops typing.
   void _onSearch(String _) {
     _typing?.cancel();
     _typing = Timer(const Duration(milliseconds: 500), () {
       if (!mounted) return;
-      if (_search.text.trim() != _query.search) _load();
+      if (_search.text.trim() != _query.search) _find();
     });
   }
 
   void _onScanned(String digits) {
     _typing?.cancel();
     _search.text = digits;
-    _load();
+    _find();
   }
 
   Future<void> _openForm([CatalogProduct? product]) async {
@@ -98,9 +108,19 @@ class _CatalogScreenState extends State<CatalogScreen> {
         kindId: _query.kindId,
       ),
     );
-    if (mounted && saved is CatalogProduct) {
+    if (!mounted) return;
+    if (saved is CatalogProduct) {
       context.read<CatalogBloc>().add(CatalogProductSavedEvent(saved));
+    } else if (saved == true) {
+      // Refused: someone else may have changed it
+      _load();
     }
+  }
+
+  /// A page where the products change.
+  Future<void> _openBeside(String route, [Object? arguments]) async {
+    await Navigator.of(context).pushNamed(route, arguments: arguments);
+    if (mounted) _load();
   }
 
   Future<void> _openCategories() async {
@@ -118,7 +138,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
     final kindId = isUsed ? _query.kindId : null;
     final categoryId = _keptCategory(state, _query.categoryId, kindId);
     if (kindId != _query.kindId || categoryId != _query.categoryId) {
-      _show(categoryId: categoryId, kindId: kindId);
+      _show(
+        _query.copyWith(kindId: () => kindId, categoryId: () => categoryId),
+      );
     }
   }
 
@@ -156,6 +178,12 @@ class _CatalogScreenState extends State<CatalogScreen> {
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
+          if (ScanScreen.isOffered)
+            IconButton(
+              onPressed: () => _openBeside(AppRoutes.scan),
+              tooltip: l10n.scan,
+              icon: const Icon(Icons.qr_code_scanner),
+            ),
           Semantics(
             identifier: 'catalog.categories',
             container: true,
@@ -163,6 +191,31 @@ class _CatalogScreenState extends State<CatalogScreen> {
               onPressed: _openCategories,
               tooltip: l10n.storeCategories,
               icon: const Icon(Icons.category_outlined),
+            ),
+          ),
+          Semantics(
+            identifier: 'catalog.menu',
+            container: true,
+            child: PopupMenuButton<VoidCallback>(
+              onSelected: (open) => open(),
+              itemBuilder: (_) => [
+                for (final (label, route, arguments) in [
+                  (
+                    l10n.toReview,
+                    AppRoutes.catalogChecks,
+                    (
+                      query: const ChecksQuery(state: CheckState.waiting),
+                      of: null,
+                    ),
+                  ),
+                  (l10n.catalogProgress, AppRoutes.catalogProgress, null),
+                  (l10n.visits, AppRoutes.catalogVisits, null),
+                ])
+                  PopupMenuItem(
+                    value: () => _openBeside(route, arguments),
+                    child: Text(label),
+                  ),
+              ],
             ),
           ),
         ],
@@ -204,6 +257,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ),
             ),
             if (hasCategories) ..._filters(l10n, state.query, shelves),
+            _chips(l10n, state.query),
             Expanded(child: _content(context, state, shelves)),
           ],
         ),
@@ -229,8 +283,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
             for (final kind in kinds) kind.id: kind.nameIn(language),
           },
           onChosen: (id) => _show(
-            categoryId: _keptCategory(shelves, query.categoryId, id),
-            kindId: id,
+            query.copyWith(
+              categoryId: () => _keptCategory(shelves, query.categoryId, id),
+              kindId: () => id,
+            ),
           ),
         ),
       _filter(
@@ -246,9 +302,66 @@ class _CatalogScreenState extends State<CatalogScreen> {
             if (category.isOf(query.kindId))
               category.id: category.nameIn(language),
         },
-        onChosen: (id) => _show(categoryId: id, kindId: query.kindId),
+        onChosen: (id) => _show(query.copyWith(categoryId: () => id)),
       ),
     ];
+  }
+
+  /// Where the products stand, then what they lack, one of each, then the
+  /// source the page was opened on.
+  Widget _chips(AppLocalizations l10n, CatalogQuery query) {
+    Widget chip(bool isChosen, Widget chip) => Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: isChosen ? _InSight(child: chip) : chip,
+    );
+    const stands = [
+      ProductStatus.verified,
+      ProductStatus.imported,
+      ProductStatus.toFinish,
+      ProductStatus.removed,
+      null,
+    ];
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        children: [
+          for (final status in stands)
+            chip(
+              query.status == status,
+              ChoiceChip(
+                label: Text(
+                  status == null ? l10n.all : productStatusText(l10n, status),
+                ),
+                selected: query.status == status,
+                onSelected: (_) =>
+                    _show(query.copyWith(status: () => status)),
+              ),
+            ),
+          for (final lack in ProductLack.values)
+            chip(
+              query.missing == lack,
+              FilterChip(
+                label: Text(productLackText(l10n, lack)),
+                selected: query.missing == lack,
+                onSelected: (isChosen) => _show(
+                  query.copyWith(missing: () => isChosen ? lack : null),
+                ),
+              ),
+            ),
+          if (query.source case final source?)
+            chip(
+              true,
+              InputChip(
+                label: Text(productSourceText(l10n, source)),
+                deleteButtonTooltipMessage: l10n.remove,
+                onDeleted: () => _show(query.copyWith(source: () => null)),
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   /// One choice that narrows the list, "all of them" (null) first.
@@ -360,6 +473,29 @@ class _CatalogScreenState extends State<CatalogScreen> {
   }
 }
 
+/// The chip chosen, brought into sight: their row is longer than a phone.
+class _InSight extends StatefulWidget {
+  final Widget child;
+
+  const _InSight({required this.child});
+
+  @override
+  State<_InSight> createState() => _InSightState();
+}
+
+class _InSightState extends State<_InSight> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Scrollable.ensureVisible(context, alignment: 0.5);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 class _ProductCard extends StatelessWidget {
   final CatalogProduct product;
 
@@ -397,12 +533,17 @@ class _ProductCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      product.name,
+                      product.label.isEmpty ? l10n.withoutName : product.label,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
+                    if (product.status != ProductStatus.verified)
+                      Text(
+                        productStatusText(l10n, product.status),
+                        style: quiet?.copyWith(fontWeight: FontWeight.bold),
+                      ),
                     Text(category ?? l10n.withoutCategory, style: quiet),
                     Text(
                       switch (product.unit) {

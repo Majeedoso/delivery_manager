@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
@@ -26,7 +27,8 @@ class _MockRepository extends Mock implements BaseCatalogRepository {}
 /// The catalog the shops choose their products from (the owner's ask,
 /// 2026-12-23), on the server's `/manager/catalog-products`: listed by name,
 /// 10 at a time, found by a name or a barcode, added to and edited, with a
-/// photo or without. It never says a price: each shop sets its own.
+/// photo or without. It never says a price: each shop sets its own. Since
+/// 2027-01-02 a product also says whether a person has verified it.
 void main() {
   const path = '/manager/catalog-products';
 
@@ -44,10 +46,82 @@ void main() {
       expect(product.id, 4);
       expect(product.name, 'Semoule fine');
       expect(product.unit, SaleUnit.kg);
-      expect(product.barcode, '6130012345676');
+      expect(product.barcode, '6130012345678');
       expect(product.imageUrl, 'http://test.local/storage/catalog/semoule.jpg');
       expect(product.storeCategoryId, 1);
     });
+
+    test('reads what a check writes: its brand, its size, its name in Arabic, '
+        'where it comes from and when it was verified', () {
+      final product = CatalogProductModel.fromJson(
+        catalogProductJson(
+          brand: 'Amor Benamor',
+          size: '1 kg',
+          nameAr: 'سميد رفيع',
+          source: 'openfoodfacts',
+        ),
+      );
+
+      expect(product.status, ProductStatus.verified);
+      expect(product.brand, 'Amor Benamor');
+      expect(product.size, '1 kg');
+      expect(product.nameAr, 'سميد رفيع');
+      expect(product.source, 'openfoodfacts');
+      // On the phone's clock
+      expect(product.verifiedAt, DateTime.utc(2026, 9, 29, 10).toLocal());
+    });
+
+    for (final (key, status) in [
+      ('imported', ProductStatus.imported),
+      ('verified', ProductStatus.verified),
+      ('to_finish', ProductStatus.toFinish),
+      ('removed', ProductStatus.removed),
+      // One this app does not know yet: nobody has verified it
+      ('sleeping', ProductStatus.imported),
+    ]) {
+      test('a product "$key" is ${status.name}', () {
+        final product = CatalogProductModel.fromJson(
+          catalogProductJson(status: key),
+        );
+
+        expect(product.status, status);
+      });
+    }
+
+    test('has a photo of its own once a person took one', () {
+      String? ownPhoto(String? url) => CatalogProductModel.fromJson(
+        catalogProductJson(imageUrl: url),
+      ).ownPhotoUrl;
+
+      const ours = 'http://test.local/storage/catalog/a.jpg';
+      expect(ownPhoto(ours), ours);
+      expect(
+        ownPhoto('http://test.local/storage/catalog/off/61300.jpg'),
+        isNull,
+      );
+      expect(ownPhoto(null), isNull);
+    });
+
+    // The cases are the server's own (tests/Fixtures/product_labels.json):
+    // change them together
+    for (final product
+        in jsonDecode(
+              File('test/fixtures/product_labels.json').readAsStringSync(),
+            )
+            as List) {
+      test('customers read its name, its brand and its size on one line: '
+          '${product['why']}', () {
+        final CatalogProduct shown = CatalogProductModel.fromJson(
+          catalogProductJson(
+            name: product['name'] as String,
+            brand: product['brand'] as String?,
+            size: product['size'] as String?,
+          ),
+        );
+
+        expect(shown.label, product['label']);
+      });
+    }
 
     test('one by the piece says what it weighs, once it is weighed', () {
       CatalogProduct weighing(int? grams) => CatalogProductModel.fromJson(
@@ -153,6 +227,36 @@ void main() {
       });
     });
 
+    test('gives the verified ones, unless another status, all of them, or '
+        'those that lack something are asked for', () async {
+      backend.reply('GET', path, body: catalogPageJson([]));
+      Future<Map<String, dynamic>> asked(CatalogQuery query) async {
+        await source.getProducts(query);
+        return backend.last('GET', path).query
+          ..remove('per_page')
+          ..remove('page');
+      }
+
+      // An installed server knows no other word
+      expect(await asked(const CatalogQuery()), isEmpty);
+      expect(await asked(const CatalogQuery(status: ProductStatus.toFinish)), {
+        'status': 'to_finish',
+      });
+      expect(await asked(const CatalogQuery(status: null)), {'status': 'all'});
+      expect(await asked(const CatalogQuery(missing: ProductLack.photo)), {
+        'missing': 'photo',
+      });
+      expect(
+        await asked(
+          const CatalogQuery(
+            status: ProductStatus.imported,
+            source: 'openfoodfacts',
+          ).nextPage(),
+        ),
+        {'status': 'imported', 'source': 'openfoodfacts'},
+      );
+    });
+
     test('adds a product without a photo', () async {
       backend.reply(
         'POST',
@@ -164,45 +268,89 @@ void main() {
       final saved = await source.saveProduct(
         const CatalogDraft(
           name: 'Levure',
+          brand: 'Nouara',
+          size: '500 g',
+          nameAr: 'خميرة',
           unit: SaleUnit.piece,
           weightGrams: 500,
-          barcode: '6130012345676',
+          barcode: '6130012345678',
           storeCategoryId: 3,
         ),
       );
 
       expect(backend.last('POST', path).data, {
+        'status': 'verified',
         'name': 'Levure',
+        'brand': 'Nouara',
+        'size': '500 g',
+        'name_ar': 'خميرة',
         'unit': 'piece',
         'weight_grams': 500,
-        'barcode': '6130012345676',
+        'barcode': '6130012345678',
         'store_category_id': 3,
       });
       expect(saved.id, 30);
     });
 
-    test('edits one: no weight, no barcode and no photo any more are sent '
-        'empty', () async {
+    test('edits one: what it has no more is sent empty, and what the form '
+        'showed tells the server whether someone else changed it', () async {
       backend.reply('PUT', '$path/4', body: ok(catalogProductJson()));
 
       await source.saveProduct(
-        const CatalogDraft(
-          id: 4,
+        CatalogDraft(
+          shown: CatalogProductModel.fromJson(
+            catalogProductJson(
+              status: 'imported',
+              brand: 'Amor',
+              weightGrams: 1000,
+            ),
+          ),
           name: 'Semoule fine',
           unit: SaleUnit.kg,
-          storeCategoryId: 1,
           withoutPhoto: true,
         ),
       );
 
       expect(backend.last('PUT', '$path/4').data, {
+        'status': 'verified',
         'name': 'Semoule fine',
+        'brand': '',
+        'size': '',
+        'name_ar': '',
         'unit': 'kg',
         'weight_grams': '',
         'barcode': '',
-        'store_category_id': 1,
+        'store_category_id': '',
         'image': '',
+        // (what it did not have is left out)
+        'seen': {
+          'status': 'imported',
+          'name': 'Semoule fine',
+          'brand': 'Amor',
+          'unit': 'kg',
+          'weight_grams': 1000,
+          'barcode': '6130012345678',
+          'store_category_id': 1,
+          'image_url': 'http://test.local/storage/catalog/semoule.jpg',
+        },
       });
+    });
+
+    test('takes one off the catalog, and says why', () async {
+      backend.reply('PUT', '$path/4', body: ok(catalogProductJson()));
+
+      await source.saveProduct(
+        const CatalogDraft(
+          shown: CatalogProduct(id: 4, name: 'Cola', unit: SaleUnit.piece),
+          status: ProductStatus.removed,
+          removal: ProductRemoval.notSold,
+          name: 'Cola',
+          unit: SaleUnit.piece,
+        ),
+      );
+
+      final sent = backend.last('PUT', '$path/4').json;
+      expect([sent['status'], sent['removal']], ['removed', 'not_sold']);
     });
 
     test('a photo goes in a form, which PHP reads from a POST only, and which '
@@ -240,7 +388,11 @@ void main() {
       expect(
         Map.fromEntries(added.fields),
         {
+          'status': 'verified',
           'name': 'Semoule',
+          'brand': '',
+          'size': '',
+          'name_ar': '',
           'unit': 'kg',
           'weight_grams': '',
           'barcode': '',
@@ -251,7 +403,11 @@ void main() {
       expect(added.files.single.value.filename, 'semoule.jpg');
       // RetryInterceptor builds the form again from it: a form is read once
       expect(sent!.extra['originalData'], {
+        'status': 'verified',
         'name': 'Semoule',
+        'brand': '',
+        'size': '',
+        'name_ar': '',
         'unit': 'kg',
         'weight_grams': '',
         'barcode': '',
@@ -261,7 +417,7 @@ void main() {
 
       await source.saveProduct(
         CatalogDraft(
-          id: 4,
+          shown: const CatalogProduct(id: 4, name: 'Cola', unit: SaleUnit.piece),
           name: 'Semoule',
           unit: SaleUnit.kg,
           storeCategoryId: 1,
@@ -272,11 +428,18 @@ void main() {
       expect(
         Map.fromEntries(edited.fields),
         {
+          'status': 'verified',
           'name': 'Semoule',
+          'brand': '',
+          'size': '',
+          'name_ar': '',
           'unit': 'kg',
           'weight_grams': '',
           'barcode': '',
           'store_category_id': '1',
+          'seen[status]': 'verified',
+          'seen[name]': 'Cola',
+          'seen[unit]': 'piece',
           '_method': 'PUT',
         },
       );

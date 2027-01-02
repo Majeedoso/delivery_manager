@@ -8,6 +8,7 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_review.dart';
 import 'package:delivery_manager/features/store_categories/data/models/store_category_model.dart';
 import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
 import 'package:delivery_manager/features/store_categories/presentation/controller/store_categories_bloc.dart';
@@ -16,6 +17,7 @@ import 'package:delivery_manager/features/store_categories/presentation/controll
 import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
 import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,8 +40,9 @@ typedef _Given = ({
 
 /// The manager's Catalog page (the owner's ask, 2026-12-23): the products
 /// every shop chooses from, 10 at a time as it is scrolled, found by a name
-/// or a barcode, typed or scanned, a kind of shops and a category; a tap on
-/// one edits it, the + adds one.
+/// or a barcode, typed or scanned, a kind of shops and a category, and since
+/// the plan of 2027-01-02 by where they stand and what they lack; a tap on one
+/// edits it, the + adds one.
 void main() {
   late MockCatalogBloc catalog;
   late StreamController<CatalogState> states;
@@ -51,7 +54,7 @@ void main() {
     id: 4,
     name: 'Semoule fine',
     unit: SaleUnit.kg,
-    barcode: '6130012345676',
+    barcode: '6130012345678',
     storeCategoryId: 1,
   );
 
@@ -123,6 +126,7 @@ void main() {
 
   Future<void> pump(
     WidgetTester tester, {
+    CatalogQuery query = const CatalogQuery(),
     CatalogState? state,
     StoreCategoriesState? categories,
     bool settle = true,
@@ -138,7 +142,7 @@ void main() {
     whenListen(shelves, shelfStates.stream, initialState: categories ?? sorted);
     return pumpPage(
       tester,
-      const CatalogScreen(),
+      CatalogScreen(query: query),
       locale: locale,
       themeMode: themeMode,
       routes: routes,
@@ -155,7 +159,9 @@ void main() {
       verify(() => catalog.add(captureAny())).captured.cast<CatalogEvent>();
 
   group('the list', () {
-    testWidgets('it opens on every product', (tester) async {
+    testWidgets('it opens on the products a person has verified', (
+      tester,
+    ) async {
       await pump(tester);
 
       expect(added(), [const LoadCatalogEvent()]);
@@ -175,12 +181,47 @@ void main() {
 
       expect(find.text('Semoule fine'), findsOneWidget);
       expect(find.text(en.soldByWeight), findsOneWidget);
-      expect(find.text(en.barcodeIs('6130012345676')), findsOneWidget);
+      expect(find.text(en.barcodeIs('6130012345678')), findsOneWidget);
       expect(find.text('Levure'), findsOneWidget);
       expect(find.text(en.soldByPiece), findsOneWidget);
       expect(find.textContaining('Barcode'), findsNWidgets(1));
       expect(find.text('Flour & semolina'), findsOneWidget);
       expect(find.text(en.withoutCategory), findsOneWidget);
+    });
+
+    testWidgets('a card says what customers will read, and where the product '
+        'stands while nobody has verified it', (tester) async {
+      await pump(
+        tester,
+        state: listOf([
+          const CatalogProduct(
+            id: 8,
+            status: ProductStatus.imported,
+            name: 'Cola',
+            brand: 'Amazone',
+            size: '1 L',
+            unit: SaleUnit.piece,
+          ),
+          const CatalogProduct(
+            id: 9,
+            status: ProductStatus.toFinish,
+            name: '',
+            unit: SaleUnit.piece,
+            barcode: '6134318001610',
+          ),
+        ]),
+      );
+      Finder onCards(String text) =>
+          find.descendant(of: find.byType(Card), matching: find.text(text));
+
+      expect(onCards('Cola Amazone 1 L'), findsOneWidget);
+      expect(onCards(en.productNotVerified), findsOneWidget);
+      expect(onCards(en.withoutName), findsOneWidget);
+      expect(onCards(en.productToFinish), findsOneWidget);
+
+      states.add(listOf([semolina]));
+      await tester.pumpAndSettle();
+      expect(onCards(en.productVerified), findsNothing);
     });
 
     testWidgets('words typed find the products, once typing stops', (
@@ -324,6 +365,159 @@ void main() {
       await tester.pumpAndSettle();
       verifyNever(() => catalog.add(any()));
     });
+
+    testWidgets('left after a save was refused: the list is read again', (
+      tester,
+    ) async {
+      await pump(tester, state: listOf([semolina], categoryId: 1));
+      added();
+      await tester.tap(find.text('Semoule fine'));
+      await tester.pumpAndSettle();
+
+      navigatorKey.currentState!.pop(true);
+      await tester.pumpAndSettle();
+      expect(added(), const [LoadCatalogEvent(CatalogQuery(categoryId: 1))]);
+    });
+  });
+
+  group('the pages beside it', () {
+    testWidgets('the scanner is one tap away, on a phone', (tester) async {
+      final routes = RouteLog();
+      await pump(tester, state: listOf([semolina], kindId: 7), routes: routes);
+      added();
+
+      await tester.tap(find.byTooltip(en.scan));
+      await tester.pumpAndSettle();
+      expect(routes.last.name, AppRoutes.scan);
+
+      // What was checked there has changed the list
+      navigatorKey.currentState!.pop();
+      await tester.pumpAndSettle();
+      expect(added(), const [LoadCatalogEvent(CatalogQuery(kindId: 7))]);
+    });
+
+    testWidgets('no scanner on a computer', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      await pump(tester);
+      expect(find.byTooltip(en.scan), findsNothing);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    for (final (label, route, arguments) in [
+      (
+        en.toReview,
+        AppRoutes.catalogChecks,
+        (query: const ChecksQuery(state: CheckState.waiting), of: null),
+      ),
+      (en.catalogProgress, AppRoutes.catalogProgress, null),
+      (en.visits, AppRoutes.catalogVisits, null),
+    ]) {
+      testWidgets('the menu opens "$label", and the list is read again on the '
+          'way back', (tester) async {
+        final routes = RouteLog();
+        await pump(tester, routes: routes);
+        added();
+
+        await tester.tap(find.byIcon(Icons.more_vert));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        expect(routes.last.name, route);
+        expect(routes.last.arguments, arguments);
+
+        navigatorKey.currentState!.pop();
+        await tester.pumpAndSettle();
+        expect(added(), [const LoadCatalogEvent()]);
+      });
+    }
+  });
+
+  group('the chips', () {
+    /// The labels of the chips chosen.
+    List<String> chosen(WidgetTester tester) => [
+      for (final chip in tester.widgetList<RawChip>(find.byType(RawChip)))
+        if (chip.selected) (chip.label as Text).data!,
+    ];
+
+    Future<void> tapChip(WidgetTester tester, String label) async {
+      final chip = find.widgetWithText(RawChip, label);
+      await tester.ensureVisible(chip);
+      await tester.pumpAndSettle();
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('where the products stand, one at a time, or all of them, the '
+        'other filters kept', (tester) async {
+      await pump(tester, state: listOf([semolina], categoryId: 14));
+      added();
+      expect(chosen(tester), [en.productVerified]);
+
+      for (final label in [
+        en.productNotVerified,
+        en.productToFinish,
+        en.productRemoved,
+        en.all,
+      ]) {
+        await tapChip(tester, label);
+      }
+
+      expect(added(), const [
+        LoadCatalogEvent(
+          CatalogQuery(status: ProductStatus.imported, categoryId: 14),
+        ),
+        LoadCatalogEvent(
+          CatalogQuery(status: ProductStatus.toFinish, categoryId: 14),
+        ),
+        LoadCatalogEvent(
+          CatalogQuery(status: ProductStatus.removed, categoryId: 14),
+        ),
+        LoadCatalogEvent(CatalogQuery(status: null, categoryId: 14)),
+      ]);
+    });
+
+    testWidgets('what they lack: one thing, a second tap lets go of it', (
+      tester,
+    ) async {
+      await pump(tester);
+      added();
+      await tapChip(tester, en.withoutPhoto);
+
+      const withoutPhoto = CatalogQuery(missing: ProductLack.photo);
+      states.add(
+        const CatalogState(query: withoutPhoto, status: CatalogStatus.loaded),
+      );
+      await tester.pumpAndSettle();
+      expect(chosen(tester), [en.productVerified, en.withoutPhoto]);
+      expect(find.text(en.noProductsFound), findsOneWidget);
+      await tapChip(tester, en.withoutSize);
+      await tapChip(tester, en.withoutPhoto);
+
+      expect(added(), const [
+        LoadCatalogEvent(withoutPhoto),
+        LoadCatalogEvent(CatalogQuery(missing: ProductLack.size)),
+        LoadCatalogEvent(),
+      ]);
+    });
+
+    testWidgets('opened on a source and on what lacks: read so, the chips in '
+        'sight, and the source can be let go', (tester) async {
+      const given = CatalogQuery(
+        status: ProductStatus.imported,
+        missing: ProductLack.size,
+        source: 'stock',
+      );
+      await pump(
+        tester,
+        query: given,
+        state: const CatalogState(query: given, status: CatalogStatus.loaded),
+      );
+      expect(added(), const [LoadCatalogEvent(given)]);
+      expect(find.text(en.stockList).hitTestable(), findsOneWidget);
+
+      await tester.tap(find.byTooltip(en.remove));
+      expect(added(), [LoadCatalogEvent(given.copyWith(source: () => null))]);
+    });
   });
 
   group('the filters', () {
@@ -434,14 +628,13 @@ void main() {
       expect(added(), const [LoadCatalogEvent()]);
     });
 
-    testWidgets('a barcode scanned is looked for at once, once', (
-      tester,
-    ) async {
+    testWidgets('a barcode scanned is looked for at once, once, wherever it '
+        'stands', (tester) async {
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         const MethodChannel('delivery/barcode'),
-        (_) async => '6130012345676',
+        (_) async => '6130012345678',
       );
-      await pump(tester);
+      await pump(tester, state: listOf([semolina], categoryId: 14));
       added();
       await tester.enterText(find.byType(TextField), 'sem');
       await tester.tap(find.byTooltip(en.scanBarcode));
@@ -449,7 +642,21 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
 
       expect(added(), const [
-        LoadCatalogEvent(CatalogQuery(search: '6130012345676')),
+        LoadCatalogEvent(CatalogQuery(search: '6130012345678', status: null)),
+      ]);
+    });
+
+    testWidgets('so is one typed whole; not its first digits', (tester) async {
+      await pump(tester, state: listOf([semolina], categoryId: 14));
+      added();
+      for (final typed in ['61300123456', '6130012345678']) {
+        await tester.enterText(find.byType(TextField), typed);
+        await tester.pump(const Duration(milliseconds: 600));
+      }
+
+      expect(added(), const [
+        LoadCatalogEvent(CatalogQuery(search: '61300123456', categoryId: 14)),
+        LoadCatalogEvent(CatalogQuery(search: '6130012345678', status: null)),
       ]);
     });
 
@@ -558,12 +765,14 @@ void main() {
                 'Semoule de blé dur extra fine pour pâtisserie orientale, sac '
                 'de 5 kg',
             unit: SaleUnit.kg,
-            barcode: '16130012345673',
+            barcode: '16130012345675',
             storeCategoryId: 14,
+            status: ProductStatus.imported,
           ),
         ]),
       );
-      final barcode = find.text(l10n.barcodeIs('16130012345673'));
+      expectWholeWords(tester);
+      final barcode = find.text(l10n.barcodeIs('16130012345675'));
       expect(barcode, findsOneWidget);
       // On the card and in the filter
       expect(find.text(pasta.nameIn(locale.languageCode)), findsNWidgets(2));

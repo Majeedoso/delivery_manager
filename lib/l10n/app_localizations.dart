@@ -6325,10 +6325,10 @@ abstract class AppLocalizations {
   /// **'Name or barcode'**
   String get searchCatalog;
 
-  /// No product in the catalog yet
+  /// No product of the catalog is verified yet
   ///
   /// In en, this message translates to:
-  /// **'The catalog is empty'**
+  /// **'No verified product yet'**
   String get catalogEmpty;
 
   /// Under the empty catalog
@@ -8148,6 +8148,666 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Operators'**
   String get operators;
+
+  /// A product of the catalog a person has compared with the real one: a filter, its status
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get productVerified;
+
+  /// A product of the catalog that came from a file, and that nobody has compared with the real one
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified'**
+  String get productNotVerified;
+
+  /// A product of the catalog a person has seen, without writing everything yet
+  ///
+  /// In en, this message translates to:
+  /// **'To finish'**
+  String get productToFinish;
+
+  /// A product taken off the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get productRemoved;
+
+  /// The catalog's filter: the products without a photo of our own
+  ///
+  /// In en, this message translates to:
+  /// **'No photo'**
+  String get withoutPhoto;
+
+  /// The catalog's filter: the products without a brand
+  ///
+  /// In en, this message translates to:
+  /// **'No brand'**
+  String get withoutBrand;
+
+  /// The catalog's filter: the products without a size
+  ///
+  /// In en, this message translates to:
+  /// **'No size'**
+  String get withoutSize;
+
+  /// In the place of a product's name nobody has written yet
+  ///
+  /// In en, this message translates to:
+  /// **'Without a name'**
+  String get withoutName;
+
+  /// Under the name's field in the product's form
+  ///
+  /// In en, this message translates to:
+  /// **'As printed on the package'**
+  String get productNameHint;
+
+  /// The brand's field in the product's form
+  ///
+  /// In en, this message translates to:
+  /// **'Brand (optional)'**
+  String get brandOptional;
+
+  /// The field of a package's size, 500 g or 6 x 33 cl, in the product's form
+  ///
+  /// In en, this message translates to:
+  /// **'Size (optional)'**
+  String get sizeOptional;
+
+  /// A field of the product's form
+  ///
+  /// In en, this message translates to:
+  /// **'Name in Arabic (optional)'**
+  String get nameInArabicOptional;
+
+  /// Under the size in the product's form: the name, the brand and the size on one line
+  ///
+  /// In en, this message translates to:
+  /// **'Customers will read: {label}'**
+  String customersWillRead(String label);
+
+  /// Under a field just changed: what it said
+  ///
+  /// In en, this message translates to:
+  /// **'Before: {value}'**
+  String valueBefore(String value);
+
+  /// Under a photo that came from Open Food Facts, in the product's form
+  ///
+  /// In en, this message translates to:
+  /// **'Shops and customers do not see this photo. Take your own.'**
+  String get officePhotoOnly;
+
+  /// Under the barcode's field
+  ///
+  /// In en, this message translates to:
+  /// **'This barcode is not right: check its digits'**
+  String get barcodeNotRight;
+
+  /// Under the barcode's field: a code a shop's scale prints
+  ///
+  /// In en, this message translates to:
+  /// **'A shop prints this code for itself: leave the barcode empty'**
+  String get barcodeOfOneShop;
+
+  /// Over the reasons, for a product being taken off the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Why take it off the catalog?'**
+  String get whyTakeItOff;
+
+  /// A reason to take a product off the catalog: what is written of it is false
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong record'**
+  String get removalWrong;
+
+  /// A reason to take a product off the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'No longer sold'**
+  String get removalNotSold;
+
+  /// A reason to take a product off the catalog: it is in it twice
+  ///
+  /// In en, this message translates to:
+  /// **'Listed twice'**
+  String get removalDuplicate;
+
+  /// Under the reasons when none is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason'**
+  String get removalRequired;
+
+  /// The file a product of the catalog came from
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String productSource(String source);
+
+  /// A source of the catalog: the manager's own list of products
+  ///
+  /// In en, this message translates to:
+  /// **'Stock list'**
+  String get stockList;
+
+  /// A source of the catalog: the products a person typed
+  ///
+  /// In en, this message translates to:
+  /// **'Typed by hand'**
+  String get typedByHand;
+
+  /// The day a person compared a product of the catalog with the real one
+  ///
+  /// In en, this message translates to:
+  /// **'Verified on {day}'**
+  String verifiedOn(String day);
+
+  /// The page that reads barcodes in a shop, and the button and the door that open it
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scan;
+
+  /// The button that lights the phone's lamp while scanning
+  ///
+  /// In en, this message translates to:
+  /// **'Torch'**
+  String get torch;
+
+  /// The button and the title of the small window where the digits of a barcode are typed
+  ///
+  /// In en, this message translates to:
+  /// **'Type the digits'**
+  String get typeDigits;
+
+  /// Under the camera while nothing is read yet
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a barcode'**
+  String get pointAtBarcode;
+
+  /// Over the camera, off after a minute without use
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to scan again'**
+  String get tapToScanAgain;
+
+  /// In place of the camera when its use was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is not allowed. You can type the digits.'**
+  String get cameraRefused;
+
+  /// The button under it
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera'**
+  String get allowCamera;
+
+  /// In place of the camera when it cannot be opened
+  ///
+  /// In en, this message translates to:
+  /// **'The camera cannot be used now. You can type the digits.'**
+  String get cameraUnavailable;
+
+  /// Scan mode: what was checked during the visit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing checked yet} =1{1 product checked} other{{count} products checked}}'**
+  String productsChecked(int count);
+
+  /// Scan mode: says in which shop one is, if wanted
+  ///
+  /// In en, this message translates to:
+  /// **'Start a visit'**
+  String get startVisit;
+
+  /// Scan mode: the barcode is of no product of the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the catalog'**
+  String get notInCatalog;
+
+  /// Scan mode: a code like a scale's label was read
+  ///
+  /// In en, this message translates to:
+  /// **'A shop prints this code for itself: the catalog does not keep it.'**
+  String get shopOwnCode;
+
+  /// Scan mode: this person checked the product a moment ago
+  ///
+  /// In en, this message translates to:
+  /// **'Already checked'**
+  String get alreadyChecked;
+
+  /// Scan mode, a button: what the phone says of the product is what its package says
+  ///
+  /// In en, this message translates to:
+  /// **'It is right'**
+  String get itIsRight;
+
+  /// Scan mode, a button (a verb): opens the product's form
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get correctProduct;
+
+  /// Scan mode, a button: keeps the barcode and a photo, the rest is typed at the office
+  ///
+  /// In en, this message translates to:
+  /// **'Finish later'**
+  String get finishLater;
+
+  /// Scan mode, a button: goes on to the next product without saying anything
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipProduct;
+
+  /// Scan mode, a button: opens the form of a product that is not in the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addToCatalog;
+
+  /// The same, when the code read is a shop's own
+  ///
+  /// In en, this message translates to:
+  /// **'Add without a barcode'**
+  String get addWithoutBarcode;
+
+  /// The phone's storage is full
+  ///
+  /// In en, this message translates to:
+  /// **'The phone could not keep it. Free some space, then try again.'**
+  String get notKeptOnPhone;
+
+  /// Scan mode, the first time
+  ///
+  /// In en, this message translates to:
+  /// **'Download the catalog once, with internet. After that, scanning works without it.'**
+  String get downloadCatalogFirst;
+
+  /// The button under it
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// While the catalog is being downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Products received: {count}'**
+  String productsReceived(int count);
+
+  /// A new product reads like one of the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Is it the same product?'**
+  String get sameProductQuestion;
+
+  /// Under it
+  ///
+  /// In en, this message translates to:
+  /// **'“{product}” is already in the catalog.'**
+  String twinInCatalog(String product);
+
+  /// Under it, when that product has another barcode
+  ///
+  /// In en, this message translates to:
+  /// **'If it is the same, the new barcode replaces {barcode}.'**
+  String twinBarcodeReplaced(String barcode);
+
+  /// The button that says yes
+  ///
+  /// In en, this message translates to:
+  /// **'The same'**
+  String get sameProduct;
+
+  /// The button that says no
+  ///
+  /// In en, this message translates to:
+  /// **'Another one'**
+  String get anotherProduct;
+
+  /// The list of the checks made on this phone that the server does not have yet
+  ///
+  /// In en, this message translates to:
+  /// **'To send'**
+  String get toSend;
+
+  /// At its top
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Everything is sent} =1{1 check to send} other{{count} checks to send}}'**
+  String checksToSend(int count);
+
+  /// The checks of that list the server will not take, each with its reason
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the server'**
+  String get refusedByServer;
+
+  /// The checks sent that a manager has to accept
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 check waits for a decision} other{{count} checks wait for a decision}}'**
+  String checksInReview(int count);
+
+  /// When the phone last read the catalog's changes
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog updated: {when}'**
+  String catalogUpdatedOn(String when);
+
+  /// The button that sends them
+  ///
+  /// In en, this message translates to:
+  /// **'Send now'**
+  String get sendNow;
+
+  /// The session has ended
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Sign in again to update the catalog.} =1{Sign in again to send 1 check.} other{Sign in again to send {count} checks.}}'**
+  String signInToSend(int count);
+
+  /// The server is busy or down
+  ///
+  /// In en, this message translates to:
+  /// **'The server cannot answer now. It will be tried again by itself.'**
+  String get serverNotNow;
+
+  /// The title of the page where a visit to a shop is started and ended
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get visit;
+
+  /// The name of the shop visited
+  ///
+  /// In en, this message translates to:
+  /// **'Shop\'s name'**
+  String get visitPlace;
+
+  /// Under it, when it is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Write the shop\'s name'**
+  String get visitPlaceRequired;
+
+  /// The city of the shop visited
+  ///
+  /// In en, this message translates to:
+  /// **'City (optional)'**
+  String get cityOptional;
+
+  /// Its address
+  ///
+  /// In en, this message translates to:
+  /// **'Address (optional)'**
+  String get addressOptional;
+
+  /// A few words
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get noteOptional;
+
+  /// The button that ends the visit
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the visit'**
+  String get finishVisit;
+
+  /// The barcodes read during a visit, before their number
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned'**
+  String get visitScanned;
+
+  /// The products that were right, before their number
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get resultConfirmed;
+
+  /// The products corrected, before their number
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected'**
+  String get resultCorrected;
+
+  /// The products added, before their number
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get resultAdded;
+
+  /// Before their number
+  ///
+  /// In en, this message translates to:
+  /// **'Photos taken'**
+  String get photosTaken;
+
+  /// Asked before a check the server refused is deleted from the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this check? What you wrote in it is lost.'**
+  String get deleteCheckQuestion;
+
+  /// On the start page without internet: opens the scanner on what the phone holds
+  ///
+  /// In en, this message translates to:
+  /// **'Scan without internet'**
+  String get scanWithoutInternet;
+
+  /// Asked before signing out while some checks are not sent yet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 check is not sent yet. It stays on this phone and goes once you sign in again.} other{{count} checks are not sent yet. They stay on this phone and go once you sign in again.}}'**
+  String checksStayOnPhone(int count);
+
+  /// The checks of the catalog that wait for a manager
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get toReview;
+
+  /// The list of the checks that wait, when there is none
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waits for a decision'**
+  String get nothingToReview;
+
+  /// Title of a list of checks of the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Checks'**
+  String get checks;
+
+  /// Opens the list of all the checks made
+  ///
+  /// In en, this message translates to:
+  /// **'All the checks'**
+  String get allChecks;
+
+  /// A list of checks with none
+  ///
+  /// In en, this message translates to:
+  /// **'No check yet'**
+  String get noChecks;
+
+  /// Title of the page of one check
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get oneCheck;
+
+  /// Title of the checks of one product, and the form's button that opens them
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get productHistory;
+
+  /// What one check says of its product: it was right
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get checkConfirmed;
+
+  /// What one check says of its product
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected'**
+  String get checkCorrected;
+
+  /// What one check says of its product
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get checkAdded;
+
+  /// Beside a check that a manager refused
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get checkRefused;
+
+  /// Why a check waits
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else changed this product since this check.'**
+  String get changedMeanwhile;
+
+  /// Why a check waits
+  ///
+  /// In en, this message translates to:
+  /// **'This person\'s checks wait for a manager.'**
+  String get waitsForManager;
+
+  /// Before what the catalog has now, on a check that waits
+  ///
+  /// In en, this message translates to:
+  /// **'In the catalog: {value}'**
+  String catalogSays(String value);
+
+  /// Before what the person wrote, on a check that waits
+  ///
+  /// In en, this message translates to:
+  /// **'This check: {value}'**
+  String checkSays(String value);
+
+  /// Takes what a check says into the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// Said once a check was accepted
+  ///
+  /// In en, this message translates to:
+  /// **'The catalog is up to date'**
+  String get checkTaken;
+
+  /// Said once a check was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: the catalog stays as it was'**
+  String get checkLeft;
+
+  /// Beside a field that the manager did not take from a check
+  ///
+  /// In en, this message translates to:
+  /// **'Not taken'**
+  String get notTaken;
+
+  /// Who accepted a check, and when
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by {name} · {when}'**
+  String checkAcceptedBy(String name, String when);
+
+  /// Who refused a check, and when
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by {name} · {when}'**
+  String checkRefusedBy(String name, String when);
+
+  /// Name of a field of a product
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get productBrand;
+
+  /// Name of a field of a product: what its package holds
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get productSize;
+
+  /// Name of a field of a product
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get productWeight;
+
+  /// Name of a field of a product
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get productBarcode;
+
+  /// Name of a field of a product
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get productPhoto;
+
+  /// How far the catalog is verified
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get catalogProgress;
+
+  /// The products verified among those of the catalog
+  ///
+  /// In en, this message translates to:
+  /// **'{verified} of {total} verified'**
+  String verifiedOf(String verified, String total);
+
+  /// Title over what the verified products still lack
+  ///
+  /// In en, this message translates to:
+  /// **'What the verified ones lack'**
+  String get verifiedLack;
+
+  /// Title over the files the products came from
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get productSources;
+
+  /// The visits to the shops where the catalog was checked
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get visits;
+
+  /// The list of the visits when there is none
+  ///
+  /// In en, this message translates to:
+  /// **'No visit yet'**
+  String get noVisits;
+
+  /// Beside a visit that is not finished
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get visitGoesOn;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

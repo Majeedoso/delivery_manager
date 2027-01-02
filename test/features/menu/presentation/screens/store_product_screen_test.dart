@@ -742,6 +742,31 @@ void main() {
     });
   });
 
+  testWidgets('a product of the catalog comes as shops read it: its name, its '
+      'brand and its size, without a photo of Open Food Facts', (tester) async {
+    const cola = CatalogProduct(
+      id: 8,
+      name: 'Cola',
+      brand: 'Amazone',
+      size: '1 L',
+      unit: SaleUnit.piece,
+      barcode: '6134318001610',
+      storeCategoryId: 1,
+      imageUrl: 'http://test.local/storage/catalog/off/6134318001610.jpg',
+    );
+    await open(tester);
+    await tester.enterText(name, 'col');
+    await answer(tester, const ProductFormState(suggestions: [cola]));
+    await tapText(tester, 'Cola Amazone 1 L');
+    expect(typedIn(tester, name), 'Cola Amazone 1 L');
+    expect(photo(tester).url, isNull);
+
+    // Another barcode is another product's: its name goes whole
+    await scan(tester, '96385074');
+    await answer(tester, const ProductFormState(isUnknownBarcode: true));
+    expect(typedIn(tester, name), isEmpty);
+  });
+
   group('the barcode', () {
     testWidgets('scanned, of a product of the catalog: it fills itself in', (
       tester,

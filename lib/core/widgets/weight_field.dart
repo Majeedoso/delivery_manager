@@ -8,7 +8,8 @@ import 'package:flutter/services.dart';
 /// only to the drivers who can carry it. While the manager limits what they
 /// carry, the server saves none without its weight; before, it may stay empty.
 /// It is typed in grams or in kilograms, as chosen before it (the owner's ask,
-/// 2027-01-01). The same file in the Restaurant, Store and Manager apps.
+/// 2027-01-01). The same file in the Restaurant, Store and Manager apps, but
+/// for [isOptional], the Manager's.
 class WeightField extends StatefulWidget {
   /// The weight in grams, whichever unit it is typed in.
   final TextEditingController controller;
@@ -16,10 +17,14 @@ class WeightField extends StatefulWidget {
   /// What a product is sold by, always needed, and not what one weighs.
   final bool isPortion;
 
+  /// Never asked for: a product of the catalog no shop reads yet.
+  final bool isOptional;
+
   const WeightField({
     super.key,
     required this.controller,
     this.isPortion = false,
+    this.isOptional = false,
   });
 
   @override
@@ -72,7 +77,8 @@ class _WeightFieldState extends State<WeightField> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isRequired =
-        widget.isPortion || sl<PublicSettingsService>().limitsWeight;
+        !widget.isOptional &&
+        (widget.isPortion || sl<PublicSettingsService>().limitsWeight);
     // The server's own
     final mostKilograms = widget.isPortion ? 25 : 100;
 

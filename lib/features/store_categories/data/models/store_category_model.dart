@@ -17,6 +17,7 @@ class StoreCategoryModel extends StoreCategory {
         nameFr: json['name_fr'] as String,
         nameEn: json['name_en'] as String,
         kindIds: (json['kind_ids'] as List).cast<int>(),
-        productsCount: json['products_count'] as int,
+        // (a phone that scans gets no count)
+        productsCount: json['products_count'] as int? ?? 0,
       );
 }

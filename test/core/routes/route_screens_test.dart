@@ -57,6 +57,18 @@ import 'package:delivery_manager/features/catalog/presentation/controller/catalo
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_review.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_scan.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_review_repository.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_state.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/scan_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/scan_state.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/catalog_check_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/catalog_checks_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/catalog_progress_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/catalog_visits_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/scan_screen.dart';
 import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
 import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
@@ -240,6 +252,7 @@ void main() {
   late MockOrdersBloc orders;
   late MockCampaignsBloc campaigns;
   late MockCatalogBloc catalog;
+  late MockCatalogReviewRepository catalogReview;
   late MockKindsBloc kinds;
   late MockStoreCategoriesBloc storeCategories;
   late _MockPlacesBloc places;
@@ -444,6 +457,30 @@ void main() {
         const ProductFormState(),
       ),
     );
+    registerService<CatalogSyncBloc>(
+      stub<MockCatalogSyncBloc, CatalogSyncState>(
+        MockCatalogSyncBloc(),
+        const CatalogSyncState(),
+      ),
+    );
+    registerBloc<ScanBloc>(
+      stub<MockScanBloc, ScanState>(
+        MockScanBloc(),
+        ScanState(desk: ScanDesk(lastSync: DateTime(2027, 1, 10))),
+      ),
+    );
+    registerService<BaseCatalogReviewRepository>(
+      catalogReview = MockCatalogReviewRepository(),
+    );
+    when(
+      () => catalogReview.getChecks(any(), any()),
+    ).thenAnswer((_) async => const Right(Rows([])));
+    when(
+      () => catalogReview.getVisits(any()),
+    ).thenAnswer((_) async => const Right(Rows([])));
+    when(
+      () => catalogReview.getProgress(),
+    ).thenAnswer((_) async => const Right(CatalogProgress()));
     registerBloc<CatalogBloc>(
       catalog = stub<MockCatalogBloc, CatalogState>(
         MockCatalogBloc(),
@@ -705,6 +742,26 @@ void main() {
     AppRoutes.couponResults: (<String, dynamic>{'id': 31}, CouponResultsScreen),
     AppRoutes.catalog: (null, CatalogScreen),
     AppRoutes.catalogProduct: (null, CatalogProductScreen),
+    AppRoutes.scan: (null, ScanScreen),
+    AppRoutes.catalogChecks: (
+      (query: const ChecksQuery(productId: 4), of: 'Semoule'),
+      CatalogChecksScreen,
+    ),
+    AppRoutes.catalogCheck: (
+      (
+        check: CatalogCheck(
+          id: 31,
+          result: CheckResult.corrected,
+          state: CheckState.waiting,
+          after: const {'name': 'Semoule extra fine'},
+          checkedAt: DateTime(2026, 9, 30),
+        ),
+        categories: const <StoreCategory>[],
+      ),
+      CatalogCheckScreen,
+    ),
+    AppRoutes.catalogVisits: (null, CatalogVisitsScreen),
+    AppRoutes.catalogProgress: (null, CatalogProgressScreen),
     AppRoutes.storeCategories: (null, StoreCategoriesScreen),
     AppRoutes.storeCategory: (null, StoreCategoryScreen),
     AppRoutes.kinds: (null, KindsScreen),
@@ -1057,6 +1114,64 @@ void main() {
       expect(form.categories, [flour]);
       expect(form.kinds, [stores]);
       expect(form.kindId, 8);
+    });
+
+    testWidgets('the catalog opens on the products a number counts', (
+      tester,
+    ) async {
+      const query = CatalogQuery(
+        status: ProductStatus.imported,
+        source: 'stock',
+      );
+      await asksOnce(
+        tester,
+        AppRoutes.catalog,
+        catalog,
+        const LoadCatalogEvent(query),
+        query,
+      );
+    });
+
+    testWidgets('the checks of the catalog, and the one it opens', (
+      tester,
+    ) async {
+      const query = ChecksQuery(visit: 'v-1');
+      await openRoute(tester, AppRoutes.catalogChecks, (
+        query: query,
+        of: 'Superette Nour · Blida',
+      ));
+      verify(() => catalogReview.getChecks(query, 1)).called(1);
+      verify(
+        () => storeCategories.add(const LoadStoreCategoriesEvent()),
+      ).called(1);
+      expect(find.text('Superette Nour · Blida'), findsOneWidget);
+
+      final check = CatalogCheck(
+        id: 31,
+        result: CheckResult.corrected,
+        state: CheckState.waiting,
+        after: const {'name': 'Semoule extra fine'},
+        checkedAt: DateTime(2026, 9, 30),
+      );
+      when(
+        () => catalogReview.decide(
+          31,
+          isTaken: false,
+          fields: any(named: 'fields'),
+          note: any(named: 'note'),
+        ),
+      ).thenAnswer((_) async => Right(check));
+      await openRoute(tester, AppRoutes.catalogCheck, (
+        check: check,
+        categories: const <StoreCategory>[],
+      ));
+      await tester.tap(
+        find.text(lookupAppLocalizations(const Locale('en')).reject),
+      );
+      await tester.pump();
+      verify(
+        () => catalogReview.decide(31, isTaken: false, note: ''),
+      ).called(1);
     });
 
     testWidgets('the categories of the shops\' products, and the one its form '

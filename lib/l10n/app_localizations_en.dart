@@ -3315,7 +3315,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchCatalog => 'Name or barcode';
 
   @override
-  String get catalogEmpty => 'The catalog is empty';
+  String get catalogEmpty => 'No verified product yet';
 
   @override
   String get catalogEmptyHint => 'Shops choose their products here, and each shop sets its own price. Tap + to add one.';
@@ -4354,4 +4354,403 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get operators => 'Operators';
+
+  @override
+  String get productVerified => 'Verified';
+
+  @override
+  String get productNotVerified => 'Not verified';
+
+  @override
+  String get productToFinish => 'To finish';
+
+  @override
+  String get productRemoved => 'Removed';
+
+  @override
+  String get withoutPhoto => 'No photo';
+
+  @override
+  String get withoutBrand => 'No brand';
+
+  @override
+  String get withoutSize => 'No size';
+
+  @override
+  String get withoutName => 'Without a name';
+
+  @override
+  String get productNameHint => 'As printed on the package';
+
+  @override
+  String get brandOptional => 'Brand (optional)';
+
+  @override
+  String get sizeOptional => 'Size (optional)';
+
+  @override
+  String get nameInArabicOptional => 'Name in Arabic (optional)';
+
+  @override
+  String customersWillRead(String label) {
+    return 'Customers will read: $label';
+  }
+
+  @override
+  String valueBefore(String value) {
+    return 'Before: $value';
+  }
+
+  @override
+  String get officePhotoOnly => 'Shops and customers do not see this photo. Take your own.';
+
+  @override
+  String get barcodeNotRight => 'This barcode is not right: check its digits';
+
+  @override
+  String get barcodeOfOneShop => 'A shop prints this code for itself: leave the barcode empty';
+
+  @override
+  String get whyTakeItOff => 'Why take it off the catalog?';
+
+  @override
+  String get removalWrong => 'Wrong record';
+
+  @override
+  String get removalNotSold => 'No longer sold';
+
+  @override
+  String get removalDuplicate => 'Listed twice';
+
+  @override
+  String get removalRequired => 'Choose a reason';
+
+  @override
+  String productSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get stockList => 'Stock list';
+
+  @override
+  String get typedByHand => 'Typed by hand';
+
+  @override
+  String verifiedOn(String day) {
+    return 'Verified on $day';
+  }
+
+  @override
+  String get scan => 'Scan';
+
+  @override
+  String get torch => 'Torch';
+
+  @override
+  String get typeDigits => 'Type the digits';
+
+  @override
+  String get pointAtBarcode => 'Point the camera at a barcode';
+
+  @override
+  String get tapToScanAgain => 'Tap to scan again';
+
+  @override
+  String get cameraRefused => 'The camera is not allowed. You can type the digits.';
+
+  @override
+  String get allowCamera => 'Allow the camera';
+
+  @override
+  String get cameraUnavailable => 'The camera cannot be used now. You can type the digits.';
+
+  @override
+  String productsChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products checked',
+      one: '1 product checked',
+      zero: 'Nothing checked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startVisit => 'Start a visit';
+
+  @override
+  String get notInCatalog => 'Not in the catalog';
+
+  @override
+  String get shopOwnCode => 'A shop prints this code for itself: the catalog does not keep it.';
+
+  @override
+  String get alreadyChecked => 'Already checked';
+
+  @override
+  String get itIsRight => 'It is right';
+
+  @override
+  String get correctProduct => 'Correct';
+
+  @override
+  String get finishLater => 'Finish later';
+
+  @override
+  String get skipProduct => 'Skip';
+
+  @override
+  String get addToCatalog => 'Add';
+
+  @override
+  String get addWithoutBarcode => 'Add without a barcode';
+
+  @override
+  String get notKeptOnPhone => 'The phone could not keep it. Free some space, then try again.';
+
+  @override
+  String get downloadCatalogFirst => 'Download the catalog once, with internet. After that, scanning works without it.';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String productsReceived(int count) {
+    return 'Products received: $count';
+  }
+
+  @override
+  String get sameProductQuestion => 'Is it the same product?';
+
+  @override
+  String twinInCatalog(String product) {
+    return '“$product” is already in the catalog.';
+  }
+
+  @override
+  String twinBarcodeReplaced(String barcode) {
+    return 'If it is the same, the new barcode replaces $barcode.';
+  }
+
+  @override
+  String get sameProduct => 'The same';
+
+  @override
+  String get anotherProduct => 'Another one';
+
+  @override
+  String get toSend => 'To send';
+
+  @override
+  String checksToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count checks to send',
+      one: '1 check to send',
+      zero: 'Everything is sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusedByServer => 'Refused by the server';
+
+  @override
+  String checksInReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count checks wait for a decision',
+      one: '1 check waits for a decision',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogUpdatedOn(String when) {
+    return 'Catalog updated: $when';
+  }
+
+  @override
+  String get sendNow => 'Send now';
+
+  @override
+  String signInToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sign in again to send $count checks.',
+      one: 'Sign in again to send 1 check.',
+      zero: 'Sign in again to update the catalog.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get serverNotNow => 'The server cannot answer now. It will be tried again by itself.';
+
+  @override
+  String get visit => 'Visit';
+
+  @override
+  String get visitPlace => 'Shop\'s name';
+
+  @override
+  String get visitPlaceRequired => 'Write the shop\'s name';
+
+  @override
+  String get cityOptional => 'City (optional)';
+
+  @override
+  String get addressOptional => 'Address (optional)';
+
+  @override
+  String get noteOptional => 'Note (optional)';
+
+  @override
+  String get finishVisit => 'Finish the visit';
+
+  @override
+  String get visitScanned => 'Scanned';
+
+  @override
+  String get resultConfirmed => 'Right';
+
+  @override
+  String get resultCorrected => 'Corrected';
+
+  @override
+  String get resultAdded => 'Added';
+
+  @override
+  String get photosTaken => 'Photos taken';
+
+  @override
+  String get deleteCheckQuestion => 'Delete this check? What you wrote in it is lost.';
+
+  @override
+  String get scanWithoutInternet => 'Scan without internet';
+
+  @override
+  String checksStayOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count checks are not sent yet. They stay on this phone and go once you sign in again.',
+      one: '1 check is not sent yet. It stays on this phone and goes once you sign in again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toReview => 'To review';
+
+  @override
+  String get nothingToReview => 'Nothing waits for a decision';
+
+  @override
+  String get checks => 'Checks';
+
+  @override
+  String get allChecks => 'All the checks';
+
+  @override
+  String get noChecks => 'No check yet';
+
+  @override
+  String get oneCheck => 'Check';
+
+  @override
+  String get productHistory => 'History';
+
+  @override
+  String get checkConfirmed => 'Confirmed';
+
+  @override
+  String get checkCorrected => 'Corrected';
+
+  @override
+  String get checkAdded => 'Added';
+
+  @override
+  String get checkRefused => 'Refused';
+
+  @override
+  String get changedMeanwhile => 'Someone else changed this product since this check.';
+
+  @override
+  String get waitsForManager => 'This person\'s checks wait for a manager.';
+
+  @override
+  String catalogSays(String value) {
+    return 'In the catalog: $value';
+  }
+
+  @override
+  String checkSays(String value) {
+    return 'This check: $value';
+  }
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get checkTaken => 'The catalog is up to date';
+
+  @override
+  String get checkLeft => 'Refused: the catalog stays as it was';
+
+  @override
+  String get notTaken => 'Not taken';
+
+  @override
+  String checkAcceptedBy(String name, String when) {
+    return 'Accepted by $name · $when';
+  }
+
+  @override
+  String checkRefusedBy(String name, String when) {
+    return 'Refused by $name · $when';
+  }
+
+  @override
+  String get productBrand => 'Brand';
+
+  @override
+  String get productSize => 'Size';
+
+  @override
+  String get productWeight => 'Weight';
+
+  @override
+  String get productBarcode => 'Barcode';
+
+  @override
+  String get productPhoto => 'Photo';
+
+  @override
+  String get catalogProgress => 'Progress';
+
+  @override
+  String verifiedOf(String verified, String total) {
+    return '$verified of $total verified';
+  }
+
+  @override
+  String get verifiedLack => 'What the verified ones lack';
+
+  @override
+  String get productSources => 'Sources';
+
+  @override
+  String get visits => 'Visits';
+
+  @override
+  String get noVisits => 'No visit yet';
+
+  @override
+  String get visitGoesOn => 'In progress';
 }

@@ -12,6 +12,8 @@ import 'package:delivery_manager/core/services/notification_service.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
 import 'package:delivery_manager/core/widgets/count_badge.dart';
 import 'package:delivery_manager/features/bank/presentation/widgets/waiting_payments_badge.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/scan_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/widgets/to_send_badge.dart';
 import 'package:delivery_manager/features/messages/domain/usecases/messages_usecases.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
@@ -119,6 +121,9 @@ class _MainScreenState extends State<MainScreen> {
               'assets/images/fluent/package.png',
               AppRoutes.catalog,
             ),
+            // Those products checked in the shops
+            if (ScanScreen.isOffered)
+              (l10n.scan, 'assets/images/fluent/camera.png', AppRoutes.scan),
           ]),
           _buildGroup(context, l10n.homePlatform, [
             (
@@ -205,7 +210,7 @@ class _MainScreenState extends State<MainScreen> {
         child: Column(
           children: [
             // The payments that wait are counted on the Bank, the answers not
-            // read on the Messages
+            // read on the Messages, the checks not sent on Scan
             switch (route) {
               AppRoutes.bank => WaitingPaymentsBadge(child: icon),
               AppRoutes.messages => CountBadge(
@@ -215,6 +220,7 @@ class _MainScreenState extends State<MainScreen> {
                 says: AppLocalizations.of(context)!.unreadMessages,
                 child: icon,
               ),
+              AppRoutes.scan => ScanDoor(child: icon),
               _ => icon,
             },
             const SizedBox(height: 6),

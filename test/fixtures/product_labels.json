@@ -1,0 +1,15 @@
+[
+    {"name": "Cola", "brand": "Amazone", "size": "1 L", "label": "Cola Amazone 1 L", "why": "the three, each once"},
+    {"name": "Sucre blanc", "brand": null, "size": null, "label": "Sucre blanc", "why": "a name alone"},
+    {"name": "Cola Amazone 1L", "brand": "Amazone", "size": "1 L", "label": "Cola Amazone 1L", "why": "both already in the name"},
+    {"name": "PRESIDENT camembert", "brand": "Président", "size": "250 g", "label": "PRESIDENT camembert 250 g", "why": "a brand written without its accents"},
+    {"name": "Coca Cola", "brand": "Coca-Cola", "size": "33 cl", "label": "Coca Cola 33 cl", "why": "a brand written without its hyphen"},
+    {"name": "Jus 1,5 l orange", "brand": "Ramy", "size": "1.5 L", "label": "Jus 1,5 l orange Ramy", "why": "a size in the middle of the name"},
+    {"name": "Lune de miel", "brand": "LU", "size": null, "label": "Lune de miel LU", "why": "a short brand inside another word"},
+    {"name": "Eau", "brand": "Ifri", "size": "1 L", "label": "Eau Ifri 1 L", "why": "a brand that is a word of its own"},
+    {"name": "سكر أبيض", "brand": "سفينة", "size": "1 كغ", "label": "سكر أبيض سفينة 1 كغ", "why": "in Arabic"},
+    {"name": "كولا أمازون", "brand": "امازون", "size": "1 ل", "label": "كولا أمازون 1 ل", "why": "a brand with another form of a letter"},
+    {"name": "Huile", "brand": "ⴰⵣⵔⵓ", "size": null, "label": "Huile ⴰⵣⵔⵓ", "why": "a brand in Tifinagh"},
+    {"name": "Huile (olive)", "brand": "ⴰⵣⵔⵓ", "size": null, "label": "Huile (olive) ⴰⵣⵔⵓ", "why": "a brand in Tifinagh, after a sign"},
+    {"name": "", "brand": "Amazone", "size": "1 L", "label": "Amazone 1 L", "why": "no name yet"}
+]

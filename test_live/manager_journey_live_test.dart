@@ -7,8 +7,10 @@ import 'package:delivery_manager/core/error/failure.dart';
 import 'package:delivery_manager/core/network/api_constance.dart';
 import 'package:delivery_manager/core/services/public_settings_service.dart';
 import 'package:delivery_manager/core/services/services_locator.dart';
+import 'package:delivery_manager/core/utils/barcode.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/core/utils/period_calculator.dart';
+import 'package:delivery_manager/core/utils/uuid.dart';
 import 'package:delivery_manager/features/app_config/domain/repository/base_app_config_repository.dart';
 import 'package:delivery_manager/features/app_status/domain/entities/apps_status.dart';
 import 'package:delivery_manager/features/app_version/domain/repository/base_app_version_repository.dart';
@@ -22,6 +24,11 @@ import 'package:delivery_manager/features/campaigns/domain/entities/campaign.dar
 import 'package:delivery_manager/features/campaigns/domain/repository/base_campaigns_repository.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/domain/repository/base_catalog_repository.dart';
+import 'package:delivery_manager/features/catalog_scan/data/datasource/catalog_database.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_review.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_scan.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_review_repository.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_scan_repository.dart';
 import 'package:delivery_manager/features/commissions/domain/entities/commission.dart';
 import 'package:delivery_manager/features/commissions/domain/repository/base_commissions_repository.dart';
 import 'package:delivery_manager/features/coupons/domain/entities/coupon.dart';
@@ -52,6 +59,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../test/helpers/fakes.dart';
 import '../test/helpers/platform.dart';
@@ -905,7 +913,7 @@ void main() {
       ok(
         await catalog.saveProduct(
           CatalogDraft(
-            id: minced.id,
+            shown: minced,
             name: minced.name,
             unit: minced.unit,
             barcode: '',
@@ -1284,6 +1292,222 @@ void main() {
       expect((await products()).map((product) => product.name), [
         'Huile Elio 5 L',
       ]);
+    });
+  });
+
+  // The owner's plan of 2027-01-02: the catalog checked in the shops. Of the
+  // ten products on the shelf, the server has eight, which nobody has seen yet
+  // (prepare.php)
+  group('a shop visited to check the catalog', () {
+    const shelf = 10;
+    const inCatalog = 8;
+    const photographed = 3;
+    const corrected = [7, 8];
+    final visit = ShopVisit(
+      uuid: newUuid(),
+      place: 'Superette $stamp',
+      city: 'Blida',
+      startedAt: DateTime.now(),
+    );
+
+    /// The barcode of a product of the shelf: its last digit checks the others.
+    String barcodeOf(int number) => [
+      for (var last = 0; last < 10; last++)
+        '${number <= inCatalog ? 6139 : 6138}${'$number'.padLeft(8, '0')}$last',
+    ].firstWhere((digits) => cleanBarcode(digits) != null);
+
+    /// The server takes 100 requests a minute from one account, and the
+    /// journey's own uses them: another manager visits the shop.
+    Future<void> signInAs(String email) async {
+      final state = await authenticate(
+        LoginEvent(email: email, password: managerPassword),
+      );
+      expect(state.isAuthenticated, isTrue, reason: state.message);
+    }
+
+    setUpAll(() => signInAs('scanner@live.test'));
+    tearDownAll(() => signInAs(managerEmail));
+
+    BaseCatalogScanRepository phone() => sl<BaseCatalogScanRepository>();
+    BaseCatalogReviewRepository review() => sl<BaseCatalogReviewRepository>();
+
+    /// What the Store app finds with its scanner.
+    Future<List> inStore(int number) async => (await newStore.get(
+      '/restaurant/catalog',
+      {'search': barcodeOf(number)},
+    ))['data']['products'];
+
+    /// A product in one's hand, and what is said of it.
+    Future<void> check(int number) async {
+      final product = (await phone().scan(barcodeOf(number))).product;
+      expect(product?.name, number <= inCatalog ? 'Produit $number' : isNull);
+      final uuid = await phone().keep(
+        product != null && !corrected.contains(number)
+            ? CatalogDraft.of(product)
+            : CatalogDraft(
+                shown: product,
+                name: 'Biscuits $number',
+                brand: 'Live',
+                size: '500 g',
+                unit: SaleUnit.piece,
+                barcode: barcodeOf(number),
+                storeCategoryId: product?.storeCategoryId,
+              ),
+        awaitsPhoto: number <= photographed,
+      );
+      if (number <= photographed) {
+        await phone().addPhoto(uuid, photo('shelf_$number'));
+      }
+    }
+
+    test('without internet, the app closed in the middle: each check reaches '
+        'the server, once', () async {
+      final folder = Directory.systemTemp.createTempSync('hanya_scan');
+      databaseFactory = databaseFactoryFfi;
+      await databaseFactory.setDatabasesPath(folder.path);
+      addTearDown(() async {
+        await sl<CatalogDatabase>().close();
+        folder.deleteSync(recursive: true);
+      });
+
+      await phone().pull().drain<void>();
+      final desk = await phone().open();
+      expect(desk.categories.length, greaterThan(40));
+      expect(await inStore(1), isEmpty, reason: 'nobody has seen it');
+
+      // No network from the first product to the last
+      final requests = sl<Dio>().options;
+      final server = requests.baseUrl;
+      addTearDown(() => requests.baseUrl = server);
+      requests.baseUrl = 'http://127.0.0.1:9/api';
+      await phone().saveVisit(visit);
+      for (var number = 1; number <= shelf ~/ 2; number++) {
+        await check(number);
+      }
+      // Android closes the app
+      await sl<CatalogDatabase>().close();
+      await sl.resetLazySingleton<CatalogDatabase>();
+      await sl.resetLazySingleton<BaseCatalogScanRepository>();
+      for (var number = shelf ~/ 2 + 1; number <= shelf; number++) {
+        await check(number);
+      }
+      await phone().saveVisit(visit.copyWith(finishedAt: DateTime.now()));
+      await expectLater(
+        phone().send().drain<void>(),
+        throwsA(
+          isA<SyncException>().having(
+            (error) => error.problem,
+            'problem',
+            SyncProblem.offline,
+          ),
+        ),
+      );
+      expect((await phone().outbox()).waiting, shelf);
+
+      // Meanwhile, at the office, someone names the same product otherwise
+      requests.baseUrl = server;
+      final catalog = sl<BaseCatalogRepository>();
+      final shown = ok(
+        await catalog.getProducts(
+          CatalogQuery(search: barcodeOf(corrected.last), status: null),
+        ),
+        'the product at the office',
+      ).products.single;
+      expect(shown.status, ProductStatus.imported);
+      ok(
+        await catalog.saveProduct(
+          CatalogDraft(
+            shown: shown,
+            name: 'Nom du bureau',
+            brand: 'Live',
+            size: '500 g',
+            unit: shown.unit,
+            barcode: shown.barcode!,
+            storeCategoryId: shown.storeCategoryId,
+          ),
+        ),
+        'its name changed there',
+      );
+
+      await phone().send().drain<void>();
+      final outbox = await phone().outbox();
+      expect(outbox.waiting, 0);
+      expect(outbox.refused, isEmpty);
+      expect(outbox.inReview, 1, reason: 'the one changed at the office');
+
+      final kept = ok(
+        await review().getChecks(ChecksQuery(visit: visit.uuid), 1),
+        'the checks of the visit',
+      );
+      expect(kept.items, hasLength(shelf));
+      expect(kept.hasMore, isFalse);
+      expect(
+        kept.items.where((check) => check.after.containsKey('image_url')),
+        hasLength(photographed),
+      );
+      final past = ok(await review().getVisits(1), 'the visits').items.first;
+      expect(past.visit.place, visit.place);
+      expect(past.visit.scanned, shelf);
+      expect(past.visit.finishedAt, isNotNull);
+      expect(past.summary.results, {
+        CheckResult.confirmed: inCatalog - corrected.length,
+        CheckResult.corrected: corrected.length,
+        CheckResult.added: shelf - inCatalog,
+        CheckResult.toFinish: 0,
+        CheckResult.removed: 0,
+      });
+    });
+
+    test('the one changed at the office meanwhile waits for a decision, taken '
+        'once', () async {
+      final waiting = ok(
+        await review().getChecks(
+          const ChecksQuery(state: CheckState.waiting),
+          1,
+        ),
+        'to review',
+      ).items.single;
+      expect(waiting.isOpposed, isTrue);
+      expect(waiting.now('name'), 'Nom du bureau');
+      expect(waiting.after['name'], 'Biscuits ${corrected.last}');
+
+      final taken = ok(
+        await review().decide(waiting.id, isTaken: true),
+        'the decision',
+      );
+      expect(taken.state, CheckState.applied);
+      final reason = refused(
+        await review().decide(waiting.id, isTaken: false),
+        'a second decision',
+      );
+      print('  decided twice -> "$reason"');
+      expect(ok(await review().getProgress(), 'the progress').waiting, 0);
+    });
+
+    test('a store finds what was checked there and sells it: its customers '
+        'read its whole name', () async {
+      final found = (await inStore(1)).single as Map<String, dynamic>;
+      expect(found['name'], 'Produit 1 Live 500 g');
+      expect(found['image_url'], contains('/storage/catalog/'));
+      expect((await inStore(corrected.last)).single['name'], contains('Biscuits'));
+
+      final sold = await newStore.post('/restaurant/menu-items', {
+        'catalog_product_id': found['id'],
+        'name': found['name'],
+        'price': 90,
+        'unit': found['unit'],
+        'store_category_id': found['store_category_id'],
+        'barcode': found['barcode'],
+      });
+      expect(sold['data']['name'], 'Produit 1 Live 500 g');
+      expect(sold['data']['image']['url'], isNotNull, reason: 'just taken');
+
+      final shop = await newStore.get('/restaurant/profile');
+      final read = await customer.get(
+        '/customer/restaurants/${shop['data']['id']}',
+        {'store_type': 'any'},
+      );
+      expect('$read', contains('Produit 1 Live 500 g'));
     });
   });
 

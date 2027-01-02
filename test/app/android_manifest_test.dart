@@ -24,8 +24,8 @@ void main() {
 
     // The server. Not the position: no page reads it (the map picker that
     // did was never opened by any page). POST_NOTIFICATIONS and VIBRATE, for
-    // the payments to confirm (2026-12-31), are declared in the APK by the
-    // plugins themselves
+    // the payments to confirm (2026-12-31), and CAMERA, for the scanner of
+    // the shops (2027-01-02), are declared in the APK by the plugins themselves
     expect(asked, ['INTERNET']);
   });
 

@@ -8,6 +8,7 @@ import 'package:delivery_manager/core/theme/widget_decorations.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_event.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_state.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
 import 'package:delivery_manager/features/profile/presentation/helpers/profile_formatter.dart';
 import 'package:delivery_manager/features/profile/presentation/screens/edit_profile_screen.dart';
 import 'package:delivery_manager/features/profile/presentation/screens/change_password_screen.dart';
@@ -265,12 +266,24 @@ class ProfileScreen extends StatelessWidget {
   }
 
   void _showLogoutDialog(BuildContext context, AuthBloc authBloc) {
+    // Checks made in shops that the server does not have yet
+    final unsent = sl<CatalogSyncBloc>().state.outbox.unsent;
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(AppLocalizations.of(context)!.logout),
-          content: Text(AppLocalizations.of(context)!.areYouSureLogout),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(AppLocalizations.of(context)!.areYouSureLogout),
+              if (unsent > 0) ...[
+                const SizedBox(height: 12),
+                Text(AppLocalizations.of(context)!.checksStayOnPhone(unsent)),
+              ],
+            ],
+          ),
           actions: [
             EqualButtonRow(
               children: [

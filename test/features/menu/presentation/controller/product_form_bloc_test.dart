@@ -122,6 +122,20 @@ void main() {
     );
 
     blocTest<ProductFormBloc, ProductFormState>(
+      'a short one of America finds the product the catalog keeps it whole of',
+      setUp: () => when(
+        () => getCatalog(const CatalogQuery(search: '06543217')),
+      ).thenAnswer(
+        (_) async => pageOf([catalogProduct(2, barcode: '065100004327')]),
+      ),
+      build: build,
+      act: (bloc) => bloc.add(const FindBarcodeEvent('06543217')),
+      expect: () => [
+        ProductFormState(found: catalogProduct(2, barcode: '065100004327')),
+      ],
+    );
+
+    blocTest<ProductFormBloc, ProductFormState>(
       'the catalog does not have is said to be unknown',
       setUp: () => when(
         () => getCatalog(any()),

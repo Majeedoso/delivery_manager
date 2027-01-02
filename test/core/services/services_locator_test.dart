@@ -24,6 +24,13 @@ import 'package:delivery_manager/features/catalog/data/datasource/catalog_remote
 import 'package:delivery_manager/features/catalog/domain/repository/base_catalog_repository.dart';
 import 'package:delivery_manager/features/catalog/domain/usecases/catalog_usecases.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/data/datasource/catalog_database.dart';
+import 'package:delivery_manager/features/catalog_scan/data/datasource/catalog_review_remote_data_source.dart';
+import 'package:delivery_manager/features/catalog_scan/data/datasource/catalog_scan_remote_data_source.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_review_repository.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_scan_repository.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/scan_bloc.dart';
 import 'package:delivery_manager/features/app_status/data/datasource/apps_status_remote_data_source.dart';
 import 'package:delivery_manager/features/app_status/domain/repository/base_apps_status_repository.dart';
 import 'package:delivery_manager/features/app_status/domain/usecases/apps_status_usecases.dart';
@@ -385,6 +392,13 @@ final registrations = Map.fromEntries([
   _entry<GetCatalogUseCase>(),
   _entry<SaveCatalogProductUseCase>(),
   _entry<CatalogBloc>(),
+  _entry<CatalogDatabase>(),
+  _entry<CatalogScanRemoteDataSource>(),
+  _entry<BaseCatalogScanRepository>(),
+  _entry<CatalogReviewRemoteDataSource>(),
+  _entry<BaseCatalogReviewRepository>(),
+  _entry<CatalogSyncBloc>(),
+  _entry<ScanBloc>(),
   _entry<BaseStoreCategoriesRemoteDataSource>(),
   _entry<BaseStoreCategoriesRepository>(),
   _entry<GetStoreCategoriesUseCase>(),

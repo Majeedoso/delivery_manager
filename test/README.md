@@ -12,7 +12,7 @@ depends on time.
 cp .env.example .env        # first time only: .env is a required asset
 flutter pub get
 flutter analyze              # no issues in test/
-flutter test                 # everything, about 2 and a half minutes
+flutter test                 # everything, about 7 minutes
 flutter test test/features/bank   # one folder
 flutter test --coverage      # writes coverage/lcov.info
 ```
@@ -33,7 +33,7 @@ server themselves, have one file per family: `statistics_money_test.dart`,
 | Layer | How it is tested |
 |---|---|
 | Remote data sources | A real `Dio` whose transport is a scripted `FakeBackend`: check the request sent, the parsing, and the error mapping. Never mocked. |
-| Local data sources | Real classes on the plugins' in-memory mocks (`SharedPreferences`, `FlutterSecureStorage`). |
+| Local data sources | Real classes on the plugins' in-memory mocks (`SharedPreferences`, `FlutterSecureStorage`). The catalog a phone scans (`CatalogDatabase`) is the PC's own SQLite (`sqflite_common_ffi`), in `testTempFolder`. |
 | Repositories | Mocked remote data sources, real local storage: the `Right` values and the exception → `Failure` table, plus the repository's own logic. |
 | Use cases | Mocked repositories; one `usecases_test.dart` per feature (or inside the feature's data test). |
 | Blocs | `blocTest` with mocked use cases; a happy-path stub in `setUp`, overridden per test. |
@@ -54,6 +54,8 @@ server themselves, have one file per family: `statistics_money_test.dart`,
   before every test; change them in the test. The notification service's two
   doors to Firebase are closed by default: `NotificationService.fetchFcmToken`
   answers no token and `NotificationService.attachToFirebase` does nothing.
+  `scanner` is the camera that reads barcodes: `sees` puts some in front of
+  it, `error` refuses to open it.
 - **`fake_backend.dart`**: `FakeBackend` (`reply`, `replyInTurn`, `fail`,
   `hang`, `last`, `count`, `requests`) and `testDio(backend)`. An unscripted
   request fails the test.
@@ -117,6 +119,10 @@ server themselves, have one file per family: `statistics_money_test.dart`,
 
 ## Gotchas
 
+- **SQLite in a screen's test**: open it with `databaseFactoryFfiNoIsolate`.
+  The usual one answers from another isolate, which a test's clock never
+  waits for. A photo written to the disk needs `tester.runAsync` too
+  (`settle` in `test/features/catalog_scan/visit_journey_test.dart`).
 - **The bank's spinner** (`CircularProgressIndicator`, also on the account status
   and profile pages) never settles. Pump by hand (twice is usually
   enough) instead of `pumpAndSettle`.

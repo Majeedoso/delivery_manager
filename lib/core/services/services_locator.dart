@@ -130,6 +130,16 @@ import '../../features/catalog/data/repository/catalog_repository_impl.dart';
 import '../../features/catalog/domain/repository/base_catalog_repository.dart';
 import '../../features/catalog/domain/usecases/catalog_usecases.dart';
 import '../../features/catalog/presentation/controller/catalog_bloc.dart';
+import '../../features/catalog_scan/data/datasource/catalog_database.dart';
+import '../../features/catalog_scan/data/datasource/catalog_review_remote_data_source.dart';
+import '../../features/catalog_scan/data/datasource/catalog_scan_remote_data_source.dart';
+import '../../features/catalog_scan/data/repository/catalog_review_repository_impl.dart';
+import '../../features/catalog_scan/data/repository/catalog_scan_repository_impl.dart';
+import '../../features/catalog_scan/domain/repository/base_catalog_review_repository.dart';
+import '../../features/catalog_scan/domain/repository/base_catalog_scan_repository.dart';
+import '../../features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
+import '../../features/catalog_scan/presentation/controller/catalog_sync_event.dart';
+import '../../features/catalog_scan/presentation/controller/scan_bloc.dart';
 import '../../features/kinds/data/datasource/kinds_remote_data_source.dart';
 import '../../features/kinds/data/repository/kinds_repository_impl.dart';
 import '../../features/kinds/domain/repository/base_kinds_repository.dart';
@@ -822,6 +832,35 @@ class ServicesLocator {
     sl.registerLazySingleton(() => SaveCatalogProductUseCase(sl()));
     sl.registerFactory(
       () => CatalogBloc(getCatalog: sl(), saveProduct: sl()),
+    );
+
+    // Scan mode: the catalog on the phone, and the checks made in the shops
+    sl.registerLazySingleton(() => CatalogDatabase());
+    sl.registerLazySingleton(
+      () => CatalogScanRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseCatalogScanRepository>(
+      () => CatalogScanRepositoryImpl(
+        database: sl(),
+        remoteDataSource: sl(),
+        userId: () async =>
+            (await sl<BaseAuthLocalDataSource>().getCurrentUser())?.id,
+      ),
+    );
+    // One for the whole app: two would send the same check twice
+    sl.registerLazySingleton(() => CatalogSyncBloc(sl()));
+    sl.registerFactory(
+      () => ScanBloc(
+        repository: sl(),
+        send: () => sl<CatalogSyncBloc>().add(const SendChecksEvent()),
+      ),
+    );
+    // Those checks, read and decided at the office
+    sl.registerLazySingleton(
+      () => CatalogReviewRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseCatalogReviewRepository>(
+      () => CatalogReviewRepositoryImpl(sl()),
     );
 
     // The categories of the shops' products

@@ -21,6 +21,8 @@ import 'package:delivery_manager/features/auth/presentation/screens/account_stat
 import 'package:delivery_manager/features/auth/presentation/screens/login_screen.dart';
 import 'package:delivery_manager/features/auth/presentation/screens/splash_screen.dart';
 import 'package:delivery_manager/features/bank/domain/usecases/get_transactions_usecase.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_state.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_bloc.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_state.dart';
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
@@ -394,6 +396,13 @@ void main() {
         (_) async => const Left(ServerFailure('Server unavailable')),
       );
       registerUseCase<GetConversationsUseCase>(conversations);
+      final checks = MockCatalogSyncBloc();
+      whenListen(
+        checks,
+        const Stream<CatalogSyncState>.empty(),
+        initialState: const CatalogSyncState(),
+      );
+      registerService<CatalogSyncBloc>(checks);
       await startTheDay(tester, account);
 
       verify(() => auth.add(any(that: isA<CheckAuthStatusEvent>()))).called(1);

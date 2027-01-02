@@ -56,6 +56,15 @@ import 'package:delivery_manager/features/catalog/domain/usecases/catalog_usecas
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_review.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_review_repository.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_scan_repository.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_event.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_state.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/scan_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/scan_event.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/scan_state.dart';
 import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/kinds/domain/usecases/kinds_usecases.dart';
 import 'package:delivery_manager/features/menu/domain/entities/menu.dart';
@@ -301,6 +310,11 @@ class MockGetOrderDetailsUseCase extends Mock
 class MockCatalogBloc extends MockBloc<CatalogEvent, CatalogState>
     implements CatalogBloc {}
 
+class MockScanBloc extends MockBloc<ScanEvent, ScanState> implements ScanBloc {}
+
+class MockCatalogSyncBloc extends MockBloc<CatalogSyncEvent, CatalogSyncState>
+    implements CatalogSyncBloc {}
+
 class MockGetCatalogUseCase extends Mock implements GetCatalogUseCase {}
 
 class MockSaveCatalogProductUseCase extends Mock
@@ -475,6 +489,14 @@ class MockDashboardRepository extends Mock implements BaseDashboardRepository {}
 class MockDashboardRemoteDataSource extends Mock
     implements BaseDashboardRemoteDataSource {}
 
+// ----------------------------------------------------- Catalog in the shops
+
+class MockCatalogScanRepository extends Mock
+    implements BaseCatalogScanRepository {}
+
+class MockCatalogReviewRepository extends Mock
+    implements BaseCatalogReviewRepository {}
+
 // ----------------------------------------------------------------- Bank
 
 class MockBankRepository extends Mock implements BaseBankRepository {}
@@ -603,6 +625,8 @@ void registerFallbacks() {
   registerFallbackValue(_AnyOrdersEvent());
   registerFallbackValue(const OrdersQuery());
   registerFallbackValue(_AnyCatalogEvent());
+  registerFallbackValue(const OpenScanEvent());
+  registerFallbackValue(const SendChecksEvent());
   registerFallbackValue(const CatalogQuery());
   registerFallbackValue(
     const CatalogDraft(name: '', unit: SaleUnit.piece, storeCategoryId: 0),
@@ -630,6 +654,7 @@ void registerFallbacks() {
     const DishTicks(restaurantId: 0, dishId: 0, ticks: {}),
   );
   registerFallbackValue((restaurantId: 0, id: null as int?, name: ''));
+  registerFallbackValue(const ChecksQuery());
   registerFallbackValue(_AnyCampaignsEvent());
   registerFallbackValue(const CampaignsQuery());
   registerFallbackValue(const CampaignDraft(name: '', oncePerCustomer: true));

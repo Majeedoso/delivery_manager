@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:delivery_manager/core/error/failure.dart';
+import 'package:delivery_manager/core/utils/barcode.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/domain/usecases/catalog_usecases.dart';
 import 'package:delivery_manager/features/menu/domain/usecases/menu_usecases.dart';
@@ -72,8 +73,9 @@ class ProductFormBloc extends Bloc<ProductFormEvent, ProductFormState> {
     emit(
       result.fold((_) => const ProductFormState(), (page) {
         // (a name can hold these digits too)
+        final barcode = cleanBarcode(event.barcode) ?? event.barcode;
         final found = page.products
-            .where((product) => product.barcode == event.barcode)
+            .where((product) => product.barcode == barcode)
             .firstOrNull;
         return ProductFormState(found: found, isUnknownBarcode: found == null);
       }),

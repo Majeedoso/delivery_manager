@@ -207,6 +207,51 @@ void main() {
       ],
     );
 
+    for (final (why, query, after) in const [
+      (
+        'taken off, it leaves the verified ones',
+        CatalogQuery(),
+        CatalogProduct(
+          id: 2,
+          name: 'Semoule',
+          unit: SaleUnit.kg,
+          status: ProductStatus.removed,
+        ),
+      ),
+      (
+        'with its photo, it leaves those without one',
+        CatalogQuery(missing: ProductLack.photo),
+        CatalogProduct(
+          id: 2,
+          name: 'Semoule',
+          unit: SaleUnit.kg,
+          imageUrl: 'http://test.local/storage/catalog/semoule.jpg',
+        ),
+      ),
+    ]) {
+      blocTest<CatalogBloc, CatalogState>(
+        '$why: the list is read again',
+        setUp: () => when(
+          () => getCatalog(query),
+        ).thenAnswer((_) async => Right(pageOf([1]))),
+        build: build,
+        seed: () => CatalogState(
+          query: query,
+          status: CatalogStatus.loaded,
+          products: [product(1), product(2)],
+        ),
+        act: (bloc) => bloc.add(CatalogProductSavedEvent(after)),
+        expect: () => [
+          CatalogState(query: query),
+          CatalogState(
+            query: query,
+            status: CatalogStatus.loaded,
+            products: [product(1)],
+          ),
+        ],
+      );
+    }
+
     blocTest<CatalogBloc, CatalogState>(
       'on the whole list it stays in its place, and so does one that kept its '
       'category',

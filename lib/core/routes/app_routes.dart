@@ -108,11 +108,24 @@ class AppRoutes {
   static const String campaign = '/campaign';
   static const String couponResults = '/coupon-results';
 
-  // The catalog the shops choose their products from; a product's form
+  // The catalog the shops choose their products from (arguments: the
+  // CatalogQuery it opens on, none for the verified ones); a product's form
   // (arguments: ({CatalogProduct? product, List<StoreCategory> categories}),
   // no product for a new one), which pops the product saved
   static const String catalog = '/catalog';
   static const String catalogProduct = '/catalog-product';
+
+  // Those products checked in the shops, with or without internet
+  static const String scan = '/scan';
+
+  // What was said there: the checks (arguments: ({ChecksQuery query, String?
+  // of}): those that wait for a manager, a product's history...), one of them
+  // (({CatalogCheck check, List<StoreCategory> categories})), which pops true
+  // once decided, the visits, how far the work is
+  static const String catalogChecks = '/catalog-checks';
+  static const String catalogCheck = '/catalog-check';
+  static const String catalogVisits = '/catalog-visits';
+  static const String catalogProgress = '/catalog-progress';
 
   // The categories of the shops' products; a category's form (arguments:
   // ({StoreCategory? category, List<Kind> kinds}), no category for a new

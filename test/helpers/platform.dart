@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:delivery_manager/core/services/connectivity_service.dart';
 import 'package:delivery_manager/core/services/notification_service.dart';
 import 'package:delivery_manager/features/auth/data/datasource/token_local_data_source.dart';
+import 'package:flutter/material.dart' show ColoredBox, Colors, Widget;
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -12,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:image_cropper_platform_interface/image_cropper_platform_interface.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler_platform_interface/permission_handler_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -43,6 +46,7 @@ late FakeClipboard clipboard;
 late FakeImagePicker imagePicker;
 late FakeLocalNotifications localNotifications;
 late FakeImageCropper imageCropper;
+late FakeScanner scanner;
 
 /// The share sheet: one for all the tests of a file, emptied before each,
 /// since `SharePlus.instance` keeps the first it finds.
@@ -74,6 +78,8 @@ Future<void> installPlatformFakes() async {
       FakeLocalNotifications();
   ImagePickerPlatform.instance = imagePicker = FakeImagePicker();
   ImageCropperPlatform.instance = imageCropper = FakeImageCropper();
+  MobileScannerPlatform.instance = scanner = FakeScanner();
+  MobileScannerController.resetPlatformSessionOwner();
   SharePlatform.instance = shareSheet
     ..shared.clear()
     ..error = null;
@@ -451,6 +457,90 @@ class FakeImageCropper extends ImageCropperPlatform
     format = compressFormat;
     return cancels ? null : CroppedFile(sourcePath);
   }
+}
+
+/// The camera that reads barcodes (Scan mode): [sees] is what is put in front
+/// of it.
+class FakeScanner extends MobileScannerPlatform {
+  final _pictures = StreamController<BarcodeCapture?>.broadcast();
+  final _torch = StreamController<TorchState>.broadcast();
+
+  bool isRunning = false;
+  int starts = 0;
+  bool hasTorch = true;
+  bool isTorchOn = false;
+
+  /// The part of the picture it reads, each side from 0 to 1.
+  Rect? window;
+
+  /// What opening it fails with.
+  MobileScannerErrorCode? error;
+
+  /// A picture of 720 by 1280 that shows each barcode, with its format and
+  /// how far down it is.
+  void sees(List<(String, BarcodeFormat, double)> codes) => _pictures.add(
+    BarcodeCapture(
+      size: const Size(720, 1280),
+      barcodes: [
+        for (final (digits, format, y) in codes)
+          Barcode(
+            rawValue: digits,
+            format: format,
+            corners: [
+              Offset(260, y - 50),
+              Offset(460, y - 50),
+              Offset(460, y + 50),
+              Offset(260, y + 50),
+            ],
+          ),
+      ],
+    ),
+  );
+
+  @override
+  Stream<BarcodeCapture?> get barcodesStream =>
+      _pictures.stream.where((_) => isRunning);
+
+  @override
+  Stream<TorchState> get torchStateStream => _torch.stream;
+
+  @override
+  Stream<double> get zoomScaleStateStream => const Stream.empty();
+
+  @override
+  Widget buildCameraView() => const ColoredBox(color: Colors.black);
+
+  @override
+  Future<MobileScannerViewAttributes> start(StartOptions startOptions) async {
+    starts++;
+    if (error case final error?) throw MobileScannerException(errorCode: error);
+    isRunning = true;
+    isTorchOn = startOptions.torchEnabled;
+    return MobileScannerViewAttributes(
+      cameraDirection: CameraFacing.back,
+      currentTorchMode: !hasTorch
+          ? TorchState.unavailable
+          : isTorchOn
+          ? TorchState.on
+          : TorchState.off,
+      size: const Size(720, 1280),
+    );
+  }
+
+  @override
+  Future<void> stop() async => isRunning = isTorchOn = false;
+
+  @override
+  Future<void> dispose() => stop();
+
+  @override
+  Future<void> toggleTorch() async {
+    isTorchOn = !isTorchOn;
+    _torch.add(isTorchOn ? TorchState.on : TorchState.off);
+  }
+
+  @override
+  Future<void> updateScanWindow(Rect? window) async => this.window = window;
 }
 
 /// Secure storage on a phone whose Android keystore is corrupted: every read,

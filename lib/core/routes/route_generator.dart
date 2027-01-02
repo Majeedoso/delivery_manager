@@ -83,6 +83,18 @@ import 'package:delivery_manager/features/catalog/domain/entities/catalog_produc
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_review.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/repository/base_catalog_review_repository.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/paged_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/progress_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/review_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/scan_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/catalog_check_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/catalog_checks_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/catalog_progress_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/catalog_visits_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/screens/scan_screen.dart';
 import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
 import 'package:delivery_manager/features/kinds/presentation/screens/kind_screen.dart';
@@ -584,7 +596,11 @@ class RouteGenerator {
           BlocProvider(create: (context) => sl<CatalogBloc>()),
           BlocProvider(create: (context) => sl<StoreCategoriesBloc>()),
         ],
-        child: const CatalogScreen(),
+        child: CatalogScreen(
+          query:
+              ModalRoute.of(context)?.settings.arguments as CatalogQuery? ??
+              const CatalogQuery(),
+        ),
       ),
       AppRoutes.catalogProduct: (context) {
         final given =
@@ -605,6 +621,63 @@ class RouteGenerator {
           ),
         );
       },
+      // Those products checked in the shops
+      AppRoutes.scan: (context) => MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => sl<ScanBloc>()),
+          // The app's own, which goes on once the page is closed
+          BlocProvider.value(value: sl<CatalogSyncBloc>()),
+        ],
+        child: const ScanScreen(),
+      ),
+      // What was said of them there, read at the office
+      AppRoutes.catalogChecks: (context) {
+        final given =
+            ModalRoute.of(context)?.settings.arguments
+                as ({ChecksQuery query, String? of})?;
+        final query = given?.query ?? const ChecksQuery();
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              // (read with the categories, not once they are here)
+              lazy: false,
+              create: (context) => PagedBloc<CatalogCheck>(
+                (page) =>
+                    sl<BaseCatalogReviewRepository>().getChecks(query, page),
+              )..add(const LoadRowsEvent()),
+            ),
+            BlocProvider(
+              create: (context) =>
+                  sl<StoreCategoriesBloc>()
+                    ..add(const LoadStoreCategoriesEvent()),
+            ),
+          ],
+          child: CatalogChecksScreen(query: query, of: given?.of),
+        );
+      },
+      AppRoutes.catalogCheck: (context) {
+        final given =
+            ModalRoute.of(context)!.settings.arguments!
+                as ({CatalogCheck check, List<StoreCategory> categories});
+        return BlocProvider(
+          create: (context) => ReviewBloc(sl(), id: given.check.id),
+          child: CatalogCheckScreen(
+            check: given.check,
+            categories: given.categories,
+          ),
+        );
+      },
+      AppRoutes.catalogVisits: (context) => BlocProvider(
+        create: (context) => PagedBloc<PastVisit>(
+          (page) => sl<BaseCatalogReviewRepository>().getVisits(page),
+        )..add(const LoadRowsEvent()),
+        child: const CatalogVisitsScreen(),
+      ),
+      AppRoutes.catalogProgress: (context) => BlocProvider(
+        create: (context) =>
+            ProgressBloc(sl())..add(const LoadProgressEvent()),
+        child: const CatalogProgressScreen(),
+      ),
       // The categories of the shops' products; a category's form
       AppRoutes.storeCategories: (context) => BlocProvider(
         create: (context) => sl<StoreCategoriesBloc>(),

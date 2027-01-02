@@ -53,6 +53,10 @@ dependencies:
   image_picker: ^1.0.7
   image_cropper: ^13.0.0
 
+  # Scan mode: a camera that reads barcode after barcode, and the phone's own copy of the catalog
+  mobile_scanner: ^7.5.1
+  sqflite: ^2.4.8
+
   # A campaign's codes sent as a file. 13 needs win32 6, which package_info_plus and device_info_plus refuse
   share_plus: ^12.0.2
 
@@ -94,6 +98,8 @@ dev_dependencies:
   image_picker_platform_interface: ^2.11.1
   image_cropper_platform_interface: ^9.0.0
   share_plus_platform_interface: ^6.1.0
+  # The phone's database, played on the PC
+  sqflite_common_ffi: ^2.4.8
 
 flutter:
   generate: true

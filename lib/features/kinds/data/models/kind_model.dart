@@ -20,6 +20,7 @@ class KindModel extends Kind {
     isStore: json['store_type'] == 'store',
     imageUrl: json['image_url'] as String,
     isActive: json['is_active'] as bool,
-    placesCount: json['places_count'] as int,
+    // (a phone that scans gets no count)
+    placesCount: json['places_count'] as int? ?? 0,
   );
 }

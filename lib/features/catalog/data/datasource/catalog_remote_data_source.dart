@@ -28,6 +28,10 @@ class CatalogRemoteDataSource implements BaseCatalogRemoteDataSource {
           'page': query.page,
           'per_page': 10,
           if (query.search.isNotEmpty) 'search': query.search,
+          if (query.status != ProductStatus.verified)
+            'status': query.status?.key ?? 'all',
+          'missing': ?query.missing?.name,
+          'source': ?query.source,
           if (query.categoryId case final id?)
             'store_category_id': id == CatalogQuery.withoutCategory
                 ? 'none'
@@ -45,18 +49,25 @@ class CatalogRemoteDataSource implements BaseCatalogRemoteDataSource {
 
   @override
   Future<CatalogProductModel> saveProduct(CatalogDraft draft) async {
-    final id = draft.id;
+    final id = draft.shown?.id;
     final photo = draft.photo;
     final path = id == null
         ? ApiConstance.managerCatalogPath
         : ApiConstance.managerCatalogProductPath(id);
     final fields = <String, dynamic>{
+      'status': draft.status.key,
+      'removal': ?draft.removal?.key,
       'name': draft.name,
+      'brand': draft.brand,
+      'size': draft.size,
+      'name_ar': draft.nameAr,
       'unit': draft.unit.name,
       'weight_grams': draft.weightGrams ?? '',
       'barcode': draft.barcode,
-      'store_category_id': draft.storeCategoryId,
+      'store_category_id': draft.storeCategoryId ?? '',
       if (draft.withoutPhoto) 'image': '',
+      if (draft.shown case final shown?)
+        'seen': CatalogProductModel.seen(shown),
     };
     try {
       final Response response;

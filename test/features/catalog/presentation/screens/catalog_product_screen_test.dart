@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/features/catalog/domain/entities/catalog_product.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_bloc.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_event.dart';
 import 'package:delivery_manager/features/catalog/presentation/controller/catalog_state.dart';
 import 'package:delivery_manager/features/catalog/presentation/screens/catalog_product_screen.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_review.dart';
 import 'package:delivery_manager/features/kinds/data/models/kind_model.dart';
 import 'package:delivery_manager/features/kinds/domain/entities/kind.dart';
 import 'package:delivery_manager/features/store_categories/domain/entities/store_category.dart';
@@ -24,12 +26,14 @@ import '../../../../helpers/locator.dart';
 import '../../../../helpers/platform.dart';
 import '../../../../helpers/pump.dart';
 import '../../../../helpers/readable.dart';
+import '../../../../helpers/routes.dart';
 
 /// The form that adds a product to the shops' catalog or edits one (the
 /// owner's ask, 2026-12-23: "like taking picture or choosing a picture from
 /// gallery, and adding the name and barcode"): a photo, a name, a category,
 /// among those of a kind of shops, how it is sold and a barcode, typed or
-/// scanned (2026-12-27); never a price.
+/// scanned (2026-12-27); never a price. Since the plan of 2027-01-02 also its
+/// brand, its size, its Arabic name and where it stands.
 void main() {
   late MockCatalogBloc catalog;
   late StreamController<CatalogState> states;
@@ -39,9 +43,25 @@ void main() {
     id: 4,
     name: 'Semoule fine',
     unit: SaleUnit.kg,
-    barcode: '6130012345676',
+    barcode: '6130012345678',
     imageUrl: 'http://test.local/storage/catalog/semoule.jpg',
     storeCategoryId: 1,
+  );
+
+  /// As one came from Open Food Facts: nobody has compared it yet.
+  final cola = CatalogProduct(
+    id: 8,
+    status: ProductStatus.imported,
+    name: 'Cola',
+    brand: 'Amazone',
+    size: '1 L',
+    unit: SaleUnit.piece,
+    weightGrams: 1000,
+    barcode: '6134318001610',
+    imageUrl: 'http://test.local/storage/catalog/off/6134318001610.jpg',
+    storeCategoryId: 14,
+    source: 'openfoodfacts',
+    verifiedAt: DateTime(2027, 1, 12, 9),
   );
   const categories = [
     StoreCategory(
@@ -105,6 +125,7 @@ void main() {
   /// Opens the form over a page, and returns what it will close with.
   Future<Future<Object?>> open(
     WidgetTester tester, {
+    RouteLog? routes,
     CatalogProduct? product,
     List<StoreCategory> categories = categories,
     List<Kind> kinds = const [],
@@ -128,13 +149,19 @@ void main() {
     ),
     locale: locale,
     themeMode: themeMode,
+    routes: routes,
   );
 
   final name = find.byKey(const ValueKey('catalogProduct.name'));
   final barcode = find.byKey(const ValueKey('catalogProduct.barcode'));
   final weight = find.byKey(const ValueKey('catalogProduct.weight'));
+  final brand = find.byKey(const ValueKey('catalogProduct.brand'));
+  final size = find.byKey(const ValueKey('catalogProduct.size'));
+  final nameAr = find.byKey(const ValueKey('catalogProduct.nameAr'));
 
   Future<void> tapText(WidgetTester tester, String text) async {
+    // What was just typed scrolls into sight first
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text(text));
     await tester.pumpAndSettle();
     await tester.tap(find.text(text));
@@ -143,6 +170,7 @@ void main() {
 
   Future<void> openList(WidgetTester tester, String list) async {
     final field = find.byKey(ValueKey('catalogProduct.$list'));
+    await tester.pumpAndSettle();
     await tester.ensureVisible(field);
     await tester.pumpAndSettle();
     await tester.tap(field);
@@ -224,7 +252,7 @@ void main() {
       await tester.enterText(name, 'Semoule');
       await chooseCategory(tester, 'Flour & semolina');
       await tapText(tester, en.soldByWeight);
-      await tester.enterText(barcode, '6 130012 345676');
+      await tester.enterText(barcode, '6 130012 345678');
       await tapText(tester, en.save);
 
       expect(
@@ -232,7 +260,7 @@ void main() {
         const CatalogDraft(
           name: 'Semoule',
           unit: SaleUnit.kg,
-          barcode: '6130012345676',
+          barcode: '6130012345678',
           storeCategoryId: 1,
         ),
       );
@@ -343,7 +371,7 @@ void main() {
   ) async {
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('delivery/barcode'),
-      (_) async => '6130012345676',
+      (_) async => '6130012345678',
     );
     await open(tester);
     await tester.enterText(barcode, '12');
@@ -356,7 +384,277 @@ void main() {
     await tester.enterText(name, 'Levure');
     await chooseCategory(tester, 'Flour & semolina');
     await tapText(tester, en.save);
-    expect(sent().barcode, '6130012345676');
+    expect(sent().barcode, '6130012345678');
+  });
+
+  testWidgets('a barcode mistyped, or one a shop prints for itself, is not '
+      'sent, and it says why', (tester) async {
+    await open(tester);
+    await tester.enterText(name, 'Levure');
+    await chooseCategory(tester, 'Flour & semolina');
+    for (final (typed, why) in [
+      ('6130012345676', en.barcodeNotRight),
+      ('613', en.barcodeNotRight),
+      ('2000000000015', en.barcodeOfOneShop),
+    ]) {
+      await tester.enterText(barcode, typed);
+      await tapText(tester, en.save);
+      expect(find.text(why), findsOneWidget, reason: typed);
+    }
+    verifyNever(() => catalog.add(any()));
+
+    // A short one of America is kept whole
+    await tester.enterText(barcode, '06543217');
+    await tapText(tester, en.save);
+    expect(sent().barcode, '065100004327');
+  });
+
+  group('what the package says', () {
+    testWidgets('the brand, the size and the Arabic name are sent, and the '
+        'line customers will read is shown', (tester) async {
+      await open(tester);
+      await tester.enterText(name, 'Cola');
+      await tester.enterText(brand, ' Amazone ');
+      await tester.enterText(size, '1l');
+      await tester.enterText(nameAr, 'كولا');
+      await tester.pump();
+      expect(
+        find.text(en.customersWillRead('Cola Amazone 1 L')),
+        findsOneWidget,
+      );
+      await chooseCategory(tester, 'Pasta, rice & pulses');
+      await tapText(tester, en.save);
+
+      expect(
+        sent(),
+        const CatalogDraft(
+          name: 'Cola',
+          brand: 'Amazone',
+          size: '1 L',
+          nameAr: 'كولا',
+          unit: SaleUnit.piece,
+          weightGrams: 1000,
+          storeCategoryId: 14,
+        ),
+      );
+    });
+
+    testWidgets('the size fills in the weight, until another one is typed', (
+      tester,
+    ) async {
+      await open(tester, product: cola);
+      await tester.enterText(size, '6 x 33 cl');
+      await tapText(tester, en.save);
+      expect(sent().weightGrams, 1980);
+
+      await tester.enterText(weight, '2.1');
+      await tester.enterText(size, '2 L');
+      await tapText(tester, en.save);
+      final draft = sent();
+      expect((draft.size, draft.weightGrams), ('2 L', 2100));
+    });
+
+    testWidgets('under what was changed, it says what was there before', (
+      tester,
+    ) async {
+      await open(tester, product: cola);
+      expect(find.textContaining('Before'), findsNothing);
+
+      await tester.enterText(name, 'Cola zéro');
+      await tester.enterText(brand, '');
+      await tester.enterText(size, '2 L');
+      await tester.enterText(barcode, '');
+      await tester.enterText(nameAr, 'كولا');
+      await chooseCategory(tester, 'Flour & semolina');
+      for (final before in [
+        'Cola',
+        'Amazone',
+        '1 L',
+        'Pasta, rice & pulses',
+        '1 kg',
+        '6134318001610',
+      ]) {
+        expect(find.text(en.valueBefore(before)), findsOneWidget);
+      }
+      expect(find.textContaining('Before'), findsNWidgets(6));
+    });
+  });
+
+  group('where it stands', () {
+    Finder chip(String label) => find.widgetWithText(ChoiceChip, label);
+
+    List<String> offered(WidgetTester tester) => [
+      for (final chip in tester.widgetList<ChoiceChip>(find.byType(ChoiceChip)))
+        (chip.label as Text).data!,
+    ];
+
+    String chosen(WidgetTester tester) => [
+      for (final chip in tester.widgetList<ChoiceChip>(find.byType(ChoiceChip)))
+        if (chip.selected) (chip.label as Text).data!,
+    ].single;
+
+    testWidgets('a new one is verified at once, or to be finished', (
+      tester,
+    ) async {
+      await open(tester);
+
+      expect(offered(tester), [en.productVerified, en.productToFinish]);
+      expect(chosen(tester), en.productVerified);
+    });
+
+    testWidgets('one nobody has compared stays so, until the manager says '
+        'otherwise', (tester) async {
+      await open(tester, product: cola);
+      expect(offered(tester), [
+        en.productNotVerified,
+        en.productVerified,
+        en.productToFinish,
+        en.productRemoved,
+      ]);
+      await tester.enterText(name, 'Cola zéro');
+      await tapText(tester, en.save);
+      expect(sent().status, ProductStatus.imported);
+
+      await tapText(tester, en.productVerified);
+      await tapText(tester, en.save);
+      expect(sent().status, ProductStatus.verified);
+    });
+
+    testWidgets('one to finish is opened to be verified, and left at once '
+        'untouched', (tester) async {
+      final closed = await open(
+        tester,
+        product: const CatalogProduct(
+          id: 9,
+          status: ProductStatus.toFinish,
+          name: '',
+          unit: SaleUnit.piece,
+          barcode: '6134318001610',
+        ),
+      );
+      expect(chosen(tester), en.productVerified);
+
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(await closed, isNull);
+    });
+
+    testWidgets('put aside, its barcode is enough: no name, no category, no '
+        'weight', (tester) async {
+      publicSettings.values['weight_limit_enabled'] = true;
+      await open(tester);
+      await tapText(tester, en.productToFinish);
+      await tapText(tester, en.save);
+      expect(find.text(en.productNameRequired), findsOneWidget);
+      verifyNever(() => catalog.add(any()));
+
+      await tester.enterText(barcode, '6134318001610');
+      await tapText(tester, en.save);
+      expect(
+        sent(),
+        const CatalogDraft(
+          status: ProductStatus.toFinish,
+          name: '',
+          unit: SaleUnit.piece,
+          barcode: '6134318001610',
+        ),
+      );
+    });
+
+    testWidgets('taken off, it asks why', (tester) async {
+      await open(tester, product: semolina);
+      expect(chip(en.removalNotSold), findsNothing);
+      await tapText(tester, en.productRemoved);
+      await tapText(tester, en.save);
+      expect(find.text(en.removalRequired), findsOneWidget);
+      verifyNever(() => catalog.add(any()));
+
+      await tapText(tester, en.removalNotSold);
+      await tapText(tester, en.save);
+      final draft = sent();
+      expect(
+        (draft.status, draft.removal),
+        (ProductStatus.removed, ProductRemoval.notSold),
+      );
+
+      // Kept after all: the reason goes too
+      await tapText(tester, en.productVerified);
+      await tapText(tester, en.save);
+      expect(sent().removal, isNull);
+    });
+
+    testWidgets('one already taken off is corrected without saying why again', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        product: const CatalogProduct(
+          id: 9,
+          status: ProductStatus.removed,
+          name: 'Levure',
+          unit: SaleUnit.piece,
+        ),
+      );
+      expect(chip(en.removalNotSold), findsNothing);
+      await tester.enterText(name, 'Levure sèche');
+      await tapText(tester, en.save);
+
+      expect(sent().status, ProductStatus.removed);
+    });
+
+    testWidgets('where it comes from, and when it was verified', (
+      tester,
+    ) async {
+      await open(tester, product: cola);
+
+      expect(
+        find.text(en.productSource('Open Food Facts')),
+        findsOneWidget,
+      );
+      expect(find.text(en.verifiedOn('Jan 12, 2027')), findsOneWidget);
+      expect(find.text(en.officePhotoOnly), findsOneWidget);
+
+      // Ours now
+      await tester.ensureVisible(find.text(en.remove));
+      await tapText(tester, en.remove);
+      expect(find.text(en.officePhotoOnly), findsNothing);
+    });
+
+    testWidgets('a product typed here says no source', (tester) async {
+      await open(tester, product: semolina);
+
+      expect(find.textContaining('Source'), findsNothing);
+      expect(find.textContaining('Verified on'), findsNothing);
+      expect(find.text(en.officePhotoOnly), findsNothing);
+    });
+  });
+
+  testWidgets('its history is one tap away', (tester) async {
+    final routes = RouteLog();
+    await open(tester, product: cola, categories: categories, routes: routes);
+
+    await tester.tap(find.byTooltip(en.productHistory));
+    await tester.pumpAndSettle();
+    expect(routes.last.name, AppRoutes.catalogChecks);
+    expect(routes.last.arguments, (
+      query: const ChecksQuery(productId: 8),
+      of: 'Cola Amazone 1 L',
+    ));
+  });
+
+  testWidgets('a new product has no history yet', (tester) async {
+    await open(tester, categories: categories);
+    expect(find.text(en.addProduct), findsOneWidget);
+    expect(find.byTooltip(en.productHistory), findsNothing);
+  });
+
+  testWidgets('what stops the product from being saved is brought into sight', (
+    tester,
+  ) async {
+    await open(tester);
+    await tapText(tester, en.save);
+
+    expect(find.text(en.productNameRequired).hitTestable(), findsOneWidget);
   });
 
   group('the photo', () {
@@ -461,7 +759,7 @@ void main() {
       await open(tester, product: semolina);
       expect(find.text(en.editProduct), findsOneWidget);
       expect(find.text('Semoule fine'), findsOneWidget);
-      expect(find.text('6130012345676'), findsOneWidget);
+      expect(find.text('6130012345678'), findsOneWidget);
 
       await tester.enterText(name, 'Semoule extra');
       await tester.enterText(barcode, '');
@@ -470,7 +768,7 @@ void main() {
       expect(
         sent(),
         const CatalogDraft(
-          id: 4,
+          shown: semolina,
           name: 'Semoule extra',
           unit: SaleUnit.kg,
           storeCategoryId: 1,
@@ -577,6 +875,21 @@ void main() {
       expect(find.text('Code-barres déjà pris'), findsOneWidget);
       expect(find.text('Levure'), findsOneWidget);
     });
+
+    testWidgets('refused then left: the page is told to read its list again, '
+        'since someone else may have changed the product', (tester) async {
+      final closed = await open(tester, product: semolina);
+      await tester.enterText(name, 'Semoule extra');
+      states.add(const CatalogState(actionFailure: 'Ouvrez-le à nouveau'));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(en.discard));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CatalogProductScreen), findsNothing);
+      expect(await closed, isTrue);
+    });
   });
 
   group('leaving', () {
@@ -628,7 +941,7 @@ void main() {
   });
 
   testWidgets('can be read in dark mode', (tester) async {
-    await open(tester, product: semolina, themeMode: ThemeMode.dark);
+    await open(tester, product: cola, themeMode: ThemeMode.dark);
 
     expectReadable(tester);
   });
@@ -636,12 +949,18 @@ void main() {
   for (final locale in const [Locale('fr'), Locale('ar')]) {
     testWidgets('fits a phone in ${locale.languageCode}', (tester) async {
       final l10n = lookupAppLocalizations(locale);
-      await open(tester, product: semolina, locale: locale);
+      await open(tester, product: cola, locale: locale);
+      await tester.enterText(size, '2 L');
       await tester.enterText(name, '');
+      await tapText(tester, l10n.productRemoved);
+      await tester.enterText(barcode, '');
       await tapText(tester, l10n.save);
 
       expect(find.text(l10n.productNameRequired), findsOneWidget);
-      expect(find.text(l10n.barcodeHint), findsOneWidget);
+      expect(find.text(l10n.barcodeHint), findsNothing);
+      expect(find.text(l10n.valueBefore('6134318001610')), findsOneWidget);
+      expect(find.text(l10n.removalRequired), findsOneWidget);
+      expectWholeWords(tester);
       await chooseCategory(tester, categories.last.nameIn(locale.languageCode));
       await tester.ensureVisible(find.text(l10n.remove));
       await tester.pumpAndSettle();

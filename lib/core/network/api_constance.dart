@@ -100,6 +100,15 @@ class ApiConstance {
   static const String managerCatalogPath = "/manager/catalog-products";
   static String managerCatalogProductPath(int id) =>
       "/manager/catalog-products/$id";
+  // The same catalog checked in the shops with a scanner: the copy a phone
+  // keeps, its checks (the history too), its visits, how far the work is
+  static const String catalogSyncPath = "/catalog/sync";
+  static const String catalogChecksPath = "/catalog/checks";
+  static String catalogCheckDecisionPath(int id) =>
+      "/catalog/checks/$id/decision";
+  static const String catalogVisitsPath = "/catalog/visits";
+  static String catalogVisitPath(String uuid) => "/catalog/visits/$uuid";
+  static const String catalogProgressPath = "/catalog/progress";
   // The categories of the shops' products
   static const String managerStoreCategoriesPath = "/manager/store-categories";
   static const String managerStoreCategoriesOrderPath =

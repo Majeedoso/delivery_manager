@@ -5,8 +5,12 @@ import 'package:delivery_manager/features/auth/domain/entities/user.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_event.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_state.dart';
+import 'package:delivery_manager/features/catalog_scan/domain/entities/catalog_scan.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_bloc.dart';
+import 'package:delivery_manager/features/catalog_scan/presentation/controller/catalog_sync_state.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_bloc.dart';
 import 'package:delivery_manager/features/countdown/presentation/controller/countdown_state.dart';
+import 'package:delivery_manager/core/services/services_locator.dart';
 import 'package:delivery_manager/features/profile/presentation/screens/profile_screen.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +44,19 @@ void main() {
 
   setUpAll(registerFallbacks);
 
+  /// The checks made in shops that the phone still holds.
+  void checks(Outbox outbox) {
+    final sync = MockCatalogSyncBloc();
+    whenListen(
+      sync,
+      const Stream<CatalogSyncState>.empty(),
+      initialState: CatalogSyncState(outbox: outbox),
+    );
+    sl.allowReassignment = true;
+    registerService<CatalogSyncBloc>(sync);
+    sl.allowReassignment = false;
+  }
+
   setUp(() async {
     auth = MockAuthBloc();
     countdown = MockCountdownBloc();
@@ -52,6 +69,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
     registerService<SharedPreferences>(prefs);
+    checks(const Outbox());
   });
 
   Future<void> pump(
@@ -246,6 +264,22 @@ void main() {
 
     verify(() => auth.add(any(that: isA<LogoutEvent>()))).called(1);
     expect(routes.last.name, AppRoutes.login);
+  });
+
+  // The owner's plan, 2027-01-02: no work lost
+  testWidgets('logging out says how many checks made in shops are not sent '
+      'yet', (tester) async {
+    checks(
+      const Outbox(
+        waiting: 11,
+        refused: [RefusedCheck(uuid: 'a', label: 'Cola', reason: 'No')],
+      ),
+    );
+    await pump(tester);
+    await tapAction(tester, en.logout);
+
+    expect(find.text(en.areYouSureLogout), findsOneWidget);
+    expect(find.text(en.checksStayOnPhone(12)), findsOneWidget);
   });
 
   for (final locale in const [Locale('fr'), Locale('ar')]) {

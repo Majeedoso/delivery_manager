@@ -4169,9 +4169,9 @@
   "@searchCatalog": {
     "description": "The catalog's search box"
   },
-  "catalogEmpty": "The catalog is empty",
+  "catalogEmpty": "No verified product yet",
   "@catalogEmpty": {
-    "description": "No product in the catalog yet"
+    "description": "No product of the catalog is verified yet"
   },
   "catalogEmptyHint": "Shops choose their products here, and each shop sets its own price. Tap + to add one.",
   "@catalogEmptyHint": {
@@ -5545,5 +5545,544 @@
   "operators": "Operators",
   "@operators": {
     "description": "Choosing a person to write to: the operators alone"
+  },
+  "productVerified": "Verified",
+  "@productVerified": {
+    "description": "A product of the catalog a person has compared with the real one: a filter, its status"
+  },
+  "productNotVerified": "Not verified",
+  "@productNotVerified": {
+    "description": "A product of the catalog that came from a file, and that nobody has compared with the real one"
+  },
+  "productToFinish": "To finish",
+  "@productToFinish": {
+    "description": "A product of the catalog a person has seen, without writing everything yet"
+  },
+  "productRemoved": "Removed",
+  "@productRemoved": {
+    "description": "A product taken off the catalog"
+  },
+  "withoutPhoto": "No photo",
+  "@withoutPhoto": {
+    "description": "The catalog's filter: the products without a photo of our own"
+  },
+  "withoutBrand": "No brand",
+  "@withoutBrand": {
+    "description": "The catalog's filter: the products without a brand"
+  },
+  "withoutSize": "No size",
+  "@withoutSize": {
+    "description": "The catalog's filter: the products without a size"
+  },
+  "withoutName": "Without a name",
+  "@withoutName": {
+    "description": "In the place of a product's name nobody has written yet"
+  },
+  "productNameHint": "As printed on the package",
+  "@productNameHint": {
+    "description": "Under the name's field in the product's form"
+  },
+  "brandOptional": "Brand (optional)",
+  "@brandOptional": {
+    "description": "The brand's field in the product's form"
+  },
+  "sizeOptional": "Size (optional)",
+  "@sizeOptional": {
+    "description": "The field of a package's size, 500 g or 6 x 33 cl, in the product's form"
+  },
+  "nameInArabicOptional": "Name in Arabic (optional)",
+  "@nameInArabicOptional": {
+    "description": "A field of the product's form"
+  },
+  "customersWillRead": "Customers will read: {label}",
+  "@customersWillRead": {
+    "description": "Under the size in the product's form: the name, the brand and the size on one line",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "valueBefore": "Before: {value}",
+  "@valueBefore": {
+    "description": "Under a field just changed: what it said",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "officePhotoOnly": "Shops and customers do not see this photo. Take your own.",
+  "@officePhotoOnly": {
+    "description": "Under a photo that came from Open Food Facts, in the product's form"
+  },
+  "barcodeNotRight": "This barcode is not right: check its digits",
+  "@barcodeNotRight": {
+    "description": "Under the barcode's field"
+  },
+  "barcodeOfOneShop": "A shop prints this code for itself: leave the barcode empty",
+  "@barcodeOfOneShop": {
+    "description": "Under the barcode's field: a code a shop's scale prints"
+  },
+  "whyTakeItOff": "Why take it off the catalog?",
+  "@whyTakeItOff": {
+    "description": "Over the reasons, for a product being taken off the catalog"
+  },
+  "removalWrong": "Wrong record",
+  "@removalWrong": {
+    "description": "A reason to take a product off the catalog: what is written of it is false"
+  },
+  "removalNotSold": "No longer sold",
+  "@removalNotSold": {
+    "description": "A reason to take a product off the catalog"
+  },
+  "removalDuplicate": "Listed twice",
+  "@removalDuplicate": {
+    "description": "A reason to take a product off the catalog: it is in it twice"
+  },
+  "removalRequired": "Choose a reason",
+  "@removalRequired": {
+    "description": "Under the reasons when none is chosen"
+  },
+  "productSource": "Source: {source}",
+  "@productSource": {
+    "description": "The file a product of the catalog came from",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "stockList": "Stock list",
+  "@stockList": {
+    "description": "A source of the catalog: the manager's own list of products"
+  },
+  "typedByHand": "Typed by hand",
+  "@typedByHand": {
+    "description": "A source of the catalog: the products a person typed"
+  },
+  "verifiedOn": "Verified on {day}",
+  "@verifiedOn": {
+    "description": "The day a person compared a product of the catalog with the real one",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "scan": "Scan",
+  "@scan": {
+    "description": "The page that reads barcodes in a shop, and the button and the door that open it"
+  },
+  "torch": "Torch",
+  "@torch": {
+    "description": "The button that lights the phone's lamp while scanning"
+  },
+  "typeDigits": "Type the digits",
+  "@typeDigits": {
+    "description": "The button and the title of the small window where the digits of a barcode are typed"
+  },
+  "pointAtBarcode": "Point the camera at a barcode",
+  "@pointAtBarcode": {
+    "description": "Under the camera while nothing is read yet"
+  },
+  "tapToScanAgain": "Tap to scan again",
+  "@tapToScanAgain": {
+    "description": "Over the camera, off after a minute without use"
+  },
+  "cameraRefused": "The camera is not allowed. You can type the digits.",
+  "@cameraRefused": {
+    "description": "In place of the camera when its use was refused"
+  },
+  "allowCamera": "Allow the camera",
+  "@allowCamera": {
+    "description": "The button under it"
+  },
+  "cameraUnavailable": "The camera cannot be used now. You can type the digits.",
+  "@cameraUnavailable": {
+    "description": "In place of the camera when it cannot be opened"
+  },
+  "productsChecked": "{count, plural, =0{Nothing checked yet} =1{1 product checked} other{{count} products checked}}",
+  "@productsChecked": {
+    "description": "Scan mode: what was checked during the visit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startVisit": "Start a visit",
+  "@startVisit": {
+    "description": "Scan mode: says in which shop one is, if wanted"
+  },
+  "notInCatalog": "Not in the catalog",
+  "@notInCatalog": {
+    "description": "Scan mode: the barcode is of no product of the catalog"
+  },
+  "shopOwnCode": "A shop prints this code for itself: the catalog does not keep it.",
+  "@shopOwnCode": {
+    "description": "Scan mode: a code like a scale's label was read"
+  },
+  "alreadyChecked": "Already checked",
+  "@alreadyChecked": {
+    "description": "Scan mode: this person checked the product a moment ago"
+  },
+  "itIsRight": "It is right",
+  "@itIsRight": {
+    "description": "Scan mode, a button: what the phone says of the product is what its package says"
+  },
+  "correctProduct": "Correct",
+  "@correctProduct": {
+    "description": "Scan mode, a button (a verb): opens the product's form"
+  },
+  "finishLater": "Finish later",
+  "@finishLater": {
+    "description": "Scan mode, a button: keeps the barcode and a photo, the rest is typed at the office"
+  },
+  "skipProduct": "Skip",
+  "@skipProduct": {
+    "description": "Scan mode, a button: goes on to the next product without saying anything"
+  },
+  "addToCatalog": "Add",
+  "@addToCatalog": {
+    "description": "Scan mode, a button: opens the form of a product that is not in the catalog"
+  },
+  "addWithoutBarcode": "Add without a barcode",
+  "@addWithoutBarcode": {
+    "description": "The same, when the code read is a shop's own"
+  },
+  "notKeptOnPhone": "The phone could not keep it. Free some space, then try again.",
+  "@notKeptOnPhone": {
+    "description": "The phone's storage is full"
+  },
+  "downloadCatalogFirst": "Download the catalog once, with internet. After that, scanning works without it.",
+  "@downloadCatalogFirst": {
+    "description": "Scan mode, the first time"
+  },
+  "download": "Download",
+  "@download": {
+    "description": "The button under it"
+  },
+  "productsReceived": "Products received: {count}",
+  "@productsReceived": {
+    "description": "While the catalog is being downloaded",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sameProductQuestion": "Is it the same product?",
+  "@sameProductQuestion": {
+    "description": "A new product reads like one of the catalog"
+  },
+  "twinInCatalog": "“{product}” is already in the catalog.",
+  "@twinInCatalog": {
+    "description": "Under it",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "twinBarcodeReplaced": "If it is the same, the new barcode replaces {barcode}.",
+  "@twinBarcodeReplaced": {
+    "description": "Under it, when that product has another barcode",
+    "placeholders": {
+      "barcode": {
+        "type": "String"
+      }
+    }
+  },
+  "sameProduct": "The same",
+  "@sameProduct": {
+    "description": "The button that says yes"
+  },
+  "anotherProduct": "Another one",
+  "@anotherProduct": {
+    "description": "The button that says no"
+  },
+  "toSend": "To send",
+  "@toSend": {
+    "description": "The list of the checks made on this phone that the server does not have yet"
+  },
+  "checksToSend": "{count, plural, =0{Everything is sent} =1{1 check to send} other{{count} checks to send}}",
+  "@checksToSend": {
+    "description": "At its top",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refusedByServer": "Refused by the server",
+  "@refusedByServer": {
+    "description": "The checks of that list the server will not take, each with its reason"
+  },
+  "checksInReview": "{count, plural, =1{1 check waits for a decision} other{{count} checks wait for a decision}}",
+  "@checksInReview": {
+    "description": "The checks sent that a manager has to accept",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogUpdatedOn": "Catalog updated: {when}",
+  "@catalogUpdatedOn": {
+    "description": "When the phone last read the catalog's changes",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sendNow": "Send now",
+  "@sendNow": {
+    "description": "The button that sends them"
+  },
+  "signInToSend": "{count, plural, =0{Sign in again to update the catalog.} =1{Sign in again to send 1 check.} other{Sign in again to send {count} checks.}}",
+  "@signInToSend": {
+    "description": "The session has ended",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "serverNotNow": "The server cannot answer now. It will be tried again by itself.",
+  "@serverNotNow": {
+    "description": "The server is busy or down"
+  },
+  "visit": "Visit",
+  "@visit": {
+    "description": "The title of the page where a visit to a shop is started and ended"
+  },
+  "visitPlace": "Shop's name",
+  "@visitPlace": {
+    "description": "The name of the shop visited"
+  },
+  "visitPlaceRequired": "Write the shop's name",
+  "@visitPlaceRequired": {
+    "description": "Under it, when it is empty"
+  },
+  "cityOptional": "City (optional)",
+  "@cityOptional": {
+    "description": "The city of the shop visited"
+  },
+  "addressOptional": "Address (optional)",
+  "@addressOptional": {
+    "description": "Its address"
+  },
+  "noteOptional": "Note (optional)",
+  "@noteOptional": {
+    "description": "A few words"
+  },
+  "finishVisit": "Finish the visit",
+  "@finishVisit": {
+    "description": "The button that ends the visit"
+  },
+  "visitScanned": "Scanned",
+  "@visitScanned": {
+    "description": "The barcodes read during a visit, before their number"
+  },
+  "resultConfirmed": "Right",
+  "@resultConfirmed": {
+    "description": "The products that were right, before their number"
+  },
+  "resultCorrected": "Corrected",
+  "@resultCorrected": {
+    "description": "The products corrected, before their number"
+  },
+  "resultAdded": "Added",
+  "@resultAdded": {
+    "description": "The products added, before their number"
+  },
+  "photosTaken": "Photos taken",
+  "@photosTaken": {
+    "description": "Before their number"
+  },
+  "deleteCheckQuestion": "Delete this check? What you wrote in it is lost.",
+  "@deleteCheckQuestion": {
+    "description": "Asked before a check the server refused is deleted from the phone"
+  },
+  "scanWithoutInternet": "Scan without internet",
+  "@scanWithoutInternet": {
+    "description": "On the start page without internet: opens the scanner on what the phone holds"
+  },
+  "checksStayOnPhone": "{count, plural, =1{1 check is not sent yet. It stays on this phone and goes once you sign in again.} other{{count} checks are not sent yet. They stay on this phone and go once you sign in again.}}",
+  "@checksStayOnPhone": {
+    "description": "Asked before signing out while some checks are not sent yet",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toReview": "To review",
+  "@toReview": {
+    "description": "The checks of the catalog that wait for a manager"
+  },
+  "nothingToReview": "Nothing waits for a decision",
+  "@nothingToReview": {
+    "description": "The list of the checks that wait, when there is none"
+  },
+  "checks": "Checks",
+  "@checks": {
+    "description": "Title of a list of checks of the catalog"
+  },
+  "allChecks": "All the checks",
+  "@allChecks": {
+    "description": "Opens the list of all the checks made"
+  },
+  "noChecks": "No check yet",
+  "@noChecks": {
+    "description": "A list of checks with none"
+  },
+  "oneCheck": "Check",
+  "@oneCheck": {
+    "description": "Title of the page of one check"
+  },
+  "productHistory": "History",
+  "@productHistory": {
+    "description": "Title of the checks of one product, and the form's button that opens them"
+  },
+  "checkConfirmed": "Confirmed",
+  "@checkConfirmed": {
+    "description": "What one check says of its product: it was right"
+  },
+  "checkCorrected": "Corrected",
+  "@checkCorrected": {
+    "description": "What one check says of its product"
+  },
+  "checkAdded": "Added",
+  "@checkAdded": {
+    "description": "What one check says of its product"
+  },
+  "checkRefused": "Refused",
+  "@checkRefused": {
+    "description": "Beside a check that a manager refused"
+  },
+  "changedMeanwhile": "Someone else changed this product since this check.",
+  "@changedMeanwhile": {
+    "description": "Why a check waits"
+  },
+  "waitsForManager": "This person's checks wait for a manager.",
+  "@waitsForManager": {
+    "description": "Why a check waits"
+  },
+  "catalogSays": "In the catalog: {value}",
+  "@catalogSays": {
+    "description": "Before what the catalog has now, on a check that waits",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSays": "This check: {value}",
+  "@checkSays": {
+    "description": "Before what the person wrote, on a check that waits",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accept": "Accept",
+  "@accept": {
+    "description": "Takes what a check says into the catalog"
+  },
+  "checkTaken": "The catalog is up to date",
+  "@checkTaken": {
+    "description": "Said once a check was accepted"
+  },
+  "checkLeft": "Refused: the catalog stays as it was",
+  "@checkLeft": {
+    "description": "Said once a check was refused"
+  },
+  "notTaken": "Not taken",
+  "@notTaken": {
+    "description": "Beside a field that the manager did not take from a check"
+  },
+  "checkAcceptedBy": "Accepted by {name} · {when}",
+  "@checkAcceptedBy": {
+    "description": "Who accepted a check, and when",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "checkRefusedBy": "Refused by {name} · {when}",
+  "@checkRefusedBy": {
+    "description": "Who refused a check, and when",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "productBrand": "Brand",
+  "@productBrand": {
+    "description": "Name of a field of a product"
+  },
+  "productSize": "Size",
+  "@productSize": {
+    "description": "Name of a field of a product: what its package holds"
+  },
+  "productWeight": "Weight",
+  "@productWeight": {
+    "description": "Name of a field of a product"
+  },
+  "productBarcode": "Barcode",
+  "@productBarcode": {
+    "description": "Name of a field of a product"
+  },
+  "productPhoto": "Photo",
+  "@productPhoto": {
+    "description": "Name of a field of a product"
+  },
+  "catalogProgress": "Progress",
+  "@catalogProgress": {
+    "description": "How far the catalog is verified"
+  },
+  "verifiedOf": "{verified} of {total} verified",
+  "@verifiedOf": {
+    "description": "The products verified among those of the catalog",
+    "placeholders": {
+      "verified": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "verifiedLack": "What the verified ones lack",
+  "@verifiedLack": {
+    "description": "Title over what the verified products still lack"
+  },
+  "productSources": "Sources",
+  "@productSources": {
+    "description": "Title over the files the products came from"
+  },
+  "visits": "Visits",
+  "@visits": {
+    "description": "The visits to the shops where the catalog was checked"
+  },
+  "noVisits": "No visit yet",
+  "@noVisits": {
+    "description": "The list of the visits when there is none"
+  },
+  "visitGoesOn": "In progress",
+  "@visitGoesOn": {
+    "description": "Beside a visit that is not finished"
   }
 }

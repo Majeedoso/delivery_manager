@@ -1,0 +1,38 @@
+{
+    "right": [
+        {"typed": "3017620422003", "clean": "3017620422003", "why": "13 digits"},
+        {"typed": "613 0012 345678", "clean": "6130012345678", "why": "the spaces it is printed with"},
+        {"typed": "96385074", "clean": "96385074", "why": "8 digits"},
+        {"typed": "036000291452", "clean": "036000291452", "why": "12 digits (UPC-A)"},
+        {"typed": "0036000291452", "clean": "036000291452", "why": "12 digits with an extra zero"},
+        {"typed": "00036000291452", "clean": "036000291452", "why": "12 digits with two extra zeros"},
+        {"typed": "06130012345678", "clean": "6130012345678", "why": "13 digits with an extra zero"},
+        {"typed": "13017620422000", "clean": "13017620422000", "why": "14 digits, a carton"},
+        {"typed": "06543217", "clean": "065100004327", "why": "UPC-E that ends in 1"},
+        {"typed": "04252614", "clean": "042100005264", "why": "UPC-E that ends in 1, GS1's own example"},
+        {"typed": "01234133", "clean": "012300000413", "why": "UPC-E that ends in 3"},
+        {"typed": "01234543", "clean": "012340000053", "why": "UPC-E that ends in 4"},
+        {"typed": "01234565", "clean": "012345000065", "why": "UPC-E that ends in 6"}
+    ],
+    "wrong": [
+        {"typed": "3017620422004", "why": "one digit wrong"},
+        {"typed": "3017620424003", "why": "two digits swapped"},
+        {"typed": "06543218", "why": "a UPC-E with a wrong digit"},
+        {"typed": "301762", "why": "too short"},
+        {"typed": "301762042200312", "why": "too long"},
+        {"typed": "ABC7620422003", "why": "letters"},
+        {"typed": "", "why": "nothing"}
+    ],
+    "of_one_shop": [
+        {"typed": "2000000000015", "why": "13 digits that begin with 2: a shop's scale"},
+        {"typed": "0212345678909", "why": "02"},
+        {"typed": "212345678909", "why": "02 in 12 digits"},
+        {"typed": "0412345678903", "why": "04"},
+        {"typed": "412345678903", "why": "04 in 12 digits"},
+        {"typed": "20000004", "why": "8 digits that begin with 2"},
+        {"typed": "05012305", "why": "8 digits that begin with 0 and are no UPC-E"},
+        {"typed": "00000017", "why": "8 digits, nearly all zeros"},
+        {"typed": "0000000000017", "why": "invented: seven zeros"}
+    ],
+    "of_everyone": ["3017620422003", "6130012345678", "96385074", "40084107", "036000291452", "065100004327", "13017620422000", "5449000000996"]
+}

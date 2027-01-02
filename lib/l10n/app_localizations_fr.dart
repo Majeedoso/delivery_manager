@@ -3315,7 +3315,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchCatalog => 'Nom ou code-barres';
 
   @override
-  String get catalogEmpty => 'Le catalogue est vide';
+  String get catalogEmpty => 'Aucun produit vérifié pour l\'instant';
 
   @override
   String get catalogEmptyHint => 'Les magasins y choisissent leurs produits, et chacun fixe son prix. Touchez + pour en ajouter un.';
@@ -4354,4 +4354,403 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get operators => 'Opérateurs';
+
+  @override
+  String get productVerified => 'Vérifié';
+
+  @override
+  String get productNotVerified => 'Non vérifié';
+
+  @override
+  String get productToFinish => 'À compléter';
+
+  @override
+  String get productRemoved => 'Retiré';
+
+  @override
+  String get withoutPhoto => 'Sans photo';
+
+  @override
+  String get withoutBrand => 'Sans marque';
+
+  @override
+  String get withoutSize => 'Sans format';
+
+  @override
+  String get withoutName => 'Sans nom';
+
+  @override
+  String get productNameHint => 'Comme sur l\'emballage';
+
+  @override
+  String get brandOptional => 'Marque (facultatif)';
+
+  @override
+  String get sizeOptional => 'Format (facultatif)';
+
+  @override
+  String get nameInArabicOptional => 'Nom en arabe (facultatif)';
+
+  @override
+  String customersWillRead(String label) {
+    return 'Les clients liront : $label';
+  }
+
+  @override
+  String valueBefore(String value) {
+    return 'Avant : $value';
+  }
+
+  @override
+  String get officePhotoOnly => 'Les magasins et les clients ne voient pas cette photo. Prenez la vôtre.';
+
+  @override
+  String get barcodeNotRight => 'Ce code-barres n\'est pas correct : vérifiez ses chiffres';
+
+  @override
+  String get barcodeOfOneShop => 'Un magasin imprime ce code pour lui-même : laissez le code-barres vide';
+
+  @override
+  String get whyTakeItOff => 'Pourquoi le retirer du catalogue ?';
+
+  @override
+  String get removalWrong => 'Fiche erronée';
+
+  @override
+  String get removalNotSold => 'N\'est plus vendu';
+
+  @override
+  String get removalDuplicate => 'En double';
+
+  @override
+  String get removalRequired => 'Choisissez une raison';
+
+  @override
+  String productSource(String source) {
+    return 'Provenance : $source';
+  }
+
+  @override
+  String get stockList => 'Liste de stock';
+
+  @override
+  String get typedByHand => 'Saisi à la main';
+
+  @override
+  String verifiedOn(String day) {
+    return 'Vérifié le $day';
+  }
+
+  @override
+  String get scan => 'Scanner';
+
+  @override
+  String get torch => 'Lampe';
+
+  @override
+  String get typeDigits => 'Saisir les chiffres';
+
+  @override
+  String get pointAtBarcode => 'Visez un code-barres';
+
+  @override
+  String get tapToScanAgain => 'Touchez pour continuer à scanner';
+
+  @override
+  String get cameraRefused => 'L\'appareil photo n\'est pas autorisé. Vous pouvez saisir les chiffres.';
+
+  @override
+  String get allowCamera => 'Autoriser l\'appareil photo';
+
+  @override
+  String get cameraUnavailable => 'L\'appareil photo n\'est pas disponible. Vous pouvez saisir les chiffres.';
+
+  @override
+  String productsChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count produits vérifiés',
+      one: '1 produit vérifié',
+      zero: 'Rien de vérifié',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startVisit => 'Commencer une visite';
+
+  @override
+  String get notInCatalog => 'Absent du catalogue';
+
+  @override
+  String get shopOwnCode => 'Un magasin imprime ce code pour lui-même : le catalogue ne le garde pas.';
+
+  @override
+  String get alreadyChecked => 'Déjà vérifié';
+
+  @override
+  String get itIsRight => 'C\'est correct';
+
+  @override
+  String get correctProduct => 'Corriger';
+
+  @override
+  String get finishLater => 'Compléter plus tard';
+
+  @override
+  String get skipProduct => 'Passer';
+
+  @override
+  String get addToCatalog => 'Ajouter';
+
+  @override
+  String get addWithoutBarcode => 'Ajouter sans code-barres';
+
+  @override
+  String get notKeptOnPhone => 'Le téléphone n\'a pas pu l\'enregistrer. Libérez de l\'espace, puis réessayez.';
+
+  @override
+  String get downloadCatalogFirst => 'Téléchargez le catalogue une fois, avec Internet. Ensuite, le scan fonctionne sans connexion.';
+
+  @override
+  String get download => 'Télécharger';
+
+  @override
+  String productsReceived(int count) {
+    return 'Produits reçus : $count';
+  }
+
+  @override
+  String get sameProductQuestion => 'Est-ce le même produit ?';
+
+  @override
+  String twinInCatalog(String product) {
+    return '« $product » est déjà dans le catalogue.';
+  }
+
+  @override
+  String twinBarcodeReplaced(String barcode) {
+    return 'Si c\'est le même, le nouveau code-barres remplace $barcode.';
+  }
+
+  @override
+  String get sameProduct => 'Le même';
+
+  @override
+  String get anotherProduct => 'Un autre';
+
+  @override
+  String get toSend => 'À envoyer';
+
+  @override
+  String checksToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vérifications à envoyer',
+      one: '1 vérification à envoyer',
+      zero: 'Tout est envoyé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get refusedByServer => 'Refusées par le serveur';
+
+  @override
+  String checksInReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vérifications attendent une décision',
+      one: '1 vérification attend une décision',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogUpdatedOn(String when) {
+    return 'Catalogue mis à jour : $when';
+  }
+
+  @override
+  String get sendNow => 'Envoyer maintenant';
+
+  @override
+  String signInToSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reconnectez-vous pour envoyer $count vérifications.',
+      one: 'Reconnectez-vous pour envoyer 1 vérification.',
+      zero: 'Reconnectez-vous pour mettre à jour le catalogue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get serverNotNow => 'Le serveur ne répond pas pour le moment. Un nouvel essai se fera tout seul.';
+
+  @override
+  String get visit => 'Visite';
+
+  @override
+  String get visitPlace => 'Nom du magasin';
+
+  @override
+  String get visitPlaceRequired => 'Écrivez le nom du magasin';
+
+  @override
+  String get cityOptional => 'Ville (facultatif)';
+
+  @override
+  String get addressOptional => 'Adresse (facultatif)';
+
+  @override
+  String get noteOptional => 'Remarque (facultatif)';
+
+  @override
+  String get finishVisit => 'Terminer la visite';
+
+  @override
+  String get visitScanned => 'Scannés';
+
+  @override
+  String get resultConfirmed => 'Corrects';
+
+  @override
+  String get resultCorrected => 'Corrigés';
+
+  @override
+  String get resultAdded => 'Ajoutés';
+
+  @override
+  String get photosTaken => 'Photos prises';
+
+  @override
+  String get deleteCheckQuestion => 'Supprimer cette vérification ? Ce que vous y avez écrit sera perdu.';
+
+  @override
+  String get scanWithoutInternet => 'Scanner sans Internet';
+
+  @override
+  String checksStayOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vérifications ne sont pas encore envoyées. Elles restent sur ce téléphone et partiront quand vous vous reconnecterez.',
+      one: '1 vérification n\'est pas encore envoyée. Elle reste sur ce téléphone et partira quand vous vous reconnecterez.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toReview => 'À valider';
+
+  @override
+  String get nothingToReview => 'Rien n\'attend de décision';
+
+  @override
+  String get checks => 'Vérifications';
+
+  @override
+  String get allChecks => 'Toutes les vérifications';
+
+  @override
+  String get noChecks => 'Aucune vérification pour le moment';
+
+  @override
+  String get oneCheck => 'Vérification';
+
+  @override
+  String get productHistory => 'Historique';
+
+  @override
+  String get checkConfirmed => 'Confirmé';
+
+  @override
+  String get checkCorrected => 'Corrigé';
+
+  @override
+  String get checkAdded => 'Ajouté';
+
+  @override
+  String get checkRefused => 'Refusée';
+
+  @override
+  String get changedMeanwhile => 'Quelqu\'un d\'autre a modifié ce produit depuis cette vérification.';
+
+  @override
+  String get waitsForManager => 'Les vérifications de cette personne attendent un responsable.';
+
+  @override
+  String catalogSays(String value) {
+    return 'Dans le catalogue : $value';
+  }
+
+  @override
+  String checkSays(String value) {
+    return 'Cette vérification : $value';
+  }
+
+  @override
+  String get accept => 'Accepter';
+
+  @override
+  String get checkTaken => 'Le catalogue est à jour';
+
+  @override
+  String get checkLeft => 'Refusée : le catalogue reste tel quel';
+
+  @override
+  String get notTaken => 'Non retenu';
+
+  @override
+  String checkAcceptedBy(String name, String when) {
+    return 'Acceptée par $name · $when';
+  }
+
+  @override
+  String checkRefusedBy(String name, String when) {
+    return 'Refusée par $name · $when';
+  }
+
+  @override
+  String get productBrand => 'Marque';
+
+  @override
+  String get productSize => 'Format';
+
+  @override
+  String get productWeight => 'Poids';
+
+  @override
+  String get productBarcode => 'Code-barres';
+
+  @override
+  String get productPhoto => 'Photo';
+
+  @override
+  String get catalogProgress => 'Avancement';
+
+  @override
+  String verifiedOf(String verified, String total) {
+    return '$verified vérifiés sur $total';
+  }
+
+  @override
+  String get verifiedLack => 'Ce qui manque aux produits vérifiés';
+
+  @override
+  String get productSources => 'Provenance';
+
+  @override
+  String get visits => 'Visites';
+
+  @override
+  String get noVisits => 'Aucune visite pour le moment';
+
+  @override
+  String get visitGoesOn => 'En cours';
 }
