@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
 import 'package:delivery_manager/core/error/exceptions.dart';
@@ -6,6 +7,7 @@ import 'package:delivery_manager/core/error/failure.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/services/notification_service.dart';
 import 'package:delivery_manager/core/utils/app_navigator.dart';
+import 'package:delivery_manager/features/app_status/domain/entities/apps_status.dart';
 import 'package:delivery_manager/features/auth/data/datasource/auth_remote_data_source.dart';
 import 'package:delivery_manager/features/auth/domain/repository/base_token_repository.dart';
 import 'package:delivery_manager/features/localization/domain/entities/language.dart';
@@ -24,8 +26,8 @@ import '../../helpers/platform.dart';
 import '../../helpers/pump.dart';
 import '../../helpers/routes.dart';
 
-/// The manager is told of the payments to confirm, and of nothing else. The
-/// phone's FCM token is kept known to the server: sent after a sign-in, on
+/// The manager is told of the payments to confirm and of the answers to the
+/// messages, and of nothing else. The phone's FCM token is kept known to the server: sent after a sign-in, on
 /// every return to the app and when Firebase changes it. The service
 /// throttles itself: one send at a time, at most one every 30
 /// seconds, three tries when the network fails.
@@ -273,6 +275,25 @@ void main() {
   );
   const other = RemoteMessage(messageId: 'other', data: {'type': 'promo'});
 
+  // FirebaseNotificationService::notifyManagersMessage (the owner's choice,
+  // 2027-01-01: an alert when someone answers)
+  RemoteMessage answer(int id, {int from = 12, String name = 'Karim B.'}) =>
+      RemoteMessage(
+        messageId: 'msg-message-$id',
+        notification: RemoteNotification(
+          title: '💬 New message',
+          body: "From a driver\nFrom: $name\nI can't work tomorrow",
+          android: AndroidNotification(tag: 'message_$id'),
+        ),
+        data: {
+          'action': 'open_messages',
+          'type': 'message',
+          'user_id': '$from',
+          'name': name,
+          'app': 'driver',
+        },
+      );
+
   // M7: an app creates the channels the server names for it, and no other
   test('the phone gets one alert category, in the app\'s language, with the '
       'phone\'s own sound', () async {
@@ -287,7 +308,7 @@ void main() {
     await NotificationService.initialize();
 
     final channel = localNotifications.channels.values.single;
-    expect((channel.id, channel.name), ('payments', 'Paiements'));
+    expect((channel.id, channel.name), ('payments', 'Paiements et messages'));
     expect(channel.importance, Importance.high);
     expect((channel.playSound, channel.sound), (true, null));
     expect(packedSounds(), isEmpty);
@@ -341,6 +362,16 @@ void main() {
         contains((id: 0, tag: 'payment_5')),
       );
       expect(told, 3);
+    });
+
+    test('an answer to a message too', () async {
+      messages.add(answer(3));
+      await pumpEventQueue();
+
+      final shown = localNotifications.shown.single;
+      expect((shown.title, shown.body), ('💬 New message', 'From a driver'));
+      expect(shown.bigText, contains("\nI can't work tomorrow"));
+      expect(told, 1);
     });
 
     test('about anything else is left alone', () async {
@@ -433,6 +464,129 @@ void main() {
       await settle(tester);
 
       expect(routes.names.last, AppRoutes.main);
+    });
+  });
+
+  group('a tap on an answer opens that person\'s conversation', () {
+    const karim = (id: 12, name: 'Karim B.', app: ManagedApp.driver);
+    late RouteLog routes;
+    late StreamController<RemoteMessage> taps;
+
+    Future<void> openApp(
+      WidgetTester tester, {
+      required String on,
+      Object? arguments,
+    }) async {
+      routes = RouteLog();
+      taps = StreamController<RemoteMessage>.broadcast();
+      addTearDown(taps.close);
+      await pumpPage(tester, const SizedBox(), routes: routes);
+      navigatorKey.currentState!.pushNamed(on, arguments: arguments);
+      await tester.pumpAndSettle();
+      await NotificationService.listenForTaps(taps.stream);
+    }
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    void expectConversationOverTheHome() {
+      expect(
+        routes.names,
+        containsAllInOrder([AppRoutes.main, AppRoutes.conversation]),
+      );
+      expect(routes.last.arguments, karim);
+    }
+
+    testWidgets('on one the phone showed', (tester) async {
+      await openApp(tester, on: AppRoutes.statistics);
+
+      taps.add(answer(3));
+      await settle(tester);
+
+      expectConversationOverTheHome();
+    });
+
+    testWidgets('on one the app showed', (tester) async {
+      await openApp(tester, on: AppRoutes.main);
+      await NotificationService.initialize();
+      final messages = StreamController<RemoteMessage>.broadcast();
+      addTearDown(messages.close);
+      await NotificationService.listenForeground(messages.stream);
+      messages.add(answer(3));
+      await tester.pump();
+      await tester.pump();
+
+      localNotifications.onTap!(
+        NotificationResponse(
+          notificationResponseType:
+              NotificationResponseType.selectedNotification,
+          payload: localNotifications.shown.single.payload,
+        ),
+      );
+      await settle(tester);
+
+      expectConversationOverTheHome();
+    });
+
+    testWidgets('already open on top, it stays: words being typed are kept', (
+      tester,
+    ) async {
+      // As the list names them: the alert may say another name
+      await openApp(
+        tester,
+        on: AppRoutes.conversation,
+        arguments: (id: 12, name: 'Karim Benali', app: ManagedApp.driver),
+      );
+
+      taps.add(answer(3));
+      await settle(tester);
+      expect(routes.names, ['/', AppRoutes.conversation]);
+
+      taps.add(answer(4, from: 13, name: 'Lina'));
+      await settle(tester);
+      expect(routes.names.last, AppRoutes.conversation);
+      expect(
+        routes.last.arguments,
+        (id: 13, name: 'Lina', app: ManagedApp.driver),
+      );
+    });
+
+    testWidgets('from an app this one does not know: the messages', (
+      tester,
+    ) async {
+      await openApp(tester, on: AppRoutes.main);
+
+      taps.add(
+        const RemoteMessage(
+          messageId: 'msg-9',
+          data: {
+            'action': 'open_messages',
+            'user_id': '12',
+            'name': 'Karim B.',
+            'app': 'pharmacy',
+          },
+        ),
+      );
+      await settle(tester);
+
+      expect(routes.names.last, AppRoutes.messages);
+    });
+
+    test('what the app shows carries whom it is from', () async {
+      final messages = StreamController<RemoteMessage>.broadcast();
+      addTearDown(messages.close);
+      await NotificationService.listenForeground(messages.stream);
+
+      messages.add(answer(3));
+      await pumpEventQueue();
+
+      expect(
+        jsonDecode(localNotifications.shown.single.payload!),
+        containsPair('user_id', '12'),
+      );
     });
   });
 

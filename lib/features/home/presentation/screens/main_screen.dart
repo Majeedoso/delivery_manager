@@ -9,7 +9,10 @@ import 'package:delivery_manager/features/auth/presentation/screens/login_screen
 import 'package:delivery_manager/core/widgets/error_snackbar.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/services/notification_service.dart';
+import 'package:delivery_manager/core/services/services_locator.dart';
+import 'package:delivery_manager/core/widgets/count_badge.dart';
 import 'package:delivery_manager/features/bank/presentation/widgets/waiting_payments_badge.dart';
+import 'package:delivery_manager/features/messages/domain/usecases/messages_usecases.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 
 class MainScreen extends StatefulWidget {
@@ -81,6 +84,12 @@ class _MainScreenState extends State<MainScreen> {
               l10n.statistics,
               'assets/images/statistics.ico',
               AppRoutes.statistics,
+            ),
+            // With the people of the other apps
+            (
+              l10n.messages,
+              'assets/images/fluent/speech_balloon.png',
+              AppRoutes.messages,
             ),
           ]),
           _buildGroup(context, l10n.homeOffers, [
@@ -195,8 +204,19 @@ class _MainScreenState extends State<MainScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
         child: Column(
           children: [
-            // The payments that wait are counted on the Bank
-            route == AppRoutes.bank ? WaitingPaymentsBadge(child: icon) : icon,
+            // The payments that wait are counted on the Bank, the answers not
+            // read on the Messages
+            switch (route) {
+              AppRoutes.bank => WaitingPaymentsBadge(child: icon),
+              AppRoutes.messages => CountBadge(
+                count: () async => (await sl<GetConversationsUseCase>()(
+                  1,
+                )).fold((_) => null, (page) => page.unread),
+                says: AppLocalizations.of(context)!.unreadMessages,
+                child: icon,
+              ),
+              _ => icon,
+            },
             const SizedBox(height: 6),
             Text(
               name,

@@ -143,6 +143,7 @@ Map<String, dynamic> managedUserJson({
   String? phone = '0661234567',
   String role = 'driver',
   String? storeType,
+  String? placeName,
   int? kindId,
   String status = 'pending_approval',
   String? emailVerifiedAt = '2026-09-29T08:00:00.000000Z',
@@ -164,6 +165,7 @@ Map<String, dynamic> managedUserJson({
   'role': role,
   // A shop's account has the role `restaurant` too: this tells them apart
   'store_type': storeType ?? (role == 'restaurant' ? 'restaurant' : null),
+  'place_name': placeName,
   'restaurant_id': role == 'restaurant' ? id + 100 : null,
   'kind_id': kindId,
   'has_password': false,

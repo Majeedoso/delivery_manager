@@ -2,6 +2,10 @@ import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/core/utils/error_message_mapper.dart';
 import 'package:delivery_manager/core/utils/phone_text.dart';
 import 'package:delivery_manager/core/widgets/load_more_on_scroll.dart';
+import 'package:delivery_manager/features/app_status/domain/entities/apps_status.dart';
+import 'package:delivery_manager/features/messages/domain/entities/conversation.dart';
+import 'package:delivery_manager/features/messages/presentation/widgets/message_labels.dart';
+import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_bloc.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_event.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_state.dart';
@@ -16,8 +20,14 @@ typedef PickedCustomer = ({int id, String name, String phone});
 /// customers' accounts (the users page's bloc, filtered on customers),
 /// searched by name or phone, 10 at a time as scrolled. A tap closes the
 /// page with that customer.
+///
+/// [anyone]: the one person to write to (the owner's ask, 2027-01-01), whatever
+/// app they use, or among those of one app alone, a place by its own name; the
+/// page closes with that [Person].
 class CustomerPickerScreen extends StatefulWidget {
-  const CustomerPickerScreen({super.key});
+  final bool anyone;
+
+  const CustomerPickerScreen({super.key, this.anyone = false});
 
   @override
   State<CustomerPickerScreen> createState() => _CustomerPickerScreenState();
@@ -32,6 +42,61 @@ class _CustomerPickerScreenState extends State<CustomerPickerScreen> {
     super.dispose();
   }
 
+  Widget _customer(ManagedUser user) => ListTile(
+    leading: const Icon(Icons.person_outline),
+    title: Text(user.name),
+    subtitle: Text(phoneText(user.phone)),
+    onTap: () => Navigator.pop<PickedCustomer>(context, (
+      id: user.id,
+      name: user.name,
+      phone: user.phone,
+    )),
+  );
+
+  Widget _person(AppLocalizations l10n, ManagedUser user) {
+    final person = (
+      id: user.id,
+      name: user.placeName ?? user.name,
+      app: ManagedApp.values.byName(user.role.name),
+    );
+    return ListTile(
+      leading: const Icon(Icons.person_outline),
+      title: Text(person.name),
+      subtitle: Text(
+        '${personKind(l10n, person.app)} · ${phoneText(user.phone)}',
+      ),
+      onTap: () => Navigator.pop<Person>(context, person),
+    );
+  }
+
+  /// Everyone, or those of one app alone; the words searched stay.
+  Widget _apps(AppLocalizations l10n) =>
+      BlocSelector<UsersBloc, UsersState, UserRole?>(
+        selector: (state) => state.selectedRole,
+        builder: (context, selected) => Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final app in <ManagedApp?>[null, ...ManagedApp.values])
+                ChoiceChip(
+                  label: Text(app == null ? l10n.all : accountsOf(l10n, app)),
+                  selected: selected?.name == app?.name,
+                  onSelected: (_) => context.read<UsersBloc>().add(
+                    FilterUsersEvent(
+                      role: app == null
+                          ? null
+                          : UserRole.values.byName(app.name),
+                      status: UserStatus.active,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -39,7 +104,9 @@ class _CustomerPickerScreenState extends State<CustomerPickerScreen> {
       appBar: AppBar(
         title: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text(l10n.chooseCustomer),
+          child: Text(
+            widget.anyone ? l10n.choosePerson : l10n.chooseCustomer,
+          ),
         ),
       ),
       body: Column(
@@ -65,6 +132,7 @@ class _CustomerPickerScreenState extends State<CustomerPickerScreen> {
                   }),
             ),
           ),
+          if (widget.anyone) _apps(l10n),
           Expanded(
             child: BlocBuilder<UsersBloc, UsersState>(
               builder: (context, state) => switch (state.requestState) {
@@ -92,7 +160,9 @@ class _CustomerPickerScreenState extends State<CustomerPickerScreen> {
                   ),
                 ),
                 _ when state.users.isEmpty => Center(
-                  child: Text(l10n.noCustomersFound),
+                  child: Text(
+                    widget.anyone ? l10n.noPersonFound : l10n.noCustomersFound,
+                  ),
                 ),
                 _ => LoadMoreOnScroll(
                   hasMore: state.hasMorePages,
@@ -102,19 +172,9 @@ class _CustomerPickerScreenState extends State<CustomerPickerScreen> {
                       context.read<UsersBloc>().add(const LoadMoreUsersEvent()),
                   child: ListView.builder(
                     itemCount: state.users.length,
-                    itemBuilder: (context, index) {
-                      final user = state.users[index];
-                      return ListTile(
-                        leading: const Icon(Icons.person_outline),
-                        title: Text(user.name),
-                        subtitle: Text(phoneText(user.phone)),
-                        onTap: () => Navigator.pop<PickedCustomer>(context, (
-                          id: user.id,
-                          name: user.name,
-                          phone: user.phone,
-                        )),
-                      );
-                    },
+                    itemBuilder: (_, index) => widget.anyone
+                        ? _person(l10n, state.users[index])
+                        : _customer(state.users[index]),
                   ),
                 ),
               },

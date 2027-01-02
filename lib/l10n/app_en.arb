@@ -5056,11 +5056,11 @@
       "count": {"type": "int"}
     }
   },
-  "alertCategoryPayments": "Payments",
+  "alertCategoryPayments": "Payments and messages",
   "@alertCategoryPayments": {
     "description": "The name of the app's alerts in the phone's settings"
   },
-  "alertCategoryPaymentsDescription": "Payments to confirm",
+  "alertCategoryPaymentsDescription": "Payments to confirm and people's messages",
   "@alertCategoryPaymentsDescription": {
     "description": "What the app's alerts are, in the phone's settings"
   },
@@ -5456,5 +5456,94 @@
         "type": "String"
       }
     }
+  },
+  "messages": "Messages",
+  "@messages": {
+    "description": "The home's button and the page of the conversations with the people of the other apps"
+  },
+  "unreadMessages": "{count, plural, =1{1 unread message} other{{count} unread messages}}",
+  "@unreadMessages": {
+    "description": "Said by a screen reader for the number on the Messages button and on a conversation",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messagesEmpty": "No messages yet",
+  "@messagesEmpty": {
+    "description": "The messages page, or a conversation, with nothing in it"
+  },
+  "writeMessage": "Write a message",
+  "@writeMessage": {
+    "description": "The field where a message is typed"
+  },
+  "messageNewsOnly": "Service news only, no offers",
+  "@messageNewsOnly": {
+    "description": "Under the field where the manager types a message: the law asks for people's consent before any offer (law 18-05, articles 31 and 40)"
+  },
+  "newMessage": "New message",
+  "@newMessage": {
+    "description": "The button and the page to write to one person or to everyone of an app"
+  },
+  "messageTo": "Send to",
+  "@messageTo": {
+    "description": "New message: over the choice of who gets it"
+  },
+  "onePerson": "One person",
+  "@onePerson": {
+    "description": "New message: opens the search of the one person to write to"
+  },
+  "choosePerson": "Choose a person",
+  "@choosePerson": {
+    "description": "The title of the search of the one person to write to"
+  },
+  "noPersonFound": "No one found",
+  "@noPersonFound": {
+    "description": "The search of a person: nothing matches"
+  },
+  "allCustomers": "All customers",
+  "@allCustomers": {
+    "description": "New message: everyone in the Customer app"
+  },
+  "allDrivers": "All drivers",
+  "@allDrivers": {
+    "description": "New message: everyone in the Driver app"
+  },
+  "allRestaurants": "All restaurants",
+  "@allRestaurants": {
+    "description": "New message: everyone in the Restaurant app"
+  },
+  "allOperators": "All operators",
+  "@allOperators": {
+    "description": "New message: everyone in the Operator app"
+  },
+  "sendMessageQuestion": "Send this message?",
+  "@sendMessageQuestion": {
+    "description": "The question before a message goes to everyone of an app"
+  },
+  "messageCannotBeTakenBack": "It cannot be taken back.",
+  "@messageCannotBeTakenBack": {
+    "description": "Under the question before a message goes to everyone of an app"
+  },
+  "messageSent": "Message sent",
+  "@messageSent": {
+    "description": "Once a message went to everyone of an app"
+  },
+  "leaveUnsentQuestion": "Leave without sending this message?",
+  "@leaveUnsentQuestion": {
+    "description": "The question on leaving the new message page with words typed"
+  },
+  "restaurants": "Restaurants",
+  "@restaurants": {
+    "description": "Choosing a person to write to: the restaurants alone"
+  },
+  "stores": "Stores",
+  "@stores": {
+    "description": "Choosing a person to write to: the stores alone"
+  },
+  "operators": "Operators",
+  "@operators": {
+    "description": "Choosing a person to write to: the operators alone"
   }
 }

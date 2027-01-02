@@ -18,6 +18,7 @@ class UserManagementModel extends ManagedUser {
     super.hasPassword,
     super.trustLevel,
     super.restaurantId,
+    super.placeName,
     super.kindId,
     required super.createdAt,
     required super.updatedAt,
@@ -53,6 +54,7 @@ class UserManagementModel extends ManagedUser {
           ? json['trust_level']
           : int.tryParse(json['trust_level']?.toString() ?? ''),
       restaurantId: json['restaurant_id'] as int?,
+      placeName: json['place_name']?.toString(),
       kindId: json['kind_id'] as int?,
       createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ??
           clock.now(),

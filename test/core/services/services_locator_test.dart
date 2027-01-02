@@ -115,6 +115,11 @@ import 'package:delivery_manager/features/dashboard/presentation/controller/dash
 import 'package:delivery_manager/features/localization/data/datasource/localization_local_data_source.dart';
 import 'package:delivery_manager/features/localization/domain/repository/base_localization_repository.dart';
 import 'package:delivery_manager/features/localization/presentation/controller/localization_bloc.dart';
+import 'package:delivery_manager/features/messages/data/datasource/messages_remote_data_source.dart';
+import 'package:delivery_manager/features/messages/domain/repository/base_messages_repository.dart';
+import 'package:delivery_manager/features/messages/domain/usecases/messages_usecases.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/conversation_bloc.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_bloc.dart';
 import 'package:delivery_manager/features/profile/data/datasource/profile_remote_data_source.dart';
 import 'package:delivery_manager/features/profile/domain/repository/base_profile_repository.dart';
 import 'package:delivery_manager/features/profile/domain/usecases/change_email_usecase.dart';
@@ -423,6 +428,15 @@ final registrations = Map.fromEntries([
   _entry<MenuIngredientsBloc>(4),
   _entry<StoreProductsBloc>(9),
   _entry<ProductFormBloc>(),
+  _entry<BaseMessagesRemoteDataSource>(),
+  _entry<BaseMessagesRepository>(),
+  _entry<GetConversationsUseCase>(),
+  _entry<SendToEveryoneUseCase>(),
+  _entry<GetConversationUseCase>(),
+  _entry<SendMessageUseCase>(),
+  _entry<MessagesBloc>(),
+  // Made for one person
+  _entry<ConversationBloc>(12),
   _entry<BaseAppsStatusRemoteDataSource>(),
   _entry<BaseAppsStatusRepository>(),
   _entry<GetAppsStatusUseCase>(),

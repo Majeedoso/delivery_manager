@@ -3983,10 +3983,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get alertCategoryPayments => 'Payments';
+  String get alertCategoryPayments => 'Payments and messages';
 
   @override
-  String get alertCategoryPaymentsDescription => 'Payments to confirm';
+  String get alertCategoryPaymentsDescription => 'Payments to confirm and people\'s messages';
 
   @override
   String get searchSettings => 'Search a setting';
@@ -4283,4 +4283,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String dishMissing(String names) {
     return 'Unavailable, missing: $names';
   }
+
+  @override
+  String get messages => 'Messages';
+
+  @override
+  String unreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread messages',
+      one: '1 unread message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messagesEmpty => 'No messages yet';
+
+  @override
+  String get writeMessage => 'Write a message';
+
+  @override
+  String get messageNewsOnly => 'Service news only, no offers';
+
+  @override
+  String get newMessage => 'New message';
+
+  @override
+  String get messageTo => 'Send to';
+
+  @override
+  String get onePerson => 'One person';
+
+  @override
+  String get choosePerson => 'Choose a person';
+
+  @override
+  String get noPersonFound => 'No one found';
+
+  @override
+  String get allCustomers => 'All customers';
+
+  @override
+  String get allDrivers => 'All drivers';
+
+  @override
+  String get allRestaurants => 'All restaurants';
+
+  @override
+  String get allOperators => 'All operators';
+
+  @override
+  String get sendMessageQuestion => 'Send this message?';
+
+  @override
+  String get messageCannotBeTakenBack => 'It cannot be taken back.';
+
+  @override
+  String get messageSent => 'Message sent';
+
+  @override
+  String get leaveUnsentQuestion => 'Leave without sending this message?';
+
+  @override
+  String get restaurants => 'Restaurants';
+
+  @override
+  String get stores => 'Stores';
+
+  @override
+  String get operators => 'Operators';
 }

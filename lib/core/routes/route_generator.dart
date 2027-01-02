@@ -107,6 +107,13 @@ import 'package:delivery_manager/features/menu/presentation/screens/menu_categor
 import 'package:delivery_manager/features/menu/presentation/screens/menu_options_screen.dart';
 import 'package:delivery_manager/features/menu/presentation/screens/store_product_screen.dart';
 import 'package:delivery_manager/features/menu/presentation/screens/store_products_screen.dart';
+import 'package:delivery_manager/features/messages/domain/entities/conversation.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/conversation_bloc.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_bloc.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_event.dart';
+import 'package:delivery_manager/features/messages/presentation/screens/conversation_screen.dart';
+import 'package:delivery_manager/features/messages/presentation/screens/messages_screen.dart';
+import 'package:delivery_manager/features/messages/presentation/screens/new_message_screen.dart';
 import 'package:delivery_manager/features/places/domain/entities/place.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
@@ -118,6 +125,7 @@ import 'package:delivery_manager/features/orders/presentation/screens/orders_scr
 import 'package:delivery_manager/features/coupons/presentation/controller/coupons_bloc.dart';
 import 'package:delivery_manager/features/users/presentation/screens/users_screen.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_bloc.dart';
+import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_event.dart';
 import 'package:delivery_manager/features/dashboard/presentation/screens/dashboard_screen.dart';
 import 'package:delivery_manager/features/dashboard/presentation/screens/dashboard_category_screen.dart';
@@ -624,6 +632,27 @@ class RouteGenerator {
         child: KindScreen(
           kind: ModalRoute.of(context)?.settings.arguments as Kind?,
         ),
+      ),
+      // The messages with the people of the other apps, a new one, one
+      // person's conversation, and the search of whom to write to
+      AppRoutes.messages: (context) => BlocProvider(
+        create: (context) =>
+            sl<MessagesBloc>()..add(const LoadMessagesEvent()),
+        child: const MessagesScreen(),
+      ),
+      AppRoutes.newMessage: (context) => const NewMessageScreen(),
+      AppRoutes.conversation: (context) =>
+          switch (ModalRoute.of(context)?.settings.arguments) {
+            final Person person => BlocProvider(
+              create: (context) => sl<ConversationBloc>(param1: person.id),
+              child: ConversationScreen(person: person),
+            ),
+            _ => _invalidArguments(context),
+          },
+      AppRoutes.personPicker: (context) => BlocProvider(
+        create: (context) => sl<UsersBloc>()
+          ..add(const FilterUsersEvent(status: UserStatus.active)),
+        child: const CustomerPickerScreen(anyone: true),
       ),
       // The restaurants and stores hidden from customers or shown again
       AppRoutes.places: (context) => BlocProvider(

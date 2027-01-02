@@ -156,6 +156,12 @@ import '../../features/menu/presentation/controller/menu_ingredients_bloc.dart';
 import '../../features/menu/presentation/controller/menu_options_bloc.dart';
 import '../../features/menu/presentation/controller/product_form_bloc.dart';
 import '../../features/menu/presentation/controller/store_products_bloc.dart';
+import '../../features/messages/data/datasource/messages_remote_data_source.dart';
+import '../../features/messages/data/repository/messages_repository_impl.dart';
+import '../../features/messages/domain/repository/base_messages_repository.dart';
+import '../../features/messages/domain/usecases/messages_usecases.dart';
+import '../../features/messages/presentation/controller/conversation_bloc.dart';
+import '../../features/messages/presentation/controller/messages_bloc.dart';
 import '../../features/orders/data/datasource/orders_remote_data_source.dart';
 import '../../features/orders/data/repository/orders_repository_impl.dart';
 import '../../features/orders/domain/repository/base_orders_repository.dart';
@@ -623,6 +629,28 @@ class ServicesLocator {
     sl.registerLazySingleton(() => SaveAppsStatusUseCase(sl()));
     sl.registerFactory(
       () => AppsStatusBloc(getAppsStatus: sl(), saveAppsStatus: sl()),
+    );
+
+    // The messages with the people of the other apps (the owner's ask,
+    // 2027-01-01)
+    sl.registerLazySingleton<BaseMessagesRemoteDataSource>(
+      () => MessagesRemoteDataSource(dio: sl(), logger: sl()),
+    );
+    sl.registerLazySingleton<BaseMessagesRepository>(
+      () => MessagesRepositoryImpl(remoteDataSource: sl()),
+    );
+    sl.registerLazySingleton(() => GetConversationsUseCase(sl()));
+    sl.registerLazySingleton(() => SendToEveryoneUseCase(sl()));
+    sl.registerLazySingleton(() => GetConversationUseCase(sl()));
+    sl.registerLazySingleton(() => SendMessageUseCase(sl()));
+    sl.registerFactory(() => MessagesBloc(getConversations: sl()));
+    sl.registerFactoryParam<ConversationBloc, int, void>(
+      (userId, _) => ConversationBloc(
+        getMessages: (page) =>
+            sl<GetConversationUseCase>()((userId: userId, page: page)),
+        sendMessage: (text) =>
+            sl<SendMessageUseCase>()((userId: userId, text: text)),
+      ),
     );
 
     // The delivery fee in the rain: the levels and the manager's override

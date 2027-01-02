@@ -8,6 +8,7 @@ import 'package:delivery_manager/core/usecase/base_usecase.dart';
 import 'package:delivery_manager/core/utils/app_navigator.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/features/app_config/domain/entities/contact_info.dart';
+import 'package:delivery_manager/features/app_status/domain/entities/apps_status.dart';
 import 'package:delivery_manager/features/app_status/presentation/controller/apps_status_bloc.dart';
 import 'package:delivery_manager/features/app_status/presentation/controller/apps_status_event.dart';
 import 'package:delivery_manager/features/app_status/presentation/controller/apps_status_state.dart';
@@ -89,6 +90,17 @@ import 'package:delivery_manager/features/menu/presentation/screens/menu_categor
 import 'package:delivery_manager/features/menu/presentation/screens/menu_options_screen.dart';
 import 'package:delivery_manager/features/menu/presentation/screens/store_product_screen.dart';
 import 'package:delivery_manager/features/menu/presentation/screens/store_products_screen.dart';
+import 'package:delivery_manager/features/messages/domain/entities/conversation.dart';
+import 'package:delivery_manager/features/messages/domain/usecases/messages_usecases.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/conversation_bloc.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/conversation_event.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/conversation_state.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_bloc.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_event.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_state.dart';
+import 'package:delivery_manager/features/messages/presentation/screens/conversation_screen.dart';
+import 'package:delivery_manager/features/messages/presentation/screens/messages_screen.dart';
+import 'package:delivery_manager/features/messages/presentation/screens/new_message_screen.dart';
 import 'package:delivery_manager/features/places/domain/entities/place.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_bloc.dart';
 import 'package:delivery_manager/features/places/presentation/controller/places_event.dart';
@@ -169,6 +181,7 @@ import 'package:delivery_manager/features/statistics/presentation/screens/statis
 import 'package:delivery_manager/features/theme/presentation/controller/theme_bloc.dart';
 import 'package:delivery_manager/features/theme/presentation/controller/theme_state.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_bloc.dart';
+import 'package:delivery_manager/features/users/domain/entities/managed_user.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_event.dart';
 import 'package:delivery_manager/features/users/presentation/controller/users_state.dart';
 import 'package:delivery_manager/features/users/presentation/screens/users_screen.dart';
@@ -235,6 +248,8 @@ void main() {
   late MockDishesBloc dishes;
   late MockMenuOptionsBloc menuOptions;
   late MockMenuIngredientsBloc menuIngredients;
+  late MockMessagesBloc messages;
+  late MockConversationBloc conversation;
   late MockStoreProductsBloc storeProducts;
   late MockProductFormBloc productForm;
 
@@ -404,6 +419,17 @@ void main() {
       menuOf[MenuIngredientsBloc] = restaurantId;
       return menuIngredients;
     });
+    registerBloc<MessagesBloc>(
+      messages = stub<MockMessagesBloc, MessagesState>(
+        MockMessagesBloc(),
+        const MessagesState(),
+      ),
+    );
+    conversation = stub(MockConversationBloc(), const ConversationState());
+    sl.registerFactoryParam<ConversationBloc, int, void>((userId, _) {
+      menuOf[ConversationBloc] = userId;
+      return conversation;
+    });
     storeProducts = stub(
       MockStoreProductsBloc(),
       const StoreProductsState(query: ProductsQuery(restaurantId: 9)),
@@ -453,6 +479,14 @@ void main() {
       ),
     );
     registerUseCase<GetTransactionsUseCase>(payments);
+
+    final conversations = MockGetConversationsUseCase();
+    when(() => conversations(any())).thenAnswer(
+      (_) async => const Right(
+        ConversationsPage(conversations: [], unread: 12, hasMore: false),
+      ),
+    );
+    registerUseCase<GetConversationsUseCase>(conversations);
 
     final legalUrls = _MockGetLegalUrlsUseCase();
     when(() => legalUrls(any())).thenAnswer(
@@ -526,6 +560,7 @@ void main() {
   ).restaurantCredits.single;
   const yacine = <String, dynamic>{'id': 25, 'name': 'Yacine Bouzid'};
   const lePhare = <String, dynamic>{'id': 4, 'name': 'Pizzeria Le Phare'};
+  const Person karim = (id: 12, name: 'Karim B.', app: ManagedApp.driver);
   const place = Place(id: 4, name: 'Pizzeria Le Phare');
   const pizzas = MenuCategory(id: 3, name: 'Pizzas');
   const margherita = MenuItem(
@@ -695,6 +730,10 @@ void main() {
       (place: store, product: semolina),
       StoreProductScreen,
     ),
+    AppRoutes.messages: (null, MessagesScreen),
+    AppRoutes.newMessage: (null, NewMessageScreen),
+    AppRoutes.conversation: (karim, ConversationScreen),
+    AppRoutes.personPicker: (null, CustomerPickerScreen),
     AppRoutes.appsStatus: (null, AppsStatusScreen),
     AppRoutes.users: (null, UsersScreen),
     AppRoutes.dashboard: (null, DashboardScreen),
@@ -1168,6 +1207,45 @@ void main() {
       );
     });
 
+    testWidgets('the messages', (tester) async {
+      await asksOnce<MessagesEvent>(
+        tester,
+        AppRoutes.messages,
+        messages,
+        const LoadMessagesEvent(),
+      );
+    });
+
+    testWidgets('the conversation of whoever it was opened for', (
+      tester,
+    ) async {
+      await asksOnce<ConversationEvent>(
+        tester,
+        AppRoutes.conversation,
+        conversation,
+        const LoadConversationEvent(),
+        karim,
+      );
+      expect(menuOf, {ConversationBloc: 12});
+    });
+
+    testWidgets('anyone who can be written to: every active account', (
+      tester,
+    ) async {
+      await asksOnce(
+        tester,
+        AppRoutes.personPicker,
+        users,
+        const FilterUsersEvent(status: UserStatus.active),
+      );
+      expect(
+        tester
+            .widget<CustomerPickerScreen>(find.byType(CustomerPickerScreen))
+            .anyone,
+        isTrue,
+      );
+    });
+
     testWidgets('the apps\' status', (tester) async {
       await asksOnce(
         tester,
@@ -1276,8 +1354,9 @@ void main() {
     AppRoutes.dish,
     AppRoutes.placeProducts,
     AppRoutes.placeProduct,
+    AppRoutes.conversation,
   ]) {
-    testWidgets('$route without whose menu it is says so', (tester) async {
+    testWidgets('$route without whose it is says so', (tester) async {
       await openRoute(tester, route);
 
       expect(

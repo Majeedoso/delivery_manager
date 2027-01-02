@@ -116,6 +116,10 @@ class ApiConstance {
       "/manager/places/$id/visibility";
   static String managerPlaceTellOwnerPath(int id) =>
       "/manager/places/$id/tell-owner";
+  // The messages to the people of the other apps, and their answers
+  static const String managerMessagesPath = "/manager/messages";
+  static String managerConversationPath(int userId) =>
+      "/manager/messages/$userId";
   static String managerRestaurantKindPath(int restaurantId) =>
       "/manager/restaurants/$restaurantId/kind";
   // The menu of a restaurant, or the products of a store: under each list, a

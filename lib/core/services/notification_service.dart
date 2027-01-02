@@ -1,15 +1,19 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:clock/clock.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart'
+    hide Person;
 import 'package:get_it/get_it.dart';
 import 'package:delivery_manager/features/auth/data/datasource/auth_remote_data_source.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:delivery_manager/core/routes/app_routes.dart';
 import 'package:delivery_manager/core/utils/app_navigator.dart';
+import 'package:delivery_manager/features/app_status/domain/entities/apps_status.dart';
 import 'package:delivery_manager/features/localization/domain/repository/base_localization_repository.dart';
+import 'package:delivery_manager/features/messages/domain/entities/conversation.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:delivery_manager/core/services/services_locator.dart' show sl;
 import 'package:delivery_manager/core/services/logging_service.dart';
@@ -18,16 +22,19 @@ import 'package:delivery_manager/features/auth/domain/repository/base_token_repo
 /// The manager app's link to Firebase Cloud Messaging (FCM).
 ///
 /// The server tells a manager of the payments to confirm, and of one taken
-/// back (the owner's choice, 2026-12-31), and of nothing else: one Android
-/// channel, `payments`, with the phone's own sound. A tap opens the payments
-/// that wait. In an app too old, the ask to update it takes their place, once
-/// a day. It keeps this phone's FCM token known to the server: read at
-/// start, sent after a sign-in and again whenever Firebase changes it.
+/// back (the owner's choice, 2026-12-31), of the answers to the messages (the
+/// same, 2027-01-01), and of nothing else: one Android channel, `payments`,
+/// with the phone's own sound. A tap opens the payments that wait, or the
+/// conversation of whoever wrote. In an app too old, the ask to update it
+/// takes their place, once a day. It keeps this phone's FCM token known to the
+/// server: read at start, sent after a sign-in and again whenever Firebase
+/// changes it.
 class NotificationService {
   static final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
 
-  /// The channel the server names (FirebaseNotificationService::notifyOfPayment)
+  /// The channel the server names (FirebaseNotificationService::notifyOfPayment
+  /// and notifyManagersMessage)
   static const String _channelId = 'payments';
   static const String _askedKey = 'alerts_asked';
 
@@ -37,11 +44,11 @@ class NotificationService {
   static final StreamController<void> _paymentMessages =
       StreamController<void>.broadcast();
 
-  /// A payment's message while the app is open: the number of those that
-  /// wait is read again (ReadAgain).
+  /// A payment's message, or someone's answer, while the app is open: the
+  /// numbers of those that wait are read again (ReadAgain).
   static Stream<void> get paymentMessages => _paymentMessages.stream;
 
-  /// A payment's message, as one arriving while the app is open.
+  /// One of them, as if arriving while the app is open.
   @visibleForTesting
   static void announcePaymentMessage() => _paymentMessages.add(null);
 
@@ -181,8 +188,8 @@ class NotificationService {
   }
 
   /// Asks once, on the home, whether the phone may show the payments to
-  /// confirm; allowed, the alerts start at once. Refused, the number on the
-  /// Bank button still tells.
+  /// confirm and the answers; allowed, the alerts start at once. Refused, the
+  /// numbers on the Bank and Messages buttons still tell.
   static Future<void> askOnce() async {
     if (_started) return;
     try {
@@ -240,8 +247,29 @@ class NotificationService {
     }
   }
 
-  static bool _isPayment(RemoteMessage message) =>
-      message.data['action'] == 'open_bank';
+  static const _paymentsPage = (route: AppRoutes.bankArchive, of: 'pending');
+
+  /// The page a push opens over the home: the payments that wait, or the
+  /// conversation of whoever wrote (the messages, when this app does not know
+  /// theirs). Null for any other push.
+  static ({String route, Object? of})? _pageOf(Map<String, dynamic> data) {
+    switch (data['action']) {
+      case 'open_bank':
+        return _paymentsPage;
+      case 'open_messages':
+        final id = int.tryParse('${data['user_id']}');
+        final app = ManagedApp.values.asNameMap()[data['app']];
+        if (id == null || app == null) {
+          return (route: AppRoutes.messages, of: null);
+        }
+        return (
+          route: AppRoutes.conversation,
+          of: (id: id, name: '${data['name']}', app: app),
+        );
+      default:
+        return null;
+    }
+  }
 
   /// The ask to update the app, sent once a day in place of the pushes of one
   /// too old (FirebaseNotificationService::updateAsk).
@@ -254,7 +282,7 @@ class NotificationService {
   static Future<void> listenForeground(Stream<RemoteMessage> messages) async {
     await _messagesSubscription?.cancel();
     _messagesSubscription = messages.listen((message) {
-      if (_isPayment(message)) {
+      if (_pageOf(message.data) != null) {
         _paymentMessages.add(null);
       } else if (!_isUpdateAsk(message)) {
         return;
@@ -275,20 +303,24 @@ class NotificationService {
   static void _onTap(RemoteMessage message, {int delay = 300}) {
     if (_isUpdateAsk(message)) return _openUpdate();
     final id = message.messageId;
-    if (!_isPayment(message) || (id != null && id == _lastTapId)) return;
+    final page = _pageOf(message.data);
+    if (page == null || (id != null && id == _lastTapId)) return;
     _lastTapId = id;
-    _openPayments(delay: delay);
+    _openOverHome(page, delay: delay);
   }
 
   /// A tap on a notification the app showed itself.
-  static void _onShownTap(NotificationResponse? tapped, {int delay = 300}) =>
-      tapped?.payload == _updatePayload
-      ? _openUpdate()
-      : _openPayments(delay: delay);
+  static void _onShownTap(NotificationResponse? tapped, {int delay = 300}) {
+    final payload = tapped?.payload;
+    if (payload == _updatePayload) return _openUpdate();
+    final page = payload == null ? null : _pageOf(jsonDecode(payload));
+    // One without its data was shown by an app that knew the payments alone
+    _openOverHome(page ?? _paymentsPage, delay: delay);
+  }
 
   static Future<void> _show(RemoteMessage message) async {
     final body = message.notification?.body ?? '';
-    // One row per payment: one taken back replaces its request
+    // One row per payment (one taken back replaces its request) and per message
     final tag = message.notification?.android?.tag;
     await _localNotifications.show(
       (tag ?? message).hashCode,
@@ -309,51 +341,64 @@ class NotificationService {
           styleInformation: BigTextStyleInformation(body),
         ),
       ),
-      payload: _isUpdateAsk(message) ? _updatePayload : null,
+      payload: _isUpdateAsk(message)
+          ? _updatePayload
+          : jsonEncode(message.data),
     );
     // The one Android drew about it while the app was closed (Firebase numbers its rows 0)
     if (tag != null) await _localNotifications.cancel(0, tag: tag);
   }
 
-  /// The name of the route on top of the app's navigator.
-  static String? _currentRouteName() {
-    String? name;
+  /// The route on top of the app's navigator.
+  static RouteSettings? _currentRoute() {
+    RouteSettings? shown;
     navigatorKey.currentState?.popUntil((route) {
-      name = route.settings.name;
+      shown = route.settings;
       return true; // look only; pop nothing
     });
-    return name;
+    return shown;
   }
 
   /// The splash checks the version again, and opens "Update required". An app
   /// that is starting is on it already.
   static void _openUpdate() {
     final navigator = navigatorKey.currentState;
-    if (navigator == null || _currentRouteName() == AppRoutes.splash) return;
+    if (navigator == null || _currentRoute()?.name == AppRoutes.splash) return;
     navigator.pushNamedAndRemoveUntil(AppRoutes.splash, (_) => false);
   }
 
-  /// The payments that wait, over the home (for the back button), once the
-  /// app has started and the manager is signed in.
-  static void _openPayments({int delay = 300, int attempt = 1}) {
+  /// [page] over the home (for the back button), once the app has started and
+  /// the manager is signed in.
+  static void _openOverHome(
+    ({String route, Object? of}) page, {
+    int delay = 300,
+    int attempt = 1,
+  }) {
     Future.delayed(Duration(milliseconds: delay), () {
       final navigator = navigatorKey.currentState;
-      final shown = _currentRouteName();
+      final shown = _currentRoute();
       if (navigator == null ||
           const {
             AppRoutes.splash,
             AppRoutes.login,
             AppRoutes.loginEmail,
-          }.contains(shown)) {
+          }.contains(shown?.name)) {
         if (attempt < 5) {
-          _openPayments(delay: 1000 * attempt, attempt: attempt + 1);
+          _openOverHome(page, delay: 1000 * attempt, attempt: attempt + 1);
         }
         return;
       }
-      if (shown != AppRoutes.main) {
+      // Their conversation is open already: the words being typed stay
+      if ((shown?.arguments, page.of) case (
+        final Person open,
+        final Person asked,
+      ) when open.id == asked.id) {
+        return;
+      }
+      if (shown?.name != AppRoutes.main) {
         navigator.pushNamedAndRemoveUntil(AppRoutes.main, (route) => false);
       }
-      navigator.pushNamed(AppRoutes.bankArchive, arguments: 'pending');
+      navigator.pushNamed(page.route, arguments: page.of);
     });
   }
 

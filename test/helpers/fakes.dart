@@ -72,6 +72,13 @@ import 'package:delivery_manager/features/menu/presentation/controller/product_f
 import 'package:delivery_manager/features/menu/presentation/controller/store_products_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/store_products_event.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/store_products_state.dart';
+import 'package:delivery_manager/features/messages/domain/usecases/messages_usecases.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/conversation_bloc.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/conversation_event.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/conversation_state.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_bloc.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_event.dart';
+import 'package:delivery_manager/features/messages/presentation/controller/messages_state.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_bloc.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_event.dart';
 import 'package:delivery_manager/features/kinds/presentation/controller/kinds_state.dart';
@@ -343,6 +350,16 @@ class MockMenuIngredientsBloc
     extends MockBloc<MenuListEvent, MenuListState<MenuOption>>
     implements MenuIngredientsBloc {}
 
+class MockMessagesBloc extends MockBloc<MessagesEvent, MessagesState>
+    implements MessagesBloc {}
+
+class MockConversationBloc
+    extends MockBloc<ConversationEvent, ConversationState>
+    implements ConversationBloc {}
+
+class MockGetConversationsUseCase extends Mock
+    implements GetConversationsUseCase {}
+
 class MockStoreProductsBloc
     extends MockBloc<StoreProductsEvent, StoreProductsState>
     implements StoreProductsBloc {}
@@ -598,6 +615,8 @@ void registerFallbacks() {
   );
   registerFallbackValue(const PlaceKind(restaurantId: 0, kindId: 0));
   registerFallbackValue((id: 0, message: ''));
+  registerFallbackValue(const LoadMessagesEvent());
+  registerFallbackValue(const LoadConversationEvent());
   registerFallbackValue(_AnyMenuListEvent());
   registerFallbackValue(_AnyStoreProductsEvent());
   registerFallbackValue(_AnyProductFormEvent());

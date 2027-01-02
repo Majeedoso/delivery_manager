@@ -10,6 +10,7 @@ import 'package:delivery_manager/core/services/services_locator.dart';
 import 'package:delivery_manager/core/utils/enums.dart';
 import 'package:delivery_manager/core/utils/period_calculator.dart';
 import 'package:delivery_manager/features/app_config/domain/repository/base_app_config_repository.dart';
+import 'package:delivery_manager/features/app_status/domain/entities/apps_status.dart';
 import 'package:delivery_manager/features/app_version/domain/repository/base_app_version_repository.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_bloc.dart';
 import 'package:delivery_manager/features/auth/presentation/controller/auth_event.dart';
@@ -35,6 +36,7 @@ import 'package:delivery_manager/features/menu/domain/repository/base_menu_repos
 import 'package:delivery_manager/features/menu/presentation/controller/menu_ingredients_bloc.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_event.dart';
 import 'package:delivery_manager/features/menu/presentation/controller/menu_list_state.dart';
+import 'package:delivery_manager/features/messages/domain/repository/base_messages_repository.dart';
 import 'package:delivery_manager/features/orders/domain/repository/base_orders_repository.dart';
 import 'package:delivery_manager/features/places/domain/entities/place.dart';
 import 'package:delivery_manager/features/places/domain/repository/base_places_repository.dart';
@@ -1701,6 +1703,86 @@ void main() {
       expect((general.ownPercentage, general.percentage), (null, 15));
       ok(await settings.updateSetting(limit.id, '0'), 'switch it off');
     }, timeout: const Timeout(Duration(minutes: 2)));
+  });
+
+  // The owner's ask, 2027-01-01: news to one person or to everyone of an app,
+  // and what they answer
+  group('the messages', () {
+    test('to one driver, whose answer is counted until it is opened', () async {
+      final messages = sl<BaseMessagesRepository>();
+      Future<int> unread() async =>
+          ok(await messages.getConversations(1), 'the messages').unread;
+
+      ok(
+        await messages.sendMessage(newDriverId, 'Bienvenue chez Hanya'),
+        'write to the driver',
+      );
+      final waiting = await newDriver.get('/messages/unread-count');
+      expect(waiting['data']['count'], 1);
+      await newDriver.get('/messages');
+      await newDriver.post('/messages', {'message': 'Merci !'});
+
+      final line = ok(
+        await messages.getConversations(1),
+        'the messages',
+      ).conversations.first;
+      expect(
+        (line.person, line.body, line.mine, line.unread),
+        (
+          (id: newDriverId, name: 'Sofiane Amrani', app: ManagedApp.driver),
+          'Merci !',
+          false,
+          1,
+        ),
+      );
+      expect(await unread(), 1);
+      final conversation = ok(
+        await messages.getConversation(newDriverId, 1),
+        'their conversation',
+      );
+      expect(conversation.messages.map((m) => (m.body, m.mine)), [
+        ('Merci !', false),
+        ('Bienvenue chez Hanya', true),
+      ]);
+      expect(await unread(), 0, reason: 'opened');
+    });
+
+    test('to every driver and every store: no restaurant reads it', () async {
+      const words = 'Fermé vendredi';
+      ok(
+        await sl<BaseMessagesRepository>().sendToEveryone((
+          apps: {ManagedApp.driver, ManagedApp.store},
+          text: words,
+        )),
+        'write to everyone',
+      );
+
+      Future<List<Object?>> read(Staff person) async => [
+        for (final message
+            in (await person.get('/messages'))['data']['messages'] as List)
+          message['body'],
+      ];
+      expect(await read(newDriver), [words, 'Merci !', 'Bienvenue chez Hanya']);
+      expect(await read(newStore), [words]);
+      expect(await read(restaurantOwner), isEmpty);
+    });
+
+    test('a customer writes first: counted until it is opened', () async {
+      final messages = sl<BaseMessagesRepository>();
+      await customer.post('/messages', {'message': 'Bonjour'});
+
+      final list = ok(await messages.getConversations(1), 'the list');
+      final first = list.conversations.first;
+      expect(
+        (first.app, first.body, first.unread),
+        (ManagedApp.customer, 'Bonjour', 1),
+      );
+      ok(
+        await messages.getConversation(first.person!.id, 1),
+        'their conversation',
+      );
+      expect(ok(await messages.getConversations(1), 'the list').unread, 0);
+    });
   });
 
   group('the account', () {

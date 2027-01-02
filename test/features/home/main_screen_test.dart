@@ -13,6 +13,8 @@ import 'package:delivery_manager/features/auth/presentation/controller/auth_stat
 import 'package:delivery_manager/features/bank/domain/repositories/base_bank_repository.dart';
 import 'package:delivery_manager/features/bank/domain/usecases/get_transactions_usecase.dart';
 import 'package:delivery_manager/features/home/presentation/screens/main_screen.dart';
+import 'package:delivery_manager/features/messages/domain/entities/conversation.dart';
+import 'package:delivery_manager/features/messages/domain/usecases/messages_usecases.dart';
 import 'package:delivery_manager/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,6 +49,17 @@ void main() {
   );
 
   late MockGetTransactionsUseCase payments;
+  late MockGetConversationsUseCase conversations;
+
+  void unread(int number) => when(() => conversations(1)).thenAnswer(
+    (_) async => Right(
+      ConversationsPage(
+        conversations: const [],
+        unread: number,
+        hasMore: false,
+      ),
+    ),
+  );
 
   void waiting(int number) => when(() => payments(any())).thenAnswer(
     (_) async => Right(
@@ -69,6 +82,10 @@ void main() {
       payments = MockGetTransactionsUseCase(),
     );
     waiting(0);
+    registerUseCase<GetConversationsUseCase>(
+      conversations = MockGetConversationsUseCase(),
+    );
+    unread(0);
   });
 
   tearDown(() => states.close());
@@ -98,6 +115,8 @@ void main() {
     for (final (door, route) in [
       (en.bank, AppRoutes.bank),
       (en.statistics, AppRoutes.statistics),
+      // The messages with the other apps (the owner's ask, 2027-01-01)
+      (en.messages, AppRoutes.messages),
       // Every order (the owner's ask, 2026-12-09)
       (en.orders, AppRoutes.orders),
       (en.coupons, AppRoutes.coupons),
@@ -143,7 +162,7 @@ void main() {
       en.homeMyApp,
     ];
     for (final (index, doors) in [
-      [en.orders, en.bank, en.statistics],
+      [en.orders, en.bank, en.statistics, en.messages],
       [en.coupons, en.campaigns],
       [en.placesTitle, en.kinds, en.catalog],
       [en.userManagement, en.deliveryAreas, en.dashboard, en.appsStatus],
@@ -160,10 +179,10 @@ void main() {
 
   // The owner's choice, 2026-12-31: nothing told the manager that a payment
   // waited for an answer
-  group('the payments that wait', () {
-    Finder number(String text) =>
-        find.descendant(of: find.byType(Badge), matching: find.text(text));
+  Finder number(String text) =>
+      find.descendant(of: find.byType(Badge), matching: find.text(text));
 
+  group('the payments that wait', () {
     testWidgets('are counted on the Bank button', (tester) async {
       waiting(2);
       await pump(tester);
@@ -196,7 +215,12 @@ void main() {
       waiting(0);
       navigatorKey.currentState!.pop();
       await tester.pumpAndSettle();
-      expect(tester.widget<Badge>(find.byType(Badge)).isLabelVisible, isFalse);
+      expect(
+        tester.widgetList<Badge>(find.byType(Badge)).map(
+          (badge) => badge.isLabelVisible,
+        ),
+        everyElement(isFalse),
+      );
     });
 
     testWidgets('not read: the last number stays', (tester) async {
@@ -210,6 +234,54 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(number('2'), findsOneWidget);
+    });
+  });
+
+  // The owner's choice, 2027-01-01: an alert, and the number of answers not
+  // read on the Messages button
+  group('the answers not read', () {
+    testWidgets('are counted on the Messages button, and said', (
+      tester,
+    ) async {
+      unread(3);
+      final semantics = tester.ensureSemantics();
+      await pump(tester);
+
+      final door = tester.getRect(
+        find.ancestor(
+          of: find.text(en.messages),
+          matching: find.byType(InkWell),
+        ),
+      );
+      expect(door.contains(tester.getCenter(number('3'))), isTrue);
+      expect(
+        find.bySemanticsLabel(RegExp('3 unread messages')),
+        findsOneWidget,
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('are counted again on a message', (tester) async {
+      await pump(tester);
+      unread(1);
+
+      NotificationService.announcePaymentMessage();
+      await tester.pumpAndSettle();
+
+      expect(number('1'), findsOneWidget);
+    });
+
+    testWidgets('not counted: the last number stays', (tester) async {
+      unread(3);
+      await pump(tester);
+
+      when(
+        () => conversations(1),
+      ).thenAnswer((_) async => const Left(ServerFailure('down')));
+      leaveAndComeBack(tester);
+      await tester.pumpAndSettle();
+
+      expect(number('3'), findsOneWidget);
     });
   });
 
@@ -231,6 +303,7 @@ void main() {
 
       for (final door in [
         l10n.orders,
+        l10n.messages,
         l10n.coupons,
         l10n.campaigns,
         l10n.catalog,

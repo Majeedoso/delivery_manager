@@ -28,6 +28,7 @@ import 'package:delivery_manager/features/localization/domain/entities/language.
 import 'package:delivery_manager/features/localization/presentation/controller/localization_bloc.dart';
 import 'package:delivery_manager/features/localization/presentation/controller/localization_state.dart';
 import 'package:delivery_manager/features/localization/presentation/screens/first_run_language_screen.dart';
+import 'package:delivery_manager/features/messages/domain/usecases/messages_usecases.dart';
 import 'package:delivery_manager/features/theme/presentation/controller/theme_bloc.dart';
 import 'package:delivery_manager/features/theme/presentation/controller/theme_state.dart';
 import 'package:delivery_manager/main.dart';
@@ -381,12 +382,18 @@ void main() {
 
     testWidgets('goes from the splash to the main screen', (tester) async {
       ignoreOverflowFromTestFont();
-      // The number of payments that wait, not read: the home opens all the same
+      // The payments that wait and the answers not read, not counted: the home
+      // opens all the same
       final payments = MockGetTransactionsUseCase();
       when(() => payments(any())).thenAnswer(
         (_) async => const Left(ServerFailure('Server unavailable')),
       );
       registerUseCase<GetTransactionsUseCase>(payments);
+      final conversations = MockGetConversationsUseCase();
+      when(() => conversations(any())).thenAnswer(
+        (_) async => const Left(ServerFailure('Server unavailable')),
+      );
+      registerUseCase<GetConversationsUseCase>(conversations);
       await startTheDay(tester, account);
 
       verify(() => auth.add(any(that: isA<CheckAuthStatusEvent>()))).called(1);

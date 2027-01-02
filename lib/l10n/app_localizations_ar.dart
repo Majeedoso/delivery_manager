@@ -4032,10 +4032,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get alertCategoryPayments => 'المدفوعات';
+  String get alertCategoryPayments => 'المدفوعات والرسائل';
 
   @override
-  String get alertCategoryPaymentsDescription => 'مدفوعات تنتظر التأكيد';
+  String get alertCategoryPaymentsDescription => 'مدفوعات تنتظر التأكيد ورسائل واردة';
 
   @override
   String get searchSettings => 'ابحث عن إعداد';
@@ -4337,4 +4337,78 @@ class AppLocalizationsAr extends AppLocalizations {
   String dishMissing(String names) {
     return 'غير متاح، ينقصه: $names';
   }
+
+  @override
+  String get messages => 'الرسائل';
+
+  @override
+  String unreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رسالة غير مقروءة',
+      many: '$count رسالة غير مقروءة',
+      few: '$count رسائل غير مقروءة',
+      two: 'رسالتان غير مقروءتين',
+      one: 'رسالة واحدة غير مقروءة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messagesEmpty => 'لا توجد رسائل بعد';
+
+  @override
+  String get writeMessage => 'اكتب رسالة';
+
+  @override
+  String get messageNewsOnly => 'أخبار الخدمة فقط، دون عروض';
+
+  @override
+  String get newMessage => 'رسالة جديدة';
+
+  @override
+  String get messageTo => 'إرسال إلى';
+
+  @override
+  String get onePerson => 'شخص واحد';
+
+  @override
+  String get choosePerson => 'اختيار شخص';
+
+  @override
+  String get noPersonFound => 'لم يُعثر على أي شخص';
+
+  @override
+  String get allCustomers => 'كل العملاء';
+
+  @override
+  String get allDrivers => 'كل السائقين';
+
+  @override
+  String get allRestaurants => 'كل المطاعم';
+
+  @override
+  String get allOperators => 'كل موظفي التحقق';
+
+  @override
+  String get sendMessageQuestion => 'إرسال هذه الرسالة؟';
+
+  @override
+  String get messageCannotBeTakenBack => 'لا يمكن سحبها بعد إرسالها.';
+
+  @override
+  String get messageSent => 'أُرسلت الرسالة';
+
+  @override
+  String get leaveUnsentQuestion => 'الخروج دون إرسال هذه الرسالة؟';
+
+  @override
+  String get restaurants => 'المطاعم';
+
+  @override
+  String get stores => 'المتاجر';
+
+  @override
+  String get operators => 'موظفو التحقق';
 }

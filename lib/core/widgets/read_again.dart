@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 /// Reads what a page shows again whenever it may have changed out of its
 /// sight: [whenBack] once the page above it closes, whoever opened that one
 /// (a door, a notification), or once the app comes back from the background;
-/// [whenAnnounced] on a payment's message while the page is on top. As in the
-/// other apps, for their orders.
+/// [whenAnnounced] on a payment's message, or someone's answer, while the page
+/// is on top. As in the other apps, for their orders.
 mixin ReadAgain<T extends StatefulWidget> on State<T> implements RouteAware {
   StreamSubscription<void>? _paymentMessages;
   late final _BackFromBackground _background = _BackFromBackground(() {
@@ -18,7 +18,7 @@ mixin ReadAgain<T extends StatefulWidget> on State<T> implements RouteAware {
   /// The page is on top again.
   void whenBack() {}
 
-  /// A payment's message came while the page is on top.
+  /// A payment's message, or someone's answer, came while the page is on top.
   void whenAnnounced() {}
 
   @override

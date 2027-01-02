@@ -125,6 +125,14 @@ class AppRoutes {
   static const String kinds = '/kinds';
   static const String kind = '/kind';
 
+  // The messages to the people of the other apps, and their answers; a new
+  // one; one person's conversation (argument: the Person); the search of
+  // whom to write to, which pops a Person
+  static const String messages = '/messages';
+  static const String newMessage = '/messages/new';
+  static const String conversation = '/messages/conversation';
+  static const String personPicker = '/messages/person';
+
   // The restaurants and stores hidden from customers or shown again
   static const String places = '/places';
 

@@ -273,6 +273,7 @@ const _sameInFrench = {
   'optionExtra',
   // Written the French way ("Note :")
   'paymentNote',
+  'messages',
 };
 
 /// "???" (Arabic saved by a tool that couldn't write it) or a "?" inside a

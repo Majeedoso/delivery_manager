@@ -3983,10 +3983,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get alertCategoryPayments => 'Paiements';
+  String get alertCategoryPayments => 'Paiements et messages';
 
   @override
-  String get alertCategoryPaymentsDescription => 'Paiements à confirmer';
+  String get alertCategoryPaymentsDescription => 'Paiements à confirmer et messages reçus';
 
   @override
   String get searchSettings => 'Rechercher un paramètre';
@@ -4283,4 +4283,75 @@ class AppLocalizationsFr extends AppLocalizations {
   String dishMissing(String names) {
     return 'Indisponible, il manque : $names';
   }
+
+  @override
+  String get messages => 'Messages';
+
+  @override
+  String unreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages non lus',
+      one: '1 message non lu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messagesEmpty => 'Aucun message pour le moment';
+
+  @override
+  String get writeMessage => 'Écrivez un message';
+
+  @override
+  String get messageNewsOnly => 'Infos sur le service seulement, pas d\'offres';
+
+  @override
+  String get newMessage => 'Nouveau message';
+
+  @override
+  String get messageTo => 'Envoyer à';
+
+  @override
+  String get onePerson => 'Une personne';
+
+  @override
+  String get choosePerson => 'Choisir une personne';
+
+  @override
+  String get noPersonFound => 'Aucune personne trouvée';
+
+  @override
+  String get allCustomers => 'Tous les clients';
+
+  @override
+  String get allDrivers => 'Tous les livreurs';
+
+  @override
+  String get allRestaurants => 'Tous les restaurants';
+
+  @override
+  String get allOperators => 'Tous les opérateurs';
+
+  @override
+  String get sendMessageQuestion => 'Envoyer ce message ?';
+
+  @override
+  String get messageCannotBeTakenBack => 'Il ne pourra pas être retiré.';
+
+  @override
+  String get messageSent => 'Message envoyé';
+
+  @override
+  String get leaveUnsentQuestion => 'Quitter sans envoyer ce message ?';
+
+  @override
+  String get restaurants => 'Restaurants';
+
+  @override
+  String get stores => 'Magasins';
+
+  @override
+  String get operators => 'Opérateurs';
 }

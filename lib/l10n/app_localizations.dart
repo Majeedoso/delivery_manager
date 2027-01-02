@@ -7492,13 +7492,13 @@ abstract class AppLocalizations {
   /// The name of the app's alerts in the phone's settings
   ///
   /// In en, this message translates to:
-  /// **'Payments'**
+  /// **'Payments and messages'**
   String get alertCategoryPayments;
 
   /// What the app's alerts are, in the phone's settings
   ///
   /// In en, this message translates to:
-  /// **'Payments to confirm'**
+  /// **'Payments to confirm and people\'s messages'**
   String get alertCategoryPaymentsDescription;
 
   /// The hint of the search on the platform settings page
@@ -8022,6 +8022,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unavailable, missing: {names}'**
   String dishMissing(String names);
+
+  /// The home's button and the page of the conversations with the people of the other apps
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messages;
+
+  /// Said by a screen reader for the number on the Messages button and on a conversation
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
+  String unreadMessages(int count);
+
+  /// The messages page, or a conversation, with nothing in it
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get messagesEmpty;
+
+  /// The field where a message is typed
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get writeMessage;
+
+  /// Under the field where the manager types a message: the law asks for people's consent before any offer (law 18-05, articles 31 and 40)
+  ///
+  /// In en, this message translates to:
+  /// **'Service news only, no offers'**
+  String get messageNewsOnly;
+
+  /// The button and the page to write to one person or to everyone of an app
+  ///
+  /// In en, this message translates to:
+  /// **'New message'**
+  String get newMessage;
+
+  /// New message: over the choice of who gets it
+  ///
+  /// In en, this message translates to:
+  /// **'Send to'**
+  String get messageTo;
+
+  /// New message: opens the search of the one person to write to
+  ///
+  /// In en, this message translates to:
+  /// **'One person'**
+  String get onePerson;
+
+  /// The title of the search of the one person to write to
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a person'**
+  String get choosePerson;
+
+  /// The search of a person: nothing matches
+  ///
+  /// In en, this message translates to:
+  /// **'No one found'**
+  String get noPersonFound;
+
+  /// New message: everyone in the Customer app
+  ///
+  /// In en, this message translates to:
+  /// **'All customers'**
+  String get allCustomers;
+
+  /// New message: everyone in the Driver app
+  ///
+  /// In en, this message translates to:
+  /// **'All drivers'**
+  String get allDrivers;
+
+  /// New message: everyone in the Restaurant app
+  ///
+  /// In en, this message translates to:
+  /// **'All restaurants'**
+  String get allRestaurants;
+
+  /// New message: everyone in the Operator app
+  ///
+  /// In en, this message translates to:
+  /// **'All operators'**
+  String get allOperators;
+
+  /// The question before a message goes to everyone of an app
+  ///
+  /// In en, this message translates to:
+  /// **'Send this message?'**
+  String get sendMessageQuestion;
+
+  /// Under the question before a message goes to everyone of an app
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be taken back.'**
+  String get messageCannotBeTakenBack;
+
+  /// Once a message went to everyone of an app
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent'**
+  String get messageSent;
+
+  /// The question on leaving the new message page with words typed
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without sending this message?'**
+  String get leaveUnsentQuestion;
+
+  /// Choosing a person to write to: the restaurants alone
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants'**
+  String get restaurants;
+
+  /// Choosing a person to write to: the stores alone
+  ///
+  /// In en, this message translates to:
+  /// **'Stores'**
+  String get stores;
+
+  /// Choosing a person to write to: the operators alone
+  ///
+  /// In en, this message translates to:
+  /// **'Operators'**
+  String get operators;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
